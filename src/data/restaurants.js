@@ -102,6 +102,24 @@ export const restaurants = [
     opens: '12:00', closes: '23:00', is_active: true, is_approved: true,
     color: '#9B2226', emoji: '🍜', rating: 3.9, offer: null, menu: menu.chinese,
   },
+  {
+    restaurant_id: 'r15', restaurant_name: 'ORR Express Meals', cuisine: 'North Indian', pureVeg: false,
+    address: 'Outer Ring Road, Kadubeesanahalli', latitude: 12.9376, longitude: 77.6962,
+    opens: '08:00', closes: '23:00', is_active: true, is_approved: true,
+    color: '#7B2CBF', emoji: '🍲', rating: 4.1, offer: 'Pre-order & skip the queue: 5% off', menu: menu.northIndian,
+  },
+  {
+    restaurant_id: 'r16', restaurant_name: 'Bommanahalli Bites', cuisine: 'Chinese', pureVeg: false,
+    address: 'Hosur Road, Bommanahalli', latitude: 12.9003, longitude: 77.6290,
+    opens: '11:30', closes: '23:00', is_active: true, is_approved: true,
+    color: '#D62828', emoji: '🥟', rating: 4.0, offer: null, menu: menu.chinese,
+  },
+  {
+    restaurant_id: 'r17', restaurant_name: 'Kudlu Gate Coffee House', cuisine: 'Cafe', pureVeg: true,
+    address: 'Hosur Road, Kudlu Gate', latitude: 12.8893, longitude: 77.6402,
+    opens: '07:00', closes: '22:00', is_active: true, is_approved: true,
+    color: '#6F4E37', emoji: '🧋', rating: 4.4, offer: 'Free cookie with any coffee', menu: menu.cafe,
+  },
   // The next three must NEVER be shown (PRD NEAR-10 and section 5.3):
   {
     restaurant_id: 'r12', restaurant_name: 'Closed Kitchen (inactive)', cuisine: 'Cafe', pureVeg: true,
