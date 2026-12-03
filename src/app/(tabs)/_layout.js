@@ -19,7 +19,7 @@ export default function TabLayout() {
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Home', headerTitle: 'Qlockit', tabBarIcon: icon('home') }} />
+      <Tabs.Screen name="index" options={{ title: 'Home', headerShown: false, tabBarIcon: icon('home') }} />
       <Tabs.Screen
         name="nearby"
         options={{

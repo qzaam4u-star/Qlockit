@@ -1,0 +1,213 @@
+import { useEffect, useState } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import LocationMap from '../../components/LocationMap';
+import StatusTimeline from '../../components/StatusTimeline';
+import VegMark from '../../components/VegMark';
+import { getRestaurant } from '../../data/restaurants';
+import { ACCEPT_TIMEOUT_MS, STATUS_LABEL, useApp } from '../../state/AppStore';
+import { colors, rupees, shadow } from '../../theme';
+
+function mmss(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+export default function OrderScreen() {
+  const { id } = useLocalSearchParams();
+  const router = useRouter();
+  const { orders, hydrated, cancelOrder, confirmCollected } = useApp();
+  const [now, setNow] = useState(() => Date.now());
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const order = orders.find((o) => o.id === id);
+
+  // Tick for the acceptance countdown.
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  if (!order) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.muted}>{hydrated ? 'Order not found.' : 'Loading…'}</Text>
+      </View>
+    );
+  }
+
+  const r = getRestaurant(order.restaurantId);
+  const s = order.status;
+  const ended = ['cancelled', 'rejected', 'expired'].includes(s);
+  const canCancel = s === 'placed' || s === 'accepted';
+
+  return (
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      {/* Token */}
+      <View style={styles.token}>
+        <Text style={styles.tokenLabel}>YOUR PICKUP TOKEN</Text>
+        <Text style={styles.tokenCode}>{order.token}</Text>
+        <Text style={styles.tokenRest}>{order.restaurantEmoji} {order.restaurantName}</Text>
+        <Text style={styles.tokenSlot}>{order.slot.label}</Text>
+        <View style={[styles.statusPill, ended && { backgroundColor: '#FEE2E2' }, s === 'completed' && { backgroundColor: '#DCFCE7' }]}>
+          <Text style={[styles.statusPillText, ended && { color: colors.closed }, s === 'completed' && { color: colors.open }]}>
+            {STATUS_LABEL[s]}
+          </Text>
+        </View>
+      </View>
+
+      {s === 'placed' ? (
+        <View style={styles.notice}>
+          <Text style={styles.noticeTitle}>⏳ Waiting for {order.restaurantName} to accept</Text>
+          <Text style={styles.noticeText}>
+            10-minute protection: if not accepted in {mmss(order.placedAt + ACCEPT_TIMEOUT_MS - now)}, you get a 100% refund to your Qlockit Wallet.
+          </Text>
+        </View>
+      ) : null}
+
+      {s === 'ready' ? (
+        <View style={[styles.notice, { backgroundColor: colors.ink }]}>
+          <Text style={[styles.noticeTitle, { color: colors.lime }]}>🎉 Your order is ready!</Text>
+          <Text style={[styles.noticeText, { color: '#E5E5E5' }]}>
+            Go to the counter and show token {order.token}. No queue needed.
+          </Text>
+          {!order.customerCollected ? (
+            <Pressable style={styles.limeBtn} onPress={() => confirmCollected(order.id)}>
+              <Text style={styles.limeBtnText}>I’ve collected my order</Text>
+            </Pressable>
+          ) : (
+            <Text style={[styles.noticeText, { color: colors.lime, marginTop: 10 }]}>
+              ✓ You confirmed pickup. Waiting for the restaurant to confirm hand-over.
+            </Text>
+          )}
+        </View>
+      ) : null}
+
+      {ended ? (
+        <View style={[styles.notice, { backgroundColor: '#FEF2F2' }]}>
+          <Text style={[styles.noticeTitle, { color: colors.closed }]}>{STATUS_LABEL[s]}</Text>
+          {order.refund?.wallet > 0 ? (
+            <Text style={styles.noticeText}>{rupees(order.refund.wallet)} refunded instantly to your Qlockit Wallet.</Text>
+          ) : null}
+          {order.refund?.source > 0 ? (
+            <Text style={styles.noticeText}>
+              {rupees(order.refund.source)} will be refunded to your original payment method ({order.payMethod}) within 5–7 working days.
+            </Text>
+          ) : null}
+        </View>
+      ) : null}
+
+      {!ended ? (
+        <View style={styles.card}>
+          <StatusTimeline order={order} />
+        </View>
+      ) : null}
+
+      {/* Directions to the counter */}
+      {r && !ended && s !== 'completed' ? (
+        <View style={{ marginBottom: 12 }}>
+          <LocationMap restaurant={r} height={150} />
+        </View>
+      ) : null}
+
+      {/* Items */}
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Order details</Text>
+        {order.lines.map((l) => (
+          <View key={l.key} style={styles.line}>
+            <VegMark veg={l.veg} size={12} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lineName}>{l.qty} × {l.name}</Text>
+              {l.choices.length ? <Text style={styles.muted}>{l.choices.map((c) => c.name).join(', ')}</Text> : null}
+            </View>
+            <Text style={styles.lineName}>{rupees(l.unitPrice * l.qty)}</Text>
+          </View>
+        ))}
+        {order.note ? <Text style={[styles.muted, { marginTop: 8 }]}>📝 {order.note}</Text> : null}
+        <View style={styles.divider} />
+        <Row label="Item total" value={rupees(order.bill.itemTotal)} />
+        {order.bill.discount > 0 ? <Row label={`Coupon ${order.couponCode ?? ''}`} value={`− ${rupees(order.bill.discount)}`} /> : null}
+        <Row label="Gateway charges + GST" value={rupees(order.bill.gatewayFee + order.bill.gst)} />
+        {order.bill.walletUsed > 0 ? <Row label="Paid from wallet" value={rupees(order.bill.walletUsed)} /> : null}
+        <Row label={`Paid via ${order.payMethod}`} value={rupees(order.bill.payable)} bold />
+      </View>
+
+      {canCancel ? (
+        <Pressable style={styles.cancelBtn} onPress={() => setConfirmCancel(true)}>
+          <Text style={styles.cancelText}>Cancel order</Text>
+        </Pressable>
+      ) : null}
+      {s === 'preparing' ? (
+        <Text style={[styles.muted, { textAlign: 'center' }]}>Preparation has started, so this order can no longer be cancelled.</Text>
+      ) : null}
+
+      <Pressable style={styles.demoLink} onPress={() => router.push('/partner')}>
+        <Text style={styles.demoText}>🧪 Testing? Open the restaurant dashboard (demo) to accept and update this order ›</Text>
+      </Pressable>
+
+      <Modal visible={confirmCancel} transparent animationType="fade" onRequestClose={() => setConfirmCancel(false)}>
+        <View style={styles.backdrop}>
+          <View style={styles.dialog}>
+            <Text style={styles.dialogTitle}>Cancel this order?</Text>
+            <Text style={styles.muted}>
+              Wallet money comes back instantly. Money paid by {order.payMethod.replace('Wallet + ', '')} is refunded in 5–7 working days.
+            </Text>
+            <View style={styles.dialogBtns}>
+              <Pressable style={[styles.dialogBtn, styles.ghost]} onPress={() => setConfirmCancel(false)}>
+                <Text style={{ fontWeight: '800', color: colors.text }}>Keep order</Text>
+              </Pressable>
+              <Pressable
+                style={[styles.dialogBtn, { backgroundColor: colors.closed }]}
+                onPress={() => { cancelOrder(order.id); setConfirmCancel(false); }}
+              >
+                <Text style={{ fontWeight: '800', color: '#fff' }}>Cancel order</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </ScrollView>
+  );
+}
+
+function Row({ label, value, bold }) {
+  return (
+    <View style={styles.row}>
+      <Text style={[styles.muted, bold && styles.bold]}>{label}</Text>
+      <Text style={[styles.lineName, bold && styles.bold]}>{value}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  token: { backgroundColor: colors.ink, borderRadius: 22, padding: 20, alignItems: 'center', marginBottom: 12 },
+  tokenLabel: { color: '#A1A1AA', fontSize: 12, fontWeight: '800', letterSpacing: 1.5 },
+  tokenCode: { color: colors.lime, fontSize: 44, fontWeight: '900', letterSpacing: 3, marginTop: 4 },
+  tokenRest: { color: '#fff', fontSize: 16, fontWeight: '700', marginTop: 6 },
+  tokenSlot: { color: '#D4D4D8', fontSize: 13, marginTop: 2 },
+  statusPill: { marginTop: 12, backgroundColor: colors.offerBg, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 6 },
+  statusPillText: { color: colors.primary, fontWeight: '800' },
+  notice: { backgroundColor: colors.offerBg, borderRadius: 18, padding: 16, marginBottom: 12 },
+  noticeTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
+  noticeText: { marginTop: 6, fontSize: 14, color: colors.text, lineHeight: 20 },
+  limeBtn: { marginTop: 14, backgroundColor: colors.lime, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
+  limeBtnText: { color: colors.ink, fontWeight: '900', fontSize: 16 },
+  card: { backgroundColor: colors.card, borderRadius: 18, padding: 16, marginBottom: 12, ...shadow },
+  cardTitle: { fontSize: 16, fontWeight: '800', color: colors.text, marginBottom: 6 },
+  line: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6 },
+  lineName: { fontSize: 14, color: colors.text, fontWeight: '600' },
+  muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
+  divider: { height: 1, backgroundColor: colors.border, marginVertical: 10 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 3 },
+  bold: { fontWeight: '800', color: colors.text, fontSize: 15 },
+  cancelBtn: { borderWidth: 1.5, borderColor: colors.closed, borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginBottom: 12 },
+  cancelText: { color: colors.closed, fontWeight: '800', fontSize: 15 },
+  demoLink: { marginTop: 12, padding: 14, borderRadius: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.primary },
+  demoText: { color: colors.primary, fontWeight: '700', fontSize: 13 },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', padding: 24 },
+  dialog: { backgroundColor: '#fff', borderRadius: 18, padding: 20, gap: 8 },
+  dialogTitle: { fontSize: 18, fontWeight: '800', color: colors.text },
+  dialogBtns: { flexDirection: 'row', gap: 10, marginTop: 10 },
+  dialogBtn: { flex: 1, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  ghost: { borderWidth: 1, borderColor: colors.border },
+});

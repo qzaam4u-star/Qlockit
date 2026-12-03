@@ -1,18 +1,31 @@
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import CustomiseSheet from '../../components/CustomiseSheet';
+import DishCard from '../../components/DishCard';
+import LocationMap from '../../components/LocationMap';
+import VegMark from '../../components/VegMark';
 import { getRestaurant } from '../../data/restaurants';
 import { isOpenNow, openStatusText, visiblePartners } from '../../lib/geo';
-import { useCart } from '../../state/CartContext';
-import { colors, shadow } from '../../theme';
+import { useApp } from '../../state/AppStore';
+import { colors, rupees, shadow } from '../../theme';
 
 export default function RestaurantScreen() {
   const { id } = useLocalSearchParams();
   const router = useRouter();
-  const { cart, itemCount, total, add, remove } = useCart();
-  const [vegOnly, setVegOnly] = useState(false);
+  const { cart, itemCount, cartTotal, addToCart, removeOneOfItem, clearCart } = useApp();
+  const [filter, setFilter] = useState(null); // 'veg' | 'nonveg' | 'best'
+  const [query, setQuery] = useState('');
+  const [customItem, setCustomItem] = useState(null);
+  const [pendingAdd, setPendingAdd] = useState(null); // waiting for "replace cart?" answer
+  const [menuOpen, setMenuOpen] = useState(false);
+  const scrollRef = useRef(null);
+  const sectionY = useRef({});
+  const menuY = useRef(0);
 
-  // Only show partners customers are allowed to see (PRD NEAR-10).
+  // Only partners customers are allowed to see (PRD NEAR-10).
   const r = useMemo(() => {
     const found = getRestaurant(id);
     return found && visiblePartners([found]).length ? found : null;
@@ -21,144 +34,253 @@ export default function RestaurantScreen() {
   if (!r) {
     return (
       <View style={styles.center}>
-        <Stack.Screen options={{ title: 'Not found' }} />
-        <Text style={styles.title}>Restaurant not available</Text>
+        <Stack.Screen options={{ headerShown: true, title: 'Not found' }} />
+        <Text style={styles.name}>Restaurant not available</Text>
       </View>
     );
   }
 
   const open = isOpenNow(r);
-  const inThisCart = cart.restaurant?.restaurant_id === r.restaurant_id;
-  const otherCart = cart.restaurant && !inThisCart;
-  const items = vegOnly ? r.menu.filter((m) => m.veg) : r.menu;
+  const inThisCart = cart.restaurantId === r.restaurant_id;
+  const otherRestaurant = cart.restaurantId && !inThisCart ? getRestaurant(cart.restaurantId) : null;
+
+  const q = query.trim().toLowerCase();
+  const items = r.menu.filter((m) => {
+    if (filter === 'veg' && !m.veg) return false;
+    if (filter === 'nonveg' && m.veg) return false;
+    if (filter === 'best' && !m.bestseller) return false;
+    return !q || m.name.toLowerCase().includes(q);
+  });
   const sections = items.reduce((acc, m) => {
     (acc[m.category] ??= []).push(m);
     return acc;
   }, {});
 
+  const qtyOf = (itemId) =>
+    inThisCart ? cart.lines.filter((l) => l.itemId === itemId).reduce((n, l) => n + l.qty, 0) : 0;
+
+  const doAdd = (item) => {
+    if (item.custom) setCustomItem(item);
+    else addToCart(r, item);
+  };
+
+  const onAdd = (item) => {
+    if (otherRestaurant) setPendingAdd(item);
+    else doAdd(item);
+  };
+
+  const jumpTo = (category) => {
+    setMenuOpen(false);
+    const y = menuY.current + (sectionY.current[category] ?? 0);
+    scrollRef.current?.scrollTo({ y: Math.max(0, y - 10), animated: true });
+  };
+
   return (
-    <View style={{ flex: 1 }}>
-      <Stack.Screen options={{ title: r.restaurant_name }} />
-      <ScrollView contentContainerStyle={{ paddingBottom: 110 }}>
-        <View style={[styles.hero, { backgroundColor: r.color }]}>
-          <Text style={styles.heroEmoji}>{r.emoji}</Text>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
+      <Stack.Screen options={{ headerShown: false }} />
+
+      {/* Top bar with in-menu search */}
+      <View style={styles.topBar}>
+        <Pressable style={styles.iconBtn} onPress={() => router.back()} accessibilityLabel="Back">
+          <Ionicons name="chevron-back" size={22} color={colors.text} />
+        </Pressable>
+        <View style={styles.search}>
+          <Ionicons name="search" size={16} color={colors.muted} />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder={`Search in ${r.restaurant_name}`}
+            placeholderTextColor="#9A98A8"
+            style={styles.searchInput}
+          />
         </View>
-        <View style={styles.info}>
-          <Text style={styles.title}>{r.restaurant_name}</Text>
-          <Text style={styles.meta}>{r.cuisine}{r.pureVeg ? ' · Pure veg' : ''} · ★ {r.rating}</Text>
-          <Text style={styles.meta}>📍 {r.address}</Text>
+      </View>
+
+      <ScrollView ref={scrollRef} contentContainerStyle={{ paddingBottom: 140 }}>
+        {/* Restaurant header */}
+        <View style={styles.header}>
+          <View style={styles.rowBetween}>
+            <Text style={styles.name}>{r.restaurant_name}</Text>
+            <View style={{ alignItems: 'center' }}>
+              <View style={styles.rating}><Text style={styles.ratingText}>★ {r.rating}</Text></View>
+              <Text style={styles.ratingCount}>By {r.ratingCount}+</Text>
+            </View>
+          </View>
+          <Text style={styles.meta}>📍 {r.area} · {r.cuisine}{r.pureVeg ? ' · Pure veg' : ''}</Text>
+          <Text style={styles.meta}>⏱ Ready in {r.prepMins}–{r.prepMins + 5} mins · Schedule pickup at checkout</Text>
           <Text style={[styles.status, { color: open ? colors.open : colors.closed }]}>{openStatusText(r)}</Text>
-          {r.offer ? <Text style={styles.offer}>🏷️ {r.offer}</Text> : null}
+          {r.offer ? (
+            <View style={styles.offerRow}>
+              <Text style={styles.offerText}>％ {r.offer}</Text>
+              <Text style={styles.offerMore}>Use code QLOCK50 at checkout</Text>
+            </View>
+          ) : null}
         </View>
 
-        <View style={styles.menuHeader}>
-          <Text style={styles.menuTitle}>Menu</Text>
-          <Pressable onPress={() => setVegOnly((v) => !v)} style={[styles.vegToggle, vegOnly && styles.vegToggleOn]}>
-            <Text style={[styles.vegText, vegOnly && { color: '#fff' }]}>🟢 Veg only</Text>
-          </Pressable>
+        {/* Directions to the stall (point 1) */}
+        <View style={{ paddingHorizontal: 16, marginTop: 14 }}>
+          <LocationMap restaurant={r} />
         </View>
 
-        {otherCart ? (
-          <Text style={styles.notice}>
-            Your cart has items from {cart.restaurant.restaurant_name}. Adding from here will start a new cart.
-          </Text>
+        {!open ? (
+          <Text style={styles.closedNote}>This restaurant is closed now. You can browse the menu; ordering opens at {openStatusText(r).split('opens ')[1]}.</Text>
         ) : null}
 
-        {Object.entries(sections).map(([category, list]) => (
-          <View key={category} style={styles.section}>
-            <Text style={styles.sectionTitle}>{category}</Text>
-            {list.map((m) => {
-              const qty = inThisCart ? cart.items[m.id]?.qty ?? 0 : 0;
-              return (
-                <View key={m.id} style={styles.item}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.itemName}>
-                      <Text style={{ color: m.veg ? colors.veg : colors.nonVeg }}>●</Text> {m.name}
-                    </Text>
-                    <Text style={styles.price}>₹{m.price}</Text>
-                  </View>
-                  {qty === 0 ? (
-                    <Pressable style={styles.addBtn} onPress={() => add(r, m)}>
-                      <Text style={styles.addText}>ADD</Text>
-                    </Pressable>
-                  ) : (
-                    <View style={styles.stepper}>
-                      <Pressable onPress={() => remove(m)} hitSlop={8}><Text style={styles.stepBtn}>−</Text></Pressable>
-                      <Text style={styles.qty}>{qty}</Text>
-                      <Pressable onPress={() => add(r, m)} hitSlop={8}><Text style={styles.stepBtn}>+</Text></Pressable>
-                    </View>
-                  )}
-                </View>
-              );
-            })}
-          </View>
-        ))}
+        {/* Menu filters */}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+          <Chip on={filter === 'veg'} onPress={() => setFilter((f) => (f === 'veg' ? null : 'veg'))}>
+            <VegMark veg /><Text style={styles.chipText}> Veg</Text>
+          </Chip>
+          <Chip on={filter === 'nonveg'} onPress={() => setFilter((f) => (f === 'nonveg' ? null : 'nonveg'))}>
+            <VegMark veg={false} /><Text style={styles.chipText}> Non-veg</Text>
+          </Chip>
+          <Chip on={filter === 'best'} onPress={() => setFilter((f) => (f === 'best' ? null : 'best'))}>
+            <Text style={styles.chipText}>★ Bestseller</Text>
+          </Chip>
+        </ScrollView>
+
+        {/* Menu */}
+        <View style={styles.menu} onLayout={(e) => { menuY.current = e.nativeEvent.layout.y; }}>
+          {Object.entries(sections).map(([category, list]) => (
+            <View key={category} onLayout={(e) => { sectionY.current[category] = e.nativeEvent.layout.y; }}>
+              <Text style={styles.sectionTitle}>{category} ({list.length})</Text>
+              {list.map((m) => (
+                <DishCard
+                  key={m.id}
+                  item={m}
+                  qty={qtyOf(m.id)}
+                  disabled={!open}
+                  onAdd={() => onAdd(m)}
+                  onRemove={() => removeOneOfItem(m.id)}
+                />
+              ))}
+            </View>
+          ))}
+          {items.length === 0 ? <Text style={styles.empty}>No dishes match.</Text> : null}
+        </View>
       </ScrollView>
 
+      {/* Floating Menu button */}
+      <Pressable style={[styles.menuFab, inThisCart && itemCount ? { bottom: 96 } : null]} onPress={() => setMenuOpen(true)}>
+        <Ionicons name="restaurant" size={18} color={colors.lime} />
+        <Text style={styles.menuFabText}>Menu</Text>
+      </Pressable>
+
+      {/* Cart bar */}
       {inThisCart && itemCount > 0 ? (
-        <Pressable style={styles.cartBar} onPress={() => router.push('/cart')}>
-          <Text style={styles.cartText}>{itemCount} {itemCount === 1 ? 'item' : 'items'} · ₹{total}</Text>
-          <Text style={styles.cartText}>View pre-order ›</Text>
-        </Pressable>
+        <View style={styles.cartWrap}>
+          <Pressable style={styles.cartBar} onPress={() => router.push('/cart')}>
+            <Text style={styles.cartText}>{itemCount} {itemCount === 1 ? 'item' : 'items'} added · {rupees(cartTotal)}</Text>
+            <Text style={styles.cartText}>Continue ›</Text>
+          </Pressable>
+        </View>
       ) : null}
-    </View>
+
+      {/* Jump-to-section menu */}
+      <Modal visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setMenuOpen(false)}>
+          <View style={styles.menuSheet}>
+            {Object.entries(sections).map(([category, list]) => (
+              <Pressable key={category} style={styles.menuRow} onPress={() => jumpTo(category)}>
+                <Text style={styles.menuRowText}>{category}</Text>
+                <Text style={styles.menuRowText}>{list.length}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </Pressable>
+      </Modal>
+
+      {/* Replace cart? */}
+      <Modal visible={!!pendingAdd} transparent animationType="fade" onRequestClose={() => setPendingAdd(null)}>
+        <View style={styles.backdropCenter}>
+          <View style={styles.dialog}>
+            <Text style={styles.dialogTitle}>Replace cart items?</Text>
+            <Text style={styles.dialogText}>
+              Your cart has dishes from {otherRestaurant?.restaurant_name}. Start a new order from {r.restaurant_name}?
+            </Text>
+            <View style={styles.dialogBtns}>
+              <Pressable style={[styles.dialogBtn, styles.dialogBtnGhost]} onPress={() => setPendingAdd(null)}>
+                <Text style={[styles.dialogBtnText, { color: colors.text }]}>Keep cart</Text>
+              </Pressable>
+              <Pressable
+                style={styles.dialogBtn}
+                onPress={() => {
+                  const item = pendingAdd;
+                  setPendingAdd(null);
+                  clearCart();
+                  doAdd(item);
+                }}
+              >
+                <Text style={styles.dialogBtnText}>Replace</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      {customItem ? (
+        <CustomiseSheet
+          key={customItem.id}
+          item={customItem}
+          onClose={() => setCustomItem(null)}
+          onConfirm={(choices, qty) => {
+            addToCart(r, customItem, choices, qty);
+            setCustomItem(null);
+          }}
+        />
+      ) : null}
+    </SafeAreaView>
+  );
+}
+
+function Chip({ on, onPress, children }) {
+  return (
+    <Pressable onPress={onPress} style={[styles.chip, on && styles.chipOn]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>{children}</View>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  hero: { height: 150, alignItems: 'center', justifyContent: 'center' },
-  heroEmoji: { fontSize: 64 },
-  info: { backgroundColor: colors.card, padding: 16, ...shadow },
-  title: { fontSize: 22, fontWeight: '800', color: colors.text },
-  meta: { marginTop: 4, fontSize: 14, color: colors.muted },
+  topBar: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 8 },
+  iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', ...shadow },
+  search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#fff', borderRadius: 22, paddingHorizontal: 14, height: 44, ...shadow },
+  searchInput: { flex: 1, fontSize: 14, color: colors.text },
+  header: { paddingHorizontal: 16, paddingTop: 8 },
+  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 },
+  name: { flex: 1, fontSize: 28, fontWeight: '900', color: colors.text },
+  rating: { backgroundColor: colors.star, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 },
+  ratingText: { color: '#fff', fontWeight: '800', fontSize: 15 },
+  ratingCount: { marginTop: 3, fontSize: 11, color: colors.muted, textDecorationLine: 'underline' },
+  meta: { marginTop: 6, fontSize: 14, color: colors.muted },
   status: { marginTop: 6, fontSize: 14, fontWeight: '700' },
-  offer: {
-    marginTop: 8,
-    alignSelf: 'flex-start',
-    color: colors.offer,
-    backgroundColor: colors.offerBg,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6,
-    overflow: 'hidden',
-    fontSize: 13,
-  },
-  menuHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, paddingBottom: 4 },
-  menuTitle: { fontSize: 20, fontWeight: '700', color: colors.text },
-  vegToggle: { borderWidth: 1, borderColor: colors.veg, borderRadius: 16, paddingHorizontal: 10, paddingVertical: 5 },
-  vegToggleOn: { backgroundColor: colors.veg },
-  vegText: { fontSize: 13, fontWeight: '600', color: colors.veg },
-  notice: { marginHorizontal: 16, marginTop: 8, padding: 10, borderRadius: 10, backgroundColor: colors.offerBg, color: colors.offer, fontSize: 13 },
-  section: { paddingHorizontal: 16, marginTop: 12 },
-  sectionTitle: { fontSize: 15, fontWeight: '700', color: colors.muted, marginBottom: 6 },
-  item: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.card,
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 8,
-    ...shadow,
-  },
-  itemName: { fontSize: 16, fontWeight: '600', color: colors.text },
-  price: { marginTop: 2, fontSize: 14, color: colors.muted },
-  addBtn: { borderWidth: 1.5, borderColor: colors.primary, borderRadius: 8, paddingHorizontal: 18, paddingVertical: 6 },
-  addText: { color: colors.primary, fontWeight: '800' },
-  stepper: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.primary, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
-  stepBtn: { color: '#fff', fontSize: 20, fontWeight: '800', paddingHorizontal: 6 },
-  qty: { color: '#fff', fontSize: 16, fontWeight: '700', minWidth: 20, textAlign: 'center' },
-  cartBar: {
-    position: 'absolute',
-    left: 12,
-    right: 12,
-    bottom: 16,
-    backgroundColor: colors.primary,
-    borderRadius: 14,
-    padding: 16,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    ...shadow,
-  },
-  cartText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  offerRow: { marginTop: 12, backgroundColor: colors.offerBg, borderRadius: 12, padding: 12 },
+  offerText: { fontWeight: '800', color: colors.primary },
+  offerMore: { marginTop: 2, fontSize: 12, color: colors.primary },
+  closedNote: { marginHorizontal: 16, marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: '#FEE2E2', color: colors.closed, fontSize: 13 },
+  chips: { paddingHorizontal: 16, paddingTop: 18, gap: 8 },
+  chip: { borderWidth: 1, borderColor: colors.border, backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
+  chipOn: { borderColor: colors.primary, backgroundColor: colors.offerBg },
+  chipText: { fontWeight: '700', color: colors.text, fontSize: 13 },
+  menu: { marginTop: 8, marginHorizontal: 12, backgroundColor: colors.card, borderRadius: 20, paddingHorizontal: 14, paddingTop: 6, ...shadow },
+  sectionTitle: { marginTop: 14, fontSize: 18, fontWeight: '900', color: colors.text },
+  empty: { padding: 20, textAlign: 'center', color: colors.muted },
+  menuFab: { position: 'absolute', right: 16, bottom: 28, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.ink, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, ...shadow },
+  menuFabText: { color: '#fff', fontWeight: '800', fontSize: 15 },
+  cartWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: 12, paddingBottom: 20, backgroundColor: 'rgba(247,245,255,0.96)' },
+  cartBar: { backgroundColor: colors.ink, borderRadius: 16, padding: 18, flexDirection: 'row', justifyContent: 'space-between' },
+  cartText: { color: colors.lime, fontSize: 16, fontWeight: '800' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)', justifyContent: 'flex-end', alignItems: 'flex-end', padding: 16, paddingBottom: 90 },
+  menuSheet: { backgroundColor: colors.ink, borderRadius: 18, paddingVertical: 8, minWidth: 220 },
+  menuRow: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 12 },
+  menuRowText: { color: '#fff', fontSize: 15, fontWeight: '600' },
+  backdropCenter: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', padding: 24 },
+  dialog: { backgroundColor: '#fff', borderRadius: 18, padding: 20 },
+  dialogTitle: { fontSize: 18, fontWeight: '800', color: colors.text },
+  dialogText: { marginTop: 8, fontSize: 14, color: colors.muted, lineHeight: 20 },
+  dialogBtns: { flexDirection: 'row', gap: 10, marginTop: 18 },
+  dialogBtn: { flex: 1, backgroundColor: colors.ink, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  dialogBtnGhost: { backgroundColor: '#fff', borderWidth: 1, borderColor: colors.border },
+  dialogBtnText: { color: colors.lime, fontWeight: '800' },
 });

@@ -54,7 +54,13 @@ function toMinutes(hhmm) {
   return h * 60 + m;
 }
 
+// Same opening and closing time (e.g. "00:00"-"00:00") means open 24 hours.
+function isOpen24Hours(r) {
+  return r.opens === r.closes;
+}
+
 export function isOpenNow(r, date = new Date()) {
+  if (isOpen24Hours(r)) return true;
   const now = nowInIstMinutes(date);
   const open = toMinutes(r.opens);
   const close = toMinutes(r.closes);
@@ -70,6 +76,7 @@ function to12h(hhmm) {
 
 // "Open · closes 10:30 PM" or "Closed · opens 7:00 AM" (PRD section 8).
 export function openStatusText(r, date = new Date()) {
+  if (isOpen24Hours(r)) return 'Open 24 hours';
   return isOpenNow(r, date) ? `Open · closes ${to12h(r.closes)}` : `Closed · opens ${to12h(r.opens)}`;
 }
 
