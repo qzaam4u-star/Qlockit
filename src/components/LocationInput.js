@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { bengaluruAreas } from '../config/mapSettings';
 import { searchPlaces } from '../lib/mapProvider';
-import { colors } from '../theme';
+import { colors, font } from '../theme';
 
 const MIN_CHARS = 3;
 const DEBOUNCE_MS = 400;
@@ -140,9 +140,9 @@ const styles = StyleSheet.create({
   },
   fieldFocused: { borderColor: colors.primary },
   dot: { width: 10, height: 10, borderRadius: 5, marginRight: 8 },
-  label: { width: 44, fontSize: 12, fontWeight: '800', color: colors.muted },
-  input: { flex: 1, fontSize: 15, color: colors.text, paddingVertical: 10 },
-  clear: { fontSize: 15, color: colors.muted, paddingLeft: 8 },
+  label: { width: 44, fontSize: 12, fontFamily: font.black, color: colors.muted },
+  input: { flex: 1, fontSize: 15, fontFamily: font.regular, color: colors.text, paddingVertical: 10 },
+  clear: { fontSize: 15, fontFamily: font.regular, color: colors.muted, paddingLeft: 8 },
   panel: {
     marginTop: 6,
     backgroundColor: colors.card,
@@ -152,9 +152,9 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   row: { paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
-  rowText: { fontSize: 15, color: colors.text },
-  hint: { paddingHorizontal: 14, paddingVertical: 10, fontSize: 13, color: colors.muted },
-  popular: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 6, fontSize: 12, fontWeight: '700', color: colors.muted },
+  rowText: { fontSize: 15, fontFamily: font.regular, color: colors.text },
+  hint: { paddingHorizontal: 14, paddingVertical: 10, fontSize: 13, fontFamily: font.regular, color: colors.muted },
+  popular: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 6, fontSize: 12, fontFamily: font.bold, color: colors.muted },
   chip: {
     marginLeft: 10,
     marginBottom: 10,
@@ -164,5 +164,5 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  chipText: { fontSize: 13, fontWeight: '600', color: colors.text },
+  chipText: { fontSize: 13, fontFamily: font.semibold, color: colors.text },
 });

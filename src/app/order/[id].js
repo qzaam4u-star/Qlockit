@@ -6,7 +6,8 @@ import StatusTimeline from '../../components/StatusTimeline';
 import VegMark from '../../components/VegMark';
 import { getRestaurant } from '../../data/restaurants';
 import { ACCEPT_TIMEOUT_MS, STATUS_LABEL, useApp } from '../../state/AppStore';
-import { colors, rupees, shadow } from '../../theme';
+import { platformFeeOf } from '../../lib/pricing';
+import { colors, font, rupees, shadow } from '../../theme';
 
 function mmss(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -66,19 +67,13 @@ export default function OrderScreen() {
 
       {s === 'ready' ? (
         <View style={[styles.notice, { backgroundColor: colors.ink }]}>
-          <Text style={[styles.noticeTitle, { color: colors.lime }]}>🎉 Your order is ready!</Text>
-          <Text style={[styles.noticeText, { color: '#E5E5E5' }]}>
+          <Text style={[styles.noticeTitle, { color: colors.lime, fontSize: 22 }]}>🎉 Your Order Is Ready!</Text>
+          <Text style={[styles.noticeText, { color: '#DADDF7' }]}>
             Go to the counter and show token {order.token}. No queue needed.
           </Text>
-          {!order.customerCollected ? (
-            <Pressable style={styles.limeBtn} onPress={() => confirmCollected(order.id)}>
-              <Text style={styles.limeBtnText}>I’ve collected my order</Text>
-            </Pressable>
-          ) : (
-            <Text style={[styles.noticeText, { color: colors.lime, marginTop: 10 }]}>
-              ✓ You confirmed pickup. Waiting for the restaurant to confirm hand-over.
-            </Text>
-          )}
+          <Pressable style={styles.limeBtn} onPress={() => confirmCollected(order.id)}>
+            <Text style={styles.limeBtnText}>I’ve collected my order</Text>
+          </Pressable>
         </View>
       ) : null}
 
@@ -124,9 +119,10 @@ export default function OrderScreen() {
         ))}
         {order.note ? <Text style={[styles.muted, { marginTop: 8 }]}>📝 {order.note}</Text> : null}
         <View style={styles.divider} />
-        <Row label="Item total" value={rupees(order.bill.itemTotal)} />
-        {order.bill.discount > 0 ? <Row label={`Coupon ${order.couponCode ?? ''}`} value={`− ${rupees(order.bill.discount)}`} /> : null}
-        <Row label="Gateway charges + GST" value={rupees(order.bill.gatewayFee + order.bill.gst)} />
+        <Row label="Food subtotal" value={rupees(order.bill.itemTotal)} />
+        {order.bill.discount > 0 ? <Row label={`Discount ${order.couponCode ?? ''}`} value={`− ${rupees(order.bill.discount)}`} /> : null}
+        <Row label="Platform fee" value={rupees(platformFeeOf(order.bill))} />
+        <Row label="GST on platform fee" value={rupees(order.bill.gst)} />
         {order.bill.walletUsed > 0 ? <Row label="Paid from wallet" value={rupees(order.bill.walletUsed)} /> : null}
         <Row label={`Paid via ${order.payMethod}`} value={rupees(order.bill.payable)} bold />
       </View>
@@ -153,13 +149,13 @@ export default function OrderScreen() {
             </Text>
             <View style={styles.dialogBtns}>
               <Pressable style={[styles.dialogBtn, styles.ghost]} onPress={() => setConfirmCancel(false)}>
-                <Text style={{ fontWeight: '800', color: colors.text }}>Keep order</Text>
+                <Text style={{ fontFamily: font.black, color: colors.text }}>Keep order</Text>
               </Pressable>
               <Pressable
                 style={[styles.dialogBtn, { backgroundColor: colors.closed }]}
                 onPress={() => { cancelOrder(order.id); setConfirmCancel(false); }}
               >
-                <Text style={{ fontWeight: '800', color: '#fff' }}>Cancel order</Text>
+                <Text style={{ fontFamily: font.black, color: '#fff' }}>Cancel order</Text>
               </Pressable>
             </View>
           </View>
@@ -181,32 +177,32 @@ function Row({ label, value, bold }) {
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   token: { backgroundColor: colors.ink, borderRadius: 22, padding: 20, alignItems: 'center', marginBottom: 12 },
-  tokenLabel: { color: '#A1A1AA', fontSize: 12, fontWeight: '800', letterSpacing: 1.5 },
-  tokenCode: { color: colors.lime, fontSize: 44, fontWeight: '900', letterSpacing: 3, marginTop: 4 },
-  tokenRest: { color: '#fff', fontSize: 16, fontWeight: '700', marginTop: 6 },
-  tokenSlot: { color: '#D4D4D8', fontSize: 13, marginTop: 2 },
+  tokenLabel: { color: '#AEB3E8', fontSize: 12, fontFamily: font.black, letterSpacing: 1.5 },
+  tokenCode: { color: colors.lime, fontSize: 44, fontFamily: font.display, letterSpacing: 3, marginTop: 4 },
+  tokenRest: { color: '#fff', fontSize: 16, fontFamily: font.bold, marginTop: 6 },
+  tokenSlot: { color: '#C9CCF2', fontSize: 13, fontFamily: font.regular, marginTop: 2 },
   statusPill: { marginTop: 12, backgroundColor: colors.offerBg, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 6 },
-  statusPillText: { color: colors.primary, fontWeight: '800' },
+  statusPillText: { color: colors.primary, fontFamily: font.black },
   notice: { backgroundColor: colors.offerBg, borderRadius: 18, padding: 16, marginBottom: 12 },
-  noticeTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
-  noticeText: { marginTop: 6, fontSize: 14, color: colors.text, lineHeight: 20 },
+  noticeTitle: { fontSize: 16, fontFamily: font.black, color: colors.text },
+  noticeText: { marginTop: 6, fontSize: 14, fontFamily: font.regular, color: colors.text, lineHeight: 20 },
   limeBtn: { marginTop: 14, backgroundColor: colors.lime, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
-  limeBtnText: { color: colors.ink, fontWeight: '900', fontSize: 16 },
+  limeBtnText: { color: colors.ink, fontFamily: font.black, fontSize: 16 },
   card: { backgroundColor: colors.card, borderRadius: 18, padding: 16, marginBottom: 12, ...shadow },
-  cardTitle: { fontSize: 16, fontWeight: '800', color: colors.text, marginBottom: 6 },
+  cardTitle: { fontSize: 16, fontFamily: font.black, color: colors.text, marginBottom: 6 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6 },
-  lineName: { fontSize: 14, color: colors.text, fontWeight: '600' },
-  muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
+  lineName: { fontSize: 14, color: colors.text, fontFamily: font.semibold },
+  muted: { fontSize: 13, fontFamily: font.regular, color: colors.muted, lineHeight: 19 },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 10 },
   row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 3 },
-  bold: { fontWeight: '800', color: colors.text, fontSize: 15 },
+  bold: { fontFamily: font.black, color: colors.text, fontSize: 15 },
   cancelBtn: { borderWidth: 1.5, borderColor: colors.closed, borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginBottom: 12 },
-  cancelText: { color: colors.closed, fontWeight: '800', fontSize: 15 },
+  cancelText: { color: colors.closed, fontFamily: font.black, fontSize: 15 },
   demoLink: { marginTop: 12, padding: 14, borderRadius: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.primary },
-  demoText: { color: colors.primary, fontWeight: '700', fontSize: 13 },
+  demoText: { color: colors.primary, fontFamily: font.bold, fontSize: 13 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', padding: 24 },
   dialog: { backgroundColor: '#fff', borderRadius: 18, padding: 20, gap: 8 },
-  dialogTitle: { fontSize: 18, fontWeight: '800', color: colors.text },
+  dialogTitle: { fontSize: 18, fontFamily: font.display, color: colors.text },
   dialogBtns: { flexDirection: 'row', gap: 10, marginTop: 10 },
   dialogBtn: { flex: 1, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
   ghost: { borderWidth: 1, borderColor: colors.border },

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import MapView, { Circle, Marker } from 'react-native-maps';
 import { regionFor } from '../lib/geo';
-import { colors } from '../theme';
+import { colors, font } from '../theme';
 
 // Phone map (Android: Google Maps, iOS: Apple Maps in Expo Go). PRD 3.3 / NEAR-04, NEAR-06.
 export default function RestaurantMap({ center, radiusKm, restaurants, selectedId, onSelect }) {
@@ -65,5 +65,5 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
   },
   pinSelected: { borderColor: colors.closed, transform: [{ scale: 1.2 }] },
-  pinEmoji: { fontSize: 18 },
+  pinEmoji: { fontSize: 18, fontFamily: font.regular },
 });

@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { openDirections } from '../lib/directions';
-import { colors, shadow } from '../theme';
+import { colors, shadow, font } from '../theme';
 
 // Restaurant location with a "Get directions" button that opens the phone's maps app.
 export default function LocationMap({ restaurant: r, height = 170 }) {
@@ -38,8 +38,8 @@ export default function LocationMap({ restaurant: r, height = 170 }) {
 const styles = StyleSheet.create({
   wrap: { backgroundColor: colors.card, borderRadius: 16, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', padding: 12, gap: 10 },
-  title: { fontSize: 13, fontWeight: '700', color: colors.muted },
-  address: { marginTop: 2, fontSize: 14, color: colors.text },
+  title: { fontSize: 13, fontFamily: font.bold, color: colors.muted },
+  address: { marginTop: 2, fontSize: 14, fontFamily: font.regular, color: colors.text },
   btn: { backgroundColor: colors.ink, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10 },
-  btnText: { color: colors.lime, fontWeight: '800', fontSize: 14 },
+  btnText: { color: colors.lime, fontFamily: font.black, fontSize: 14 },
 });

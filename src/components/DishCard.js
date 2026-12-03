@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import VegMark from './VegMark';
-import { colors, rupees } from '../theme';
+import { colors, rupees, font } from '../theme';
 
 // One dish on the menu: details on the left, picture with ADD / stepper on the right.
 export default function DishCard({ item, qty, disabled, onAdd, onRemove }) {
@@ -22,7 +22,7 @@ export default function DishCard({ item, qty, disabled, onAdd, onRemove }) {
       </View>
 
       <View style={styles.side}>
-        <View style={[styles.photo, { backgroundColor: '#F1ECFF' }]}>
+        <View style={[styles.photo, { backgroundColor: colors.tint }]}>
           <Text style={styles.photoEmoji}>{item.emoji}</Text>
         </View>
         <View style={styles.btnWrap}>
@@ -53,16 +53,16 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', paddingVertical: 18, borderBottomWidth: 1, borderBottomColor: colors.border, borderStyle: 'dashed' },
   info: { flex: 1, paddingRight: 14 },
   tags: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  bestseller: { fontSize: 11, fontWeight: '800', color: '#B45309', backgroundColor: '#FEF3C7', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
-  name: { marginTop: 6, fontSize: 17, fontWeight: '700', color: colors.text },
+  bestseller: { fontSize: 11, fontFamily: font.black, color: colors.warn, backgroundColor: colors.warnBg, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
+  name: { marginTop: 6, fontSize: 17, fontFamily: font.displayBold, color: colors.text },
   priceRow: { marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  mrp: { fontSize: 14, color: colors.muted, textDecorationLine: 'line-through' },
-  price: { fontSize: 15, fontWeight: '700', color: colors.text },
+  mrp: { fontSize: 14, fontFamily: font.regular, color: colors.muted, textDecorationLine: 'line-through' },
+  price: { fontSize: 15, fontFamily: font.bold, color: colors.text },
   offerPrice: { color: colors.primary },
-  desc: { marginTop: 6, fontSize: 13, color: colors.muted, lineHeight: 19 },
+  desc: { marginTop: 6, fontSize: 13, fontFamily: font.regular, color: colors.muted, lineHeight: 19 },
   side: { width: 128, alignItems: 'center' },
   photo: { width: 128, height: 118, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  photoEmoji: { fontSize: 54 },
+  photoEmoji: { fontSize: 54, fontFamily: font.regular },
   btnWrap: { marginTop: -20 },
   add: {
     minWidth: 104,
@@ -75,8 +75,8 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 16,
   },
-  addText: { color: colors.primary, fontWeight: '800', fontSize: 15 },
-  plus: { position: 'absolute', right: 6, top: 1, color: colors.primary, fontWeight: '800', fontSize: 13 },
+  addText: { color: colors.primary, fontFamily: font.black, fontSize: 15 },
+  plus: { position: 'absolute', right: 6, top: 1, color: colors.primary, fontFamily: font.black, fontSize: 13 },
   stepper: {
     minWidth: 104,
     flexDirection: 'row',
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 12,
   },
-  stepText: { color: '#fff', fontSize: 20, fontWeight: '800', paddingHorizontal: 4 },
-  qty: { color: '#fff', fontSize: 16, fontWeight: '800' },
-  customisable: { marginTop: 4, fontSize: 11, color: colors.muted },
+  stepText: { color: '#fff', fontSize: 20, fontFamily: font.display, paddingHorizontal: 4 },
+  qty: { color: '#fff', fontSize: 16, fontFamily: font.black },
+  customisable: { marginTop: 4, fontSize: 11, fontFamily: font.regular, color: colors.muted },
 });

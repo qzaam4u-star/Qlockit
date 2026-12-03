@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useApp } from '../../state/AppStore';
-import { colors, rupees, shadow } from '../../theme';
+import { colors, rupees, shadow, font } from '../../theme';
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -73,18 +73,18 @@ const styles = StyleSheet.create({
   card: { backgroundColor: colors.card, borderRadius: 18, padding: 16, marginBottom: 14, gap: 6, ...shadow },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   avatar: { width: 52, height: 52, borderRadius: 26, backgroundColor: colors.lime, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { fontSize: 22, fontWeight: '900', color: colors.ink },
-  name: { fontSize: 20, fontWeight: '800', color: colors.text },
-  text: { fontSize: 13, color: colors.muted },
-  link: { color: colors.primary, fontWeight: '700', fontSize: 15, marginTop: 4 },
-  label: { fontSize: 13, fontWeight: '700', color: colors.text, marginTop: 6 },
-  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 10, fontSize: 15, color: colors.text },
+  avatarText: { fontSize: 22, fontFamily: font.display, color: colors.ink },
+  name: { fontSize: 20, fontFamily: font.display, color: colors.text },
+  text: { fontSize: 13, fontFamily: font.regular, color: colors.muted },
+  link: { color: colors.primary, fontFamily: font.bold, fontSize: 15, marginTop: 4 },
+  label: { fontSize: 13, fontFamily: font.bold, color: colors.text, marginTop: 6 },
+  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 10, fontSize: 15, fontFamily: font.regular, color: colors.text },
   btn: { marginTop: 10, backgroundColor: colors.ink, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
-  btnText: { color: colors.lime, fontWeight: '800' },
-  note: { fontSize: 12, color: colors.muted },
+  btnText: { color: colors.lime, fontFamily: font.black },
+  note: { fontSize: 12, fontFamily: font.regular, color: colors.muted },
   item: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderRadius: 16, padding: 14, marginBottom: 10, ...shadow },
-  emoji: { fontSize: 26, marginRight: 12 },
-  itemTitle: { fontSize: 16, fontWeight: '700', color: colors.text },
-  chev: { fontSize: 22, color: colors.muted },
-  section: { marginTop: 8, marginBottom: 8, fontSize: 16, fontWeight: '800', color: colors.text },
+  emoji: { fontSize: 26, fontFamily: font.regular, marginRight: 12 },
+  itemTitle: { fontSize: 16, fontFamily: font.bold, color: colors.text },
+  chev: { fontSize: 22, fontFamily: font.regular, color: colors.muted },
+  section: { marginTop: 8, marginBottom: 8, fontSize: 16, fontFamily: font.black, color: colors.text },
 });

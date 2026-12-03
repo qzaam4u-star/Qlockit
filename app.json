@@ -29,7 +29,10 @@
           "locationWhenInUsePermission": "Qlockit uses your location to show partner restaurants near you."
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-splash-screen",
+      "expo-audio",
+      "expo-asset"
     ]
   }
 }

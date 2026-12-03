@@ -4,9 +4,11 @@ import { useRouter } from 'expo-router';
 import VegMark from '../components/VegMark';
 import { getRestaurant } from '../data/restaurants';
 import { isOpenNow, openStatusText } from '../lib/geo';
-import { computeBill, couponDiscount, coupons } from '../lib/pricing';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { enableNotifications } from '../lib/alerts';
+import { PLATFORM_FEE_GST_RATE, PLATFORM_FEE_RATE, computeBill, couponDiscount, coupons } from '../lib/pricing';
 import { useApp } from '../state/AppStore';
-import { colors, rupees, shadow } from '../theme';
+import { MAX_CONTENT_WIDTH, colors, font, rupees } from '../theme';
 
 const PAY_METHODS = ['UPI', 'Card'];
 
@@ -27,6 +29,7 @@ export default function CartScreen() {
   const [useWallet, setUseWallet] = useState(false);
   const [slot, setSlot] = useState('asap');
   const [payMethod, setPayMethod] = useState('UPI');
+  const [feeInfo, setFeeInfo] = useState(false);
 
   const r = cart.restaurantId ? getRestaurant(cart.restaurantId) : null;
   const coupon = coupons.find((c) => c.code === couponCode) ?? null;
@@ -39,7 +42,7 @@ export default function CartScreen() {
   if (!r || cart.lines.length === 0) {
     return (
       <View style={styles.center}>
-        <Text style={{ fontSize: 44 }}>🛒</Text>
+        <Text style={{ fontSize: 44, fontFamily: font.regular }}>🛒</Text>
         <Text style={styles.title}>Your cart is empty</Text>
         <Pressable style={styles.payBtn} onPress={() => router.replace('/')}>
           <Text style={styles.payText}>Find restaurants</Text>
@@ -63,13 +66,14 @@ export default function CartScreen() {
       slot: chosen,
       payMethod: bill.payable === 0 ? 'Qlockit Wallet' : useWallet && bill.walletUsed > 0 ? `Wallet + ${payMethod}` : payMethod,
     });
-    router.dismissAll();
+    enableNotifications(); // ask once, so "Your Order Is Ready!" can reach the phone
+    if (router.canDismiss()) router.dismissAll();
     router.push(`/order/${order.id}`);
   };
 
   return (
     <View style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 130 }}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 130, width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' }}>
         {totalSaved > 0 ? (
           <View style={styles.saved}>
             <Text style={styles.savedText}>🎉 You saved {rupees(totalSaved)} on this order</Text>
@@ -115,7 +119,7 @@ export default function CartScreen() {
               value={cart.note}
               onChangeText={setCartNote}
               placeholder="E.g. less spicy, no onions"
-              placeholderTextColor="#9A98A8"
+              placeholderTextColor={colors.faint}
               style={styles.note}
               multiline
             />
@@ -158,7 +162,7 @@ export default function CartScreen() {
               value={useWallet}
               onValueChange={setUseWallet}
               disabled={wallet.balance <= 0}
-              trackColor={{ false: '#CFCBE0', true: colors.primary }}
+              trackColor={{ false: '#CDD0E6', true: colors.primary }}
               thumbColor="#fff"
             />
           </View>
@@ -172,13 +176,35 @@ export default function CartScreen() {
         {/* Bill */}
         <Text style={styles.section}>Bill details</Text>
         <View style={styles.card}>
-          <BillRow label="Item total" value={rupees(bill.itemTotal)} />
-          {bill.discount > 0 ? <BillRow label={`Coupon (${coupon.code})`} value={`− ${rupees(bill.discount)}`} green /> : null}
-          <BillRow label="Payment gateway charges (2%)" value={rupees(bill.gatewayFee)} />
-          <BillRow label="GST on gateway charges (18%)" value={rupees(bill.gst)} />
-          {bill.walletUsed > 0 ? <BillRow label="Paid from Qlockit Wallet" value={`− ${rupees(bill.walletUsed)}`} green /> : null}
+          <Text style={styles.billGroup}>RESTAURANT BILL</Text>
+          <BillRow label="Food subtotal" value={rupees(bill.itemTotal)} />
+          {bill.discount > 0 ? <BillRow label={`Discount (${coupon.code})`} value={`− ${rupees(bill.discount)}`} green /> : null}
+          <BillRow label="Food bill" value={rupees(bill.foodBill)} strong />
+
+          <View style={styles.groupHead}>
+            <Text style={styles.billGroup}>QLOCKIT CHARGES</Text>
+            <Pressable onPress={() => setFeeInfo((v) => !v)} hitSlop={8} style={styles.infoBtn}>
+              <Ionicons name="information-circle-outline" size={15} color={colors.navy2} />
+              <Text style={styles.infoText}>What’s this?</Text>
+            </Pressable>
+          </View>
+          {feeInfo ? (
+            <Text style={styles.feeInfo}>
+              The platform fee ({Math.round(PLATFORM_FEE_RATE * 100)}% of the food bill) covers secure payments, live order
+              tracking and refund protection. The restaurant receives the full food bill. GST of {Math.round(PLATFORM_FEE_GST_RATE * 100)}% applies to the platform fee only.
+            </Text>
+          ) : null}
+          <BillRow label={`Platform fee (${Math.round(PLATFORM_FEE_RATE * 100)}%)`} value={rupees(bill.platformFee)} />
+          <BillRow label={`GST on platform fee (${Math.round(PLATFORM_FEE_GST_RATE * 100)}%)`} value={rupees(bill.gst)} />
+
           <View style={styles.divider} />
-          <BillRow label="To pay" value={rupees(bill.payable)} bold />
+          <BillRow label="Order total" value={rupees(bill.total)} strong />
+          {bill.walletUsed > 0 ? <BillRow label="Paid from Qlockit Wallet" value={`− ${rupees(bill.walletUsed)}`} green /> : null}
+          <View style={styles.payRow}>
+            <Text style={styles.payLabel}>To pay</Text>
+            <Text style={styles.payValue}>{rupees(bill.payable)}</Text>
+          </View>
+          {bill.discount > 0 ? <Text style={styles.savedLine}>You save {rupees(bill.discount)} with {coupon.code}</Text> : null}
         </View>
 
         {/* Payment */}
@@ -201,7 +227,7 @@ export default function CartScreen() {
       </ScrollView>
 
       <View style={styles.bottom}>
-        <Pressable style={[styles.payBtn, !open && styles.disabled]} disabled={!open} onPress={onPlace}>
+        <Pressable style={[styles.payBtn, { maxWidth: MAX_CONTENT_WIDTH, width: '100%' }, !open && styles.disabled]} disabled={!open} onPress={onPlace}>
           <Text style={styles.payText}>
             {open ? `Pay ${rupees(bill.payable)} & place order` : 'Restaurant is closed now'}
           </Text>
@@ -246,63 +272,72 @@ function SlotChip({ on, onPress, label }) {
   );
 }
 
-function BillRow({ label, value, green, bold }) {
+function BillRow({ label, value, green, strong }) {
   return (
     <View style={styles.billRow}>
-      <Text style={[styles.billLabel, bold && styles.billBold]}>{label}</Text>
-      <Text style={[styles.billValue, green && { color: colors.open }, bold && styles.billBold]}>{value}</Text>
+      <Text style={[styles.billLabel, strong && styles.billStrong]}>{label}</Text>
+      <Text style={[styles.billValue, green && { color: colors.open }, strong && styles.billStrong]}>{value}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 10 },
-  title: { fontSize: 18, fontWeight: '800', color: colors.text },
+  title: { fontSize: 18, fontFamily: font.display, color: colors.text },
   saved: { backgroundColor: colors.ink, borderRadius: 14, padding: 14, marginBottom: 12 },
-  savedText: { color: colors.lime, fontWeight: '800', fontSize: 15 },
-  card: { backgroundColor: colors.card, borderRadius: 18, padding: 16, marginBottom: 12, ...shadow },
-  restName: { fontSize: 17, fontWeight: '800', color: colors.text },
-  status: { marginTop: 2, fontSize: 13, fontWeight: '600' },
+  savedText: { color: colors.lime, fontFamily: font.black, fontSize: 15 },
+  card: { backgroundColor: colors.card, borderRadius: 20, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: colors.border },
+  restName: { fontSize: 17, fontFamily: font.display, color: colors.text },
+  status: { marginTop: 2, fontSize: 13, fontFamily: font.semibold },
   line: { flexDirection: 'row', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
-  lineName: { fontSize: 15, fontWeight: '600', color: colors.text },
-  choices: { marginTop: 2, fontSize: 12, color: colors.muted },
+  lineName: { fontSize: 15, fontFamily: font.semibold, color: colors.text },
+  choices: { marginTop: 2, fontSize: 12, fontFamily: font.regular, color: colors.muted },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1.5, borderColor: colors.primary, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 2 },
-  step: { color: colors.primary, fontSize: 18, fontWeight: '800' },
-  qty: { fontSize: 15, fontWeight: '800', color: colors.text },
-  linePrice: { fontSize: 14, color: colors.text, fontWeight: '600' },
-  strike: { textDecorationLine: 'line-through', color: colors.muted, fontWeight: '400' },
+  step: { color: colors.primary, fontSize: 18, fontFamily: font.display },
+  qty: { fontSize: 15, fontFamily: font.black, color: colors.text },
+  linePrice: { fontSize: 14, color: colors.text, fontFamily: font.semibold },
+  strike: { textDecorationLine: 'line-through', color: colors.muted, fontFamily: font.regular },
   actionsRow: { flexDirection: 'row', gap: 8, marginTop: 12 },
   ghostBtn: { flex: 1, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingVertical: 10, alignItems: 'center' },
-  ghostText: { fontSize: 13, fontWeight: '700', color: colors.primary },
+  ghostText: { fontSize: 13, fontFamily: font.bold, color: colors.primary },
   note: { marginTop: 10, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 10, minHeight: 60, color: colors.text, textAlignVertical: 'top' },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  applied: { fontWeight: '700', color: colors.text, flex: 1 },
-  discount: { fontWeight: '800', color: colors.open },
-  rowLabel: { fontSize: 15, fontWeight: '700', color: colors.text },
-  chev: { fontSize: 22, color: colors.muted },
-  sub: { marginTop: 2, fontSize: 12, color: colors.muted },
-  link: { marginTop: 8, color: colors.primary, fontWeight: '700' },
-  section: { marginTop: 8, marginBottom: 8, fontSize: 16, fontWeight: '800', color: colors.text },
+  applied: { fontFamily: font.bold, color: colors.text, flex: 1 },
+  discount: { fontFamily: font.black, color: colors.open },
+  rowLabel: { fontSize: 15, fontFamily: font.bold, color: colors.text },
+  chev: { fontSize: 22, fontFamily: font.regular, color: colors.muted },
+  sub: { marginTop: 2, fontSize: 12, fontFamily: font.regular, color: colors.muted },
+  link: { marginTop: 8, color: colors.primary, fontFamily: font.bold },
+  section: { marginTop: 8, marginBottom: 8, fontSize: 16, fontFamily: font.black, color: colors.text },
   chip: { borderWidth: 1, borderColor: colors.border, backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10 },
   chipOn: { backgroundColor: colors.ink, borderColor: colors.ink },
-  chipText: { fontWeight: '700', color: colors.text },
+  chipText: { fontFamily: font.bold, color: colors.text },
   billRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 5 },
-  billLabel: { color: colors.muted, fontSize: 14, flex: 1 },
-  billValue: { color: colors.text, fontSize: 14 },
-  billBold: { color: colors.text, fontWeight: '800', fontSize: 16 },
+  billLabel: { color: colors.muted, fontSize: 14, fontFamily: font.regular, flex: 1 },
+  billValue: { color: colors.text, fontSize: 14, fontFamily: font.regular },
+  billStrong: { color: colors.text, fontFamily: font.bold },
+  billGroup: { fontSize: 11, fontFamily: font.black, letterSpacing: 1.2, color: colors.faint, marginBottom: 4 },
+  groupHead: { marginTop: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  infoBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 4 },
+  infoText: { fontSize: 12, fontFamily: font.bold, color: colors.navy2 },
+  feeInfo: { backgroundColor: colors.tint, borderRadius: 12, padding: 10, marginVertical: 6, fontSize: 12, lineHeight: 18, fontFamily: font.regular, color: colors.navy2 },
+  payRow: { marginTop: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.navy, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12 },
+  payLabel: { color: '#fff', fontSize: 15, fontFamily: font.bold },
+  payValue: { color: colors.lime, fontSize: 20, fontFamily: font.display },
+  savedLine: { marginTop: 8, textAlign: 'center', fontSize: 12, fontFamily: font.bold, color: colors.open },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 6 },
   promise: { marginTop: 16, gap: 6 },
-  promiseText: { fontSize: 12, color: colors.muted, lineHeight: 18 },
-  bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: 12, paddingBottom: 20, backgroundColor: 'rgba(247,245,255,0.97)' },
+  promiseText: { fontSize: 12, fontFamily: font.regular, color: colors.muted, lineHeight: 18 },
+  bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: 12, paddingBottom: 20, alignItems: 'center', backgroundColor: 'rgba(244,245,255,0.97)', borderTopWidth: 1, borderTopColor: colors.border },
   payBtn: { backgroundColor: colors.ink, borderRadius: 16, paddingVertical: 18, paddingHorizontal: 20, alignItems: 'center', alignSelf: 'stretch' },
-  payText: { color: colors.lime, fontSize: 17, fontWeight: '800' },
+  payText: { color: colors.lime, fontSize: 17, fontFamily: font.display },
   disabled: { backgroundColor: '#9AA5B8' },
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(16,20,63,0.45)' },
   sheet: { backgroundColor: '#fff', borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 18, paddingBottom: 30 },
-  sheetTitle: { fontSize: 18, fontWeight: '800', color: colors.text, marginBottom: 8 },
+  sheetTitle: { fontSize: 18, fontFamily: font.display, color: colors.text, marginBottom: 8 },
   couponRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: 1, borderTopColor: colors.border, gap: 10 },
-  couponCode: { fontSize: 15, fontWeight: '800', color: colors.text, letterSpacing: 1 },
-  needMore: { marginTop: 2, fontSize: 12, color: colors.closed },
+  couponCode: { fontSize: 15, fontFamily: font.black, color: colors.text, letterSpacing: 1 },
+  needMore: { marginTop: 2, fontSize: 12, fontFamily: font.regular, color: colors.closed },
   applyBtn: { borderWidth: 1.5, borderColor: colors.primary, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 6 },
-  applyText: { color: colors.primary, fontWeight: '800', fontSize: 13 },
+  applyText: { color: colors.primary, fontFamily: font.black, fontSize: 13 },
 });

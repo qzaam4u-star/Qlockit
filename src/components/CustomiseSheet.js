@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import VegMark from './VegMark';
-import { colors, rupees } from '../theme';
+import { colors, rupees, font } from '../theme';
 
 // Bottom sheet to pick add-ons ("Accompaniments: select up to 3") before adding a dish.
 export default function CustomiseSheet({ item, onClose, onConfirm }) {
@@ -29,7 +29,7 @@ export default function CustomiseSheet({ item, onClose, onConfirm }) {
       <Pressable style={styles.backdrop} onPress={onClose} />
       <View style={styles.sheet}>
         <View style={styles.header}>
-          <View style={styles.thumb}><Text style={{ fontSize: 28 }}>{item.emoji}</Text></View>
+          <View style={styles.thumb}><Text style={{ fontSize: 28, fontFamily: font.regular }}>{item.emoji}</Text></View>
           <Text style={styles.title} numberOfLines={2}>{item.name}</Text>
           <Pressable onPress={onClose} hitSlop={10} accessibilityLabel="Close">
             <Text style={styles.close}>✕</Text>
@@ -80,24 +80,24 @@ const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)' },
   sheet: { backgroundColor: colors.background, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 18 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, backgroundColor: colors.card, borderTopLeftRadius: 22, borderTopRightRadius: 22 },
-  thumb: { width: 48, height: 48, borderRadius: 12, backgroundColor: '#F1ECFF', alignItems: 'center', justifyContent: 'center' },
-  title: { flex: 1, fontSize: 17, fontWeight: '700', color: colors.text },
-  close: { fontSize: 18, color: colors.muted },
+  thumb: { width: 48, height: 48, borderRadius: 12, backgroundColor: colors.tint, alignItems: 'center', justifyContent: 'center' },
+  title: { flex: 1, fontSize: 17, fontFamily: font.displayBold, color: colors.text },
+  close: { fontSize: 18, fontFamily: font.regular, color: colors.muted },
   group: { margin: 12, marginBottom: 0, backgroundColor: colors.card, borderRadius: 16, padding: 14 },
-  groupTitle: { fontSize: 16, fontWeight: '700', color: colors.text },
-  groupHint: { marginTop: 2, fontSize: 13, color: colors.muted, marginBottom: 6 },
+  groupTitle: { fontSize: 16, fontFamily: font.bold, color: colors.text },
+  groupHint: { marginTop: 2, fontSize: 13, fontFamily: font.regular, color: colors.muted, marginBottom: 6 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderTopWidth: 1, borderTopColor: colors.border },
-  optionName: { flex: 1, fontSize: 15, color: colors.text },
-  optionPrice: { fontSize: 14, color: colors.text },
+  optionName: { flex: 1, fontSize: 15, fontFamily: font.regular, color: colors.text },
+  optionPrice: { fontSize: 14, fontFamily: font.regular, color: colors.text },
   check: { width: 22, height: 22, borderRadius: 5, borderWidth: 1.5, borderColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   radio: { borderRadius: 11 },
   checkOn: { backgroundColor: colors.primary },
-  tick: { color: '#fff', fontWeight: '800', fontSize: 13 },
+  tick: { color: '#fff', fontFamily: font.black, fontSize: 13 },
   footer: { flexDirection: 'row', gap: 12, paddingHorizontal: 12, paddingTop: 14 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1.5, borderColor: colors.primary, borderRadius: 12, paddingHorizontal: 14, backgroundColor: colors.card },
-  step: { fontSize: 22, color: colors.primary, fontWeight: '800' },
-  qty: { fontSize: 17, fontWeight: '800', color: colors.text },
+  step: { fontSize: 22, color: colors.primary, fontFamily: font.display },
+  qty: { fontSize: 17, fontFamily: font.display, color: colors.text },
   addBtn: { flex: 1, backgroundColor: colors.ink, borderRadius: 12, paddingVertical: 15, alignItems: 'center' },
-  addText: { color: colors.lime, fontSize: 16, fontWeight: '800' },
-  strike: { textDecorationLine: 'line-through', color: '#BBB', fontWeight: '600' },
+  addText: { color: colors.lime, fontSize: 16, fontFamily: font.black },
+  strike: { textDecorationLine: 'line-through', color: '#BBB', fontFamily: font.semibold },
 });

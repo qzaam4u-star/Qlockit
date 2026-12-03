@@ -1,8 +1,17 @@
 // Checkout maths, following qlockit.in: apply the coupon first, then the Qlockit
-// Wallet balance on what is left. Platform fee = 2% payment gateway charge + 18% GST on that charge.
+// Wallet balance on what is left.
+//
+// Transparent pricing: the restaurant's food bill is shown separately from Qlockit's
+// platform fee. The platform fee (covers secure payments, live order tracking and
+// refund protection) is a % of the food bill after the coupon, with GST on the fee.
+// Admin can change these numbers here (later from the admin panel).
 
-export const GATEWAY_RATE = 0.02;
-export const GST_RATE = 0.18;
+export const PLATFORM_FEE_RATE = 0.02; // 2% of the food bill after discount
+export const PLATFORM_FEE_GST_RATE = 0.18; // 18% GST on the platform fee
+
+// Kept for older imports.
+export const GATEWAY_RATE = PLATFORM_FEE_RATE;
+export const GST_RATE = PLATFORM_FEE_GST_RATE;
 
 // Sample coupons for testing (later from the backend / admin panel).
 export const coupons = [
@@ -27,20 +36,27 @@ export function computeBill({ lines, coupon, walletBalance = 0, useWallet = fals
   const itemTotal = round2(lines.reduce((s, l) => s + l.unitPrice * l.qty, 0));
   const mrpTotal = round2(lines.reduce((s, l) => s + (l.mrp ?? l.unitPrice) * l.qty, 0));
   const discount = couponDiscount(coupon, itemTotal);
-  const afterCoupon = round2(itemTotal - discount);
-  const gatewayFee = round2(afterCoupon * GATEWAY_RATE);
-  const gst = round2(gatewayFee * GST_RATE);
-  const total = round2(afterCoupon + gatewayFee + gst);
+  const foodBill = round2(itemTotal - discount);
+  const platformFee = round2(foodBill * PLATFORM_FEE_RATE);
+  const gst = round2(platformFee * PLATFORM_FEE_GST_RATE);
+  const total = round2(foodBill + platformFee + gst);
   const walletUsed = useWallet ? round2(Math.min(walletBalance, total)) : 0;
   const payable = round2(total - walletUsed);
   return {
-    itemTotal,
+    itemTotal, // food subtotal (menu prices)
     savedOnMenu: round2(Math.max(0, mrpTotal - itemTotal)),
-    discount,
-    gatewayFee,
-    gst,
+    discount, // coupon
+    foodBill, // what the restaurant receives
+    platformFee,
+    gatewayFee: platformFee, // same value, for orders saved before the rename
+    gst, // tax on the platform fee
     total,
     walletUsed,
     payable,
   };
+}
+
+// Works for new and older saved orders.
+export function platformFeeOf(bill) {
+  return bill.platformFee ?? bill.gatewayFee ?? 0;
 }

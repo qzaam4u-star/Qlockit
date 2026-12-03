@@ -5,7 +5,7 @@ import RestaurantCard from '../../components/RestaurantCard';
 import RestaurantMap from '../../components/RestaurantMap';
 import { bengaluruAreas, mapSettings, radiusOptions } from '../../config/mapSettings';
 import { findNearby } from '../../lib/geo';
-import { colors, shadow } from '../../theme';
+import { colors, shadow, font } from '../../theme';
 
 const LOCATION_TIMEOUT_MS = 15000;
 
@@ -242,13 +242,13 @@ export default function NearbyScreen() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  centerText: { marginTop: 12, fontSize: 16, color: colors.muted },
+  centerText: { marginTop: 12, fontSize: 16, fontFamily: font.regular, color: colors.muted },
   pickContent: { padding: 16, paddingBottom: 32 },
-  pickTitle: { fontSize: 18, fontWeight: '700', color: colors.text },
-  pickText: { marginTop: 6, fontSize: 15, color: colors.muted, lineHeight: 21 },
+  pickTitle: { fontSize: 18, fontFamily: font.displayBold, color: colors.text },
+  pickText: { marginTop: 6, fontSize: 15, fontFamily: font.regular, color: colors.muted, lineHeight: 21 },
   primaryBtn: { marginTop: 14, backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
-  primaryBtnText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  section: { marginTop: 24, marginBottom: 8, fontSize: 16, fontWeight: '700', color: colors.text },
+  primaryBtnText: { color: '#fff', fontSize: 16, fontFamily: font.bold },
+  section: { marginTop: 24, marginBottom: 8, fontSize: 16, fontFamily: font.bold, color: colors.text },
   areaRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -258,23 +258,23 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     ...shadow,
   },
-  areaText: { fontSize: 15, color: colors.text, fontWeight: '600' },
+  areaText: { fontSize: 15, color: colors.text, fontFamily: font.semibold },
   linkBtn: { marginTop: 16, alignSelf: 'center' },
-  link: { color: colors.primary, fontWeight: '600', fontSize: 14 },
+  link: { color: colors.primary, fontFamily: font.semibold, fontSize: 14 },
   header: { backgroundColor: colors.card, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
   locRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  locLabel: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text, marginRight: 8 },
+  locLabel: { flex: 1, fontSize: 15, fontFamily: font.semibold, color: colors.text, marginRight: 8 },
   chips: { marginTop: 10, flexGrow: 0 },
   chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, borderWidth: 1, borderColor: colors.border, marginRight: 8 },
   chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-  chipText: { fontSize: 13, fontWeight: '600', color: colors.text },
+  chipText: { fontSize: 13, fontFamily: font.semibold, color: colors.text },
   chipTextActive: { color: '#fff' },
   toggleRow: { marginTop: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  count: { fontSize: 13, color: colors.muted, flex: 1 },
+  count: { fontSize: 13, fontFamily: font.regular, color: colors.muted, flex: 1 },
   toggle: { flexDirection: 'row', backgroundColor: colors.background, borderRadius: 10, padding: 2 },
   toggleBtn: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 8 },
   toggleActive: { backgroundColor: colors.card, ...shadow },
-  toggleText: { fontSize: 13, fontWeight: '600', color: colors.muted },
+  toggleText: { fontSize: 13, fontFamily: font.semibold, color: colors.muted },
   toggleTextActive: { color: colors.text },
   emptyBox: { backgroundColor: colors.card, borderRadius: 14, padding: 16, ...shadow },
   overlayEmpty: { position: 'absolute', left: 16, right: 16, top: 16 },

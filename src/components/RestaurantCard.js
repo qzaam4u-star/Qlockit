@@ -1,11 +1,11 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { colors, rupees, shadow } from '../theme';
+import { colors, font, rupees, shadow } from '../theme';
 import { formatKm, isOpenNow, openStatusText } from '../lib/geo';
 
 // Restaurant card. Large "feed" style by default (Home, Nearby list); `compact` for
 // the pop-up over a map pin (PRD 3.3: image, name, distance, cuisine, open/closed).
-export default function RestaurantCard({ restaurant: r, compact = false, onClose }) {
+export default function RestaurantCard({ restaurant: r, compact = false, onClose, style }) {
   const router = useRouter();
   const open = isOpenNow(r);
   const go = () => router.push(`/restaurant/${r.restaurant_id}`);
@@ -34,51 +34,61 @@ export default function RestaurantCard({ restaurant: r, compact = false, onClose
   }
 
   return (
-    <Pressable onPress={go} style={({ pressed }) => [styles.card, pressed && { opacity: 0.92 }]}>
-      <View style={[styles.banner, { backgroundColor: r.color }]}>
+    <Pressable onPress={go} style={({ pressed }) => [styles.card, style, pressed && { opacity: 0.94 }]}>
+      <View style={[styles.banner, { backgroundColor: r.color }, !open && { opacity: 0.5 }]}>
         <Text style={styles.bannerEmoji}>{star.emoji}</Text>
         <View style={styles.dishTag}>
-          <Text style={styles.dishTagText} numberOfLines={1}>
-            {star.veg ? '🟢' : '🔺'} {star.name} · {rupees(star.price)}
-          </Text>
+          <Text style={styles.dishTagText} numberOfLines={1}>{star.name} · {rupees(star.price)}</Text>
         </View>
-        {!open ? (
-          <View style={styles.closedBadge}><Text style={styles.closedText}>{openStatusText(r)}</Text></View>
+        {open ? (
+          <View style={styles.timeChip}>
+            <Text style={styles.timeText}>⚡ {r.prepMins}–{r.prepMins + 5} min</Text>
+          </View>
         ) : null}
       </View>
+      {!open ? (
+        <View style={styles.closedBadge}><Text style={styles.closedText}>{openStatusText(r)}</Text></View>
+      ) : null}
       <View style={styles.body}>
         <View style={styles.rowBetween}>
           <Text style={styles.bigName} numberOfLines={1}>{r.restaurant_name}</Text>
-          <View style={styles.rating}><Text style={styles.ratingText}>{r.rating} ★</Text></View>
+          <View style={styles.rating}><Text style={styles.ratingText}>★ {r.rating}</Text></View>
         </View>
-        <Text style={styles.meta}>
-          ⏱ Ready in {r.prepMins}–{r.prepMins + 5} mins  |  {distance}  |  {r.cuisine}{r.pureVeg ? ' · Pure veg' : ''}
+        <Text style={styles.meta} numberOfLines={1}>
+          {r.cuisine}{r.pureVeg ? ' · Pure veg' : ''} · {distance}
         </Text>
-        {r.offer ? <Text style={styles.offer}>％ {r.offer}</Text> : null}
+        {r.offer ? (
+          <View style={styles.offerRow}>
+            <Text style={styles.offer} numberOfLines={1}>％  {r.offer}</Text>
+          </View>
+        ) : null}
       </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.card, borderRadius: 20, marginBottom: 18, overflow: 'hidden', ...shadow },
+  card: { backgroundColor: colors.card, borderRadius: 22, marginBottom: 16, overflow: 'hidden', borderWidth: 1, borderColor: colors.border },
   banner: { height: 150, alignItems: 'center', justifyContent: 'center' },
   bannerEmoji: { fontSize: 76 },
-  dishTag: { position: 'absolute', left: 12, top: 12, maxWidth: '80%', backgroundColor: 'rgba(0,0,0,0.65)', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
-  dishTagText: { color: '#fff', fontSize: 12, fontWeight: '600' },
-  closedBadge: { position: 'absolute', right: 12, bottom: 12, backgroundColor: '#fff', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
-  closedText: { color: colors.closed, fontSize: 12, fontWeight: '700' },
-  body: { padding: 14 },
+  dishTag: { position: 'absolute', left: 12, bottom: 12, maxWidth: '75%', backgroundColor: 'rgba(16,20,63,0.82)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
+  dishTagText: { color: '#fff', fontSize: 12, fontFamily: font.semibold },
+  timeChip: { position: 'absolute', right: 12, top: 12, backgroundColor: colors.lime, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
+  timeText: { color: colors.navy, fontSize: 12, fontFamily: font.black },
+  closedBadge: { position: 'absolute', right: 12, top: 12, backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
+  closedText: { color: colors.closed, fontSize: 12, fontFamily: font.bold },
+  body: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  bigName: { flex: 1, fontSize: 20, fontWeight: '800', color: colors.text },
-  rating: { backgroundColor: colors.star, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
-  ratingText: { color: '#fff', fontWeight: '800', fontSize: 13 },
-  meta: { marginTop: 4, fontSize: 13, color: colors.muted },
-  offer: { marginTop: 8, fontSize: 13, fontWeight: '700', color: colors.primary },
+  bigName: { flex: 1, fontSize: 20, fontFamily: font.display, color: colors.text },
+  rating: { backgroundColor: colors.star, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  ratingText: { color: '#fff', fontFamily: font.black, fontSize: 13 },
+  meta: { marginTop: 4, fontSize: 13, fontFamily: font.regular, color: colors.muted },
+  offerRow: { marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border, borderStyle: 'dashed' },
+  offer: { fontSize: 13, fontFamily: font.bold, color: colors.navy2 },
   compact: { flexDirection: 'row', backgroundColor: colors.card, borderRadius: 16, padding: 12, ...shadow },
   compactImg: { width: 76, height: 76, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  name: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.text },
-  close: { fontSize: 16, color: colors.muted, paddingLeft: 8 },
-  status: { marginTop: 4, fontSize: 13, fontWeight: '600' },
-  link: { marginTop: 6, fontSize: 13, fontWeight: '700', color: colors.primary },
+  name: { flex: 1, fontSize: 16, fontFamily: font.bold, color: colors.text },
+  close: { fontSize: 16, fontFamily: font.regular, color: colors.muted, paddingLeft: 8 },
+  status: { marginTop: 4, fontSize: 13, fontFamily: font.semibold },
+  link: { marginTop: 6, fontSize: 13, fontFamily: font.bold, color: colors.primary },
 });

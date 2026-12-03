@@ -1,10 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
-import { colors } from '../../theme';
+import { colors, font } from '../../theme';
 import { mapSettings } from '../../config/mapSettings';
 
+// Filled icon for the active tab, outline for the rest.
 function icon(name) {
-  const TabIcon = ({ color, size }) => <Ionicons name={name} size={size} color={color} />;
+  const TabIcon = ({ color, focused }) => <Ionicons name={focused ? name : `${name}-outline`} size={23} color={color} />;
   TabIcon.displayName = `TabIcon(${name})`;
   return TabIcon;
 }
@@ -13,9 +14,13 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.muted,
-        headerTitleStyle: { color: colors.text, fontWeight: '700' },
+        tabBarActiveTintColor: colors.navy,
+        tabBarInactiveTintColor: colors.faint,
+        tabBarLabelStyle: { fontFamily: font.bold, fontSize: 11 },
+        tabBarStyle: { backgroundColor: '#fff', borderTopColor: colors.border },
+        headerStyle: { backgroundColor: colors.background },
+        headerShadowVisible: false,
+        headerTitleStyle: { color: colors.navy, fontFamily: font.display, fontSize: 20 },
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
@@ -38,7 +43,7 @@ export default function TabLayout() {
           href: mapSettings.route_maps_enabled ? undefined : null,
         }}
       />
-      <Tabs.Screen name="orders" options={{ title: 'My Orders', tabBarIcon: icon('receipt') }} />
+      <Tabs.Screen name="orders" options={{ title: 'Orders', headerTitle: 'My Orders', tabBarIcon: icon('receipt') }} />
       <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: icon('person') }} />
     </Tabs>
   );

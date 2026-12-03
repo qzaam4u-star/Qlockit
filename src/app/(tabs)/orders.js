@@ -1,7 +1,7 @@
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { STATUS_LABEL, useApp } from '../../state/AppStore';
-import { colors, rupees, shadow } from '../../theme';
+import { colors, rupees, shadow, font } from '../../theme';
 
 const ACTIVE = ['placed', 'accepted', 'preparing', 'ready'];
 
@@ -12,7 +12,7 @@ export default function OrdersScreen() {
   if (orders.length === 0) {
     return (
       <View style={styles.empty}>
-        <Text style={{ fontSize: 44 }}>🧾</Text>
+        <Text style={{ fontSize: 44, fontFamily: font.regular }}>🧾</Text>
         <Text style={styles.emptyTitle}>No orders yet</Text>
         <Text style={styles.emptyText}>Your pre-orders and pickup tokens will show here.</Text>
       </View>
@@ -60,18 +60,18 @@ export default function OrdersScreen() {
 
 const styles = StyleSheet.create({
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  emptyTitle: { marginTop: 8, fontSize: 18, fontWeight: '800', color: colors.text },
-  emptyText: { marginTop: 4, fontSize: 15, color: colors.muted, textAlign: 'center' },
+  emptyTitle: { marginTop: 8, fontSize: 18, fontFamily: font.display, color: colors.text },
+  emptyText: { marginTop: 4, fontSize: 15, fontFamily: font.regular, color: colors.muted, textAlign: 'center' },
   card: { backgroundColor: colors.card, borderRadius: 18, padding: 16, marginBottom: 12, ...shadow },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  name: { flex: 1, fontSize: 16, fontWeight: '800', color: colors.text },
+  name: { flex: 1, fontSize: 16, fontFamily: font.black, color: colors.text },
   pill: { borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, backgroundColor: '#F4F4F5' },
   pillActive: { backgroundColor: colors.offerBg },
   pillBad: { backgroundColor: '#FEE2E2' },
   pillDone: { backgroundColor: '#DCFCE7' },
-  pillText: { fontSize: 12, fontWeight: '800', color: colors.muted },
-  meta: { marginTop: 4, fontSize: 13, color: colors.muted },
-  items: { marginTop: 6, fontSize: 14, color: colors.text },
-  total: { marginTop: 8, fontSize: 16, fontWeight: '800', color: colors.text },
-  link: { marginTop: 8, fontSize: 14, fontWeight: '700', color: colors.primary },
+  pillText: { fontSize: 12, fontFamily: font.black, color: colors.muted },
+  meta: { marginTop: 4, fontSize: 13, fontFamily: font.regular, color: colors.muted },
+  items: { marginTop: 6, fontSize: 14, fontFamily: font.regular, color: colors.text },
+  total: { marginTop: 8, fontSize: 16, fontFamily: font.black, color: colors.text },
+  link: { marginTop: 8, fontSize: 14, fontFamily: font.bold, color: colors.primary },
 });

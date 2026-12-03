@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { ORDER_STEPS } from '../state/AppStore';
-import { colors } from '../theme';
+import { colors, font } from '../theme';
 
 const STEP_TEXT = {
   placed: { title: 'Order placed', hint: 'Waiting for the restaurant to accept' },
@@ -49,12 +49,12 @@ const styles = StyleSheet.create({
   dot: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.border, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   dotDone: { backgroundColor: colors.open, borderColor: colors.open },
   dotActive: { backgroundColor: colors.primary, borderColor: colors.offerBg, borderWidth: 4 },
-  tick: { color: '#fff', fontSize: 11, fontWeight: '900' },
+  tick: { color: '#fff', fontSize: 11, fontFamily: font.black },
   line: { flex: 1, width: 2, backgroundColor: colors.border, marginVertical: 2 },
   lineDone: { backgroundColor: colors.open },
   text: { flex: 1, paddingLeft: 10, paddingBottom: 12 },
-  title: { fontSize: 15, fontWeight: '700', color: colors.text },
-  muted: { color: '#A1A1AA', fontWeight: '600' },
-  hint: { marginTop: 2, fontSize: 13, color: colors.muted },
-  time: { fontSize: 12, color: colors.muted },
+  title: { fontSize: 15, fontFamily: font.bold, color: colors.text },
+  muted: { color: colors.faint, fontFamily: font.semibold },
+  hint: { marginTop: 2, fontSize: 13, fontFamily: font.regular, color: colors.muted },
+  time: { fontSize: 12, fontFamily: font.regular, color: colors.muted },
 });

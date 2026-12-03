@@ -84,7 +84,8 @@ function updateOrder(state, id, fn) {
   return { ...state, orders: state.orders.map((o) => (o.id === id ? fn(o) : o)) };
 }
 
-// Completed only when both sides have confirmed the hand-over.
+// Completed when both sides are done: the restaurant marked it Ready (food handed over
+// at the counter against the token) and the customer confirmed they collected it.
 function completeIfBoth(o) {
   return o.customerCollected && o.vendorHandedOver && o.status === 'ready' ? withStatus(o, 'completed') : o;
 }
@@ -225,7 +226,8 @@ export function AppProvider({ children }) {
         });
       },
       confirmCollected(id) {
-        set((s) => updateOrder(s, id, (o) => (o.status === 'ready' ? completeIfBoth({ ...o, customerCollected: true }) : o)));
+        // Ready already means the restaurant handed it over (also covers orders saved before that rule).
+        set((s) => updateOrder(s, id, (o) => (o.status === 'ready' ? completeIfBoth({ ...o, customerCollected: true, vendorHandedOver: true }) : o)));
       },
 
       // ----- Orders (restaurant side, demo dashboard) -----
@@ -242,8 +244,9 @@ export function AppProvider({ children }) {
           return { ...next, wallet };
         });
       },
+      // "Mark as Ready" is the restaurant's last step: the food waits at the counter for the token.
       vendorReady(id) {
-        set((s) => updateOrder(s, id, (o) => (o.status === 'preparing' ? withStatus(o, 'ready') : o)));
+        set((s) => updateOrder(s, id, (o) => (o.status === 'preparing' ? withStatus(o, 'ready', { vendorHandedOver: true }) : o)));
       },
       vendorHandOver(id) {
         set((s) => updateOrder(s, id, (o) => (o.status === 'ready' ? completeIfBoth({ ...o, vendorHandedOver: true }) : o)));

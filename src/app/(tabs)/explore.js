@@ -8,7 +8,7 @@ import { bengaluruAreas, mapSettings } from '../../config/mapSettings';
 import { distanceKm, formatKm, isOpenNow } from '../../lib/geo';
 import { getDistanceVia, getRoutes } from '../../lib/mapProvider';
 import { findAlongRoute, straightLineRoute } from '../../lib/route';
-import { colors, shadow } from '../../theme';
+import { colors, shadow, font } from '../../theme';
 
 const MAX_CORRIDOR_KM = 5;
 const cuisines = ['South Indian', 'North Indian', 'Biryani', 'Chinese', 'Cafe'];
@@ -347,32 +347,32 @@ const styles = StyleSheet.create({
   swapRow: { flexDirection: 'row', alignItems: 'center', marginVertical: 6 },
   swapLine: { flex: 1, height: 1, backgroundColor: colors.border },
   swapBtn: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14, borderWidth: 1, borderColor: colors.border, marginHorizontal: 8 },
-  swapText: { fontSize: 13, fontWeight: '700', color: colors.primary },
-  error: { marginTop: 10, fontSize: 14, color: colors.closed },
+  swapText: { fontSize: 13, fontFamily: font.bold, color: colors.primary },
+  error: { marginTop: 10, fontSize: 14, fontFamily: font.regular, color: colors.closed },
   findBtn: { marginTop: 14, backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
-  findText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  infoTitle: { fontSize: 16, fontWeight: '700', color: colors.text },
-  infoText: { marginTop: 6, fontSize: 14, color: colors.muted, lineHeight: 20 },
+  findText: { color: '#fff', fontSize: 16, fontFamily: font.bold },
+  infoTitle: { fontSize: 16, fontFamily: font.bold, color: colors.text },
+  infoText: { marginTop: 6, fontSize: 14, fontFamily: font.regular, color: colors.muted, lineHeight: 20 },
   exampleBtn: { marginTop: 12 },
-  link: { color: colors.primary, fontWeight: '600', fontSize: 14 },
+  link: { color: colors.primary, fontFamily: font.semibold, fontSize: 14 },
   header: { backgroundColor: colors.card, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
   summaryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  summary: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text, marginRight: 8 },
-  routeInfo: { marginTop: 6, fontSize: 13, color: colors.muted },
+  summary: { flex: 1, fontSize: 14, fontFamily: font.semibold, color: colors.text, marginRight: 8 },
+  routeInfo: { marginTop: 6, fontSize: 13, fontFamily: font.regular, color: colors.muted },
   chips: { marginTop: 8, flexGrow: 0 },
   chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, borderWidth: 1, borderColor: colors.border, marginRight: 8, backgroundColor: colors.card },
   sortChip: { borderColor: colors.primary },
   chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-  chipText: { fontSize: 13, fontWeight: '600', color: colors.text },
+  chipText: { fontSize: 13, fontFamily: font.semibold, color: colors.text },
   chipTextActive: { color: '#fff' },
   toggleRow: { marginTop: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  count: { fontSize: 13, color: colors.muted, flex: 1 },
+  count: { fontSize: 13, fontFamily: font.regular, color: colors.muted, flex: 1 },
   toggle: { flexDirection: 'row', backgroundColor: colors.background, borderRadius: 10, padding: 2 },
   toggleBtn: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 8 },
   toggleActive: { backgroundColor: colors.card, ...shadow },
-  toggleText: { fontSize: 13, fontWeight: '600', color: colors.muted },
+  toggleText: { fontSize: 13, fontFamily: font.semibold, color: colors.muted },
   toggleTextActive: { color: colors.text },
-  notice: { marginTop: 8, padding: 8, borderRadius: 8, backgroundColor: colors.offerBg, color: colors.offer, fontSize: 13 },
+  notice: { marginTop: 8, padding: 8, borderRadius: 8, backgroundColor: colors.offerBg, color: colors.offer, fontSize: 13, fontFamily: font.regular },
   emptyBox: { backgroundColor: colors.card, borderRadius: 14, padding: 16, ...shadow },
   overlayTop: { position: 'absolute', left: 16, right: 16, top: 16 },
   overlayBottom: { position: 'absolute', left: 12, right: 12, bottom: 12 },

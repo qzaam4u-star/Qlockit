@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { formatKm, isOpenNow, openStatusText } from '../lib/geo';
-import { colors, shadow } from '../theme';
+import { colors, shadow, font } from '../theme';
 
 // Restaurant information card for Explore Qlockit Maps (PRD 4.5).
 // `detour` is { status: 'loading' | 'done' | 'error', km } once the exact detour is requested.
@@ -73,16 +73,16 @@ const styles = StyleSheet.create({
   floating: { marginBottom: 0 },
   top: { flexDirection: 'row' },
   image: { width: 64, height: 64, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  emoji: { fontSize: 30 },
+  emoji: { fontSize: 30, fontFamily: font.regular },
   row: { flexDirection: 'row', alignItems: 'center' },
-  name: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.text },
-  close: { fontSize: 16, color: colors.muted, paddingLeft: 8 },
-  meta: { marginTop: 2, fontSize: 13, color: colors.muted },
-  status: { marginTop: 4, fontSize: 13, fontWeight: '600' },
+  name: { flex: 1, fontSize: 16, fontFamily: font.bold, color: colors.text },
+  close: { fontSize: 16, fontFamily: font.regular, color: colors.muted, paddingLeft: 8 },
+  meta: { marginTop: 2, fontSize: 13, fontFamily: font.regular, color: colors.muted },
+  status: { marginTop: 4, fontSize: 13, fontFamily: font.semibold },
   stats: { flexDirection: 'row', marginTop: 10, gap: 8 },
   stat: { flex: 1, backgroundColor: colors.background, borderRadius: 10, padding: 8 },
-  statLabel: { fontSize: 11, fontWeight: '700', color: colors.muted },
-  statValue: { marginTop: 2, fontSize: 13, fontWeight: '600', color: colors.text },
+  statLabel: { fontSize: 11, fontFamily: font.bold, color: colors.muted },
+  statValue: { marginTop: 2, fontSize: 13, fontFamily: font.semibold, color: colors.text },
   offer: {
     marginTop: 8,
     alignSelf: 'flex-start',
@@ -98,5 +98,5 @@ const styles = StyleSheet.create({
   btn: { flex: 1, backgroundColor: colors.primary, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
   btnOutline: { backgroundColor: colors.card, borderWidth: 1.5, borderColor: colors.primary },
   btnDisabled: { backgroundColor: '#9AA5B8' },
-  btnText: { color: '#fff', fontSize: 14, fontWeight: '700' },
+  btnText: { color: '#fff', fontSize: 14, fontFamily: font.bold },
 });

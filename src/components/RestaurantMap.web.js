@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { formatKm } from '../lib/geo';
-import { colors } from '../theme';
+import { colors, font } from '../theme';
 
 // react-native-maps does not run in a web browser. This stand-in is only for
 // quick checks on the computer; the real map shows on phones via Expo Go.
@@ -28,8 +28,8 @@ export default function RestaurantMap({ radiusKm, restaurants, selectedId, onSel
 
 const styles = StyleSheet.create({
   box: { ...StyleSheet.absoluteFillObject, backgroundColor: '#E8EEF8', padding: 16 },
-  title: { fontSize: 18, fontWeight: '700', color: colors.text },
-  text: { marginTop: 4, fontSize: 14, color: colors.muted },
+  title: { fontSize: 18, fontFamily: font.displayBold, color: colors.text },
+  text: { marginTop: 4, fontSize: 14, fontFamily: font.regular, color: colors.muted },
   pin: { backgroundColor: '#fff', borderRadius: 10, padding: 10, marginBottom: 6 },
   pinSelected: { borderWidth: 2, borderColor: colors.primary },
 });

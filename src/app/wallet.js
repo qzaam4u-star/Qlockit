@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useApp } from '../state/AppStore';
-import { colors, rupees, shadow } from '../theme';
+import { colors, rupees, shadow, font } from '../theme';
 
 const AMOUNTS = [100, 200, 500, 1000];
 const MAX_TOPUP = 10000;
@@ -94,31 +94,31 @@ export default function WalletScreen() {
 
 const styles = StyleSheet.create({
   balanceCard: { backgroundColor: colors.ink, borderRadius: 22, padding: 22, marginBottom: 14 },
-  label: { color: '#A1A1AA', fontSize: 12, fontWeight: '800', letterSpacing: 1.2 },
-  balance: { color: colors.lime, fontSize: 42, fontWeight: '900', marginTop: 6 },
-  small: { color: '#D4D4D8', fontSize: 13, marginTop: 4 },
+  label: { color: '#AEB3E8', fontSize: 12, fontFamily: font.black, letterSpacing: 1.2 },
+  balance: { color: colors.lime, fontSize: 42, fontFamily: font.display, marginTop: 6 },
+  small: { color: '#C9CCF2', fontSize: 13, fontFamily: font.regular, marginTop: 4 },
   card: { backgroundColor: colors.card, borderRadius: 18, padding: 16, marginBottom: 14, ...shadow },
-  title: { fontSize: 17, fontWeight: '800', color: colors.text },
+  title: { fontSize: 17, fontFamily: font.display, color: colors.text },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
   chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 9, backgroundColor: '#fff' },
   chipOn: { backgroundColor: colors.ink, borderColor: colors.ink },
-  chipText: { fontWeight: '700', color: colors.text },
+  chipText: { fontFamily: font.bold, color: colors.text },
   inputRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12 },
-  rupee: { fontSize: 20, fontWeight: '800', color: colors.text },
-  input: { flex: 1, fontSize: 20, fontWeight: '700', paddingVertical: 10, paddingHorizontal: 6, color: colors.text },
-  error: { marginTop: 6, color: colors.closed, fontSize: 13 },
+  rupee: { fontSize: 20, fontFamily: font.display, color: colors.text },
+  input: { flex: 1, fontSize: 20, fontFamily: font.displayBold, paddingVertical: 10, paddingHorizontal: 6, color: colors.text },
+  error: { marginTop: 6, color: colors.closed, fontSize: 13, fontFamily: font.regular },
   btn: { marginTop: 14, backgroundColor: colors.ink, borderRadius: 14, paddingVertical: 15, alignItems: 'center' },
-  btnText: { color: colors.lime, fontSize: 16, fontWeight: '800' },
-  success: { marginTop: 10, color: colors.open, fontWeight: '700' },
-  note: { marginTop: 10, fontSize: 12, color: colors.muted },
-  referCard: { backgroundColor: '#7C3AED', borderRadius: 18, padding: 16, marginBottom: 6 },
-  referTitle: { color: '#fff', fontWeight: '800', fontSize: 15 },
-  referText: { color: '#E9E3FF', marginTop: 4, fontSize: 13 },
-  section: { marginTop: 16, marginBottom: 8, fontSize: 16, fontWeight: '800', color: colors.text },
+  btnText: { color: colors.lime, fontSize: 16, fontFamily: font.black },
+  success: { marginTop: 10, color: colors.open, fontFamily: font.bold },
+  note: { marginTop: 10, fontSize: 12, fontFamily: font.regular, color: colors.muted },
+  referCard: { backgroundColor: colors.navy2, borderRadius: 18, padding: 16, marginBottom: 6 },
+  referTitle: { color: '#fff', fontFamily: font.black, fontSize: 15 },
+  referText: { color: '#DADDF7', marginTop: 4, fontSize: 13, fontFamily: font.regular },
+  section: { marginTop: 16, marginBottom: 8, fontSize: 16, fontFamily: font.black, color: colors.text },
   empty: { color: colors.muted },
   txn: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.card, borderRadius: 14, padding: 12, marginBottom: 8 },
   txnIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  txnLabel: { fontSize: 14, fontWeight: '600', color: colors.text },
-  txnDate: { fontSize: 12, color: colors.muted, marginTop: 2 },
-  txnAmt: { fontSize: 15, fontWeight: '800' },
+  txnLabel: { fontSize: 14, fontFamily: font.semibold, color: colors.text },
+  txnDate: { fontSize: 12, fontFamily: font.regular, color: colors.muted, marginTop: 2 },
+  txnAmt: { fontSize: 15, fontFamily: font.black },
 });

@@ -1,31 +1,56 @@
-// Qlockit brand colours, taken from qlockit.in: black buttons, neon-lime accent,
-// purple highlights on a soft lavender background.
+// QLOCKIT brand system. ORDER AHEAD. SKIP THE WAIT.
+// Deep navy surfaces, lime for the one main action on a screen, off-white background.
 export const colors = {
-  primary: '#6D28D9', // purple: links, active chips, highlights
-  primaryDark: '#4C1D95',
-  ink: '#111111', // main call-to-action buttons
-  lime: '#D4FF00', // accent on dark surfaces
-  text: '#18181B',
-  muted: '#6B6B76',
-  border: '#E7E3F5',
-  background: '#F7F5FF',
+  navy: '#10143F', // primary brand colour
+  navy2: '#1B2166', // secondary brand colour
+  lime: '#D4FF2A', // highlight / action
+  primary: '#1B2166', // links, active chips, highlights on light surfaces
+  primaryDark: '#10143F',
+  ink: '#10143F', // main call-to-action buttons (navy with lime text)
+  text: '#10143F',
+  muted: '#5F6388',
+  faint: '#8A8DAA',
+  border: '#E2E4F3',
+  background: '#F4F5FF',
   card: '#FFFFFF',
-  open: '#16A34A',
-  closed: '#DC2626',
-  offer: '#6D28D9',
-  offerBg: '#EDE7FE',
-  veg: '#16A34A',
-  nonVeg: '#B91C1C',
-  star: '#16A34A',
+  tint: '#ECEEFF', // soft navy tint for chips and info boxes
+  limeTint: '#F3FFC9',
+  open: '#12A150',
+  closed: '#E5484D',
+  warn: '#B45309',
+  warnBg: '#FFF4DB',
+  offer: '#1B2166',
+  offerBg: '#ECEEFF',
+  veg: '#12A150',
+  nonVeg: '#C62828',
+  star: '#12A150',
+};
+
+// Bricolage Grotesque for headings and numbers, DM Sans for everything else.
+// Names match the keys loaded with useFonts in src/app/_layout.js.
+export const font = {
+  display: 'BricolageGrotesque_800ExtraBold',
+  displayBold: 'BricolageGrotesque_700Bold',
+  displaySemi: 'BricolageGrotesque_600SemiBold',
+  regular: 'DMSans_400Regular',
+  medium: 'DMSans_500Medium',
+  semibold: 'DMSans_600SemiBold',
+  bold: 'DMSans_700Bold',
+  black: 'DMSans_800ExtraBold',
 };
 
 export const shadow = {
-  shadowColor: '#2E1065',
-  shadowOpacity: 0.08,
-  shadowRadius: 10,
-  shadowOffset: { width: 0, height: 3 },
+  shadowColor: '#10143F',
+  shadowOpacity: 0.07,
+  shadowRadius: 12,
+  shadowOffset: { width: 0, height: 4 },
   elevation: 2,
 };
+
+export const radius = { sm: 10, md: 14, lg: 20, xl: 28 };
+
+// Wide screens (tablet / desktop web): keep content at a readable width.
+export const MAX_CONTENT_WIDTH = 760;
 
 export function rupees(n) {
   const v = Math.round(n * 100) / 100;

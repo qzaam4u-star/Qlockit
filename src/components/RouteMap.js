@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker, Polyline } from 'react-native-maps';
-import { colors } from '../theme';
+import { colors, font } from '../theme';
 
 const EDGE = { top: 60, right: 40, bottom: 160, left: 40 };
 
@@ -79,5 +79,5 @@ export default function RouteMap({ from, to, routes, activeRoute, onSelectRoute,
 const styles = StyleSheet.create({
   pin: { backgroundColor: '#fff', borderRadius: 18, padding: 5, borderWidth: 2, borderColor: colors.primary },
   pinSelected: { borderColor: colors.closed, transform: [{ scale: 1.2 }] },
-  pinEmoji: { fontSize: 18 },
+  pinEmoji: { fontSize: 18, fontFamily: font.regular },
 });

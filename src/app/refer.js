@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { REFERRAL_LABEL, REFERRAL_STEPS, useApp } from '../state/AppStore';
-import { colors, rupees, shadow } from '../theme';
+import { colors, rupees, shadow, font } from '../theme';
 
 // Refer a Restaurant & Earn up to ₹2,000 (same steps and fields as qlockit.in/refer-restaurant).
 const STEPS = [
@@ -97,7 +97,7 @@ export default function ReferScreen() {
         />
         {mine.length === 0 ? (
           <View style={styles.emptyBox}>
-            <Text style={{ fontSize: 30 }}>🏪</Text>
+            <Text style={{ fontSize: 30, fontFamily: font.regular }}>🏪</Text>
             <Text style={styles.emptyTitle}>No restaurant referrals yet</Text>
             <Text style={styles.sub}>Submit a restaurant above. Once our team contacts and onboards them, your status and reward update here.</Text>
           </View>
@@ -143,33 +143,33 @@ function Field({ label, value, onChange, error, phone, multiline }) {
 }
 
 const styles = StyleSheet.create({
-  hero: { backgroundColor: '#1E1B4B', borderRadius: 22, padding: 18, marginBottom: 14 },
-  kicker: { color: '#C4B5FD', fontSize: 11, fontWeight: '800', letterSpacing: 0.8 },
-  heroTitle: { color: '#fff', fontSize: 28, fontWeight: '900', marginTop: 8 },
-  heroText: { color: '#DDD6FE', fontSize: 14, lineHeight: 20, marginTop: 8 },
+  hero: { backgroundColor: colors.navy, borderRadius: 22, padding: 18, marginBottom: 14 },
+  kicker: { color: '#AEB3E8', fontSize: 11, fontFamily: font.black, letterSpacing: 0.8 },
+  heroTitle: { color: '#fff', fontSize: 28, fontFamily: font.display, marginTop: 8 },
+  heroText: { color: '#C9CCF2', fontSize: 14, fontFamily: font.regular, lineHeight: 20, marginTop: 8 },
   steps: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
   step: { width: '48%', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 14, padding: 10 },
-  stepNum: { color: colors.lime, fontSize: 11, fontWeight: '900' },
-  stepTitle: { color: '#fff', fontWeight: '800', marginTop: 4 },
-  stepText: { color: '#C4B5FD', fontSize: 12, marginTop: 2 },
+  stepNum: { color: colors.lime, fontSize: 11, fontFamily: font.black },
+  stepTitle: { color: '#fff', fontFamily: font.black, marginTop: 4 },
+  stepText: { color: '#AEB3E8', fontSize: 12, fontFamily: font.regular, marginTop: 2 },
   card: { backgroundColor: colors.card, borderRadius: 18, padding: 16, marginBottom: 14, ...shadow },
-  title: { fontSize: 18, fontWeight: '800', color: colors.text },
-  sub: { marginTop: 4, fontSize: 13, color: colors.muted, lineHeight: 19 },
-  group: { marginTop: 16, fontSize: 12, fontWeight: '800', color: colors.primary, letterSpacing: 0.8 },
-  fieldLabel: { fontSize: 13, fontWeight: '700', color: colors.text, marginBottom: 4 },
-  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 15, color: colors.text, backgroundColor: '#FCFBFF', marginTop: 6 },
-  error: { marginTop: 4, color: colors.closed, fontSize: 12 },
+  title: { fontSize: 18, fontFamily: font.display, color: colors.text },
+  sub: { marginTop: 4, fontSize: 13, fontFamily: font.regular, color: colors.muted, lineHeight: 19 },
+  group: { marginTop: 16, fontSize: 12, fontFamily: font.black, color: colors.primary, letterSpacing: 0.8 },
+  fieldLabel: { fontSize: 13, fontFamily: font.bold, color: colors.text, marginBottom: 4 },
+  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 15, fontFamily: font.regular, color: colors.text, backgroundColor: '#FAFAFF', marginTop: 6 },
+  error: { marginTop: 4, color: colors.closed, fontSize: 12, fontFamily: font.regular },
   btn: { marginTop: 16, backgroundColor: colors.ink, borderRadius: 14, paddingVertical: 15, alignItems: 'center' },
-  btnText: { color: colors.lime, fontSize: 16, fontWeight: '800' },
-  success: { marginTop: 10, color: colors.open, fontWeight: '700' },
+  btnText: { color: colors.lime, fontSize: 16, fontFamily: font.black },
+  success: { marginTop: 10, color: colors.open, fontFamily: font.bold },
   emptyBox: { alignItems: 'center', paddingVertical: 20 },
-  emptyTitle: { marginTop: 6, fontSize: 15, fontWeight: '800', color: colors.text },
+  emptyTitle: { marginTop: 6, fontSize: 15, fontFamily: font.black, color: colors.text },
   ref: { marginTop: 12, padding: 12, borderRadius: 14, backgroundColor: colors.background },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
-  refName: { fontSize: 15, fontWeight: '800', color: colors.text },
-  reward: { fontWeight: '800', color: colors.open },
+  refName: { fontSize: 15, fontFamily: font.black, color: colors.text },
+  reward: { fontFamily: font.black, color: colors.open },
   progress: { flexDirection: 'row', gap: 4, marginTop: 10 },
   bar: { flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.border },
   barOn: { backgroundColor: colors.primary },
-  refStatus: { marginTop: 6, fontSize: 13, fontWeight: '700', color: colors.primary },
+  refStatus: { marginTop: 6, fontSize: 13, fontFamily: font.bold, color: colors.primary },
 });
