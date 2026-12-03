@@ -1,13 +1,12 @@
 // Checkout maths, following qlockit.in: apply the coupon first, then the Qlockit
 // Wallet balance on what is left.
 //
-// Transparent pricing: the restaurant's food bill is shown separately from Qlockit's
-// platform fee. The platform fee (covers secure payments, live order tracking and
-// refund protection) is a % of the food bill after the coupon, with GST on the fee.
-// Admin can change these numbers here (later from the admin panel).
+// The customer sees ONE amount, "Platform Fee". Internally it covers the Razorpay
+// payment gateway charge on the food bill plus GST on that charge. The rates below
+// are never shown in the app. Admin can change them here (later from the admin panel).
 
-export const PLATFORM_FEE_RATE = 0.02; // 2% of the food bill after discount
-export const PLATFORM_FEE_GST_RATE = 0.18; // 18% GST on the platform fee
+export const PLATFORM_FEE_RATE = 0.02; // Razorpay gateway charge on the food bill after discount
+export const PLATFORM_FEE_GST_RATE = 0.18; // GST on the gateway charge
 
 // Kept for older imports.
 export const GATEWAY_RATE = PLATFORM_FEE_RATE;
@@ -37,9 +36,10 @@ export function computeBill({ lines, coupon, walletBalance = 0, useWallet = fals
   const mrpTotal = round2(lines.reduce((s, l) => s + (l.mrp ?? l.unitPrice) * l.qty, 0));
   const discount = couponDiscount(coupon, itemTotal);
   const foodBill = round2(itemTotal - discount);
-  const platformFee = round2(foodBill * PLATFORM_FEE_RATE);
-  const gst = round2(platformFee * PLATFORM_FEE_GST_RATE);
-  const total = round2(foodBill + platformFee + gst);
+  const gatewayCharge = round2(foodBill * PLATFORM_FEE_RATE);
+  const gatewayGst = round2(gatewayCharge * PLATFORM_FEE_GST_RATE);
+  const platformFee = round2(gatewayCharge + gatewayGst); // the only fee the customer sees
+  const total = round2(foodBill + platformFee);
   const walletUsed = useWallet ? round2(Math.min(walletBalance, total)) : 0;
   const payable = round2(total - walletUsed);
   return {
@@ -47,16 +47,18 @@ export function computeBill({ lines, coupon, walletBalance = 0, useWallet = fals
     savedOnMenu: round2(Math.max(0, mrpTotal - itemTotal)),
     discount, // coupon
     foodBill, // what the restaurant receives
-    platformFee,
-    gatewayFee: platformFee, // same value, for orders saved before the rename
-    gst, // tax on the platform fee
+    platformFee, // single "Platform Fee" shown to the customer
+    platformFeeIncludesTax: true,
+    gatewayCharge, // internal accounting only, never displayed
+    gatewayGst, // internal accounting only, never displayed
     total,
     walletUsed,
     payable,
   };
 }
 
-// Works for new and older saved orders.
+// The single Platform Fee amount, for new and older saved orders.
 export function platformFeeOf(bill) {
-  return bill.platformFee ?? bill.gatewayFee ?? 0;
+  if (bill.platformFeeIncludesTax) return bill.platformFee;
+  return round2((bill.platformFee ?? bill.gatewayFee ?? 0) + (bill.gst ?? 0));
 }

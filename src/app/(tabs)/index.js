@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import HeroCarousel from '../../components/HeroCarousel';
 import RestaurantCard from '../../components/RestaurantCard';
-import { isOpenNow, visiblePartners } from '../../lib/geo';
+import { isOpenNow, timingsText, visiblePartners } from '../../lib/geo';
 import { useApp } from '../../state/AppStore';
 import { MAX_CONTENT_WIDTH, colors, font, rupees } from '../../theme';
 
@@ -263,6 +263,7 @@ export default function HomeScreen() {
                     </View>
                     <Text style={styles.tileName} numberOfLines={1}>{r.restaurant_name}</Text>
                     <Text style={styles.tileMeta}>⚡ {r.prepMins}–{r.prepMins + 5} min</Text>
+                    <Text style={styles.tileTime} numberOfLines={1}>🕒 {timingsText(r)}</Text>
                   </Pressable>
                 ))}
               </ScrollView>
@@ -347,6 +348,7 @@ const styles = StyleSheet.create({
   tileRatingText: { color: '#fff', fontFamily: font.black, fontSize: 12 },
   tileName: { marginTop: 8, fontSize: 15, fontFamily: font.displayBold, color: colors.navy },
   tileMeta: { marginTop: 2, fontSize: 12, fontFamily: font.semibold, color: colors.muted },
+  tileTime: { marginTop: 2, fontSize: 11, fontFamily: font.medium, color: colors.navy2 },
   list: { marginTop: 16 },
   listWide: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   cardWide: { width: '48.5%' },

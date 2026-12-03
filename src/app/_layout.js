@@ -53,7 +53,7 @@ export default function RootLayout() {
         <Stack.Screen name="order/[id]" options={{ title: 'Order status' }} />
         <Stack.Screen name="wallet" options={{ title: 'Qlockit Wallet' }} />
         <Stack.Screen name="refer" options={{ title: 'Refer a Restaurant' }} />
-        <Stack.Screen name="partner" options={{ title: 'Restaurant Orders' }} />
+        <Stack.Screen name="partner" options={{ headerShown: false }} />
       </Stack>
       <OrderAlerts />
       <StatusBar style="auto" />

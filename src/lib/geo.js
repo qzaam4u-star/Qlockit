@@ -74,6 +74,12 @@ function to12h(hhmm) {
   return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
 }
 
+// Operating timings, e.g. "7:00 AM – 10:30 PM" or "Open 24 hours".
+export function timingsText(r) {
+  if (isOpen24Hours(r)) return 'Open 24 hours';
+  return `${to12h(r.opens)} – ${to12h(r.closes)}`;
+}
+
 // "Open · closes 10:30 PM" or "Closed · opens 7:00 AM" (PRD section 8).
 export function openStatusText(r, date = new Date()) {
   if (isOpen24Hours(r)) return 'Open 24 hours';

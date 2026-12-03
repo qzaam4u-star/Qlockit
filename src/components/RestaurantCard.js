@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { colors, font, rupees, shadow } from '../theme';
-import { formatKm, isOpenNow, openStatusText } from '../lib/geo';
+import { formatKm, isOpenNow, openStatusText, timingsText } from '../lib/geo';
 
 // Restaurant card. Large "feed" style by default (Home, Nearby list); `compact` for
 // the pop-up over a map pin (PRD 3.3: image, name, distance, cuisine, open/closed).
@@ -57,6 +58,13 @@ export default function RestaurantCard({ restaurant: r, compact = false, onClose
         <Text style={styles.meta} numberOfLines={1}>
           {r.cuisine}{r.pureVeg ? ' · Pure veg' : ''} · {distance}
         </Text>
+        <View style={styles.timingRow}>
+          <Ionicons name="time-outline" size={14} color={open ? colors.open : colors.closed} />
+          <Text style={styles.timing} numberOfLines={1}>
+            <Text style={{ color: open ? colors.open : colors.closed, fontFamily: font.bold }}>{open ? 'Open' : 'Closed'}</Text>
+            {'  ·  '}{timingsText(r)}
+          </Text>
+        </View>
         {r.offer ? (
           <View style={styles.offerRow}>
             <Text style={styles.offer} numberOfLines={1}>％  {r.offer}</Text>
@@ -83,6 +91,8 @@ const styles = StyleSheet.create({
   rating: { backgroundColor: colors.star, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
   ratingText: { color: '#fff', fontFamily: font.black, fontSize: 13 },
   meta: { marginTop: 4, fontSize: 13, fontFamily: font.regular, color: colors.muted },
+  timingRow: { marginTop: 6, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  timing: { flex: 1, fontSize: 13, fontFamily: font.medium, color: colors.navy2 },
   offerRow: { marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border, borderStyle: 'dashed' },
   offer: { fontSize: 13, fontFamily: font.bold, color: colors.navy2 },
   compact: { flexDirection: 'row', backgroundColor: colors.card, borderRadius: 16, padding: 12, ...shadow },

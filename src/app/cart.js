@@ -6,7 +6,7 @@ import { getRestaurant } from '../data/restaurants';
 import { isOpenNow, openStatusText } from '../lib/geo';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { enableNotifications } from '../lib/alerts';
-import { PLATFORM_FEE_GST_RATE, PLATFORM_FEE_RATE, computeBill, couponDiscount, coupons } from '../lib/pricing';
+import { computeBill, couponDiscount, coupons } from '../lib/pricing';
 import { useApp } from '../state/AppStore';
 import { MAX_CONTENT_WIDTH, colors, font, rupees } from '../theme';
 
@@ -181,21 +181,16 @@ export default function CartScreen() {
           {bill.discount > 0 ? <BillRow label={`Discount (${coupon.code})`} value={`− ${rupees(bill.discount)}`} green /> : null}
           <BillRow label="Food bill" value={rupees(bill.foodBill)} strong />
 
-          <View style={styles.groupHead}>
-            <Text style={styles.billGroup}>QLOCKIT CHARGES</Text>
+          <View style={styles.feeRow}>
             <Pressable onPress={() => setFeeInfo((v) => !v)} hitSlop={8} style={styles.infoBtn}>
-              <Ionicons name="information-circle-outline" size={15} color={colors.navy2} />
-              <Text style={styles.infoText}>What’s this?</Text>
+              <Text style={styles.billLabel}>Platform Fee</Text>
+              <Ionicons name="information-circle-outline" size={15} color={colors.faint} />
             </Pressable>
+            <Text style={styles.billValue}>{rupees(bill.platformFee)}</Text>
           </View>
           {feeInfo ? (
-            <Text style={styles.feeInfo}>
-              The platform fee ({Math.round(PLATFORM_FEE_RATE * 100)}% of the food bill) covers secure payments, live order
-              tracking and refund protection. The restaurant receives the full food bill. GST of {Math.round(PLATFORM_FEE_GST_RATE * 100)}% applies to the platform fee only.
-            </Text>
+            <Text style={styles.feeInfo}>Covers secure online payments and refund protection. Applicable taxes included.</Text>
           ) : null}
-          <BillRow label={`Platform fee (${Math.round(PLATFORM_FEE_RATE * 100)}%)`} value={rupees(bill.platformFee)} />
-          <BillRow label={`GST on platform fee (${Math.round(PLATFORM_FEE_GST_RATE * 100)}%)`} value={rupees(bill.gst)} />
 
           <View style={styles.divider} />
           <BillRow label="Order total" value={rupees(bill.total)} strong />
@@ -317,9 +312,8 @@ const styles = StyleSheet.create({
   billValue: { color: colors.text, fontSize: 14, fontFamily: font.regular },
   billStrong: { color: colors.text, fontFamily: font.bold },
   billGroup: { fontSize: 11, fontFamily: font.black, letterSpacing: 1.2, color: colors.faint, marginBottom: 4 },
-  groupHead: { marginTop: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  infoBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 4 },
-  infoText: { fontSize: 12, fontFamily: font.bold, color: colors.navy2 },
+  feeRow: { marginTop: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 5 },
+  infoBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   feeInfo: { backgroundColor: colors.tint, borderRadius: 12, padding: 10, marginVertical: 6, fontSize: 12, lineHeight: 18, fontFamily: font.regular, color: colors.navy2 },
   payRow: { marginTop: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.navy, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12 },
   payLabel: { color: '#fff', fontSize: 15, fontFamily: font.bold },

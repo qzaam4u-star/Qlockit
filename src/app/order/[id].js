@@ -69,10 +69,10 @@ export default function OrderScreen() {
         <View style={[styles.notice, { backgroundColor: colors.ink }]}>
           <Text style={[styles.noticeTitle, { color: colors.lime, fontSize: 22 }]}>🎉 Your Order Is Ready!</Text>
           <Text style={[styles.noticeText, { color: '#DADDF7' }]}>
-            Go to the counter and show token {order.token}. No queue needed.
+            Go to the counter and show token {order.token}. After collecting, tap Mark as Completed.
           </Text>
           <Pressable style={styles.limeBtn} onPress={() => confirmCollected(order.id)}>
-            <Text style={styles.limeBtnText}>I’ve collected my order</Text>
+            <Text style={styles.limeBtnText}>Mark as Completed</Text>
           </Pressable>
         </View>
       ) : null}
@@ -80,6 +80,7 @@ export default function OrderScreen() {
       {ended ? (
         <View style={[styles.notice, { backgroundColor: '#FEF2F2' }]}>
           <Text style={[styles.noticeTitle, { color: colors.closed }]}>{STATUS_LABEL[s]}</Text>
+          {order.rejectReason ? <Text style={styles.noticeText}>Reason: {order.rejectReason}{order.rejectNote ? ` · ${order.rejectNote}` : ''}</Text> : null}
           {order.refund?.wallet > 0 ? (
             <Text style={styles.noticeText}>{rupees(order.refund.wallet)} refunded instantly to your Qlockit Wallet.</Text>
           ) : null}
@@ -121,8 +122,7 @@ export default function OrderScreen() {
         <View style={styles.divider} />
         <Row label="Food subtotal" value={rupees(order.bill.itemTotal)} />
         {order.bill.discount > 0 ? <Row label={`Discount ${order.couponCode ?? ''}`} value={`− ${rupees(order.bill.discount)}`} /> : null}
-        <Row label="Platform fee" value={rupees(platformFeeOf(order.bill))} />
-        <Row label="GST on platform fee" value={rupees(order.bill.gst)} />
+        <Row label="Platform Fee" value={rupees(platformFeeOf(order.bill))} />
         {order.bill.walletUsed > 0 ? <Row label="Paid from wallet" value={rupees(order.bill.walletUsed)} /> : null}
         <Row label={`Paid via ${order.payMethod}`} value={rupees(order.bill.payable)} bold />
       </View>

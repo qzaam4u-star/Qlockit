@@ -69,7 +69,10 @@ function advanceTimers(state, now) {
     if (o.status === 'placed' && now - o.placedAt >= ACCEPT_TIMEOUT_MS) {
       changed = true;
       wallet = credit(wallet, o.bill.total, `Refund: order ${o.token} not accepted in 10 min`);
-      return withStatus(o, 'expired', { refund: { wallet: o.bill.total, source: 0 } });
+      return withStatus(o, 'expired', {
+        refund: { wallet: o.bill.total, source: 0 },
+        rejectReason: 'The restaurant did not respond in time',
+      });
     }
     if (o.status === 'accepted' && now - o.acceptedAt >= AUTO_PREPARE_MS) {
       changed = true;
@@ -207,7 +210,14 @@ export function AppProvider({ children }) {
           refund: null,
         };
         set((s) => {
-          const placed = { ...order, lines: s.cart.lines, note: s.cart.note };
+          const placed = {
+            ...order,
+            lines: s.cart.lines,
+            note: s.cart.note,
+            orderType: 'takeaway',
+            customerName: s.profile.name || 'Customer',
+            customerPhone: s.profile.phone || '',
+          };
           const wallet = debit(s.wallet, bill.walletUsed, `Paid for order ${order.token}`);
           return { ...s, orders: [placed, ...s.orders], wallet, cart: { restaurantId: null, lines: [], note: '' } };
         });
@@ -231,16 +241,19 @@ export function AppProvider({ children }) {
       },
 
       // ----- Orders (restaurant side, demo dashboard) -----
-      vendorAccept(id) {
-        set((s) => updateOrder(s, id, (o) => (o.status === 'placed' ? withStatus(o, 'accepted', { acceptedAt: Date.now() }) : o)));
+      // Vendor picks a preparation time (10–60 min) when accepting, like qlockit.in.
+      vendorAccept(id, prepMinutes = 15) {
+        set((s) =>
+          updateOrder(s, id, (o) => (o.status === 'placed' ? withStatus(o, 'accepted', { acceptedAt: Date.now(), prepMinutes }) : o))
+        );
       },
       // Vendor cancels: 100% refund, credited instantly to the Qlockit Wallet.
-      vendorReject(id) {
+      vendorReject(id, reason = 'Declined by the restaurant', note = '') {
         set((s) => {
           const o = s.orders.find((x) => x.id === id);
           if (!o || !['placed', 'accepted'].includes(o.status)) return s;
           const wallet = credit(s.wallet, o.bill.total, `Refund: restaurant declined ${o.token}`);
-          const next = updateOrder(s, id, (x) => withStatus(x, 'rejected', { refund: { wallet: x.bill.total, source: 0 } }));
+          const next = updateOrder(s, id, (x) => withStatus(x, 'rejected', { refund: { wallet: x.bill.total, source: 0 }, rejectReason: reason, rejectNote: note }));
           return { ...next, wallet };
         });
       },
