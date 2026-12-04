@@ -1,0 +1,479 @@
+{
+  "savedAt": "2026-12-04T17:40:46.281Z",
+  "source": "https://qlockit.in/api/vendors",
+  "data": [
+    {
+      "id": "6867e459-b588-4754-b1d8-3f39f4a2446c",
+      "name": "FLAVORIA CHANDANAGAR",
+      "vendorType": "food",
+      "address": "Taste Buds Food Court, Ameenpur Rd, beside Maisamma Temple, opp. Rajender Reddy Nagar Colony Road, Padmaja Nagar, Suraksha Colony, Bandam Kommu, Chanda Nagar, Hyderabad, Telangana 502032",
+      "city": "",
+      "description": "",
+      "image": "https://qlockit.in/api/uploads/1795264325543-vendor-profile_6867e459-b588-4754-b1d8-3f39f4a2446c.png",
+      "profileImage": "https://qlockit.in/api/uploads/1795264325543-vendor-profile_6867e459-b588-4754-b1d8-3f39f4a2446c.png",
+      "gallery": [
+        "https://qlockit.in/api/uploads/1795093827910-vendor-images_6867e459-b588-4754-b1d8-3f39f4a2446c_fc4eebcd-18d0-4115-b547-4bbd2c7d4337.webp"
+      ],
+      "startingPrice": 10,
+      "rating": 0,
+      "reviews": 0,
+      "openStatus": "closed",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Taste%20Buds%20Food%20Court%2C%20Ameenpur%20Rd%2C%20beside%20Maisamma%20Temple%2C%20opp.%20Rajender%20Reddy%20Nagar%20Colony%20Road%2C%20Padmaja%20Nagar%2C%20Suraksha%20Colony%2C%20Bandam%20Kommu%2C%20Chanda%20Nagar%2C%20Hyderabad%2C%20Telangana%20502032",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=Taste%20Buds%20Food%20Court%2C%20Ameenpur%20Rd%2C%20beside%20Maisamma%20Temple%2C%20opp.%20Rajender%20Reddy%20Nagar%20Colony%20Road%2C%20Padmaja%20Nagar%2C%20Suraksha%20Colony%2C%20Bandam%20Kommu%2C%20Chanda%20Nagar%2C%20Hyderabad%2C%20Telangana%20502032",
+      "menuCount": 133,
+      "categories": [
+        "PANI PURI & CHAATS",
+        "VADA PAV & PAV BHAJI",
+        "PIZZA & SANDWICHES",
+        "FRANKIE & ROLLS",
+        "MOMOS",
+        "QUICK BITES",
+        "FRIES & STARTERS",
+        "MAGGI & NOODLES",
+        "FRESH JUICE",
+        "MILKSHAKES",
+        "MOJITOS & COOLERS",
+        "COLD BEVERAGES",
+        "DESSERTS",
+        "OMELETTES",
+        "BUNS",
+        "MAKE YOUR CHIPS BAG",
+        "EXTRA ADD-ON"
+      ],
+      "menu": [
+        {
+          "id": "11197804-fd6e-42b3-9bf4-e888863fb56e",
+          "name": "PANI PURI",
+          "category": "PANI PURI & CHAATS",
+          "price": 20,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795092904659-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_11197804-fd6e-42b3-9bf4-e888863fb56e-1795092904659.png",
+          "prepTime": 15
+        },
+        {
+          "id": "ec435e7f-c6a9-40ef-bb0a-f96efd968997",
+          "name": "SEV PURI",
+          "category": "PANI PURI & CHAATS",
+          "price": 60,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795092879131-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_ec435e7f-c6a9-40ef-bb0a-f96efd968997-1795092879131.png",
+          "prepTime": 15
+        },
+        {
+          "id": "b50d3320-f5a4-42f0-8693-e3ea3a5ff4f2",
+          "name": "DAHI PURI",
+          "category": "PANI PURI & CHAATS",
+          "price": 70,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795092776036-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_b50d3320-f5a4-42f0-8693-e3ea3a5ff4f2-1795092776036.png",
+          "prepTime": 15
+        },
+        {
+          "id": "575ad5d0-f6c3-47ad-bb4b-2ea5a0fc845a",
+          "name": "VADA PAV",
+          "category": "VADA PAV & PAV BHAJI",
+          "price": 40,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795092253610-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_575ad5d0-f6c3-47ad-bb4b-2ea5a0fc845a-1795092253610.png",
+          "prepTime": 15
+        },
+        {
+          "id": "bd320c65-2a1d-4855-a9d5-af0d03c8f923",
+          "name": "PERI PERI VADA PAV",
+          "category": "VADA PAV & PAV BHAJI",
+          "price": 45,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795092220591-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_bd320c65-2a1d-4855-a9d5-af0d03c8f923-1795092220591.png",
+          "prepTime": 15
+        },
+        {
+          "id": "2eb77fc0-4d3e-4d75-b458-e48f2bc80125",
+          "name": "CRISPY VADA PAV",
+          "category": "VADA PAV & PAV BHAJI",
+          "price": 50,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795091731395-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_2eb77fc0-4d3e-4d75-b458-e48f2bc80125-1795091731395.png",
+          "prepTime": 15
+        },
+        {
+          "id": "84886526-3ae8-4e04-8bc1-880e6e144fa2",
+          "name": "VEG PIZZA",
+          "category": "PIZZA & SANDWICHES",
+          "price": 140,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795091202689-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_84886526-3ae8-4e04-8bc1-880e6e144fa2-1795091202689.png",
+          "prepTime": 15
+        },
+        {
+          "id": "2c086493-2582-42d8-8f43-65d9a27884d0",
+          "name": "FARM HOUSE",
+          "category": "PIZZA & SANDWICHES",
+          "price": 160,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795091177312-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_2c086493-2582-42d8-8f43-65d9a27884d0-1795091177312.png",
+          "prepTime": 15
+        },
+        {
+          "id": "9903cfd8-9ba1-4d2a-baf1-7ac6c59b0ae9",
+          "name": "PEPPY PANEER",
+          "category": "PIZZA & SANDWICHES",
+          "price": 185,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795091135429-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_9903cfd8-9ba1-4d2a-baf1-7ac6c59b0ae9-1795091135429.png",
+          "prepTime": 15
+        },
+        {
+          "id": "f51ce7b7-06d8-4b1a-8333-1f20895180b9",
+          "name": "PANEER FRANKIE",
+          "category": "FRANKIE & ROLLS",
+          "price": 110,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795090359515-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_f51ce7b7-06d8-4b1a-8333-1f20895180b9-1795090359515.png",
+          "prepTime": 15
+        },
+        {
+          "id": "f8299595-74e0-4ef7-b3eb-af0c18b995de",
+          "name": "PANEER MAKHANI FRANKIE",
+          "category": "FRANKIE & ROLLS",
+          "price": 120,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795090339532-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_f8299595-74e0-4ef7-b3eb-af0c18b995de-1795090339532.png",
+          "prepTime": 15
+        },
+        {
+          "id": "33a2bab8-00c6-406a-94ca-adfad32a8918",
+          "name": "VEG FRIED FRANKIE",
+          "category": "FRANKIE & ROLLS",
+          "price": 150,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795090307270-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_33a2bab8-00c6-406a-94ca-adfad32a8918-1795090307270.png",
+          "prepTime": 15
+        },
+        {
+          "id": "ed6054e2-4105-4724-9b2f-06ec9aa79f44",
+          "name": "VEG MOMOS(6 PCS)",
+          "category": "MOMOS",
+          "price": 100,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795089795442-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_ed6054e2-4105-4724-9b2f-06ec9aa79f44-1795089795442.png",
+          "prepTime": 15
+        },
+        {
+          "id": "db644f9c-425e-41bd-809e-7bc5e1a441dd",
+          "name": "PANEER MOMOS",
+          "category": "MOMOS",
+          "price": 110,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795089777733-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_db644f9c-425e-41bd-809e-7bc5e1a441dd-1795089777733.png",
+          "prepTime": 15
+        },
+        {
+          "id": "5900bac8-a0b7-47ae-b970-9c45a3e4ee2d",
+          "name": "CHEESE MOMOS",
+          "category": "MOMOS",
+          "price": 120,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795089759887-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_5900bac8-a0b7-47ae-b970-9c45a3e4ee2d-1795089759887.png",
+          "prepTime": 15
+        },
+        {
+          "id": "91955210-37c4-4b3c-a9cf-4317693ae10b",
+          "name": "SALTED SPRING POTATO",
+          "category": "QUICK BITES",
+          "price": 50,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795088795191-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_91955210-37c4-4b3c-a9cf-4317693ae10b-1795088795191.png",
+          "prepTime": 15
+        },
+        {
+          "id": "0d531edf-bcde-421e-9bfe-dcbfdd855e6e",
+          "name": "PERI PERI SPRING POTATO",
+          "category": "QUICK BITES",
+          "price": 60,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795088770029-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_0d531edf-bcde-421e-9bfe-dcbfdd855e6e-1795088770029.png",
+          "prepTime": 15
+        },
+        {
+          "id": "2da4f230-be25-4f43-9f87-9ffdcf1a59f0",
+          "name": "MASAL SPRING POATTO",
+          "category": "QUICK BITES",
+          "price": 70,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795088017297-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_2da4f230-be25-4f43-9f87-9ffdcf1a59f0-1795088017297.png",
+          "prepTime": 15
+        },
+        {
+          "id": "015779d2-84f6-4c81-8684-0105601ff5eb",
+          "name": "VEG NUGGETS(8 PCS)",
+          "category": "FRIES & STARTERS",
+          "price": 120,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795087825413-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_015779d2-84f6-4c81-8684-0105601ff5eb-1795087825413.png",
+          "prepTime": 15
+        },
+        {
+          "id": "da22d004-b745-4c64-9a01-376e4ea1b66a",
+          "name": "POTATO CHEESE SHOTS",
+          "category": "FRIES & STARTERS",
+          "price": 120,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795087805605-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_da22d004-b745-4c64-9a01-376e4ea1b66a-1795087805605.png",
+          "prepTime": 15
+        },
+        {
+          "id": "3617f96e-f896-40a7-8812-8fec5e53f9a6",
+          "name": "VEG CHEESE NUGGETS",
+          "category": "FRIES & STARTERS",
+          "price": 120,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795087786050-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_3617f96e-f896-40a7-8812-8fec5e53f9a6-1795087786050.png",
+          "prepTime": 15
+        },
+        {
+          "id": "804d1e76-2c22-48a9-a510-36218b0aa286",
+          "name": "RED SAUCE PASTA",
+          "category": "MAGGI & NOODLES",
+          "price": 150,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795087089916-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_804d1e76-2c22-48a9-a510-36218b0aa286-1795087089916.png",
+          "prepTime": 15
+        },
+        {
+          "id": "8c731f18-e22b-441f-b844-53fd3e05ea0b",
+          "name": "WHITE SAUCE PASTA",
+          "category": "MAGGI & NOODLES",
+          "price": 160,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795087070938-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_8c731f18-e22b-441f-b844-53fd3e05ea0b-1795087070938.png",
+          "prepTime": 15
+        },
+        {
+          "id": "75061987-00b8-44bc-9aea-8aa5b37a5c15",
+          "name": "PINK SAUCE PASTA",
+          "category": "MAGGI & NOODLES",
+          "price": 180,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795087032914-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_75061987-00b8-44bc-9aea-8aa5b37a5c15-1795087032914.png",
+          "prepTime": 15
+        },
+        {
+          "id": "73d21312-61ac-438e-b4b7-c64e2fe1c134",
+          "name": "FRESH LIME",
+          "category": "FRESH JUICE",
+          "price": 50,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795085850021-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_73d21312-61ac-438e-b4b7-c64e2fe1c134-1795085850021.png",
+          "prepTime": 15
+        },
+        {
+          "id": "abbfe0a2-3ecd-47ed-a65d-4f6d20ba43bc",
+          "name": "WATERMELON",
+          "category": "FRESH JUICE",
+          "price": 60,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795085823548-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_abbfe0a2-3ecd-47ed-a65d-4f6d20ba43bc-1795085823548.png",
+          "prepTime": 15
+        },
+        {
+          "id": "29558102-3f86-43fa-8516-df4f5d552dae",
+          "name": "BANANA",
+          "category": "FRESH JUICE",
+          "price": 60,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795085805922-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_29558102-3f86-43fa-8516-df4f5d552dae-1795085805922.png",
+          "prepTime": 15
+        },
+        {
+          "id": "0efd6561-2b41-463c-9523-677a4c541d69",
+          "name": "CREAMY VANILLA SHAKE",
+          "category": "MILKSHAKES",
+          "price": 90,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795085315940-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_0efd6561-2b41-463c-9523-677a4c541d69-1795085315940.png",
+          "prepTime": 15
+        },
+        {
+          "id": "83aca710-b0c9-4ffa-a12c-64e04f720cb1",
+          "name": "OREO SHAKE",
+          "category": "MILKSHAKES",
+          "price": 110,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795085293940-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_83aca710-b0c9-4ffa-a12c-64e04f720cb1-1795085293940.png",
+          "prepTime": 15
+        },
+        {
+          "id": "bad01672-8f17-4c59-b800-5c00e806b4a9",
+          "name": "KITKAT SHAKE",
+          "category": "MILKSHAKES",
+          "price": 120,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795085271392-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_bad01672-8f17-4c59-b800-5c00e806b4a9-1795085271392.png",
+          "prepTime": 15
+        },
+        {
+          "id": "6ea5515f-8edb-497f-b23e-68d0f67ac513",
+          "name": "VIRGIN MOJITO",
+          "category": "MOJITOS & COOLERS",
+          "price": 80,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795084863636-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_6ea5515f-8edb-497f-b23e-68d0f67ac513-1795084863636.png",
+          "prepTime": 15
+        },
+        {
+          "id": "c0e7d86c-3321-4a9d-ba8e-f272cd27da43",
+          "name": "PASSION PUNCH",
+          "category": "MOJITOS & COOLERS",
+          "price": 80,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795084794999-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_c0e7d86c-3321-4a9d-ba8e-f272cd27da43-1795084794999.png",
+          "prepTime": 15
+        },
+        {
+          "id": "3dd41303-5275-4853-a3a9-fce7a07d7de5",
+          "name": "BLUE OCEAN",
+          "category": "MOJITOS & COOLERS",
+          "price": 80,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795084723556-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_3dd41303-5275-4853-a3a9-fce7a07d7de5-1795084723556.png",
+          "prepTime": 15
+        },
+        {
+          "id": "8f2166c9-806f-4555-8e67-57e675056ae5",
+          "name": "COLD BOOST",
+          "category": "COLD BEVERAGES",
+          "price": 100,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795084528289-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_8f2166c9-806f-4555-8e67-57e675056ae5-1795084528289.png",
+          "prepTime": 15
+        },
+        {
+          "id": "6e3c01bc-2142-4f75-8926-42f1311f778b",
+          "name": "COLD HORLICKS",
+          "category": "COLD BEVERAGES",
+          "price": 100,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795083986157-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_6e3c01bc-2142-4f75-8926-42f1311f778b-1795083986157.png",
+          "prepTime": 15
+        },
+        {
+          "id": "04bc1084-a003-4155-8f38-76b62348f54a",
+          "name": "COLD COFFEE",
+          "category": "COLD BEVERAGES",
+          "price": 100,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795083921064-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_04bc1084-a003-4155-8f38-76b62348f54a-1795083921064.png",
+          "prepTime": 15
+        },
+        {
+          "id": "9d238a33-4f16-4c25-b839-39d1780557d5",
+          "name": "FRUIT SALAD",
+          "category": "DESSERTS",
+          "price": 70,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795083844792-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_9d238a33-4f16-4c25-b839-39d1780557d5-1795083844792.png",
+          "prepTime": 15
+        },
+        {
+          "id": "b4b7a360-1d3f-4b0a-8c9c-abfafad7dc9d",
+          "name": "FRUIT SALAD WITH ICE CREAM",
+          "category": "DESSERTS",
+          "price": 100,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795083741218-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_b4b7a360-1d3f-4b0a-8c9c-abfafad7dc9d-1795083741218.png",
+          "prepTime": 15
+        },
+        {
+          "id": "6e17ef98-c468-4eaf-9c16-f7f48fb8ef88",
+          "name": "DOUBLE CHOCO BROWNIE",
+          "category": "DESSERTS",
+          "price": 70,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795083513197-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_6e17ef98-c468-4eaf-9c16-f7f48fb8ef88-1795083513197.png",
+          "prepTime": 15
+        },
+        {
+          "id": "bde229bb-c169-4934-a969-9dba683092f3",
+          "name": "PLAIN OMELETTE",
+          "category": "OMELETTES",
+          "price": 60,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795082844920-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_bde229bb-c169-4934-a969-9dba683092f3-1795082844920.png",
+          "prepTime": 15
+        },
+        {
+          "id": "ca7c1249-365f-4993-857e-63a4ac65b46a",
+          "name": "MASALA OMELETTE",
+          "category": "OMELETTES",
+          "price": 70,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795082756285-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_ca7c1249-365f-4993-857e-63a4ac65b46a-1795082756285.png",
+          "prepTime": 15
+        },
+        {
+          "id": "84cc92fe-007d-4deb-89ad-aff8188dd835",
+          "name": "CHEESE OMELETTE",
+          "category": "OMELETTES",
+          "price": 80,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795082649477-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_84cc92fe-007d-4deb-89ad-aff8188dd835-1795082649477.png",
+          "prepTime": 15
+        },
+        {
+          "id": "43d37053-dd1f-4b4f-9756-013cebb4d53a",
+          "name": "MASKA BUN",
+          "category": "BUNS",
+          "price": 50,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1795082240502-menu-items_6867e459-b588-4754-b1d8-3f39f4a2446c_43d37053-dd1f-4b4f-9756-013cebb4d53a-1795082240502.png",
+          "prepTime": 15
+        },
+        {
+          "id": "5469ab01-1105-4325-bb5d-308387acd384",
+          "name": "ORANGE KURKURE CHIPS BAG",
+          "category": "MAKE YOUR CHIPS BAG",
+          "price": 100,
+          "originalPrice": null,
+          "imageUrl": "",
+          "prepTime": 15
+        },
+        {
+          "id": "3386dede-c17c-4f51-b542-fe1a6f9d905e",
+          "name": "BLUE LAY'S CHIPS BAG",
+          "category": "MAKE YOUR CHIPS BAG",
+          "price": 120,
+          "originalPrice": null,
+          "imageUrl": "",
+          "prepTime": 15
+        },
+        {
+          "id": "6a482bd7-4994-439a-be8a-833c334b147c",
+          "name": "EGG",
+          "category": "EXTRA ADD-ON",
+          "price": 20,
+          "originalPrice": null,
+          "imageUrl": "",
+          "prepTime": 15
+        },
+        {
+          "id": "46008b68-f241-4617-a9de-9943130ed667",
+          "name": "CHICKEN",
+          "category": "EXTRA ADD-ON",
+          "price": 50,
+          "originalPrice": null,
+          "imageUrl": "",
+          "prepTime": 15
+        },
+        {
+          "id": "fb40714c-e1b0-4d27-93d3-65a49e35c067",
+          "name": "EXTRA PAV",
+          "category": "EXTRA ADD-ON",
+          "price": 20,
+          "originalPrice": null,
+          "imageUrl": "",
+          "prepTime": 15
+        }
+      ]
+    }
+  ]
+}

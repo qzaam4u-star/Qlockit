@@ -1,0 +1,415 @@
+// QLOCKIT website: partner stalls (live from qlockit.in), search and filters,
+// mobile menu, FAQ tabs and small page niceties.
+
+// The live Qlockit web app. Stall pages, login, offers and vendor sign-up live here.
+const SITE = 'https://qlockit.in';
+// Public list of partner stalls. On qlockit.in itself it is requested from the same
+// origin; anywhere else the browser may block it (CORS), so we fall back to the
+// saved copy in data/partners.json (refresh it with scripts/update-partners.mjs).
+const VENDORS_API = location.hostname.endsWith('qlockit.in') ? '/api/vendors' : SITE + '/api/vendors';
+const SNAPSHOT = 'data/partners.json';
+const MAX_DISHES = 16;
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupHeader();
+  setupReveal();
+  setupFaqTabs();
+  document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+  if (document.getElementById('stall-grid')) setupStalls();
+});
+
+/* ---------- Header, mobile menu, mobile action bar ---------- */
+function setupHeader() {
+  const header = document.querySelector('.site-header');
+  const btn = document.getElementById('menu-btn');
+  const panel = document.getElementById('site-menu');
+  if (btn && panel) {
+    const setOpen = (open, focusBtn) => {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) panel.querySelector('a')?.focus();
+      else if (focusBtn) btn.focus();
+    };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(panel.hidden);
+    });
+    document.addEventListener('click', (e) => !panel.hidden && !panel.contains(e.target) && setOpen(false));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && !panel.hidden && setOpen(false, true));
+    panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+  const bar = document.getElementById('mobile-bar');
+  const hero = document.querySelector('.hero, .page-hero');
+  const onScroll = () => {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+    if (bar && hero) bar.classList.toggle('show', window.scrollY > hero.offsetHeight * 0.6);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+function setupReveal() {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) return items.forEach((el) => el.classList.add('visible'));
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      }),
+    { threshold: 0.12 }
+  );
+  items.forEach((el) => io.observe(el));
+}
+
+function setupFaqTabs() {
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  if (!tabs.length) return;
+  const select = (tab) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  });
+}
+
+/* ---------- Helpers ---------- */
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') node.className = v;
+    else if (k === 'text') node.textContent = v;
+    else node.setAttribute(k, v);
+  }
+  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) node.append(c);
+  return node;
+}
+const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//i.test(u) ? u : null);
+const rupees = (n) => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+function titleCase(s) {
+  return String(s || '')
+    .trim()
+    .toLowerCase()
+    .replace(/(^|[\s(/&-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
+}
+function stallUrl(s) {
+  return `${SITE}/menu/${encodeURIComponent(s.vendorType || 'food')}/${encodeURIComponent(s.id)}`;
+}
+// "Taste Buds Food Court, …, Chanda Nagar, Hyderabad, Telangana 502032" ->
+// { place: "Taste Buds Food Court", area: "Chanda Nagar", city: "Hyderabad" }
+function splitAddress(address, city) {
+  const parts = String(address || '').split(',').map((p) => p.trim()).filter(Boolean);
+  const pin = parts.findIndex((p) => /\b\d{6}\b/.test(p));
+  const c = city || (pin > 0 ? parts[pin - 1] : '');
+  const area = pin > 1 ? parts[pin - 2] : '';
+  return { place: parts[0] || '', area, city: c };
+}
+const CATEGORY_EMOJI = [
+  [/pani|chaat|puri/i, '🥙'], [/vada|pav|bhaji/i, '🍔'], [/pizza|sandwich/i, '🍕'], [/frank|roll|wrap/i, '🌯'],
+  [/momo|dumpling/i, '🥟'], [/fries|starter|quick|bite|snack/i, '🍟'], [/maggi|noodle|pasta/i, '🍜'],
+  [/juice/i, '🧃'], [/shake/i, '🥤'], [/mojito|cooler|mocktail/i, '🍹'], [/beverage|drink|soda/i, '🥤'],
+  [/coffee|tea|chai/i, '☕'], [/dessert|sweet|ice/i, '🍨'], [/omelet|egg/i, '🍳'], [/bun|bread|bak/i, '🍞'],
+  [/chip/i, '🥔'], [/biryani|rice/i, '🍚'], [/dosa|idli|south/i, '🥞'], [/burger/i, '🍔'], [/chicken|meat/i, '🍗'],
+];
+const catEmoji = (c) => (CATEGORY_EMOJI.find(([re]) => re.test(c)) || [null, '🍽️'])[1];
+const isAddOn = (c) => /add-?on|extra/i.test(c);
+// Preparation time the vendor set for its dishes, e.g. "15 min" or "10–20 min".
+function prepText(items) {
+  const t = items.map((m) => m.prepTime).filter(Boolean);
+  if (!t.length) return '';
+  const lo = Math.min(...t), hi = Math.max(...t);
+  return lo === hi ? `${lo} min` : `${lo}–${hi} min`;
+}
+
+// The live API and the saved snapshot have slightly different shapes.
+function normalizeStall(v) {
+  const menu = (v.menu || [])
+    .filter((m) => m.isAvailable !== false)
+    .map((m) => ({
+      id: m.id,
+      name: String(m.name || '').trim(),
+      category: String(m.category || '').trim(),
+      price: m.price,
+      originalPrice: m.originalPrice ?? null,
+      imageUrl: m.imageUrl || '',
+      prepTime: Number(m.prepTime) > 0 ? Number(m.prepTime) : null,
+    }));
+  return {
+    id: v.id,
+    name: String(v.outletName || v.name || '').trim(),
+    vendorType: v.vendorType || 'food',
+    address: v.address || '',
+    city: v.city || '',
+    image: v.coverImage || v.image || v.profileImage || '',
+    logo: v.profileImage || '',
+    gallery: Array.isArray(v.gallery) ? v.gallery : [],
+    startingPrice: v.startingPrice ?? null,
+    rating: Number(v.averageRating ?? v.rating ?? 0),
+    reviews: Number(v.totalReviews ?? v.reviewsCount ?? v.reviews ?? 0),
+    openStatus: String(v.openStatus || '').toLowerCase(),
+    directionsUrl: v.directionsUrl || v.locationUrl || '',
+    menuCount: v.menuCount ?? menu.length,
+    categories: v.categories || [...new Set(menu.map((m) => m.category).filter(Boolean))],
+    menu,
+  };
+}
+
+async function fetchJson(url, ms = 8000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal, headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadStalls() {
+  try {
+    const body = await fetchJson(VENDORS_API);
+    if (body && body.success && Array.isArray(body.data)) return { stalls: body.data.map(normalizeStall), live: true };
+  } catch (e) {
+    /* fall through to the saved copy */
+  }
+  const body = await fetchJson(SNAPSHOT);
+  return { stalls: (body.data || []).map(normalizeStall), live: false, savedAt: body.savedAt };
+}
+
+/* ---------- Partner stalls section ---------- */
+function setupStalls() {
+  const grid = document.getElementById('stall-grid');
+  const chips = document.getElementById('cat-chips');
+  const q = document.getElementById('hero-q');
+  const openBtn = document.getElementById('open-only');
+  const dishesWrap = document.getElementById('dishes-wrap');
+  const dishRow = document.getElementById('dish-row');
+  const note = document.getElementById('data-note');
+  const status = document.getElementById('search-status');
+  const state = { q: '', cat: '', openOnly: false, stalls: [] };
+
+  // The hero search is the only search box. Typing filters the stalls below;
+  // pressing Search (or Enter) also scrolls down to the results.
+  const setQuery = (value) => {
+    state.q = value.trim().toLowerCase();
+    status.hidden = !state.q;
+    document.getElementById('search-term').textContent = value.trim();
+    render();
+  };
+  q.addEventListener('input', () => setQuery(q.value));
+  document.getElementById('hero-search').addEventListener('submit', (e) => {
+    e.preventDefault();
+    setQuery(q.value);
+    document.getElementById('stalls').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('search-clear').addEventListener('click', () => {
+    q.value = '';
+    setQuery('');
+  });
+  document.getElementById('search-edit').addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    q.focus({ preventScroll: true });
+  });
+  openBtn.addEventListener('click', () => {
+    state.openOnly = !state.openOnly;
+    openBtn.setAttribute('aria-pressed', String(state.openOnly));
+    render();
+  });
+
+  loadStalls()
+    .then(({ stalls, live, savedAt }) => {
+      state.stalls = stalls.filter((s) => s.id && s.name);
+      buildChips();
+      fillHero();
+      render();
+      if (!live && note) {
+        const when = savedAt ? new Date(savedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        note.textContent = `Showing our saved list of partner stalls${when ? ' (updated ' + when + ')' : ''}. Open a stall to see its live menu and timings.`;
+      }
+    })
+    .catch(() => {
+      grid.replaceChildren(
+        el('div', { class: 'empty' }, el('b', { text: "We couldn't load the stalls right now." }), 'Please try again, or ', el('a', { href: SITE + '/menu/food', text: 'browse them on Qlockit' }), '.'),
+        joinCard()
+      );
+    });
+
+  function buildChips() {
+    const counts = new Map();
+    state.stalls.forEach((s) => s.menu.forEach((m) => m.category && !isAddOn(m.category) && counts.set(m.category, (counts.get(m.category) || 0) + 1)));
+    const cats = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
+    const make = (cat, label, emoji) => {
+      const b = el('button', { class: 'chip', type: 'button', 'aria-pressed': String(state.cat === cat) }, el('span', { class: 'e', 'aria-hidden': 'true', text: emoji }), label);
+      b.addEventListener('click', () => {
+        state.cat = state.cat === cat ? '' : cat;
+        chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+        chips.querySelector(`[data-cat="${CSS.escape(state.cat)}"]`)?.setAttribute('aria-pressed', 'true');
+        render();
+      });
+      b.dataset.cat = cat;
+      return b;
+    };
+    chips.replaceChildren(make('', 'All', '🍽️'), ...cats.map((c) => make(c, titleCase(c), catEmoji(c))));
+    chips.hidden = cats.length === 0;
+  }
+
+  function fillHero() {
+    // A random dish photo from any partner stall, so the hero isn't about one stall.
+    const photos = state.stalls.flatMap((x) => x.menu.map((m) => safeUrl(m.imageUrl)).filter(Boolean));
+    const pick = photos[Math.floor(Math.random() * photos.length)] || safeUrl(state.stalls[0]?.gallery[0]);
+    const photo = document.getElementById('hero-photo');
+    if (photo && pick) photo.prepend(el('img', { src: pick, alt: '', loading: 'eager', decoding: 'async' }));
+    const cities = [...new Set(state.stalls.map((x) => splitAddress(x.address, x.city).city).filter(Boolean))];
+    const n = state.stalls.length;
+    const area = document.getElementById('hero-photo-area');
+    if (area && n) area.textContent = `${n} partner stall${n > 1 ? 's' : ''}${cities.length ? ' in ' + cities.slice(0, 2).join(' & ') : ''}`;
+    const pill = document.getElementById('live-pill');
+    if (pill && cities.length) pill.textContent = `Now live in ${cities.slice(0, 2).join(' & ')}`;
+  }
+
+  function stallMatches(s) {
+    if (state.openOnly && s.openStatus !== 'open') return false;
+    if (state.cat && !s.categories.includes(state.cat)) return false;
+    if (!state.q) return true;
+    const hay = [s.name, s.address, ...s.categories, ...s.menu.map((m) => m.name)].join(' ').toLowerCase();
+    return hay.includes(state.q);
+  }
+
+  function render() {
+    const stalls = state.stalls.filter(stallMatches);
+    const cards = stalls.map(stallCard);
+    if (!cards.length) {
+      const why = state.q ? `No stall or dish matches “${q.value.trim()}”.` : state.openOnly ? 'No partner stall is open right now.' : 'No stalls match this filter.';
+      const help = state.openOnly ? 'Turn off “Open now” to see all stalls and their menus.' : 'Try another search or category.';
+      cards.push(el('div', { class: 'empty' }, el('b', { text: why }), help));
+    }
+    cards.push(joinCard());
+    grid.replaceChildren(...cards);
+    renderDishes(stalls);
+  }
+
+  function stallCard(s) {
+    const { place, area, city } = splitAddress(s.address, s.city);
+    // Prefer a real photo of the stall; show the logo as a small badge on top of it.
+    const photo = safeUrl(s.gallery[0]);
+    const img = photo || safeUrl(s.image);
+    const logo = photo ? safeUrl(s.logo) || safeUrl(s.image) : null;
+    const open = s.openStatus === 'open';
+    const status = s.openStatus
+      ? el('span', { class: 'badge ' + (open ? 'open' : 'closed') }, open ? '● Open now' : 'Closed now')
+      : null;
+    const rating = s.reviews > 0
+      ? el('span', { class: 'badge rating' }, `★ ${s.rating.toFixed(1)} (${s.reviews})`)
+      : el('span', { class: 'badge rating' }, '✨ New on Qlockit');
+    const tags = s.categories.filter((c) => !isAddOn(c)).slice(0, 3).map((c) => el('span', { class: 'tag', text: `${catEmoji(c)} ${titleCase(c)}` }));
+    const more = s.categories.filter((c) => !isAddOn(c)).length - tags.length;
+    if (more > 0) tags.push(el('span', { class: 'tag', text: `+${more} more` }));
+    const directions = safeUrl(s.directionsUrl);
+    return el(
+      'article',
+      { class: 'stall' },
+      el(
+        'div',
+        { class: 'stall-media' + (logo ? ' has-logo' : '') },
+        img ? el('img', { src: img, alt: `${titleCase(s.name)}`, loading: 'lazy', decoding: 'async' }) : null,
+        status,
+        rating,
+        logo ? el('img', { class: 'stall-logo', src: logo, alt: '', loading: 'lazy', decoding: 'async' }) : null
+      ),
+      el(
+        'div',
+        { class: 'stall-body' },
+        el('h3', { text: titleCase(s.name) }),
+        el('div', { class: 'stall-addr', title: s.address }, [place, area, city].filter(Boolean).join(', ')),
+        el('div', { class: 'tags' }, tags),
+        el(
+          'div',
+          { class: 'stall-meta' },
+          el('span', {}, s.startingPrice != null ? ['From ', el('b', { text: rupees(s.startingPrice) })] : ''),
+          prepText(s.menu) ? el('span', { class: 'prep', title: 'Preparation time set by the stall' }, `⏱️ Ready in ${prepText(s.menu)}`) : el('span')
+        ),
+        el(
+          'div',
+          { class: 'stall-actions' },
+          el('a', { class: 'btn btn-primary', href: stallUrl(s) }, 'Order now'),
+          directions ? el('a', { class: 'btn btn-outline', href: directions, target: '_blank', rel: 'noopener', 'aria-label': `Directions to ${titleCase(s.name)}` }, '📍 Map') : null
+        )
+      )
+    );
+  }
+
+  function joinCard() {
+    return el(
+      'article',
+      { class: 'stall join' },
+      el('span', { class: 'big', 'aria-hidden': 'true', text: '🏪' }),
+      el('h3', { text: 'Your stall could be here' }),
+      el('p', { text: 'Join Qlockit and let customers order ahead from you. Free to sign up.' }),
+      el('div', { class: 'btn-row' }, el('a', { class: 'btn btn-primary', href: SITE + '/auth/register?vendor=true' }, 'List your business')),
+      el('a', { href: SITE + '/refer-restaurant', text: 'Or refer a stall and earn up to ₹2,000 →' })
+    );
+  }
+
+  function renderDishes(stalls) {
+    const dishes = [];
+    for (const s of stalls) {
+      const stallHit = state.q && [s.name, s.address].join(' ').toLowerCase().includes(state.q);
+      for (const m of s.menu) {
+        if (isAddOn(m.category)) continue;
+        if (state.cat && m.category !== state.cat) continue;
+        if (state.q && !stallHit && !`${m.name} ${m.category}`.toLowerCase().includes(state.q)) continue;
+        dishes.push({ ...m, stall: s });
+      }
+    }
+    // Dishes with photos first, then a varied mix across categories.
+    dishes.sort((a, b) => Boolean(b.imageUrl) - Boolean(a.imageUrl));
+    const picked = [];
+    const perCat = new Map();
+    for (const d of dishes) {
+      const n = perCat.get(d.category) || 0;
+      if (!state.cat && n >= 2) continue;
+      perCat.set(d.category, n + 1);
+      picked.push(d);
+      if (picked.length >= MAX_DISHES) break;
+    }
+    dishesWrap.hidden = picked.length === 0;
+    document.getElementById('dishes-title').textContent = state.cat ? `${catEmoji(state.cat)} ${titleCase(state.cat)}` : state.q ? 'Matching dishes' : 'Popular at our stalls';
+    document.getElementById('dishes-count').textContent = picked.length ? `Tap a dish to order` : '';
+    dishRow.replaceChildren(
+      ...picked.map((d) =>
+        el(
+          'a',
+          { class: 'dish', href: stallUrl(d.stall) },
+          el('div', { class: 'dish-img' }, safeUrl(d.imageUrl) ? el('img', { src: d.imageUrl, alt: '', loading: 'lazy', decoding: 'async' }) : null),
+          el(
+            'div',
+            { class: 'dish-body' },
+            el('b', { text: titleCase(d.name) }),
+            state.stalls.length > 1 ? el('small', { text: titleCase(d.stall.name) }) : null,
+            el(
+              'div',
+              { class: 'dish-meta' },
+              el('span', { class: 'dish-price' }, rupees(d.price), d.originalPrice && d.originalPrice > d.price ? el('s', { text: rupees(d.originalPrice) }) : null),
+              d.prepTime ? el('small', { title: 'Preparation time', text: `⏱️ ${d.prepTime} min` }) : null
+            )
+          )
+        )
+      )
+    );
+  }
+}
