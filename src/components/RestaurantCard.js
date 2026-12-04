@@ -37,10 +37,12 @@ export default function RestaurantCard({ restaurant: r, compact = false, onClose
   return (
     <Pressable onPress={go} style={({ pressed }) => [styles.card, style, pressed && { opacity: 0.94 }]}>
       <View style={[styles.banner, { backgroundColor: r.color }, !open && { opacity: 0.5 }]}>
-        <Text style={styles.bannerEmoji}>{star.emoji}</Text>
-        <View style={styles.dishTag}>
-          <Text style={styles.dishTagText} numberOfLines={1}>{star.name} · {rupees(star.price)}</Text>
-        </View>
+        <Text style={styles.bannerEmoji}>{star?.emoji ?? r.emoji}</Text>
+        {star ? (
+          <View style={styles.dishTag}>
+            <Text style={styles.dishTagText} numberOfLines={1}>{star.name} · {rupees(star.price)}</Text>
+          </View>
+        ) : null}
         {open ? (
           <View style={styles.timeChip}>
             <Text style={styles.timeText}>⚡ {r.prepMins}–{r.prepMins + 5} min</Text>

@@ -1,28 +1,76 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { supabase } from '../../lib/supabase';
 import { useApp } from '../../state/AppStore';
 import { colors, rupees, shadow, font } from '../../theme';
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { profile, setProfile, wallet, orders, referrals } = useApp();
-  const [editing, setEditing] = useState(!profile.name);
+  const { profile, setProfile, wallet, orders, referrals, isBackend, user, email, role, vendorStore, signOut } = useApp();
+  const [editing, setEditing] = useState(!isBackend && !profile.name);
   const [name, setName] = useState(profile.name);
   const [phone, setPhone] = useState(profile.phone);
+  const [rewards, setRewards] = useState([]);
+  const [error, setError] = useState('');
+  const uid = user?.id;
 
-  const save = () => {
-    setProfile({ name: name.trim(), phone: phone.replace(/\D/g, '').slice(-10) });
-    setEditing(false);
+  // Live: rewards earned on restaurant Reward Cards (every 5th completed order).
+  useEffect(() => {
+    if (!isBackend || !uid) return;
+    supabase
+      .from('issued_rewards')
+      .select('id, reward, status, expires_at, restaurant_id')
+      .eq('customer_id', uid)
+      .order('created_at', { ascending: false })
+      .then(({ data }) => {
+        const now = Date.now();
+        setRewards((data ?? []).map((w) => ({ ...w, expired: w.status === 'active' && Date.parse(w.expires_at) < now })));
+      });
+  }, [isBackend, uid, orders]);
+
+  const startEdit = () => {
+    setName(profile.name);
+    setPhone(profile.phone);
+    setEditing(true);
   };
+  const save = async () => {
+    setError('');
+    try {
+      await setProfile({ name: name.trim(), phone: phone.replace(/\D/g, '').slice(-10) });
+      setEditing(false);
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
+  if (isBackend && !user) {
+    return (
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+        <View style={[styles.card, { alignItems: 'center', paddingVertical: 28 }]}>
+          <Text style={{ fontSize: 40 }}>👋</Text>
+          <Text style={styles.name}>Welcome to Qlockit</Text>
+          <Text style={[styles.text, { textAlign: 'center' }]}>Sign in to order ahead, use your wallet and track your tokens. Restaurant partners sign in here too.</Text>
+          <Pressable style={[styles.btn, { alignSelf: 'stretch' }]} onPress={() => router.push('/login')}>
+            <Text style={styles.btnText}>Sign in or create account</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    );
+  }
+  const partnerLink = !isBackend
+    ? { emoji: '🏪', title: 'Restaurant dashboard (demo)', text: 'Accept orders and mark them ready, for testing', go: '/partner' }
+    : vendorStore || role === 'admin'
+      ? { emoji: '🏪', title: 'Restaurant partner dashboard', text: vendorStore ? vendorStore.restaurant_name : 'Qlockit team tools', go: '/partner' }
+      : null;
 
   const links = [
     { emoji: '👛', title: 'Qlockit Wallet', text: `Balance ${rupees(wallet.balance)}`, go: '/wallet' },
     { emoji: '🍽️', title: 'Refer a Restaurant', text: `Earn up to ₹2,000 · ${referrals.length} referred`, go: '/refer' },
     { emoji: '🧾', title: 'My Orders', text: `${orders.length} orders`, go: '/orders' },
     { emoji: '🔥', title: 'Offers & Streaks', text: 'Monthly streak rewards · coming soon' },
-    { emoji: '🏪', title: 'Restaurant dashboard (demo)', text: 'Accept orders and mark them ready, for testing', go: '/partner' },
-  ];
+    partnerLink,
+  ].filter(Boolean);
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
@@ -33,8 +81,9 @@ export default function ProfileScreen() {
             <TextInput value={name} onChangeText={setName} style={styles.input} placeholder="Name" />
             <Text style={styles.label}>Mobile number</Text>
             <TextInput value={phone} onChangeText={setPhone} style={styles.input} placeholder="10-digit mobile" keyboardType="phone-pad" maxLength={14} />
+            {error ? <Text style={[styles.note, { color: colors.closed }]}>{error}</Text> : null}
             <Pressable style={styles.btn} onPress={save}><Text style={styles.btnText}>Save</Text></Pressable>
-            <Text style={styles.note}>Sign-in with OTP will connect to the Qlockit backend.</Text>
+            {!isBackend ? <Text style={styles.note}>Demo mode: details stay on this phone.</Text> : null}
           </>
         ) : (
           <View style={styles.row}>
@@ -42,8 +91,9 @@ export default function ProfileScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.name}>{profile.name || 'Guest'}</Text>
               <Text style={styles.text}>{profile.phone || 'No phone added'}</Text>
+              {email ? <Text style={styles.text}>{email}</Text> : null}
             </View>
-            <Pressable onPress={() => setEditing(true)}><Text style={styles.link}>Edit</Text></Pressable>
+            <Pressable onPress={startEdit}><Text style={styles.link}>Edit</Text></Pressable>
           </View>
         )}
       </View>
@@ -59,12 +109,37 @@ export default function ProfileScreen() {
         </Pressable>
       ))}
 
+      {rewards.length ? (
+        <>
+          <Text style={styles.section}>My rewards</Text>
+          {rewards.map((w) => {
+            return (
+              <View key={w.id} style={styles.item}>
+                <Text style={styles.emoji}>🎁</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.itemTitle}>{w.reward}</Text>
+                  <Text style={styles.text}>
+                    {w.status === 'redeemed' ? 'Redeemed' : w.expired ? 'Expired' : `Show at the counter · valid till ${new Date(w.expires_at).toLocaleDateString('en-IN')}`}
+                  </Text>
+                </View>
+              </View>
+            );
+          })}
+        </>
+      ) : null}
+
       <Text style={styles.section}>Customer support</Text>
       <View style={styles.card}>
         <Text style={styles.text}>7 days a week</Text>
         <Pressable onPress={() => Linking.openURL('tel:+916364399738')}><Text style={styles.link}>📞 +91 6364399738</Text></Pressable>
         <Pressable onPress={() => Linking.openURL('mailto:qlockitsupport@gmail.com')}><Text style={styles.link}>✉️ qlockitsupport@gmail.com</Text></Pressable>
       </View>
+
+      {isBackend ? (
+        <Pressable style={styles.signOut} onPress={() => signOut()}>
+          <Text style={styles.signOutText}>Sign out</Text>
+        </Pressable>
+      ) : null}
     </ScrollView>
   );
 }
@@ -86,5 +161,7 @@ const styles = StyleSheet.create({
   emoji: { fontSize: 26, fontFamily: font.regular, marginRight: 12 },
   itemTitle: { fontSize: 16, fontFamily: font.bold, color: colors.text },
   chev: { fontSize: 22, fontFamily: font.regular, color: colors.muted },
+  signOut: { marginTop: 4, borderWidth: 1.5, borderColor: colors.closed, borderRadius: 14, paddingVertical: 13, alignItems: 'center' },
+  signOutText: { color: colors.closed, fontFamily: font.black, fontSize: 15 },
   section: { marginTop: 8, marginBottom: 8, fontSize: 16, fontFamily: font.black, color: colors.text },
 });

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -8,12 +8,40 @@ import { enableNotifications } from '../lib/alerts';
 import { platformFeeOf } from '../lib/pricing';
 import { ACCEPT_TIMEOUT_MS, REFERRAL_LABEL, REFERRAL_STEPS, useApp } from '../state/AppStore';
 import { colors, font, rupees } from '../theme';
+import AnnouncementsSection from '../components/vendor/AnnouncementsSection';
+import CouponsSection from '../components/vendor/CouponsSection';
+import GuidelinesSection from '../components/vendor/GuidelinesSection';
+import MenuSection from '../components/vendor/MenuSection';
+import PhotosSection from '../components/vendor/PhotosSection';
+import QrSection from '../components/vendor/QrSection';
+import ReferSection from '../components/vendor/ReferSection';
+import ReviewsSection from '../components/vendor/ReviewsSection';
+import RewardSection from '../components/vendor/RewardSection';
+import SettingsSection from '../components/vendor/SettingsSection';
+import WalletSection from '../components/vendor/WalletSection';
+
+// Dashboard sections. Most need the live backend (store data in Supabase);
+// the ones in WORKS_IN_DEMO also work without it.
+const WORKS_IN_DEMO = ['qr', 'reviews'];
+const SECTIONS = {
+  qr: QrSection,
+  settings: SettingsSection,
+  reviews: ReviewsSection,
+  menu: MenuSection,
+  photos: PhotosSection,
+  announcements: AnnouncementsSection,
+  wallet: WalletSection,
+  refer: ReferSection,
+  coupons: CouponsSection,
+  reward: RewardSection,
+};
 
 // Vendor dashboard, following the qlockit.in Vendor Portal ("Live Orders Management"):
 // header bar + side menu, stat cards, new-order banner, search, status tabs and order cards.
 // Order actions: Accept Order (with prep time) / Reject (with reason) and Mark as Ready.
 // Preparing starts automatically after accepting. The customer taps "Mark as Completed".
-// DEMO: runs on the same phone as the customer app until the vendor app + backend exist.
+// LIVE: the signed-in owner's restaurant and its orders from the Qlockit backend, with live updates.
+// DEMO (no backend keys): runs on the same phone as the customer app.
 
 const PREP_TIMES = [10, 15, 20, 30, 45, 60];
 const REJECT_REASONS = [
@@ -57,7 +85,7 @@ const MENU = [
     { id: 'reward', label: 'Reward Card', icon: 'gift-outline' },
     { id: 'guidelines', label: 'Partner Guidelines', icon: 'help-circle-outline' },
   ] },
-  { group: 'QLOCKIT TEAM (DEMO)', items: [{ id: 'team', label: 'Restaurant referrals', icon: 'people-outline', title: 'Restaurant referrals (Qlockit team)' }] },
+  { group: 'QLOCKIT TEAM', team: true, items: [{ id: 'team', label: 'Restaurant referrals', icon: 'people-outline', title: 'Restaurant referrals (Qlockit team)' }] },
 ];
 const ALL_ITEMS = MENU.flatMap((g) => g.items);
 
@@ -72,7 +100,11 @@ const isToday = (t) => new Date(t).toDateString() === new Date().toDateString();
 
 export default function PartnerScreen() {
   const router = useRouter();
-  const { orders, referrals, vendorAccept, vendorReject, vendorReady, advanceReferral } = useApp();
+  const {
+    vendorOrders: orders, vendorStore, vendorLoaded, referrals, vendorAccept, vendorReject, vendorReady, advanceReferral,
+    isBackend, user, role, signOut, refreshVendor, refreshCatalog,
+  } = useApp();
+  const [actionError, setActionError] = useState('');
   const [now, setNow] = useState(() => Date.now());
   const [section, setSection] = useState('orders');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -85,8 +117,9 @@ export default function PartnerScreen() {
     return () => clearInterval(t);
   }, []);
 
-  // Store shown in the header / menu: the restaurant of the latest order (demo).
-  const store = getRestaurant(orders[0]?.restaurantId) ?? getRestaurant('r08');
+  const isAdmin = role === 'admin';
+  // Live: the vendor's own restaurant. Demo: the restaurant of the latest order.
+  const store = vendorStore ?? (isAdmin ? { restaurant_name: 'Qlockit Team', rating: '—', ratingCount: '0' } : null);
   const incoming = orders.filter((o) => o.status === 'placed');
   const active = orders.filter((o) => TABS[0].statuses.includes(o.status));
   const scheduled = orders.filter((o) => o.slot?.at && TABS[0].statuses.includes(o.status));
@@ -103,10 +136,68 @@ export default function PartnerScreen() {
     );
   }, [orders, scheduled, section, tab, query]);
 
+  // Order actions: show the backend's message if something fails (e.g. order already expired).
+  const guard = (fn) => async (...args) => {
+    setActionError('');
+    try {
+      await fn(...args);
+    } catch (e) {
+      setActionError(e.message);
+    }
+  };
+  const onAccept = guard(vendorAccept);
+  const onReject = guard(vendorReject);
+  const onReady = guard(vendorReady);
+  const storeChanged = () => {
+    refreshVendor();
+    refreshCatalog();
+  };
+  const logOut = async () => {
+    setMenuOpen(false);
+    await signOut();
+    router.replace('/');
+  };
+
   const current = ALL_ITEMS.find((i) => i.id === section);
   const title = section === 'orders' ? 'Live Orders Management' : section === 'bookings' ? 'Scheduled Orders' : current.title ?? current.label;
   const go = (id) => { setSection(id); setMenuOpen(false); };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
+
+  if (isBackend && (!user || !vendorLoaded || !store)) {
+    return (
+      <SafeAreaView style={[styles.safe, { backgroundColor: '#FAFAFA' }]}>
+        <View style={styles.gate}>
+          {!user ? (
+            <>
+              <Text style={styles.logo}>qlockit</Text>
+              <Text style={styles.gateTitle}>Vendor Portal</Text>
+              <Text style={[styles.muted, { textAlign: 'center' }]}>Sign in with your restaurant partner account to manage live orders.</Text>
+              <Pressable style={[styles.darkBtn, { alignSelf: 'stretch' }]} onPress={() => router.push('/login?next=/partner')}>
+                <Text style={styles.darkText}>Sign in</Text>
+              </Pressable>
+            </>
+          ) : !vendorLoaded ? (
+            <ActivityIndicator color={colors.navy} />
+          ) : (
+            <>
+              <Text style={{ fontSize: 40 }}>🏪</Text>
+              <Text style={styles.gateTitle}>No restaurant linked yet</Text>
+              <Text style={[styles.muted, { textAlign: 'center' }]}>
+                This account is not linked to a restaurant. Ask the Qlockit team to link your store, then open this page again.
+              </Text>
+            </>
+          )}
+          <Pressable style={[styles.outlineBtn, { alignSelf: 'stretch' }]} onPress={leave}>
+            <Text style={styles.outlineText}>Back to Storefront</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  const Section = SECTIONS[section];
+  const teamOnly = isBackend && !vendorStore; // admin without a store of their own
+  const menuGroups = MENU.filter((g) => (g.team ? isAdmin : !teamOnly));
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -125,13 +216,26 @@ export default function PartnerScreen() {
         <View style={[styles.hBtn, { backgroundColor: '#F4F4F5' }]}>
           <Text style={{ color: colors.navy, fontFamily: font.black }}>{store.restaurant_name.charAt(0)}</Text>
         </View>
-        <Pressable style={[styles.hBtn, { backgroundColor: '#FEF2F2', borderColor: '#FECACA' }]} onPress={leave} accessibilityLabel="Leave vendor dashboard">
+        <Pressable style={[styles.hBtn, { backgroundColor: '#FEF2F2', borderColor: '#FECACA' }]} onPress={isBackend ? logOut : leave} accessibilityLabel={isBackend ? 'Log out' : 'Leave vendor dashboard'}>
           <Ionicons name="log-out-outline" size={18} color={colors.closed} />
         </Pressable>
       </View>
 
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-        {section === 'orders' || section === 'bookings' ? (
+        {actionError ? (
+          <Pressable onPress={() => setActionError('')} style={styles.actionError}>
+            <Text style={styles.actionErrorText}>{actionError}  ✕</Text>
+          </Pressable>
+        ) : null}
+        {teamOnly && section !== 'team' ? (
+          <View style={[styles.panel, styles.empty, { paddingVertical: 40 }]}>
+            <Text style={styles.emptyTitle}>Qlockit team account</Text>
+            <Text style={styles.muted}>Open “Restaurant referrals” from the menu.</Text>
+            <Pressable style={[styles.outlineBtn, { marginTop: 12 }]} onPress={() => setSection('team')}>
+              <Text style={styles.outlineText}>Restaurant referrals</Text>
+            </Pressable>
+          </View>
+        ) : section === 'orders' || section === 'bookings' ? (
           <>
             {section === 'orders' ? (
               <>
@@ -199,7 +303,7 @@ export default function PartnerScreen() {
                   </View>
                 ) : null}
                 {list.map((o) => (
-                  <OrderCard key={o.id} order={o} now={now} onAccept={vendorAccept} onReject={vendorReject} onReady={vendorReady} />
+                  <OrderCard key={o.id} order={o} now={now} onAccept={onAccept} onReject={onReject} onReady={onReady} />
                 ))}
               </View>
             </View>
@@ -208,7 +312,9 @@ export default function PartnerScreen() {
           <View style={styles.panel}>
             <View style={styles.panelHead}>
               <Text style={styles.panelTitle}>Restaurant referrals</Text>
-              <Text style={styles.panelSub}>Demo tool for the Qlockit onboarding team: move a referral to its next stage.</Text>
+              <Text style={styles.panelSub}>
+                {isBackend ? 'Qlockit onboarding team: move a referral to its next stage. Onboarded pays ₹2,000 to the customer’s wallet.' : 'Demo tool for the Qlockit onboarding team: move a referral to its next stage.'}
+              </Text>
             </View>
             <View style={{ padding: 16, gap: 12 }}>
               {referrals.length === 0 ? <Text style={styles.muted}>No referrals yet.</Text> : null}
@@ -219,7 +325,7 @@ export default function PartnerScreen() {
                     <Text style={styles.token}>{r.restaurantName}</Text>
                     <Text style={styles.muted}>{r.location} · referred by {r.yourName} · {REFERRAL_LABEL[r.status]}</Text>
                     {next ? (
-                      <Pressable style={[styles.outlineBtn, { marginTop: 10, alignSelf: 'flex-start' }]} onPress={() => advanceReferral(r.id)}>
+                      <Pressable style={[styles.outlineBtn, { marginTop: 10, alignSelf: 'flex-start' }]} onPress={guard(advanceReferral).bind(null, r.id)}>
                         <Text style={styles.outlineText}>Move to: {REFERRAL_LABEL[next]}</Text>
                       </Pressable>
                     ) : (
@@ -230,12 +336,16 @@ export default function PartnerScreen() {
               })}
             </View>
           </View>
+        ) : section === 'guidelines' ? (
+          <GuidelinesSection onDone={() => setSection('orders')} />
+        ) : Section && (isBackend || WORKS_IN_DEMO.includes(section)) ? (
+          <Section store={vendorStore} orders={orders} onChanged={storeChanged} />
         ) : (
           <View style={[styles.panel, styles.empty, { paddingVertical: 48 }]}>
             <View style={styles.emptyIcon}><Ionicons name={current.icon} size={24} color={colors.faint} /></View>
             <Text style={styles.emptyTitle}>{current.title ?? current.label}</Text>
             <Text style={[styles.muted, { textAlign: 'center', paddingHorizontal: 24 }]}>
-              Available on the Qlockit Vendor Portal. This screen connects when the vendor app is linked to the Qlockit backend.
+              Demo mode: connect the app to the Qlockit backend (Supabase) to use this section. See BACKEND_SETUP.md.
             </Text>
             <Pressable style={[styles.outlineBtn, { marginTop: 14 }]} onPress={() => setSection('orders')}>
               <Text style={styles.outlineText}>Back to Live Orders</Text>
@@ -262,7 +372,7 @@ export default function PartnerScreen() {
               </View>
             </View>
             <ScrollView contentContainerStyle={{ paddingBottom: 12 }}>
-              {MENU.map((g) => (
+              {menuGroups.map((g) => (
                 <View key={g.group}>
                   <Text style={styles.group}>{g.group}</Text>
                   {g.items.map((it) => {
@@ -291,7 +401,7 @@ export default function PartnerScreen() {
                 <Ionicons name="arrow-back" size={16} color={colors.navy} />
                 <Text style={styles.footText}>Back to Storefront</Text>
               </Pressable>
-              <Pressable style={styles.footRow} onPress={() => { setMenuOpen(false); router.replace('/'); }}>
+              <Pressable style={styles.footRow} onPress={isBackend ? logOut : () => { setMenuOpen(false); router.replace('/'); }}>
                 <Ionicons name="log-out-outline" size={16} color={colors.closed} />
                 <Text style={[styles.footText, { color: colors.closed }]}>Log Out</Text>
               </Pressable>
@@ -481,6 +591,10 @@ function SumRow({ label, value, strong }) {
 }
 
 const styles = StyleSheet.create({
+  gate: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12, width: '100%', maxWidth: 420, alignSelf: 'center' },
+  gateTitle: { fontSize: 22, fontFamily: font.display, color: colors.navy },
+  actionError: { backgroundColor: '#FEF2F2', borderWidth: 1, borderColor: '#FECACA', borderRadius: 14, padding: 12 },
+  actionErrorText: { fontSize: 13, fontFamily: font.semibold, color: '#B91C1C' },
   safe: { flex: 1, backgroundColor: '#fff' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E4E4E7' },
   headerTitle: { flex: 1, marginLeft: 8, fontSize: 16, fontFamily: font.display, color: colors.navy },

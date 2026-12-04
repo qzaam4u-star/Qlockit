@@ -42,12 +42,12 @@ async function loadNotifications() {
   try {
     const N = await import('expo-notifications');
     N.setNotificationHandler({
-      handleNotification: async () => ({
-        shouldPlaySound: true,
-        shouldSetBadge: false,
-        shouldShowBanner: true,
-        shouldShowList: true,
-      }),
+      // While the app is open, the in-app banner already shows order news, so a
+      // pushed copy from the server only goes to the notification list.
+      handleNotification: async (n) => {
+        const pushed = n.request.trigger?.type === 'push';
+        return { shouldPlaySound: !pushed, shouldSetBadge: false, shouldShowBanner: !pushed, shouldShowList: true };
+      },
     });
     if (Platform.OS === 'android') {
       await N.setNotificationChannelAsync('orders', {

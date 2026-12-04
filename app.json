@@ -8,7 +8,8 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "in.qlockit.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -16,10 +17,13 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "package": "in.qlockit.app",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single"
     },
     "plugins": [
       "expo-router",
@@ -32,7 +36,20 @@
       "expo-font",
       "expo-splash-screen",
       "expo-audio",
-      "expo-asset"
+      "expo-asset",
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "color": "#10143F"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Qlockit uses your photos so you can add pictures of your outlet and dishes."
+        }
+      ]
     ]
   }
 }

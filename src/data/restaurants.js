@@ -207,3 +207,9 @@ export function getRestaurant(id) {
 export function getMenuItem(restaurant, itemId) {
   return restaurant?.menu.find((m) => m.id === itemId);
 }
+
+// Live mode: replace the sample list with restaurants from the Qlockit backend.
+// The same array object is kept so every screen that imported it sees the new data.
+export function setRestaurants(list) {
+  restaurants.splice(0, restaurants.length, ...list);
+}

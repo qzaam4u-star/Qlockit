@@ -1,12 +1,13 @@
-import { useMemo, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import VegMark from '../components/VegMark';
 import { getRestaurant } from '../data/restaurants';
 import { isOpenNow, openStatusText } from '../lib/geo';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { enableNotifications } from '../lib/alerts';
-import { computeBill, couponDiscount, coupons } from '../lib/pricing';
+import { availableCoupons } from '../lib/backend';
+import { computeBill, couponDiscount, coupons as demoCoupons } from '../lib/pricing';
 import { useApp } from '../state/AppStore';
 import { MAX_CONTENT_WIDTH, colors, font, rupees } from '../theme';
 
@@ -22,7 +23,7 @@ const fmtTime = (d) => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-di
 
 export default function CartScreen() {
   const router = useRouter();
-  const { cart, wallet, changeLineQty, setCartNote, placeOrder } = useApp();
+  const { cart, wallet, changeLineQty, setCartNote, placeOrder, payOrder, isBackend, user } = useApp();
   const [couponCode, setCouponCode] = useState(null);
   const [couponsOpen, setCouponsOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(!!cart.note);
@@ -30,14 +31,25 @@ export default function CartScreen() {
   const [slot, setSlot] = useState('asap');
   const [payMethod, setPayMethod] = useState('UPI');
   const [feeInfo, setFeeInfo] = useState(false);
+  const [liveCoupons, setLiveCoupons] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [placeError, setPlaceError] = useState('');
 
   const r = cart.restaurantId ? getRestaurant(cart.restaurantId) : null;
+  const restaurantId = r?.restaurant_id;
+  // Live: Qlockit coupons + this restaurant's own coupons from the backend.
+  useEffect(() => {
+    if (!isBackend || !restaurantId) return;
+    availableCoupons(restaurantId).then(setLiveCoupons).catch(() => setLiveCoupons([]));
+  }, [isBackend, restaurantId]);
+  const coupons = isBackend ? liveCoupons ?? [] : demoCoupons;
   const coupon = coupons.find((c) => c.code === couponCode) ?? null;
   const bill = useMemo(
     () => computeBill({ lines: cart.lines, coupon, walletBalance: wallet.balance, useWallet }),
     [cart.lines, coupon, wallet.balance, useWallet]
   );
-  const slots = useMemo(() => (r ? pickupSlots(r.prepMins) : []), [r]);
+  // Scheduled pickup slots, unless the restaurant switched slot booking off (Store & Slot Settings).
+  const slots = useMemo(() => (r && r.slotBooking !== false ? pickupSlots(r.prepMins) : []), [r]);
 
   if (!r || cart.lines.length === 0) {
     return (
@@ -55,20 +67,36 @@ export default function CartScreen() {
   const couponValid = coupon && couponDiscount(coupon, bill.itemTotal) > 0;
   const totalSaved = bill.savedOnMenu + bill.discount;
 
-  const onPlace = () => {
+  const onPlace = async () => {
+    if (isBackend && !user) {
+      router.push('/login?next=/cart');
+      return;
+    }
     const chosen = slot === 'asap'
       ? { label: `ASAP · ready in ${r.prepMins}–${r.prepMins + 5} min`, at: null }
       : { label: `Scheduled for ${fmtTime(slots[slot])}`, at: slots[slot].getTime() };
-    const order = placeOrder({
-      restaurant: r,
-      bill,
-      couponCode: couponValid ? coupon.code : null,
-      slot: chosen,
-      payMethod: bill.payable === 0 ? 'Qlockit Wallet' : useWallet && bill.walletUsed > 0 ? `Wallet + ${payMethod}` : payMethod,
-    });
-    enableNotifications(); // ask once, so "Your Order Is Ready!" can reach the phone
-    if (router.canDismiss()) router.dismissAll();
-    router.push(`/order/${order.id}`);
+    setBusy(true);
+    setPlaceError('');
+    try {
+      // Live: the backend works out the bill again from its own prices and returns the order.
+      const order = await placeOrder({
+        restaurant: r,
+        bill,
+        couponCode: couponValid ? coupon.code : null,
+        useWallet,
+        slot: chosen,
+        payMethod: isBackend ? payMethod : bill.payable === 0 ? 'Qlockit Wallet' : useWallet && bill.walletUsed > 0 ? `Wallet + ${payMethod}` : payMethod,
+      });
+      enableNotifications(); // ask once, so "Your Order Is Ready!" can reach the phone
+      if (router.canDismiss()) router.dismissAll();
+      router.push(`/order/${order.id}`);
+      // Live: open Razorpay for the amount left after the wallet.
+      if (order.status === 'pending_payment') payOrder(order.id).catch(() => {});
+    } catch (e) {
+      setPlaceError(e.message);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -217,15 +245,24 @@ export default function CartScreen() {
         <View style={styles.promise}>
           <Text style={styles.promiseText}>✓ 10-minute protection: 100% refund to your wallet if the restaurant doesn’t accept in 10 minutes.</Text>
           <Text style={styles.promiseText}>✓ You can cancel until the restaurant starts preparing.</Text>
-          <Text style={styles.promiseText}>🧪 Test mode: no real payment is taken.</Text>
+          {isBackend ? (
+            <Text style={styles.promiseText}>🔒 Secure payment by Razorpay (UPI, cards, netbanking).</Text>
+          ) : (
+            <Text style={styles.promiseText}>🧪 Test mode: no real payment is taken.</Text>
+          )}
         </View>
       </ScrollView>
 
       <View style={styles.bottom}>
-        <Pressable style={[styles.payBtn, { maxWidth: MAX_CONTENT_WIDTH, width: '100%' }, !open && styles.disabled]} disabled={!open} onPress={onPlace}>
-          <Text style={styles.payText}>
-            {open ? `Pay ${rupees(bill.payable)} & place order` : 'Restaurant is closed now'}
-          </Text>
+        {placeError ? <Text style={styles.placeError}>{placeError}</Text> : null}
+        <Pressable style={[styles.payBtn, { maxWidth: MAX_CONTENT_WIDTH, width: '100%' }, (!open || busy) && styles.disabled]} disabled={!open || busy} onPress={onPlace}>
+          {busy ? (
+            <ActivityIndicator color={colors.lime} />
+          ) : (
+            <Text style={styles.payText}>
+              {!open ? 'Restaurant is closed now' : isBackend && !user ? 'Sign in to place order' : `Pay ${rupees(bill.payable)} & place order`}
+            </Text>
+          )}
         </Pressable>
       </View>
 
@@ -234,6 +271,7 @@ export default function CartScreen() {
         <Pressable style={styles.backdrop} onPress={() => setCouponsOpen(false)} />
         <View style={styles.sheet}>
           <Text style={styles.sheetTitle}>Coupons</Text>
+          {coupons.length === 0 ? <Text style={styles.sub}>No coupons available right now.</Text> : null}
           {coupons.map((c) => {
             const ok = bill.itemTotal >= c.minOrder;
             return (
@@ -277,6 +315,7 @@ function BillRow({ label, value, green, strong }) {
 }
 
 const styles = StyleSheet.create({
+  placeError: { width: '100%', maxWidth: MAX_CONTENT_WIDTH, marginBottom: 8, fontSize: 13, fontFamily: font.medium, color: '#B91C1C', backgroundColor: '#FEF2F2', borderRadius: 12, padding: 10 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 10 },
   title: { fontSize: 18, fontFamily: font.display, color: colors.text },
   saved: { backgroundColor: colors.ink, borderRadius: 14, padding: 14, marginBottom: 12 },

@@ -6,13 +6,17 @@ import { useApp } from '../state/AppStore';
 import { notify, playAlert } from '../lib/alerts';
 import { colors, font, shadow } from '../theme';
 
-const snapshot = (orders) => ({ ref: orders, status: Object.fromEntries(orders.map((o) => [o.id, o.status])) });
+const snapshot = (mine, shop) => ({
+  mine,
+  shop,
+  status: Object.fromEntries([...mine.map((o) => ['c' + o.id, o.status]), ...shop.map((o) => ['v' + o.id, o.status])]),
+});
 
 // Watches orders and raises an alert banner (+ sound, + phone notification) when:
-//  - a new order arrives  -> restaurant side: "New order"
-//  - an order turns ready -> customer side: "Your Order Is Ready!"
+//  - a new order arrives  -> restaurant side (the vendor's orders): "New order"
+//  - an order turns ready -> customer side (my own orders): "Your Order Is Ready!"
 export default function OrderAlerts() {
-  const { orders, hydrated } = useApp();
+  const { orders, vendorOrders, hydrated } = useApp();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [seen, setSeen] = useState(null);
@@ -20,18 +24,22 @@ export default function OrderAlerts() {
 
   // Compare with the previous orders during render (no extra effect pass).
   if (hydrated && seen === null) {
-    setSeen(snapshot(orders));
-  } else if (seen && seen.ref !== orders) {
+    setSeen(snapshot(orders, vendorOrders));
+  } else if (seen && (seen.mine !== orders || seen.shop !== vendorOrders)) {
     let event = null;
-    for (const o of orders) {
-      const before = seen.status[o.id];
-      if (!before && o.status === 'placed') {
+    for (const o of vendorOrders) {
+      // New, or just paid online (pending payment -> placed).
+      if (o.status === 'placed' && seen.status['v' + o.id] !== 'placed') {
         event = { kind: 'newOrder', orderId: o.id, title: `New order ${o.token}`, body: `${o.restaurantName} · tap to accept or decline` };
-      } else if (before && before !== 'ready' && o.status === 'ready') {
+      }
+    }
+    for (const o of orders) {
+      const before = seen.status['c' + o.id];
+      if (before && before !== 'ready' && o.status === 'ready') {
         event = { kind: 'ready', orderId: o.id, title: 'Your Order Is Ready!', body: `Show token ${o.token} at ${o.restaurantName}` };
       }
     }
-    setSeen(snapshot(orders));
+    setSeen(snapshot(orders, vendorOrders));
     if (event) setBanner({ ...event, n: (banner?.n ?? 0) + 1 });
   }
 

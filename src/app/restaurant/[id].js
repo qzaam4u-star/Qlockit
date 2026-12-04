@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -107,7 +107,7 @@ export default function RestaurantScreen() {
             </View>
           </View>
           <Text style={styles.meta}>📍 {r.area} · {r.cuisine}{r.pureVeg ? ' · Pure veg' : ''}</Text>
-          <Text style={styles.meta}>⏱ Ready in {r.prepMins}–{r.prepMins + 5} mins · Schedule pickup at checkout</Text>
+          <Text style={styles.meta}>⏱ Ready in {r.prepMins}–{r.prepMins + 5} mins{r.slotBooking === false ? '' : ' · Schedule pickup at checkout'}</Text>
           <Text style={[styles.status, { color: open ? colors.open : colors.closed }]}>{openStatusText(r)}</Text>
           {r.offer ? (
             <View style={styles.offerRow}>
@@ -116,6 +116,28 @@ export default function RestaurantScreen() {
             </View>
           ) : null}
         </View>
+
+        {/* Restaurant news and offers (approved by the Qlockit team) */}
+        {r.announcements?.length ? (
+          <View style={{ paddingHorizontal: 16, marginTop: 14, gap: 8 }}>
+            {r.announcements.map((a) => (
+              <View key={a.id} style={styles.news}>
+                <Text style={styles.newsKicker}>📢 {a.category.split(' (')[0].toUpperCase()}</Text>
+                <Text style={styles.newsTitle}>{a.title}</Text>
+                <Text style={styles.newsText}>{a.description}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
+
+        {/* Outlet photos */}
+        {r.photos?.length ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 16, marginTop: 14 }}>
+            {r.photos.map((uri) => (
+              <Image key={uri} source={{ uri }} style={styles.photo} accessibilityLabel={"Photo of " + r.restaurant_name} />
+            ))}
+          </ScrollView>
+        ) : null}
 
         {/* Directions to the stall (point 1) */}
         <View style={{ paddingHorizontal: 16, marginTop: 14 }}>
@@ -242,6 +264,11 @@ function Chip({ on, onPress, children }) {
 }
 
 const styles = StyleSheet.create({
+  news: { backgroundColor: colors.limeTint, borderRadius: 16, padding: 14, gap: 3 },
+  newsKicker: { fontSize: 10, fontFamily: font.black, letterSpacing: 1, color: colors.navy2 },
+  newsTitle: { fontSize: 15, fontFamily: font.displayBold, color: colors.navy },
+  newsText: { fontSize: 13, fontFamily: font.regular, color: colors.muted },
+  photo: { width: 200, height: 130, borderRadius: 16, backgroundColor: colors.tint },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   topBar: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 8 },
   iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', ...shadow },

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import LocationMap from '../../components/LocationMap';
 import StatusTimeline from '../../components/StatusTimeline';
@@ -17,9 +17,24 @@ function mmss(ms) {
 export default function OrderScreen() {
   const { id } = useLocalSearchParams();
   const router = useRouter();
-  const { orders, hydrated, cancelOrder, confirmCollected } = useApp();
+  const { orders, hydrated, cancelOrder, confirmCollected, payOrder, rateOrder, isBackend } = useApp();
   const [now, setNow] = useState(() => Date.now());
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  // Runs a backend action and shows its error on screen.
+  const act = async (fn) => {
+    setBusy(true);
+    setError('');
+    try {
+      await fn();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
   const order = orders.find((o) => o.id === id);
 
   // Tick for the acceptance countdown.
@@ -38,8 +53,9 @@ export default function OrderScreen() {
 
   const r = getRestaurant(order.restaurantId);
   const s = order.status;
-  const ended = ['cancelled', 'rejected', 'expired'].includes(s);
-  const canCancel = s === 'placed' || s === 'accepted';
+  const ended = ['cancelled', 'rejected', 'expired', 'unpaid'].includes(s);
+  const unpaid = s === 'pending_payment';
+  const canCancel = s === 'placed' || s === 'accepted' || unpaid;
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
@@ -48,13 +64,26 @@ export default function OrderScreen() {
         <Text style={styles.tokenLabel}>YOUR PICKUP TOKEN</Text>
         <Text style={styles.tokenCode}>{order.token}</Text>
         <Text style={styles.tokenRest}>{order.restaurantEmoji} {order.restaurantName}</Text>
-        <Text style={styles.tokenSlot}>{order.slot.label}</Text>
+        {order.slot?.label ? <Text style={styles.tokenSlot}>{order.slot.label}</Text> : null}
         <View style={[styles.statusPill, ended && { backgroundColor: '#FEE2E2' }, s === 'completed' && { backgroundColor: '#DCFCE7' }]}>
           <Text style={[styles.statusPillText, ended && { color: colors.closed }, s === 'completed' && { color: colors.open }]}>
             {STATUS_LABEL[s]}
           </Text>
         </View>
       </View>
+
+      {unpaid ? (
+        <View style={styles.notice}>
+          <Text style={styles.noticeTitle}>💳 Complete your payment</Text>
+          <Text style={styles.noticeText}>
+            Pay {rupees(order.bill.payable)} to send this order to {order.restaurantName}. Unpaid orders are cancelled after 30 minutes.
+          </Text>
+          <Pressable style={[styles.limeBtn, { backgroundColor: colors.navy }, busy && { opacity: 0.5 }]} disabled={busy} onPress={() => act(() => payOrder(order.id))}>
+            {busy ? <ActivityIndicator color={colors.lime} /> : <Text style={[styles.limeBtnText, { color: colors.lime }]}>Pay {rupees(order.bill.payable)} now</Text>}
+          </Pressable>
+          <Text style={[styles.muted, { marginTop: 8 }]}>Already paid? It can take a few seconds to show here.</Text>
+        </View>
+      ) : null}
 
       {s === 'placed' ? (
         <View style={styles.notice}>
@@ -71,7 +100,7 @@ export default function OrderScreen() {
           <Text style={[styles.noticeText, { color: '#DADDF7' }]}>
             Go to the counter and show token {order.token}. After collecting, tap Mark as Completed.
           </Text>
-          <Pressable style={styles.limeBtn} onPress={() => confirmCollected(order.id)}>
+          <Pressable style={[styles.limeBtn, busy && { opacity: 0.5 }]} disabled={busy} onPress={() => act(() => confirmCollected(order.id))}>
             <Text style={styles.limeBtnText}>Mark as Completed</Text>
           </Pressable>
         </View>
@@ -92,7 +121,11 @@ export default function OrderScreen() {
         </View>
       ) : null}
 
-      {!ended ? (
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+
+      {isBackend && s === 'completed' ? <RateCard order={order} onRate={rateOrder} /> : null}
+
+      {!ended && !unpaid ? (
         <View style={styles.card}>
           <StatusTimeline order={order} />
         </View>
@@ -124,7 +157,7 @@ export default function OrderScreen() {
         {order.bill.discount > 0 ? <Row label={`Discount ${order.couponCode ?? ''}`} value={`− ${rupees(order.bill.discount)}`} /> : null}
         <Row label="Platform Fee" value={rupees(platformFeeOf(order.bill))} />
         {order.bill.walletUsed > 0 ? <Row label="Paid from wallet" value={rupees(order.bill.walletUsed)} /> : null}
-        <Row label={`Paid via ${order.payMethod}`} value={rupees(order.bill.payable)} bold />
+        <Row label={unpaid ? 'To pay' : `Paid via ${order.payMethod}`} value={rupees(order.bill.payable)} bold />
       </View>
 
       {canCancel ? (
@@ -136,16 +169,22 @@ export default function OrderScreen() {
         <Text style={[styles.muted, { textAlign: 'center' }]}>Preparation has started, so this order can no longer be cancelled.</Text>
       ) : null}
 
-      <Pressable style={styles.demoLink} onPress={() => router.push('/partner')}>
-        <Text style={styles.demoText}>🧪 Testing? Open the restaurant dashboard (demo) to accept and update this order ›</Text>
-      </Pressable>
+      {!isBackend ? (
+        <Pressable style={styles.demoLink} onPress={() => router.push('/partner')}>
+          <Text style={styles.demoText}>🧪 Testing? Open the restaurant dashboard (demo) to accept and update this order ›</Text>
+        </Pressable>
+      ) : null}
 
       <Modal visible={confirmCancel} transparent animationType="fade" onRequestClose={() => setConfirmCancel(false)}>
         <View style={styles.backdrop}>
           <View style={styles.dialog}>
             <Text style={styles.dialogTitle}>Cancel this order?</Text>
             <Text style={styles.muted}>
-              Wallet money comes back instantly. Money paid by {order.payMethod.replace('Wallet + ', '')} is refunded in 5–7 working days.
+              {unpaid
+                ? 'This order has not been paid yet. Any wallet money used comes back instantly.'
+                : isBackend
+                  ? `The full ${rupees(order.bill.total)} comes back instantly to your Qlockit Wallet.`
+                  : `Wallet money comes back instantly. Money paid by ${order.payMethod.replace('Wallet + ', '')} is refunded in 5–7 working days.`}
             </Text>
             <View style={styles.dialogBtns}>
               <Pressable style={[styles.dialogBtn, styles.ghost]} onPress={() => setConfirmCancel(false)}>
@@ -153,7 +192,7 @@ export default function OrderScreen() {
               </Pressable>
               <Pressable
                 style={[styles.dialogBtn, { backgroundColor: colors.closed }]}
-                onPress={() => { cancelOrder(order.id); setConfirmCancel(false); }}
+                onPress={() => { setConfirmCancel(false); act(() => cancelOrder(order.id)); }}
               >
                 <Text style={{ fontFamily: font.black, color: '#fff' }}>Cancel order</Text>
               </Pressable>
@@ -162,6 +201,51 @@ export default function OrderScreen() {
         </View>
       </Modal>
     </ScrollView>
+  );
+}
+
+// Live: rate the order once it is completed (shows up in the restaurant's Reviews).
+function RateCard({ order, onRate }) {
+  const [stars, setStars] = useState(0);
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  if (order.rating) {
+    return (
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Your rating</Text>
+        <Text style={{ fontSize: 22, color: '#F59E0B' }}>{'★'.repeat(order.rating)}<Text style={{ color: colors.border }}>{'★'.repeat(5 - order.rating)}</Text></Text>
+        {order.review ? <Text style={styles.muted}>“{order.review}”</Text> : null}
+      </View>
+    );
+  }
+  const send = async () => {
+    setBusy(true);
+    setError('');
+    try {
+      await onRate(order.id, stars, text.trim());
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <View style={styles.card}>
+      <Text style={styles.cardTitle}>How was your order?</Text>
+      <View style={{ flexDirection: 'row', gap: 6, marginVertical: 6 }}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <Pressable key={n} onPress={() => setStars(n)} hitSlop={6} accessibilityLabel={`${n} star${n > 1 ? 's' : ''}`}>
+            <Text style={{ fontSize: 30, color: n <= stars ? '#F59E0B' : colors.border }}>★</Text>
+          </Pressable>
+        ))}
+      </View>
+      <TextInput value={text} onChangeText={setText} maxLength={300} placeholder="Tell the restaurant what you liked (optional)" placeholderTextColor={colors.faint} style={styles.input} multiline />
+      {error ? <Text style={[styles.error, { marginTop: 8 }]}>{error}</Text> : null}
+      <Pressable style={[styles.limeBtn, { backgroundColor: colors.navy }, (!stars || busy) && { opacity: 0.45 }]} disabled={!stars || busy} onPress={send}>
+        <Text style={[styles.limeBtnText, { color: colors.lime }]}>Submit rating</Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -176,6 +260,8 @@ function Row({ label, value, bold }) {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  error: { fontSize: 13, fontFamily: font.medium, color: '#B91C1C', backgroundColor: '#FEF2F2', borderRadius: 12, padding: 10, marginBottom: 12 },
+  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, minHeight: 60, fontSize: 14, fontFamily: font.regular, color: colors.text, textAlignVertical: 'top' },
   token: { backgroundColor: colors.ink, borderRadius: 22, padding: 20, alignItems: 'center', marginBottom: 12 },
   tokenLabel: { color: '#AEB3E8', fontSize: 12, fontFamily: font.black, letterSpacing: 1.5 },
   tokenCode: { color: colors.lime, fontSize: 44, fontFamily: font.display, letterSpacing: 3, marginTop: 4 },

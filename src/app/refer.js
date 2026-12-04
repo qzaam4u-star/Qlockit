@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { REFERRAL_LABEL, REFERRAL_STEPS, useApp } from '../state/AppStore';
 import { colors, rupees, shadow, font } from '../theme';
 
@@ -14,7 +15,9 @@ const STEPS = [
 const phoneOk = (p) => /^[6-9]\d{9}$/.test(p.replace(/\D/g, '').slice(-10)) && p.replace(/\D/g, '').length >= 10;
 
 export default function ReferScreen() {
-  const { profile, referrals, submitReferral } = useApp();
+  const router = useRouter();
+  const { profile, referrals, submitReferral, isBackend, user } = useApp();
+  const [sendError, setSendError] = useState('');
   const empty = { yourName: profile.name, yourPhone: profile.phone, restaurantName: '', ownerName: '', restaurantPhone: '', location: '', notes: '' };
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});
@@ -23,7 +26,11 @@ export default function ReferScreen() {
 
   const set = (k) => (v) => { setForm((f) => ({ ...f, [k]: v })); setSent(false); };
 
-  const submit = () => {
+  const submit = async () => {
+    if (isBackend && !user) {
+      router.push('/login?next=/refer');
+      return;
+    }
     const e = {};
     if (!form.yourName.trim()) e.yourName = 'Enter your name';
     if (!phoneOk(form.yourPhone)) e.yourPhone = 'Enter a valid 10-digit mobile number';
@@ -32,14 +39,20 @@ export default function ReferScreen() {
     if (!form.location.trim()) e.location = 'Enter the location / area / city';
     setErrors(e);
     if (Object.keys(e).length) return;
-    submitReferral({
+    setSendError('');
+    try {
+      await submitReferral({
       ...form,
       yourName: form.yourName.trim(),
       yourPhone: form.yourPhone.replace(/\D/g, '').slice(-10),
       restaurantName: form.restaurantName.trim(),
       restaurantPhone: form.restaurantPhone.replace(/\D/g, '').slice(-10),
       location: form.location.trim(),
-    });
+      });
+    } catch (err) {
+      setSendError(err.message);
+      return;
+    }
     setForm({ ...empty, yourName: form.yourName, yourPhone: form.yourPhone });
     setSent(true);
   };
@@ -82,6 +95,7 @@ export default function ReferScreen() {
           <Text style={styles.btnText}>Submit Restaurant Referral →</Text>
         </Pressable>
         {sent ? <Text style={styles.success}>✓ Referral submitted! Track its status below.</Text> : null}
+        {sendError ? <Text style={[styles.success, { color: colors.closed }]}>{sendError}</Text> : null}
       </View>
 
       <View style={styles.card}>

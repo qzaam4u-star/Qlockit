@@ -11,17 +11,36 @@ const MAX_TOPUP = 10000;
 // instant refunds when a vendor can't fulfil, and referral rewards.
 export default function WalletScreen() {
   const router = useRouter();
-  const { wallet, topUp } = useApp();
+  const { wallet, topUp, isBackend, user } = useApp();
   const [amount, setAmount] = useState('200');
   const [method, setMethod] = useState('UPI');
   const [done, setDone] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
 
   const value = Number(amount);
   const valid = Number.isFinite(value) && value >= 10 && value <= MAX_TOPUP;
 
-  const onTopUp = () => {
-    topUp(Math.round(value), method);
-    setDone(Math.round(value));
+  const onTopUp = async () => {
+    if (isBackend && !user) {
+      router.push('/login?next=/wallet');
+      return;
+    }
+    setError('');
+    if (!isBackend) {
+      topUp(Math.round(value), method);
+      setDone(Math.round(value));
+      return;
+    }
+    // Live: pay on Razorpay; the balance updates once Razorpay confirms the payment.
+    setBusy(true);
+    try {
+      await topUp(Math.round(value));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -53,18 +72,25 @@ export default function WalletScreen() {
           />
         </View>
         {!valid && amount ? <Text style={styles.error}>Enter an amount between ₹10 and ₹{MAX_TOPUP.toLocaleString('en-IN')}.</Text> : null}
-        <View style={styles.chips}>
+        <View style={[styles.chips, isBackend && { display: 'none' }]}>
           {['UPI', 'Card'].map((m) => (
             <Pressable key={m} style={[styles.chip, method === m && styles.chipOn]} onPress={() => setMethod(m)}>
               <Text style={[styles.chipText, method === m && { color: colors.lime }]}>{m === 'UPI' ? '📱 UPI' : '💳 Card'}</Text>
             </Pressable>
           ))}
         </View>
-        <Pressable style={[styles.btn, !valid && { opacity: 0.4 }]} disabled={!valid} onPress={onTopUp}>
-          <Text style={styles.btnText}>Add {valid ? rupees(Math.round(value)) : ''} (test)</Text>
+        <Pressable style={[styles.btn, (!valid || busy) && { opacity: 0.4 }]} disabled={!valid || busy} onPress={onTopUp}>
+          <Text style={styles.btnText}>
+            {busy ? 'Opening payment…' : `Add ${valid ? rupees(Math.round(value)) : ''}${isBackend ? '' : ' (test)'}`}
+          </Text>
         </Pressable>
         {done ? <Text style={styles.success}>✓ {rupees(done)} added to your wallet.</Text> : null}
-        <Text style={styles.note}>🧪 Test mode: no real payment. Live top-ups will use Razorpay / UPI.</Text>
+        {error ? <Text style={styles.error}>{error}</Text> : null}
+        <Text style={styles.note}>
+          {isBackend
+            ? '🔒 Paid securely with Razorpay (UPI, cards, netbanking). The balance updates as soon as the payment is confirmed.'
+            : '🧪 Test mode: no real payment. Live top-ups use Razorpay / UPI.'}
+        </Text>
       </View>
 
       <Pressable style={styles.referCard} onPress={() => router.push('/refer')}>

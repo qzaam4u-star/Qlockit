@@ -39,3 +39,11 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Supabase CLI and Cloudflare local files
+supabase/.temp/
+supabase/.branches/
+.wrangler/
+
+# Firebase service account keys are secret: keep them out of the project
+*firebase-adminsdk*.json

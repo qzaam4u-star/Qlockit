@@ -1,0 +1,13 @@
+# Supabase CLI settings for Qlockit. Only the parts we change are listed.
+project_id = "qlockit"
+
+# The functions check the signed-in user themselves (create-payment, wallet-topup),
+# and Razorpay signs its webhook calls, so the gateway JWT check is switched off.
+[functions.create-payment]
+verify_jwt = false
+
+[functions.wallet-topup]
+verify_jwt = false
+
+[functions.razorpay-webhook]
+verify_jwt = false
