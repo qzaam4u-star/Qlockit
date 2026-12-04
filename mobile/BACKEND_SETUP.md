@@ -11,7 +11,7 @@ The app works in two modes:
 
 Do the parts in order. Type every key and password **yourself**. Never paste a secret key into chat, the app, or a file inside the project.
 
-Open a terminal in the project folder (`Documents\Qlockit`) for all commands.
+Open a terminal in the app folder (`Documents\Qlockit\mobile`) for all commands. The marketing website is separate, in `website/`.
 
 ---
 
