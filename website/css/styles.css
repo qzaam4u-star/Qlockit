@@ -720,3 +720,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .tabs { display: flex; }
   .tabs button { flex: 1; padding: 10px 12px; }
 }
+
+/* Explore by category (matches qlockit.in) */
+.explore { padding: 8px 0 34px; }
+.explore-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.explore-head h2 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin: 0; }
+.see-all { font-weight: 600; font-size: 0.9rem; color: var(--muted); text-decoration: underline; white-space: nowrap; }
+.see-all:hover { color: var(--navy); }
+.cat-chips { margin-bottom: 0; }
+.cat-chips .chip { text-decoration: none; }
+.cat-chips .chip svg { width: 17px; height: 17px; flex: none; }
+.cat-chips .chip.active { background: var(--navy); border-color: var(--navy); color: var(--lime); }
+.earn { background: var(--lime); color: var(--navy); font-size: 0.68rem; font-weight: 800; padding: 3px 7px; border-radius: 999px; letter-spacing: 0.02em; }
+.menu-item.plain { padding-left: 12px; }
