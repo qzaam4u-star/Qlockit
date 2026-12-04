@@ -1,5 +1,5 @@
 /* QLOCKIT website.
-   Brand: deep navy + lime from the app (mobile/src/theme.js), yellow from the logo.
+   Brand: deep navy + lime from the Qlockit app theme, yellow from the logo.
    Layout inspired by modern order-ahead landing pages: big two-line headline,
    three steps, feature tiles, a fee comparison and tabbed FAQs. */
 :root {
@@ -142,30 +142,76 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .nav-links a:hover, .nav-links a[aria-current='page'] { color: var(--navy); }
 .nav-cta { display: flex; gap: 10px; align-items: center; }
 .nav-cta .login { text-decoration: none; font-weight: 700; padding: 8px 10px; }
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+.menu-wrap { position: relative; }
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--navy);
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(16, 20, 63, 0.06);
 }
-.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--navy);
-  margin: 0 auto;
-  position: relative;
-  transition: transform 0.2s ease, background 0.2s ease;
+.menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--navy); }
+.burger, .burger::before, .burger::after { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform 0.2s ease, background 0.2s ease; }
+.burger::before, .burger::after { content: ''; position: absolute; left: 0; }
+.burger::before { top: -5px; }
+.burger::after { top: 5px; }
+.menu-btn[aria-expanded='true'] .burger { background: transparent; }
+.menu-btn[aria-expanded='true'] .burger::before { transform: translateY(5px) rotate(45deg); }
+.menu-btn[aria-expanded='true'] .burger::after { transform: translateY(-5px) rotate(-45deg); }
+.menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 300px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 18px 12px 10px;
+  z-index: 70;
 }
-.menu-toggle span::before, .menu-toggle span::after { content: ''; position: absolute; left: 0; }
-.menu-toggle span::before { top: -7px; }
-.menu-toggle span::after { top: 7px; }
-.site-header.open .menu-toggle span { background: transparent; }
-.site-header.open .menu-toggle span::before { transform: translateY(7px) rotate(45deg); }
-.site-header.open .menu-toggle span::after { transform: translateY(-7px) rotate(-45deg); }
+.menu-panel[hidden] { display: none; }
+.menu-title { font-family: var(--display); font-weight: 700; font-size: 1.1rem; margin: 0 12px 6px; }
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px 11px 22px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--text);
+}
+.menu-item svg { width: 20px; height: 20px; flex: none; color: var(--navy2); }
+.menu-item:hover { background: var(--bg); }
+.menu-item.accent { color: var(--navy2); font-weight: 800; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.menu-biz {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  padding: 16px 12px 8px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.menu-biz:hover span { transform: translateX(3px); }
+.menu-biz span { transition: transform 0.15s ease; }
+.search-status { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; color: var(--muted); }
+.search-status[hidden] { display: none; }
+.search-status b { color: var(--text); }
+.link-btn { background: none; border: 0; padding: 4px 0; color: var(--navy2); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 0.95rem; }
+.stall-meta .prep { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); }
+.dish-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; }
+.dish-meta .dish-price { margin-top: 0; }
+.dish-meta small { color: var(--muted); font-weight: 600; }
 
 /* Hero */
 .hero {
@@ -628,24 +674,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 860px) {
-  .menu-toggle { display: block; }
-  .nav-links, .nav-cta .login { display: none; }
-  .site-header.open .nav-links {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    position: absolute;
-    top: 72px;
-    left: 0;
-    right: 0;
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    padding: 6px 20px 18px;
-    box-shadow: 0 18px 30px rgba(16, 20, 63, 0.08);
-  }
-  .site-header.open .nav-links a { display: block; padding: 13px 0; font-size: 1.05rem; color: var(--navy); }
-  .site-header.open .nav-links .menu-only { display: block; }
+  .nav-links { display: none; }
   .steps, .compare, .grid-3 { grid-template-columns: 1fr; }
   .refer { grid-template-columns: 1fr; padding: 32px 26px; }
   .mobile-bar {
@@ -667,7 +696,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .mobile-bar .btn { flex: 1; min-height: 50px; }
   body { padding-bottom: 76px; }
 }
-.nav-links .menu-only { display: none; }
 @media (max-width: 600px) {
   body { font-size: 15.5px; }
   .section { padding: 68px 0; }
@@ -682,6 +710,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .chip-fee { left: auto; right: 0; top: auto; bottom: -6px; }
   .chip-refund { display: none; }
   .search { padding-left: 14px; }
+  .biz-btn { display: none; }
+  .menu-panel { position: fixed; left: 12px; right: 12px; top: 80px; width: auto; }
   .hero-actions .btn { width: 100%; }
   .hero-actions > div { width: 100%; }
   .stall-grid { grid-template-columns: 1fr; }

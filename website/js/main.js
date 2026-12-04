@@ -21,20 +21,22 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ---------- Header, mobile menu, mobile action bar ---------- */
 function setupHeader() {
   const header = document.querySelector('.site-header');
-  const toggle = document.querySelector('.menu-toggle');
-  if (header && toggle) {
-    const close = () => {
-      header.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open menu');
+  const btn = document.getElementById('menu-btn');
+  const panel = document.getElementById('site-menu');
+  if (btn && panel) {
+    const setOpen = (open, focusBtn) => {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) panel.querySelector('a')?.focus();
+      else if (focusBtn) btn.focus();
     };
-    toggle.addEventListener('click', () => {
-      const open = header.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(panel.hidden);
     });
-    header.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', close));
-    document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+    document.addEventListener('click', (e) => !panel.hidden && !panel.contains(e.target) && setOpen(false));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && !panel.hidden && setOpen(false, true));
+    panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   }
   const bar = document.getElementById('mobile-bar');
   const hero = document.querySelector('.hero, .page-hero');
@@ -124,6 +126,13 @@ const CATEGORY_EMOJI = [
 ];
 const catEmoji = (c) => (CATEGORY_EMOJI.find(([re]) => re.test(c)) || [null, '🍽️'])[1];
 const isAddOn = (c) => /add-?on|extra/i.test(c);
+// Preparation time the vendor set for its dishes, e.g. "15 min" or "10–20 min".
+function prepText(items) {
+  const t = items.map((m) => m.prepTime).filter(Boolean);
+  if (!t.length) return '';
+  const lo = Math.min(...t), hi = Math.max(...t);
+  return lo === hi ? `${lo} min` : `${lo}–${hi} min`;
+}
 
 // The live API and the saved snapshot have slightly different shapes.
 function normalizeStall(v) {
@@ -136,6 +145,7 @@ function normalizeStall(v) {
       price: m.price,
       originalPrice: m.originalPrice ?? null,
       imageUrl: m.imageUrl || '',
+      prepTime: Number(m.prepTime) > 0 ? Number(m.prepTime) : null,
     }));
   return {
     id: v.id,
@@ -184,27 +194,36 @@ async function loadStalls() {
 function setupStalls() {
   const grid = document.getElementById('stall-grid');
   const chips = document.getElementById('cat-chips');
-  const q = document.getElementById('stall-q');
+  const q = document.getElementById('hero-q');
   const openBtn = document.getElementById('open-only');
   const dishesWrap = document.getElementById('dishes-wrap');
   const dishRow = document.getElementById('dish-row');
   const note = document.getElementById('data-note');
+  const status = document.getElementById('search-status');
   const state = { q: '', cat: '', openOnly: false, stalls: [] };
 
-  // Hero search fills the stall search and jumps to the list.
-  const heroForm = document.getElementById('hero-search');
-  if (heroForm) {
-    heroForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      q.value = document.getElementById('hero-q').value;
-      state.q = q.value.trim().toLowerCase();
-      render();
-      document.getElementById('stalls').scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-  q.addEventListener('input', () => {
-    state.q = q.value.trim().toLowerCase();
+  // The hero search is the only search box. Typing filters the stalls below;
+  // pressing Search (or Enter) also scrolls down to the results.
+  const setQuery = (value) => {
+    state.q = value.trim().toLowerCase();
+    status.hidden = !state.q;
+    document.getElementById('search-term').textContent = value.trim();
     render();
+  };
+  q.addEventListener('input', () => setQuery(q.value));
+  document.getElementById('hero-search').addEventListener('submit', (e) => {
+    e.preventDefault();
+    setQuery(q.value);
+    document.getElementById('stalls').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('search-clear').addEventListener('click', () => {
+    q.value = '';
+    setQuery('');
+  });
+  document.getElementById('search-edit').addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    q.focus({ preventScroll: true });
   });
   openBtn.addEventListener('click', () => {
     state.openOnly = !state.openOnly;
@@ -250,21 +269,17 @@ function setupStalls() {
   }
 
   function fillHero() {
-    const s = state.stalls.find((x) => x.openStatus === 'open') || state.stalls[0];
-    if (!s) return;
+    // A random dish photo from any partner stall, so the hero isn't about one stall.
+    const photos = state.stalls.flatMap((x) => x.menu.map((m) => safeUrl(m.imageUrl)).filter(Boolean));
+    const pick = photos[Math.floor(Math.random() * photos.length)] || safeUrl(state.stalls[0]?.gallery[0]);
     const photo = document.getElementById('hero-photo');
-    const img = safeUrl(s.gallery[0]) || safeUrl(s.image);
-    if (photo && img) photo.prepend(el('img', { src: img, alt: '', loading: 'eager', decoding: 'async' }));
-    const { place, area, city } = splitAddress(s.address, s.city);
-    const set = (id, text) => {
-      const n = document.getElementById(id);
-      if (n && text) n.textContent = text;
-    };
-    set('hero-photo-name', titleCase(s.name));
-    set('hero-photo-area', [place, area].filter(Boolean).join(' · '));
-    set('hero-phone-stall', titleCase(s.name));
+    if (photo && pick) photo.prepend(el('img', { src: pick, alt: '', loading: 'eager', decoding: 'async' }));
     const cities = [...new Set(state.stalls.map((x) => splitAddress(x.address, x.city).city).filter(Boolean))];
-    if (cities.length) set('live-pill', `Now live in ${cities.slice(0, 2).join(' & ')}`);
+    const n = state.stalls.length;
+    const area = document.getElementById('hero-photo-area');
+    if (area && n) area.textContent = `${n} partner stall${n > 1 ? 's' : ''}${cities.length ? ' in ' + cities.slice(0, 2).join(' & ') : ''}`;
+    const pill = document.getElementById('live-pill');
+    if (pill && cities.length) pill.textContent = `Now live in ${cities.slice(0, 2).join(' & ')}`;
   }
 
   function stallMatches(s) {
@@ -326,7 +341,7 @@ function setupStalls() {
           'div',
           { class: 'stall-meta' },
           el('span', {}, s.startingPrice != null ? ['From ', el('b', { text: rupees(s.startingPrice) })] : ''),
-          el('span', { text: s.menuCount ? `${s.menuCount} dishes` : '' })
+          prepText(s.menu) ? el('span', { class: 'prep', title: 'Preparation time set by the stall' }, `⏱️ Ready in ${prepText(s.menu)}`) : el('span')
         ),
         el(
           'div',
@@ -385,8 +400,13 @@ function setupStalls() {
             'div',
             { class: 'dish-body' },
             el('b', { text: titleCase(d.name) }),
-            el('small', { text: titleCase(d.stall.name) }),
-            el('span', { class: 'dish-price' }, rupees(d.price), d.originalPrice && d.originalPrice > d.price ? el('s', { text: rupees(d.originalPrice) }) : null)
+            state.stalls.length > 1 ? el('small', { text: titleCase(d.stall.name) }) : null,
+            el(
+              'div',
+              { class: 'dish-meta' },
+              el('span', { class: 'dish-price' }, rupees(d.price), d.originalPrice && d.originalPrice > d.price ? el('s', { text: rupees(d.originalPrice) }) : null),
+              d.prepTime ? el('small', { title: 'Preparation time', text: `⏱️ ${d.prepTime} min` }) : null
+            )
           )
         )
       )

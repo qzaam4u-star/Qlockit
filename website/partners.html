@@ -27,18 +27,25 @@
       <a class="brand" href="index.html" aria-label="Qlockit home">
         <img src="assets/logo-dark.png" alt="Qlockit" width="71" height="38" />
       </a>
-      <ul class="nav-links" id="nav-links">
+      <ul class="nav-links">
         <li><a href="index.html#stalls">Partner stalls</a></li>
         <li><a href="index.html#how">How it works</a></li>
-        <li><a href="https://qlockit.in/offers">Offers</a></li>
-        <li><a href="partners.html" aria-current="page">For restaurants</a></li>
-        <li><a href="https://qlockit.in/help-desk">Help</a></li>
-        <li class="menu-only"><a href="https://qlockit.in/login-selection">Log in</a></li>
+        <li><a href="https://qlockit.in/refer-restaurant">Refer a Restaurant</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="login" href="https://qlockit.in/login-selection">Log in</a>
-        <a class="btn btn-primary btn-sm" href="https://qlockit.in/menu/food">Order now</a>
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span></span></button>
+        <a class="btn btn-outline btn-sm biz-btn" href="https://qlockit.in/auth/register?vendor=true">List your business</a>
+        <div class="menu-wrap">
+          <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu <span class="burger" aria-hidden="true"></span></button>
+          <div class="menu-panel" id="site-menu" hidden>
+            <p class="menu-title">For customers</p>
+            <a class="menu-item accent" href="https://qlockit.in/login-selection">Log in or sign up</a>
+            <a class="menu-item" href="https://qlockit.in/menu/food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover places &amp; services</a>
+            <a class="menu-item" href="https://qlockit.in/refer-restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 2v9M4 2v6a3 3 0 0 0 6 0V2M7 11v11M17 2c-2 2-3 5-3 8h3v12"/></svg>Refer a Restaurant</a>
+            <a class="menu-item" href="https://qlockit.in/offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Offers</a>
+            <a class="menu-item" href="https://qlockit.in/help-desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Help and support</a>
+            <a class="menu-biz" href="partners.html">For businesses <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
     </nav>
   </header>
@@ -137,7 +144,6 @@
           <details><summary>How do customers pay?</summary><p>Online, before they arrive, with UPI, cards or the Qlockit Wallet. Every order is prepaid.</p></details>
           <details><summary>Who pays the platform fee?</summary><p>The customer pays it at checkout, on top of your menu price.</p></details>
           <details><summary>What do I need to get started?</summary><p>A smartphone or tablet with internet, your menu and your opening hours.</p></details>
-          <details><summary>What if I can't accept an order?</summary><p>If an order isn't accepted within 10 minutes, the customer is refunded automatically, so nobody is left waiting.</p></details>
         </div>
       </div>
     </section>

@@ -27,18 +27,25 @@
       <a class="brand" href="index.html" aria-label="Qlockit home">
         <img src="assets/logo-dark.png" alt="Qlockit" width="71" height="38" />
       </a>
-      <ul class="nav-links" id="nav-links">
+      <ul class="nav-links">
         <li><a href="#stalls">Partner stalls</a></li>
         <li><a href="#how">How it works</a></li>
-        <li><a href="https://qlockit.in/offers">Offers</a></li>
-        <li><a href="partners.html">For restaurants</a></li>
-        <li><a href="https://qlockit.in/help-desk">Help</a></li>
-        <li class="menu-only"><a href="https://qlockit.in/login-selection">Log in</a></li>
+        <li><a href="https://qlockit.in/refer-restaurant">Refer a Restaurant</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="login" href="https://qlockit.in/login-selection">Log in</a>
-        <a class="btn btn-primary btn-sm" href="https://qlockit.in/menu/food">Order now</a>
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span></span></button>
+        <a class="btn btn-outline btn-sm biz-btn" href="https://qlockit.in/auth/register?vendor=true">List your business</a>
+        <div class="menu-wrap">
+          <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu <span class="burger" aria-hidden="true"></span></button>
+          <div class="menu-panel" id="site-menu" hidden>
+            <p class="menu-title">For customers</p>
+            <a class="menu-item accent" href="https://qlockit.in/login-selection">Log in or sign up</a>
+            <a class="menu-item" href="https://qlockit.in/menu/food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover places &amp; services</a>
+            <a class="menu-item" href="https://qlockit.in/refer-restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 2v9M4 2v6a3 3 0 0 0 6 0V2M7 11v11M17 2c-2 2-3 5-3 8h3v12"/></svg>Refer a Restaurant</a>
+            <a class="menu-item" href="https://qlockit.in/offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Offers</a>
+            <a class="menu-item" href="https://qlockit.in/help-desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Help and support</a>
+            <a class="menu-biz" href="partners.html">For businesses <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
     </nav>
   </header>
@@ -50,12 +57,12 @@
         <div>
           <span class="pill"><span class="live-dot" aria-hidden="true"></span><span id="live-pill">Now live in Hyderabad</span></span>
           <h1>Skip the queue.<span class="line2"><span class="highlight">Eat it fresh.</span></span></h1>
-          <p class="lead">Order ahead from your favourite food stalls, cafés and restaurants. Pay online, get a pickup token and collect your food the moment it's ready.</p>
+          <p class="lead">Order ahead from top-rated restaurants, cafes, and food courts. Order online, skip the waiting queue, and pick up fresh food right on time.</p>
 
           <form class="search" id="hero-search" role="search" action="#stalls">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <label class="visually-hidden" for="hero-q">Search stalls or dishes</label>
-            <input id="hero-q" name="q" type="search" placeholder="Search momos, chaat…" autocomplete="off" />
+            <input id="hero-q" name="q" type="search" placeholder="Search dishes or stalls…" autocomplete="off" />
             <button class="btn btn-primary btn-sm" type="submit">Search</button>
           </form>
 
@@ -69,21 +76,21 @@
 
           <div class="trust">
             <span>No delivery fee</span>
-            <span>10-minute refund protection</span>
+            <span>Live order tracking</span>
             <span>UPI, cards &amp; wallet</span>
           </div>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
           <figure class="photo-card" id="hero-photo">
-            <figcaption><b id="hero-photo-name">Partner stall</b><span id="hero-photo-area">Order ahead on Qlockit</span></figcaption>
+            <figcaption><b id="hero-photo-name">Fresh from our partner stalls</b><span id="hero-photo-area">Order ahead on Qlockit</span></figcaption>
           </figure>
           <div class="float-chip chip-fee"><span class="ico">⏱️</span><span>Ready when you arrive<small>Choose your pickup time</small></span></div>
           <div class="phone">
             <div class="screen">
               <div class="screen-top">
                 <small>YOUR ORDER</small>
-                <strong id="hero-phone-stall">Your favourite stall</strong>
+                <strong>Your favourite stall</strong>
               </div>
               <div class="token">
                 <div><small class="muted">Pickup token</small><br /><b>A-27</b></div>
@@ -98,7 +105,7 @@
               <div class="screen-cta">Get directions</div>
             </div>
           </div>
-          <div class="float-chip chip-refund"><span class="ico">🛡️</span><span>Not accepted in 10 min?<small>100% refund, instantly</small></span></div>
+          <div class="float-chip chip-refund"><span class="ico">🔔</span><span>Your order is ready!<small>Live status updates</small></span></div>
         </div>
       </div>
     </section>
@@ -123,12 +130,12 @@
         </div>
 
         <div class="stall-tools">
-          <label class="search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <span class="visually-hidden">Search stalls or dishes</span>
-            <input id="stall-q" type="search" placeholder="Search stalls or dishes" autocomplete="off" />
-          </label>
           <button class="toggle" id="open-only" type="button" aria-pressed="false"><span class="live-dot" aria-hidden="true"></span>Open now</button>
+          <p class="search-status" id="search-status" hidden>
+            Results for “<b id="search-term"></b>”
+            <button class="link-btn" id="search-clear" type="button">Clear search ✕</button>
+            <a class="link-btn" href="#main" id="search-edit">Change search</a>
+          </p>
         </div>
         <div class="chips" id="cat-chips" role="group" aria-label="Filter by food type"></div>
 
@@ -210,9 +217,9 @@
             <div class="status-row" aria-hidden="true"><span class="done">✓ Placed</span><span class="done">✓ Accepted</span><span class="now">● Preparing</span><span>Ready</span></div>
           </article>
           <article class="tile lime span-2 reveal">
-            <div class="icon" style="background:#fff">🛡️</div>
-            <h3>10-minute protection</h3>
-            <p>If a stall doesn't accept your order within 10 minutes, you get a 100% instant refund to your Qlockit Wallet.</p>
+            <div class="icon" style="background:#fff">🎫</div>
+            <h3>Instant token</h3>
+            <p>Get an instant confirmation with your token code, pickup slot and a live status page.</p>
           </article>
           <article class="tile span-2 reveal">
             <div class="icon">🗓️</div>
@@ -325,7 +332,6 @@
             <details><summary>Do I need to stand in a queue?</summary><p>No. Order ahead, choose a time slot, and arrive when your food is ready. Show your token and collect it straight away.</p></details>
             <details><summary>Is Qlockit a delivery app?</summary><p>No. Qlockit is for pickup and dine-in. You collect your food at the counter, which is why there's no delivery fee and your food is fresh from the kitchen.</p></details>
             <details><summary>How much does it cost?</summary><p>You pay the stall's menu price plus a small platform fee (a 2% payment gateway charge plus 18% GST on that charge). The exact amount is shown before you pay.</p></details>
-            <details><summary>What if the stall doesn't accept my order?</summary><p>Every order has 10-minute protection. If it isn't accepted within 10 minutes, you get a 100% instant refund to your Qlockit Wallet.</p></details>
             <details><summary>Can I cancel my order?</summary><p>Yes, any time before the stall starts preparing your food.</p></details>
             <details><summary>Can I use my wallet and a coupon together?</summary><p>Yes. At checkout, apply your coupon first, then use your Qlockit Wallet balance on the remaining amount.</p></details>
             <details><summary>How do I know my order is confirmed?</summary><p>You'll see an instant confirmation with your token code, pickup slot and a live status page.</p></details>
