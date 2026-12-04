@@ -6,7 +6,7 @@ This repository has two separate projects:
 
 | Folder | What it is | Tech |
 | --- | --- | --- |
-| [`website/`](website/) | Public marketing website (customers, restaurant partners, about/contact, privacy, terms) | Plain HTML, CSS and JavaScript. No build step. |
+| [`website/`](website/) | Landing pages for customers and restaurant partners, showing the live partner stalls from qlockit.in | Plain HTML, CSS and JavaScript. No build step. |
 | [`mobile/`](mobile/) | The Qlockit app for Android, iOS and web (customer ordering + vendor dashboard) | Expo / React Native, Expo Router, Supabase, Razorpay |
 
 ## Website

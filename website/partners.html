@@ -2,76 +2,61 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Qlockit for Restaurants · Take pre-orders, cut the queue</title>
-  <meta name="description" content="Partner with Qlockit to take prepaid pickup orders, run live order management, menu QR, coupons, reward cards and wallet payouts." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Qlockit for Restaurants · Take pre-orders, skip the rush</title>
+  <meta name="description" content="List your restaurant, café or food stall on Qlockit. Take prepaid pickup orders, spread the rush with time slots and get discovered. Free to sign up." />
   <meta name="theme-color" content="#10143F" />
-  <meta property="og:title" content="Qlockit for Restaurants · Take pre-orders, cut the queue" />
-  <meta property="og:description" content="Partner with Qlockit to take prepaid pickup orders, run live order management, menu QR, coupons, reward cards and wallet payouts." />
+  <meta property="og:title" content="Qlockit · Order ahead. Skip the queue." />
+  <meta property="og:description" content="Order ahead from partner stalls near you and pick up with zero waiting." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/logo.png" />
+  <meta property="og:image" content="assets/icon-512.png" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://qlockit.in" />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
       <a class="brand" href="index.html" aria-label="Qlockit home">
-        <img src="assets/logo.png" alt="" width="36" height="36" />
-        <span>qlockit</span>
+        <img src="assets/logo-dark.png" alt="Qlockit" width="71" height="38" />
       </a>
       <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#stalls">Partner stalls</a></li>
         <li><a href="index.html#how">How it works</a></li>
-        <li><a href="index.html#offers">Offers</a></li>
+        <li><a href="https://qlockit.in/offers">Offers</a></li>
         <li><a href="partners.html" aria-current="page">For restaurants</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="https://qlockit.in/help-desk">Help</a></li>
+        <li class="menu-only"><a href="https://qlockit.in/login-selection">Log in</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="btn btn-outline" href="partners.html#join">Partner with us</a>
-        <a class="btn btn-primary" data-app-link="" href="https://qlockit.pages.dev">Order now</a>
+        <a class="login" href="https://qlockit.in/login-selection">Log in</a>
+        <a class="btn btn-primary btn-sm" href="https://qlockit.in/menu/food">Order now</a>
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span></span></button>
       </div>
     </nav>
   </header>
+
   <main id="main">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="kicker on-dark">Qlockit for restaurants</span>
-          <h1>More orders.<br /><span class="lime">Shorter queues.</span></h1>
-          <p class="lead">Let customers order and pay before they arrive. You cook on time, they pick up on time, and your counter stays calm even at peak hour.</p>
-          <div class="btn-row" style="margin-top:28px">
-            <a class="btn btn-lime" href="#join">Become a partner</a>
-            <a class="btn btn-outline on-dark" data-app-link="/partner" href="https://qlockit.pages.dev/partner">Vendor login</a>
-          </div>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow on-dark">Qlockit for restaurants &amp; stalls</span>
+        <h1>More orders.<br /><span style="color:var(--lime)">Shorter queues.</span></h1>
+        <p class="lead">Let customers order and pay before they arrive. You cook on time, they pick up on time, and your counter stays calm even at peak hour.</p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn-lime" href="https://qlockit.in/auth/register?vendor=true">List your business <span class="arrow" aria-hidden="true"></span></a>
+          <a class="btn btn-outline on-dark" href="tel:+916364399738">📞 Call +91 63643 99738</a>
         </div>
-        <div aria-hidden="true">
-          <div class="phone">
-            <div class="screen">
-              <div class="screen-top">
-                <small>VENDOR DASHBOARD</small>
-                <strong>Live Orders</strong>
-              </div>
-              <div class="token">
-                <div><small class="muted">Today's volume</small><br /><b>₹18,420</b></div>
-                <span class="pill">64 orders</span>
-              </div>
-              <ul class="timeline">
-                <li class="now">🔔 2 new orders received</li>
-                <li class="done">A-26 · Preparing</li>
-                <li class="done">A-25 · Ready for pickup</li>
-                <li>A-28 · Scheduled 1:30 PM</li>
-              </ul>
-              <div class="screen-cta">Accept order A-27</div>
-            </div>
-          </div>
+        <div class="trust" style="color:rgba(255,255,255,.75)">
+          <span>Free to sign up</span>
+          <span>No delivery riders needed</span>
+          <span>Prepaid online orders</span>
         </div>
       </div>
     </section>
@@ -79,145 +64,159 @@
     <section class="section">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="kicker">Why partner with us</span>
+          <span class="eyebrow">Why partner with Qlockit</span>
           <h2>Pickup is good business</h2>
-          <p class="lead">No riders, no cold food complaints, no delivery commissions eating into your margin.</p>
+          <p class="lead">Made for busy food stalls, food courts, cafés, campus canteens and tech-park counters.</p>
         </div>
         <div class="grid grid-3">
-          <article class="card reveal"><div class="icon">💰</div><h3>Keep your food bill</h3><p>The restaurant receives the full food bill after any coupon. The customer pays the platform fee.</p></article>
-          <article class="card reveal"><div class="icon">⚡</div><h3>Paid before you cook</h3><p>Orders are prepaid online, so there are no no-shows and no cash to count at the counter.</p></article>
-          <article class="card reveal"><div class="icon">📈</div><h3>Serve more at peak</h3><p>Spread the rush with scheduled orders and keep your queue moving at lunch and dinner.</p></article>
-          <article class="card reveal"><div class="icon">📍</div><h3>Get discovered</h3><p>Appear on the Nearby list and the Explore map for hungry customers around you and along their route.</p></article>
-          <article class="card reveal"><div class="icon">🔁</div><h3>Win regulars</h3><p>Run your own coupons and reward cards that bring customers back again and again.</p></article>
-          <article class="card reveal"><div class="icon">🤝</div><h3>Earn by referring</h3><p>Know another restaurant that should be on Qlockit? Refer them and earn a reward when they go live.</p></article>
+          <article class="card reveal"><div class="icon">⚡</div><h3>Paid before you cook</h3><p>Every order is prepaid online, so there are no no-shows and no cash to count at the counter.</p></article>
+          <article class="card reveal"><div class="icon">😌</div><h3>A calmer counter</h3><p>Orders come in with a pickup time, so you can spread the rush and keep the line moving.</p></article>
+          <article class="card reveal"><div class="icon">📍</div><h3>Get discovered</h3><p>Your stall gets its own page on Qlockit with your menu, photos, timings and directions.</p></article>
+          <article class="card reveal"><div class="icon">🛵</div><h3>No delivery setup</h3><p>No riders, no packaging for travel and no cold-food complaints. Customers collect from you.</p></article>
+          <article class="card reveal"><div class="icon">🔁</div><h3>Win regulars</h3><p>Run offers and coupons that bring customers back again and again.</p></article>
+          <article class="card reveal"><div class="icon">💬</div><h3>Help when you need it</h3><p>Our team helps you set up your menu and is a call away when you have questions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Getting started</span>
+          <h2>Live on Qlockit in 3 steps</h2>
+        </div>
+        <div class="grid grid-3 step-list">
+          <article class="card reveal"><div class="icon">📝</div><h3>Create your vendor account</h3><p>Sign up on the <a href="https://qlockit.in/auth/register?vendor=true">registration page</a> with your stall details. It takes a few minutes.</p></article>
+          <article class="card reveal"><div class="icon">🍽️</div><h3>Set up your menu</h3><p>Add your dishes, prices, photos and opening hours. Our team can help you with it.</p></article>
+          <article class="card reveal"><div class="icon">🚀</div><h3>Start taking orders</h3><p>Accept orders, mark them ready, and watch your regulars skip the line.</p></article>
         </div>
       </div>
     </section>
 
     <section class="section dark-band">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="kicker on-dark">The vendor dashboard</span>
-          <h2>Everything to run pickup, in one place</h2>
-          <p class="lead">Works on your phone, tablet or the counter computer.</p>
-        </div>
-        <div class="grid grid-4">
-          <article class="card dark reveal"><div class="icon">🔔</div><h3>Live orders</h3><p>New orders arrive with a sound alert and push notification. Accept, prepare and mark ready in a tap.</p></article>
-          <article class="card dark reveal"><div class="icon">🗓️</div><h3>Scheduled orders</h3><p>See upcoming pickups by time slot and plan your kitchen ahead.</p></article>
-          <article class="card dark reveal"><div class="icon">📋</div><h3>Menu &amp; items</h3><p>Add dishes, prices, veg marks, bestsellers and customisations. Mark items out of stock instantly.</p></article>
-          <article class="card dark reveal"><div class="icon">🔳</div><h3>Digital menu QR</h3><p>Print your QR so walk-in customers can order from the table or the queue.</p></article>
-          <article class="card dark reveal"><div class="icon">🏦</div><h3>Wallet &amp; payouts</h3><p>Track every rupee you earn and receive payouts to your bank account.</p></article>
-          <article class="card dark reveal"><div class="icon">🎟️</div><h3>Coupons &amp; rewards</h3><p>Create discount coupons and digital reward cards for your loyal customers.</p></article>
-          <article class="card dark reveal"><div class="icon">📣</div><h3>Announcements</h3><p>Share today's special, new launches or holiday timings with customers.</p></article>
-          <article class="card dark reveal"><div class="icon">⭐</div><h3>Reviews &amp; photos</h3><p>Read customer reviews and keep your outlet and dish photos fresh.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="kicker">Getting started</span>
-          <h2>Live on Qlockit in 3 steps</h2>
-        </div>
-        <div class="grid grid-3 steps">
-          <article class="card step reveal"><div class="icon">📝</div><h3>Tell us about your outlet</h3><p>Fill in the form below. Our team calls you to confirm the details and answer your questions.</p></article>
-          <article class="card step reveal"><div class="icon">🍽️</div><h3>Set up your menu</h3><p>Share your menu, timings and bank details. We help you upload dishes, photos and prices.</p></article>
-          <article class="card step reveal"><div class="icon">🚀</div><h3>Start taking orders</h3><p>Log in to the vendor dashboard, put up your QR code and accept your first pre-order.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark-band" id="join">
       <div class="container split">
         <div class="reveal">
-          <span class="kicker on-dark">Become a partner</span>
-          <h2>Let's get your counter moving</h2>
-          <p class="lead">Restaurants, cafés, cloud kitchens, food courts, canteens and street-food stalls are all welcome.</p>
+          <span class="eyebrow on-dark">Your vendor dashboard</span>
+          <h2>Everything to run pickup, in one place</h2>
+          <p class="lead">Works on your phone, tablet or the counter computer.</p>
           <ul class="checklist">
-            <li>Quick onboarding with help from our team</li>
-            <li>Works on any smartphone</li>
-            <li>Secure online payments through Razorpay</li>
+            <li>New orders arrive instantly, with an alert</li>
+            <li>Accept, prepare and mark ready in a tap</li>
+            <li>See upcoming orders by pickup time</li>
+            <li>Update your menu, prices and stock any time</li>
           </ul>
-          <p class="muted">Prefer email? Write to <a data-contact-email href="mailto:hello@qlockit.in">hello@qlockit.in</a></p>
+          <a class="btn btn-lime" href="https://qlockit.in/login-selection">Vendor login</a>
         </div>
-        <form class="form reveal" data-mail-form="New restaurant partner" novalidate>
-          <h3>Partner sign-up</h3>
-          <div class="form-grid">
-            <div class="field"><label for="p-name">Your name</label><input id="p-name" name="Name" required autocomplete="name" /></div>
-            <div class="field"><label for="p-phone">Phone</label><input id="p-phone" name="Phone" type="tel" required pattern="[0-9+ ]{10,15}" autocomplete="tel" /></div>
-            <div class="field full"><label for="p-rest">Restaurant name</label><input id="p-rest" name="Restaurant" required /></div>
-            <div class="field"><label for="p-city">City / area</label><input id="p-city" name="City" required /></div>
-            <div class="field"><label for="p-type">Outlet type</label>
-              <select id="p-type" name="Outlet type">
-                <option>Restaurant</option><option>Café</option><option>Cloud kitchen</option><option>Food court / canteen</option><option>Food stall</option><option>Bakery / sweets</option>
-              </select>
+        <div class="reveal" aria-hidden="true">
+          <div class="phone" style="position:relative;margin:0 auto;transform:rotate(2deg)">
+            <div class="screen">
+              <div class="screen-top"><small>LIVE ORDERS</small><strong>Today at your stall</strong></div>
+              <div class="token"><div><small class="muted">New order</small><br /><b>A-28</b></div><span class="badge">Pickup 7:30 PM</span></div>
+              <ul class="timeline">
+                <li class="now">🔔 2 new orders</li>
+                <li class="done">A-26 · Preparing</li>
+                <li class="done">A-25 · Ready for pickup</li>
+                <li>A-29 · Scheduled 8:00 PM</li>
+              </ul>
+              <div class="screen-cta">Accept order A-28</div>
             </div>
-            <div class="field full"><label for="p-msg">Anything else? (optional)</label><textarea id="p-msg" name="Message"></textarea></div>
           </div>
-          <button class="btn btn-primary" type="submit">Send my details</button>
-          <p class="form-msg" role="status"></p>
-        </form>
+        </div>
       </div>
     </section>
 
     <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="kicker">Partner FAQ</span>
-          <h2>Good questions from restaurant owners</h2>
+      <div class="container center">
+        <div class="section-head reveal">
+          <span class="eyebrow">Partner FAQ</span>
+          <h2>Good questions from stall owners</h2>
         </div>
         <div class="faq">
-          <details><summary>Do I need delivery riders?</summary><p>No. Qlockit is pickup only. Customers come to your counter, show their token and collect their order.</p></details>
-          <details><summary>How do I get paid?</summary><p>Customers pay online when they order. Your earnings collect in your Qlockit vendor wallet and are paid out to your bank account.</p></details>
-          <details><summary>What equipment do I need?</summary><p>Just a smartphone or tablet with internet. The vendor dashboard plays an alert sound and sends a push notification for every new order.</p></details>
-          <details><summary>Can I pause orders when we're busy or closed?</summary><p>Yes. Set your opening hours, mark items out of stock, and customers only see you as open when you are taking orders.</p></details>
-          <details><summary>What happens if I can't accept an order?</summary><p>Reject it from the dashboard with a reason. If an order isn't accepted within 10 minutes, the customer is automatically refunded, so nobody is left waiting.</p></details>
+          <details><summary>How much does it cost to join?</summary><p>Signing up is free. For the details of your partnership, call or email our team, and we'll walk you through it.</p></details>
+          <details><summary>Do I need delivery riders?</summary><p>No. Qlockit is pickup and dine-in only. Customers come to your counter, show their token and collect their order.</p></details>
+          <details><summary>How do customers pay?</summary><p>Online, before they arrive, with UPI, cards or the Qlockit Wallet. Every order is prepaid.</p></details>
+          <details><summary>Who pays the platform fee?</summary><p>The customer pays it at checkout, on top of your menu price.</p></details>
+          <details><summary>What do I need to get started?</summary><p>A smartphone or tablet with internet, your menu and your opening hours.</p></details>
+          <details><summary>What if I can't accept an order?</summary><p>If an order isn't accepted within 10 minutes, the customer is refunded automatically, so nobody is left waiting.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-final reveal">
+          <h2>Ready to skip the rush?</h2>
+          <p>Create your vendor account today, or talk to us first. We're happy to help.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://qlockit.in/auth/register?vendor=true">List your business <span class="arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-outline" href="mailto:qlockitsupport@gmail.com">Email us</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36" /><span>qlockit</span></a>
-          <p class="footer-tag">Order ahead. Skip the wait. Pre-order from restaurants near you and pick up the moment your food is ready.</p>
+          <a class="brand" href="index.html"><img src="assets/logo-light.png" alt="Qlockit" width="75" height="40" /></a>
+          <p class="footer-tag">Order ahead. Skip the queue. Zero-wait pickup from food stalls, cafés and restaurants near you.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/qlockit.in/" aria-label="Qlockit on Instagram" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+            <a href="https://www.facebook.com/share/1ceXVrFZ97/" aria-label="Qlockit on Facebook" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.9v-8.2h2.8l.4-3.2h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8v8.2h3.4z"/></svg></a>
+          </div>
         </div>
         <div>
           <h4>Customers</h4>
           <ul>
-            <li><a data-app-link="" href="https://qlockit.pages.dev">Order food</a></li>
-            <li><a data-app-link="/nearby" href="https://qlockit.pages.dev/nearby">Restaurants near you</a></li>
-            <li><a data-app-link="/explore" href="https://qlockit.pages.dev/explore">Explore map</a></li>
-            <li><a href="index.html#offers">Offers</a></li>
-            <li><a data-app-link="/refer" href="https://qlockit.pages.dev/refer">Refer &amp; earn</a></li>
+            <li><a href="https://qlockit.in/menu/food">Order food</a></li>
+            <li><a href="https://qlockit.in/offers">Offers</a></li>
+            <li><a href="https://qlockit.in/customer-hub">Customer Hub</a></li>
+            <li><a href="https://qlockit.in/refer-restaurant">Refer a restaurant</a></li>
           </ul>
         </div>
         <div>
           <h4>Restaurants</h4>
           <ul>
             <li><a href="partners.html">Why Qlockit</a></li>
-            <li><a href="partners.html#join">Become a partner</a></li>
-            <li><a data-app-link="/partner" href="https://qlockit.pages.dev/partner">Vendor login</a></li>
-            <li><a href="partners.html#faq">Partner FAQ</a></li>
+            <li><a href="https://qlockit.in/auth/register?vendor=true">Become a vendor</a></li>
+            <li><a href="https://qlockit.in/login-selection">Vendor login</a></li>
+            <li><a href="https://qlockit.in/about">About us</a></li>
           </ul>
         </div>
         <div>
-          <h4>Company</h4>
+          <h4>Support</h4>
           <ul>
-            <li><a href="about.html">About us</a></li>
-            <li><a href="about.html#contact">Contact</a></li>
-            <li><a href="privacy.html">Privacy policy</a></li>
-            <li><a href="terms.html">Terms of use</a></li>
+            <li><a href="https://qlockit.in/help-desk">Help Desk</a></li>
+            <li><a href="https://qlockit.in/faqs">FAQs</a></li>
+            <li><a href="https://qlockit.in/report-issue">Report an issue</a></li>
+            <li><a href="https://qlockit.in/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <ul class="contact-list">
+            <li>📞 <a href="tel:+916364399738">+91 63643 99738</a></li>
+            <li>✉️ <a href="mailto:qlockitsupport@gmail.com">qlockitsupport@gmail.com</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> Qlockit. All rights reserved.</span>
-        <span>Made in India 🇮🇳 · Payments secured by Razorpay</span>
+        <span>
+          <a href="https://qlockit.in/terms">Terms</a> ·
+          <a href="https://qlockit.in/privacy">Privacy</a> ·
+          <a href="https://qlockit.in/refund">Refunds</a> ·
+          <a href="https://qlockit.in/disclaimer">Disclaimer</a>
+        </span>
       </div>
     </div>
   </footer>
+
+  <div class="mobile-bar" id="mobile-bar">
+    <a class="btn btn-outline" href="tel:+916364399738">📞 Call us</a>
+    <a class="btn btn-primary" href="https://qlockit.in/auth/register?vendor=true">List your business</a>
+  </div>
 </body>
 </html>

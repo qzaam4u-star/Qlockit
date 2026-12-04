@@ -1,40 +1,49 @@
 # Qlockit website
 
-Static marketing site. No framework and no build step: open the HTML files or serve the folder.
+Landing pages for Qlockit, the order-ahead pickup platform. Plain HTML, CSS and JavaScript: no framework and no build step.
+
+The pages are the "front door". Ordering, login, offers, help and vendor sign-up stay on the live web app at **https://qlockit.in**, and every button links there.
 
 ```
 website/
-├── index.html      Customers: hero, how it works, why Qlockit, pricing, offers, app download, FAQ
-├── partners.html   Restaurants: benefits, vendor dashboard features, onboarding steps, sign-up form, FAQ
-├── about.html      Story, values and contact form
-├── privacy.html    Privacy policy (DRAFT – get it reviewed before launch)
-├── terms.html      Terms of use (DRAFT – get it reviewed before launch)
-├── css/styles.css  All styles. Brand colours match mobile/src/theme.js
-├── js/main.js      Mobile menu, scroll animations, app links, forms
-└── assets/         Logo and favicon (copied from mobile/assets)
+├── index.html      Customers: hero + search, live partner stalls and dishes, how it works,
+│                   why Qlockit, fee comparison, refer & earn, for restaurants, FAQ (tabs)
+├── partners.html   Restaurants & stalls: benefits, 3 steps to go live, dashboard, partner FAQ
+├── css/styles.css  All styles. Brand colours match mobile/src/theme.js; logo yellow as accent
+├── js/main.js      Partner stalls (load, search, filters), mobile menu, FAQ tabs, animations
+├── data/partners.json        Saved copy of the partner stalls (fallback, see below)
+├── scripts/update-partners.mjs  Refreshes data/partners.json from qlockit.in
+└── assets/         Qlockit logo (dark + light), favicon, app icon
+```
+
+## Partner stalls
+
+The "Order from stalls near you" section reads the live list from `https://qlockit.in/api/vendors`: names, photos, menus, prices, open/closed status and map links. Each stall's **Order now** button opens its menu on qlockit.in (`/menu/food/<stall id>`).
+
+That API only answers browsers on **qlockit.in** (and `localhost` for testing). Anywhere else, the page shows the saved copy in `data/partners.json` and says so under the list. Refresh that copy when stalls change:
+
+```bash
+node website/scripts/update-partners.mjs
 ```
 
 ## Run locally
 
 ```bash
-python3 -m http.server 8080
+cd website
+python3 -m http.server 8080   # then open http://localhost:8080
 ```
 
-## Settings to check before going live
+## Settings
 
 At the top of `js/main.js`:
 
-- `APP_URL` – where "Order now" and other app buttons go. Today this is the Expo web build of the mobile app (`https://qlockit.pages.dev`).
-- `CONTACT_EMAIL` – the inbox for partner sign-ups and contact messages (`hello@qlockit.in`). The forms open the visitor's email app with the details filled in; swap in a form service later if you prefer.
+- `SITE` – the live web app (`https://qlockit.in`), used for stall links.
+- `VENDORS_API` – where the stall list comes from.
 
-Also update the Google Play / App Store badges in `index.html` (`#download`) with real store links once the app is published.
+Support phone, email and social links are written in the footer of both pages.
 
-## Deploy to Cloudflare Pages
+## Going live
 
-Use a separate Pages project from the app (the app uses `qlockit`):
+To show live stalls, serve these files from **qlockit.in**, for example as its home page, next to the existing web app. Any other address (such as a Cloudflare Pages preview) works too, but then it shows the saved stall list.
 
-```bash
-npx wrangler pages deploy website --project-name qlockit-site
-```
-
-Suggested domains: website on `qlockit.in`, ordering app on `app.qlockit.in` (then update `APP_URL` and the app's `EXPO_PUBLIC_SITE_URL`).
+Dish photos come straight from qlockit.in and many are 0.5–1.5 MB each. They load lazily, but compressing uploads on the server (for example to WebP at about 800 px) would make the page faster on mobile data.
