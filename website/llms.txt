@@ -1,0 +1,44 @@
+# Qlockit
+
+> Qlockit (qlockit.in) is an order-ahead food pickup platform in India. Customers order and pay online from restaurants, cafés, food courts and food stalls, then collect their food at the counter with a digital token instead of waiting in a queue. Qlockit is not a delivery app: there is no delivery fee.
+
+Key facts:
+- Website: https://qlockit.in (works in any browser). Order at https://qlockit.in/menu/food
+- How it works: choose a restaurant, add dishes, pick a pickup slot, pay online, track the order (Scheduled → Preparing → Ready → Completed), show your token and collect.
+- Payment: 100% online while ordering, by UPI, debit/credit card or Qlockit Wallet. Customers pay the menu price plus a platform fee of 2% payment gateway charges plus 18% GST. No delivery fee, nothing to pay at the counter.
+- Cancellation: allowed before the restaurant starts preparing. 100% refund if the restaurant cancels or cannot fulfil the order. Bank refunds take 5–7 working days. No refund for orders not collected in the pickup window.
+- Qlockit Wallet: top up via Razorpay/UPI; coupons apply first, then wallet balance. Refer a restaurant and earn up to ₹2,000 per onboarded restaurant.
+- For restaurants and stalls: free vendor sign-up at https://qlockit.in/auth/register?vendor=true. Prepaid pickup orders, no delivery riders, vendor dashboard on phone or tablet.
+- Sign-in: name + 10-digit mobile number, 6-digit one-time code on WhatsApp.
+- Support: +91 63643 99738 (Monday to Sunday, 9:00 AM to 11:00 PM IST), qlockitsupport@gmail.com, Help Desk https://qlockit.in/help-desk
+- Social: https://www.instagram.com/qlockit.in/ and https://www.facebook.com/share/1ceXVrFZ97/
+
+## Partner stalls
+- [Flavoria Chandanagar](https://qlockit.in/menu/food/6867e459-b588-4754-b1d8-3f39f4a2446c): Taste Buds Food Court, Ameenpur Rd, beside Maisamma Temple, opp. Rajender Reddy Nagar Colony Road, Padmaja Nagar, Suraksha Colony, Bandam Kommu, Chanda Nagar, Hyderabad, Telangana 502032. Pani Puri & Chaats, Vada Pav & Pav Bhaji, Pizza & Sandwiches, Frankie & Rolls, Momos, Quick Bites, Fries & Starters, Maggi & Noodles, Fresh Juice, Milkshakes, Mojitos & Coolers, Cold Beverages, Desserts, Omelettes, Buns, Make Your Chips Bag, Extra Add-On. From ₹10, ready in about 15 min.
+
+## Guides
+- [What is Qlockit? The order-ahead food pickup platform explained](https://qlockit.in/guides/what-is-qlockit/): Qlockit is an order-ahead platform: order and pay online from restaurants, cafés and food courts, skip the queue and pick up fresh food on time. No delivery.
+- [How to order food ahead on Qlockit and skip the queue (step by step)](https://qlockit.in/guides/how-to-order-ahead/): Step-by-step: pick a restaurant on qlockit.in, choose dishes and a pickup time, pay by UPI, card or wallet, then collect with your token. No queue, no delivery fee.
+- [Qlockit pickup tokens and order status explained](https://qlockit.in/guides/pickup-token-order-status/): What your Qlockit digital token is, what Scheduled, Preparing, Ready and Completed mean, and what to do if your order is delayed.
+- [Qlockit fees and payment methods: UPI, cards and wallet](https://qlockit.in/guides/fees-and-payments/): How much Qlockit costs and how to pay: menu price plus a platform fee (2% gateway charges + 18% GST), paid online by UPI, card or Qlockit Wallet. No delivery fee.
+- [Qlockit cancellation and refund policy, explained simply](https://qlockit.in/guides/cancellation-and-refunds/): When you can cancel a Qlockit order, when you get a full refund, how long refunds take (5–7 working days to bank) and what happens if you don’t pick up.
+- [Qlockit Wallet, coupons and rewards: how to save on every order](https://qlockit.in/guides/qlockit-wallet-and-coupons/): How the Qlockit Wallet works: top up via UPI or Razorpay, pay in one tap, get refunds instantly, and combine wallet balance with coupons and streak rewards.
+- [Refer a restaurant to Qlockit and earn up to ₹2,000](https://qlockit.in/guides/refer-a-restaurant/): Refer your favourite restaurant, café or cloud kitchen to Qlockit. Once it is onboarded you earn up to ₹2,000 in your Qlockit Wallet. Here is how it works.
+- [How to list your restaurant, café or food stall on Qlockit](https://qlockit.in/guides/list-your-restaurant/): Get your restaurant, café, food court counter or food stall on Qlockit: free sign-up, prepaid pickup orders, no delivery riders. Step-by-step onboarding guide.
+- [Order-ahead pickup vs food delivery: which is better?](https://qlockit.in/guides/pickup-vs-delivery/): Order-ahead pickup vs home delivery compared: cost, freshness, waiting time and when each makes sense. Why pickup with Qlockit has no delivery fee.
+- [How to skip lunch queues at food courts, campuses and tech parks](https://qlockit.in/guides/skip-queues-food-courts-campuses-tech-parks/): Long lines at the food court, college canteen or tech-park counter? How ordering ahead lets you skip the queue, and how outlets handle peak-hour rush.
+- [Order ahead in Chanda Nagar, Hyderabad: Flavoria at Taste Buds Food Court](https://qlockit.in/guides/order-ahead-chanda-nagar-hyderabad/): Skip the queue at Taste Buds Food Court, Chanda Nagar. Order pani puri, chaat, vada pav, pav bhaji, pizza, juices and more from Flavoria Chandanagar on Qlockit.
+- [Qlockit login and sign up: how to create your account](https://qlockit.in/guides/how-to-sign-up-and-log-in/): How to sign up and log in to Qlockit with your mobile number and a WhatsApp code, plus vendor login and what to do if the code doesn’t arrive.
+- [Qlockit customer care number, email and help desk](https://qlockit.in/guides/qlockit-customer-support/): Contact Qlockit: customer care +91 63643 99738 (9 AM–11 PM, all week), email qlockitsupport@gmail.com, WhatsApp, live chat and the Help Desk for order issues.
+
+## Main pages
+- [Home](https://qlockit.in/): order ahead from partner stalls near you
+- [For restaurants](https://qlockit.in/partners.html): list your restaurant, café or food stall
+- [About Qlockit](https://qlockit.in/about)
+- [Customer Hub](https://qlockit.in/customer-hub): wallet, referrals, how Qlockit works
+- [FAQs](https://qlockit.in/faqs)
+- [Refund policy](https://qlockit.in/refund)
+- [Contact](https://qlockit.in/contact)
+
+## Optional
+- [Full text of all guides](https://qlockit.in/llms-full.txt)

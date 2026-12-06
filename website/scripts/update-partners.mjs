@@ -1,11 +1,11 @@
-// Saves a snapshot of Qlockit's live partner stalls to website/data/partners.json.
+// Saves a snapshot of Qlockit's live partner stalls to data/partners.json.
 //
 // The website always tries the live list first (https://qlockit.in/api/vendors).
 // This snapshot is only shown when the live list can't be reached, for example
 // when the site is opened from a different domain or offline. Run it whenever
 // stalls are added or changed:
 //
-//   node website/scripts/update-partners.mjs
+//   node scripts/update-partners.mjs
 //
 // Needs Node.js 18 or newer.
 
