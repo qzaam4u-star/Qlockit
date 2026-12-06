@@ -24,6 +24,7 @@ That API only answers browsers on **qlockit.in** (and `localhost` for testing). 
 
 ```bash
 node website/scripts/update-partners.mjs
+node website/scripts/build-seo.mjs   # rebuild guides, sitemap, robots.txt, llms.txt (see SEO.md)
 ```
 
 ## Run locally
