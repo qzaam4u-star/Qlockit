@@ -77,3 +77,23 @@ export async function createPaymentLink(input: LinkInput): Promise<{ id: string;
   if (!res.ok) throw new Error(data?.error?.description ?? 'Could not create the payment link');
   return { id: data.id, short_url: data.short_url };
 }
+
+function razorpayAuth(): string {
+  const keyId = Deno.env.get('RAZORPAY_KEY_ID');
+  const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET');
+  if (!keyId || !keySecret) throw new Error('Payments are not set up yet (Razorpay keys missing).');
+  return `Basic ${btoa(`${keyId}:${keySecret}`)}`;
+}
+
+// Refunds a captured payment to the customer's original payment method. Returns the refund id.
+// receipt makes a retry return the same refund instead of refunding twice.
+export async function refundPayment(paymentId: string, amountRupees: number, receipt: string, notes: Record<string, string>) {
+  const res = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/refund`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: razorpayAuth() },
+    body: JSON.stringify({ amount: Math.round(amountRupees * 100), speed: 'normal', receipt: receipt.slice(0, 40), notes }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.error?.description ?? 'Refund failed');
+  return data.id as string;
+}

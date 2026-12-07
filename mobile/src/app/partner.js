@@ -313,7 +313,7 @@ export default function PartnerScreen() {
             <View style={styles.panelHead}>
               <Text style={styles.panelTitle}>Restaurant referrals</Text>
               <Text style={styles.panelSub}>
-                {isBackend ? 'Qlockit onboarding team: move a referral to its next stage. Onboarded pays ₹2,000 to the customer’s wallet.' : 'Demo tool for the Qlockit onboarding team: move a referral to its next stage.'}
+                {isBackend ? 'Qlockit onboarding team: move a referral to its next stage. Onboarded gives the customer ₹2,000 Qlockit Cash.' : 'Demo tool for the Qlockit onboarding team: move a referral to its next stage.'}
               </Text>
             </View>
             <View style={{ padding: 16, gap: 12 }}>
@@ -486,7 +486,7 @@ function OrderCard({ order: o, now, onAccept, onReject, onReady }) {
       {o.status === 'cancelled' ? <Text style={styles.reasonLine}><Text style={{ fontFamily: font.bold, color: colors.navy }}>Reason: </Text>Cancelled by the customer</Text> : null}
       {o.refund ? (
         <Text style={styles.reasonLine}>
-          <Text style={{ fontFamily: font.bold, color: colors.navy }}>Refund {rupees((o.refund.wallet ?? 0) + (o.refund.source ?? 0))}: </Text>
+          <Text style={{ fontFamily: font.bold, color: colors.navy }}>Returned {rupees((o.refund.cash ?? 0) + (o.refund.wallet ?? 0) + (o.refund.source ?? 0))}: </Text>
           {o.refund.source > 0 ? 'Refund initiated · usually 5–7 working days' : 'Refunded'}
         </Text>
       ) : null}
@@ -532,7 +532,7 @@ function OrderCard({ order: o, now, onAccept, onReject, onReady }) {
             placeholderTextColor={colors.faint}
             style={styles.input}
           />
-          <Text style={styles.muted}>The customer’s payment of <Text style={{ fontFamily: font.bold }}>{rupees(o.bill.total)}</Text> will be refunded automatically.</Text>
+          <Text style={styles.muted}>Everything the customer paid for this order (<Text style={{ fontFamily: font.bold }}>{rupees(o.bill.total)}</Text>) is returned automatically.</Text>
           <View style={styles.btnRow}>
             <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => setRejecting(false)}>
               <Text style={styles.outlineText}>Go back</Text>

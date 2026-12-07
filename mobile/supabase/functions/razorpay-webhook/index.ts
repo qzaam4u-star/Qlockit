@@ -38,9 +38,7 @@ Deno.serve(async (req) => {
       p_order: notes.order_id, p_payment_id: payment.id, p_link_id: link.id, p_amount: amount,
     });
     if (error) return new Response(error.message, { status: 500 }); // Razorpay retries
-  } else if (notes.kind === 'topup' && notes.user_id) {
-    const { error } = await db.rpc('wallet_topup_paid', { p_user: notes.user_id, p_amount: amount, p_payment_id: payment.id });
-    if (error) return new Response(error.message, { status: 500 });
   }
+  // Wallet top-ups (kind 'topup') no longer exist: Qlockit Cash cannot be bought.
   return new Response('ok', { status: 200 });
 });

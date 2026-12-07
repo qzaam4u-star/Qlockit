@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import VegMark from '../components/VegMark';
 import { getRestaurant } from '../data/restaurants';
 import { isOpenNow, openStatusText } from '../lib/geo';
@@ -23,11 +23,13 @@ const fmtTime = (d) => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-di
 
 export default function CartScreen() {
   const router = useRouter();
-  const { cart, wallet, changeLineQty, setCartNote, placeOrder, payOrder, isBackend, user } = useApp();
-  const [couponCode, setCouponCode] = useState(null);
+  const params = useLocalSearchParams();
+  const { cart, usableCash, myCoupons, changeLineQty, setCartNote, placeOrder, payOrder, isBackend, user } = useApp();
+  const [couponCode, setCouponCode] = useState(typeof params.coupon === 'string' ? params.coupon.toUpperCase() : null);
   const [couponsOpen, setCouponsOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(!!cart.note);
-  const [useWallet, setUseWallet] = useState(false);
+  const [useCash, setUseCash] = useState(true);
+  const [cashText, setCashText] = useState(''); // empty = use as much as possible
   const [slot, setSlot] = useState('asap');
   const [payMethod, setPayMethod] = useState('UPI');
   const [feeInfo, setFeeInfo] = useState(false);
@@ -42,11 +44,21 @@ export default function CartScreen() {
     if (!isBackend || !restaurantId) return;
     availableCoupons(restaurantId).then(setLiveCoupons).catch(() => setLiveCoupons([]));
   }, [isBackend, restaurantId]);
-  const coupons = isBackend ? liveCoupons ?? [] : demoCoupons;
+  // My Coupons first (given to this customer), then coupons anyone can use.
+  const coupons = useMemo(() => {
+    const mine = myCoupons
+      .filter((c) => c.status === 'available' && (!c.restaurantId || c.restaurantId === restaurantId))
+      .map((c) => ({ ...c, mine: true }));
+    const open = (isBackend ? liveCoupons ?? [] : demoCoupons).filter((c) => !mine.some((m) => m.code === c.code));
+    return [...mine, ...open];
+  }, [myCoupons, isBackend, liveCoupons, restaurantId]);
   const coupon = coupons.find((c) => c.code === couponCode) ?? null;
+  // Qlockit Cash usable at this restaurant (the server checks again when the order is placed).
+  const cashAvailable = restaurantId ? usableCash(restaurantId) : 0;
+  const cashAmount = cashText ? Number(cashText) : null;
   const bill = useMemo(
-    () => computeBill({ lines: cart.lines, coupon, walletBalance: wallet.balance, useWallet }),
-    [cart.lines, coupon, wallet.balance, useWallet]
+    () => computeBill({ lines: cart.lines, coupon, cashAvailable, useCash: useCash && cashAvailable > 0, cashAmount }),
+    [cart.lines, coupon, cashAvailable, useCash, cashAmount]
   );
   // Scheduled pickup slots, unless the restaurant switched slot booking off (Store & Slot Settings).
   const slots = useMemo(() => (r && r.slotBooking !== false ? pickupSlots(r.prepMins) : []), [r]);
@@ -83,14 +95,15 @@ export default function CartScreen() {
         restaurant: r,
         bill,
         couponCode: couponValid ? coupon.code : null,
-        useWallet,
+        useCash: bill.cashUsed > 0,
+        cashAmount: bill.cashUsed > 0 ? bill.cashUsed : null,
         slot: chosen,
-        payMethod: isBackend ? payMethod : bill.payable === 0 ? 'Qlockit Wallet' : useWallet && bill.walletUsed > 0 ? `Wallet + ${payMethod}` : payMethod,
+        payMethod: isBackend ? payMethod : bill.payable === 0 ? 'Qlockit Cash' : bill.cashUsed > 0 ? `Qlockit Cash + ${payMethod}` : payMethod,
       });
       enableNotifications(); // ask once, so "Your Order Is Ready!" can reach the phone
       if (router.canDismiss()) router.dismissAll();
       router.push(`/order/${order.id}`);
-      // Live: open Razorpay for the amount left after the wallet.
+      // Live: open Razorpay for the amount left after Qlockit Cash. The cash is only spent once this is paid.
       if (order.status === 'pending_payment') payOrder(order.id).catch(() => {});
     } catch (e) {
       setPlaceError(e.message);
@@ -179,26 +192,44 @@ export default function CartScreen() {
           ))}
         </ScrollView>
 
-        {/* Wallet */}
+        {/* Qlockit Cash */}
         <View style={[styles.card, { marginTop: 16 }]}>
           <View style={styles.rowBetween}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.rowLabel}>👛 Use Qlockit Wallet</Text>
-              <Text style={styles.sub}>Balance {rupees(wallet.balance)} · applied after coupons</Text>
+              <Text style={styles.rowLabel}>🎁 Use Qlockit Cash</Text>
+              <Text style={styles.sub}>
+                {cashAvailable > 0 ? `${rupees(cashAvailable)} available here · applied after coupons` : 'No Qlockit Cash to use at this restaurant'}
+              </Text>
             </View>
             <Switch
-              value={useWallet}
-              onValueChange={setUseWallet}
-              disabled={wallet.balance <= 0}
+              value={useCash && cashAvailable > 0}
+              onValueChange={setUseCash}
+              disabled={cashAvailable <= 0}
               trackColor={{ false: '#CDD0E6', true: colors.primary }}
               thumbColor="#fff"
+              accessibilityLabel="Use Qlockit Cash"
             />
           </View>
-          {wallet.balance <= 0 ? (
-            <Pressable onPress={() => router.push('/wallet')}>
-              <Text style={styles.link}>Add money to wallet ›</Text>
-            </Pressable>
+          {useCash && cashAvailable > 0 ? (
+            <View style={styles.cashRow}>
+              <Text style={styles.sub}>Amount to use</Text>
+              <View style={styles.cashInput}>
+                <Text style={styles.rowLabel}>₹</Text>
+                <TextInput
+                  value={cashText}
+                  onChangeText={(t) => setCashText(t.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  placeholder={String(Math.min(cashAvailable, bill.total))}
+                  placeholderTextColor={colors.faint}
+                  keyboardType="decimal-pad"
+                  style={styles.cashField}
+                  accessibilityLabel="Qlockit Cash amount"
+                />
+              </View>
+            </View>
           ) : null}
+          <Pressable onPress={() => router.push('/qlockit-cash')}>
+            <Text style={styles.link}>View my rewards ›</Text>
+          </Pressable>
         </View>
 
         {/* Bill */}
@@ -222,7 +253,7 @@ export default function CartScreen() {
 
           <View style={styles.divider} />
           <BillRow label="Order total" value={rupees(bill.total)} strong />
-          {bill.walletUsed > 0 ? <BillRow label="Paid from Qlockit Wallet" value={`− ${rupees(bill.walletUsed)}`} green /> : null}
+          {bill.cashUsed > 0 ? <BillRow label="Qlockit Cash" value={`− ${rupees(bill.cashUsed)}`} green /> : null}
           <View style={styles.payRow}>
             <Text style={styles.payLabel}>To pay</Text>
             <Text style={styles.payValue}>{rupees(bill.payable)}</Text>
@@ -243,8 +274,8 @@ export default function CartScreen() {
         ) : null}
 
         <View style={styles.promise}>
-          <Text style={styles.promiseText}>✓ 10-minute protection: 100% refund to your wallet if the restaurant doesn’t accept in 10 minutes.</Text>
-          <Text style={styles.promiseText}>✓ You can cancel until the restaurant starts preparing.</Text>
+          <Text style={styles.promiseText}>✓ No packaging fees · No delivery fees · No hidden charges.</Text>
+          <Text style={styles.promiseText}>✓ You can cancel until the restaurant starts preparing. Qlockit Cash comes back to your account; money paid online goes back to the way you paid.</Text>
           {isBackend ? (
             <Text style={styles.promiseText}>🔒 Secure payment by Razorpay (UPI, cards, netbanking).</Text>
           ) : (
@@ -277,7 +308,7 @@ export default function CartScreen() {
             return (
               <View key={c.code} style={styles.couponRow}>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.couponCode}>{c.code}</Text>
+                  <Text style={styles.couponCode}>{c.code}{c.mine ? <Text style={styles.mineTag}>  MY COUPONS</Text> : null}</Text>
                   <Text style={styles.sub}>{c.title}</Text>
                   {!ok ? <Text style={styles.needMore}>Add {rupees(c.minOrder - bill.itemTotal)} more to use</Text> : null}
                 </View>
@@ -373,4 +404,8 @@ const styles = StyleSheet.create({
   needMore: { marginTop: 2, fontSize: 12, fontFamily: font.regular, color: colors.closed },
   applyBtn: { borderWidth: 1.5, borderColor: colors.primary, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 6 },
   applyText: { color: colors.primary, fontFamily: font.black, fontSize: 13 },
+  cashRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 },
+  cashInput: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 10, minWidth: 110 },
+  cashField: { flex: 1, paddingVertical: 8, paddingHorizontal: 4, fontFamily: font.bold, fontSize: 15, color: colors.text },
+  mineTag: { fontSize: 10, fontFamily: font.black, color: colors.open },
 });

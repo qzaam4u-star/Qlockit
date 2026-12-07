@@ -2,16 +2,20 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getRestaurant, setRestaurants } from '../data/restaurants';
 import * as api from '../lib/backend';
+import * as cashLib from '../lib/cash';
+import { coupons as sampleCoupons } from '../lib/pricing';
 import { forgetPushToken, registerPushToken } from '../lib/push';
 import { isBackend, supabase } from '../lib/supabase';
 
-// One store for the cart, orders, wallet, referrals and profile.
+// One store for the cart, orders, Qlockit Cash, My Coupons, referrals and profile.
 // DEMO mode (no Supabase keys): everything lives on this phone, and the vendor
-// dashboard shows the same phone's orders.
-// LIVE mode (Supabase keys in .env.local): restaurants, orders, wallet and referrals
-// come from the Qlockit backend with live updates; only the cart stays on the phone.
+// dashboard shows the same phone's orders. Qlockit Cash follows the same rules as
+// the server (src/lib/cash.js).
+// LIVE mode (Supabase keys in .env.local): restaurants, orders, Qlockit Cash, coupons
+// and referrals come from the Qlockit backend with live updates; only the cart stays
+// on the phone.
 
-const STORAGE_KEY = isBackend ? 'qlockit-live-v1' : 'qlockit-state-v1';
+const STORAGE_KEY = isBackend ? 'qlockit-live-v1' : 'qlockit-state-v2';
 export const ACCEPT_TIMEOUT_MS = 10 * 60 * 1000; // qlockit.in "10-minute protection"
 export const AUTO_PREPARE_MS = 5 * 1000; // Accepted -> Preparing happens automatically
 export const REFERRAL_REWARD = 2000; // "up to ₹2,000" per onboarded restaurant
@@ -34,61 +38,55 @@ export const REFERRAL_LABEL = {
   submitted: 'Submitted',
   contacted: 'Team contacted them',
   onboarding: 'Onboarding',
-  onboarded: 'Onboarded · reward credited',
+  onboarded: 'Onboarded · Qlockit Cash credited',
 };
+const DAY = 24 * 60 * 60 * 1000;
 
 const initialState = {
   cart: { restaurantId: null, lines: [], note: '' },
   orders: [],
-  wallet: { balance: 0, txns: [] },
+  cash: cashLib.emptyCash,
+  myCoupons: [],
+  cashMultiRestaurant: false, // RBI switch (admin setting qlockit_cash_multi_restaurant)
+  welcomeDone: false, // demo: welcome Qlockit Cash + coupon given on first launch
   referrals: [],
   profile: { name: '', phone: '' },
+  username: '',
 };
 
 const uid = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const round2 = (n) => Math.round(n * 100) / 100;
 
-function credit(wallet, amount, label) {
-  if (amount <= 0) return wallet;
-  return {
-    balance: round2(wallet.balance + amount),
-    txns: [{ id: uid(), type: 'credit', amount, label, at: Date.now() }, ...wallet.txns],
-  };
-}
-
-function debit(wallet, amount, label) {
-  if (amount <= 0) return wallet;
-  return {
-    balance: round2(wallet.balance - amount),
-    txns: [{ id: uid(), type: 'debit', amount, label, at: Date.now() }, ...wallet.txns],
-  };
+// Demo: an order did not go ahead. Qlockit Cash comes back, the coupon is freed and
+// anything paid online is refunded to the original payment method.
+function closeOrder(state, order, status, extra = {}) {
+  const { cash, total } = cashLib.giveBack(state.cash, order.id);
+  const myCoupons = state.myCoupons.map((c) => (c.orderId === order.id && c.status === 'used' ? { ...c, status: 'available', orderId: null, usedAt: null } : c));
+  const source = order.status === 'pending_payment' ? 0 : order.bill.payable;
+  const next = updateOrder({ ...state, cash, myCoupons }, order.id, (x) =>
+    withStatus(x, status, { ...extra, refund: total > 0 || source > 0 ? { cash: total, source, sourceStatus: source > 0 ? 'pending' : null } : null })
+  );
+  return next;
 }
 
 function withStatus(order, status, extra = {}) {
   return { ...order, ...extra, status, history: [...order.history, { status, at: Date.now() }] };
 }
 
-// Move orders along on time: auto-cancel after 10 minutes without acceptance
-// (full refund to wallet), and Accepted -> Preparing automatically.
+// Move orders along on time: close orders the restaurant did not accept in time
+// (everything returned), Accepted -> Preparing automatically, and expire old cash.
 function advanceTimers(state, now) {
-  let wallet = state.wallet;
-  let changed = false;
-  const orders = state.orders.map((o) => {
+  let next = state;
+  for (const o of state.orders) {
     if (o.status === 'placed' && now - o.placedAt >= ACCEPT_TIMEOUT_MS) {
-      changed = true;
-      wallet = credit(wallet, o.bill.total, `Refund: order ${o.token} not accepted in 10 min`);
-      return withStatus(o, 'expired', {
-        refund: { wallet: o.bill.total, source: 0 },
-        rejectReason: 'The restaurant did not respond in time',
-      });
+      next = closeOrder(next, o, 'expired', { rejectReason: 'The restaurant did not respond in time' });
     }
     if (o.status === 'accepted' && now - o.acceptedAt >= AUTO_PREPARE_MS) {
-      changed = true;
-      return withStatus(o, 'preparing');
+      next = updateOrder(next, o.id, (x) => withStatus(x, 'preparing'));
     }
-    return o;
-  });
-  return changed ? { ...state, orders, wallet } : state;
+  }
+  const cash = cashLib.expire(next.cash, now);
+  return cash === next.cash ? next : { ...next, cash };
 }
 
 function updateOrder(state, id, fn) {
@@ -132,7 +130,10 @@ export function AppProvider({ children }) {
     try {
       const data = await api.loadCustomer(userId);
       setAccount({ role: data.role, email: data.email });
-      setState((s) => ({ ...s, profile: data.profile, wallet: data.wallet, orders: data.orders, referrals: data.referrals }));
+      setState((s) => ({
+        ...s, profile: data.profile, username: data.username, cash: data.cash, myCoupons: data.myCoupons,
+        cashMultiRestaurant: data.cashMultiRestaurant, orders: data.orders, referrals: data.referrals,
+      }));
     } catch {
       // Keep what is on screen; the next live update retries.
     }
@@ -158,7 +159,9 @@ export function AppProvider({ children }) {
       setAuth((a) => (a.user?.id === user?.id && a.ready ? a : { ready: true, user }));
       if (!user) {
         // Signed out: forget this account's data on the phone.
-        setState((s) => ({ ...s, orders: [], wallet: initialState.wallet, referrals: [], profile: initialState.profile }));
+        setState((s) => ({
+          ...s, orders: [], cash: initialState.cash, myCoupons: [], referrals: [], profile: initialState.profile, username: '',
+        }));
         setVendor({ loaded: true, store: null, orders: [] });
         setAccount({ role: 'customer', email: '' });
       }
@@ -206,6 +209,23 @@ export function AppProvider({ children }) {
   useEffect(() => {
     if (hydrated) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(isBackend ? { cart: state.cart } : state)).catch(() => {});
   }, [state, hydrated]);
+
+  // Demo: a new customer gets the welcome Qlockit Cash and the first-order coupon once.
+  useEffect(() => {
+    if (isBackend || !hydrated) return;
+    setState((s) => {
+      if (s.welcomeDone) return s;
+      const now = Date.now();
+      const cash = cashLib.issue(s.cash, {
+        amount: cashLib.WELCOME_CASH, reason: 'welcome', note: 'Welcome to Qlockit', expiresAt: now + cashLib.WELCOME_VALID_DAYS * DAY,
+      }, now);
+      const first = sampleCoupons[0];
+      const coupon = { id: uid(), ...first, status: 'available', seen: false, orderId: null, at: now };
+      return {
+        ...s, cash, welcomeDone: true, myCoupons: [coupon, ...s.myCoupons],
+      };
+    });
+  }, [hydrated]);
 
   // Order timers (demo only; the backend runs its own every 15 seconds).
   useEffect(() => {
@@ -274,6 +294,7 @@ export function AppProvider({ children }) {
       },
 
       // ----- Orders (customer side) -----
+      // Demo orders need no online payment, so the Qlockit Cash is held and confirmed at once.
       placeOrder({ restaurant, bill, couponCode, slot, payMethod }) {
         const order = {
           id: uid(),
@@ -304,8 +325,19 @@ export function AppProvider({ children }) {
             customerName: s.profile.name || 'Customer',
             customerPhone: s.profile.phone || '',
           };
-          const wallet = debit(s.wallet, bill.walletUsed, `Paid for order ${order.token}`);
-          return { ...s, orders: [placed, ...s.orders], wallet, cart: { restaurantId: null, lines: [], note: '' } };
+          const held = cashLib.hold(s.cash, { orderId: order.id, restaurantId: restaurant.restaurant_id }, bill.cashUsed ?? 0, s.cashMultiRestaurant);
+          const cash = cashLib.confirm(held.cash, order.id);
+          const code = couponCode?.toUpperCase();
+          let usedOne = false;
+          const myCoupons = s.myCoupons.map((c) => {
+            if (usedOne || !code || c.code !== code || c.status !== 'available') return c;
+            usedOne = true;
+            return { ...c, status: 'used', orderId: order.id, usedAt: Date.now() };
+          });
+          const finalBill = { ...bill, cashUsed: held.held, payable: round2(bill.total - held.held) };
+          return {
+            ...s, orders: [{ ...placed, bill: finalBill }, ...s.orders], cash, myCoupons, cart: { restaurantId: null, lines: [], note: '' },
+          };
         });
         return order;
       },
@@ -314,11 +346,7 @@ export function AppProvider({ children }) {
         set((s) => {
           const o = s.orders.find((x) => x.id === id);
           if (!o || !['placed', 'accepted'].includes(o.status)) return s;
-          const wallet = credit(s.wallet, o.bill.walletUsed, `Refund: you cancelled ${o.token}`);
-          const next = updateOrder(s, id, (x) =>
-            withStatus(x, 'cancelled', { refund: { wallet: x.bill.walletUsed, source: x.bill.payable } })
-          );
-          return { ...next, wallet };
+          return closeOrder(s, o, 'cancelled');
         });
       },
       confirmCollected(id) {
@@ -333,14 +361,12 @@ export function AppProvider({ children }) {
           updateOrder(s, id, (o) => (o.status === 'placed' ? withStatus(o, 'accepted', { acceptedAt: Date.now(), prepMinutes }) : o))
         );
       },
-      // Vendor cancels: 100% refund, credited instantly to the Qlockit Wallet.
+      // Vendor declines: Qlockit Cash back to the customer, money back to the original payment method.
       vendorReject(id, reason = 'Declined by the restaurant', note = '') {
         set((s) => {
           const o = s.orders.find((x) => x.id === id);
           if (!o || !['placed', 'accepted'].includes(o.status)) return s;
-          const wallet = credit(s.wallet, o.bill.total, `Refund: restaurant declined ${o.token}`);
-          const next = updateOrder(s, id, (x) => withStatus(x, 'rejected', { refund: { wallet: x.bill.total, source: 0 }, rejectReason: reason, rejectNote: note }));
-          return { ...next, wallet };
+          return closeOrder(s, o, 'rejected', { rejectReason: reason, rejectNote: note });
         });
       },
       // "Mark as Ready" is the restaurant's last step: the food waits at the counter for the token.
@@ -351,9 +377,57 @@ export function AppProvider({ children }) {
         set((s) => updateOrder(s, id, (o) => (o.status === 'ready' ? completeIfBoth({ ...o, vendorHandedOver: true }) : o)));
       },
 
-      // ----- Wallet -----
-      topUp(amount, method) {
-        set((s) => ({ ...s, wallet: credit(s.wallet, amount, `Wallet top-up via ${method} (test)`) }));
+      // ----- Qlockit Cash and My Coupons -----
+      async markRewardsSeen() {
+        set((s) => {
+          const cash = cashLib.markSeen(s.cash);
+          const unseen = s.myCoupons.some((c) => !c.seen);
+          if (cash === s.cash && !unseen) return s;
+          return { ...s, cash, myCoupons: unseen ? s.myCoupons.map((c) => ({ ...c, seen: true })) : s.myCoupons };
+        });
+      },
+      // Demo Qlockit Cash Management: the only customer in demo mode is this phone.
+      async adminSearchCustomers(query) {
+        const s = stateRef.current;
+        const me = { id: 'me', name: s.profile.name || 'You (this phone)', phone: s.profile.phone, email: '', username: s.username, cash: cashLib.summary(s.cash).available };
+        const q = String(query ?? '').trim().toLowerCase();
+        return !q || `${me.name} ${me.phone} ${me.username}`.toLowerCase().includes(q) ? [me] : [];
+      },
+      async adminIssueCash({ amount, reason, note, expiresAt }) {
+        set((s) => ({ ...s, cash: cashLib.issue(s.cash, { amount, reason, note, expiresAt }) }));
+        return { recipients: 1 };
+      },
+      async adminCancelReward(id) {
+        set((s) => ({ ...s, cash: cashLib.cancelReward(s.cash, id) }));
+      },
+      async adminIssueCoupon({ code }) {
+        const c = sampleCoupons.find((x) => x.code === String(code).trim().toUpperCase());
+        if (!c) throw new Error('Coupon not found or not active');
+        let added = 0;
+        set((s) => {
+          if (s.myCoupons.some((x) => x.code === c.code)) return s;
+          added = 1;
+          const notice = { id: uid(), kind: 'coupon', title: `New coupon: ${c.code}`, body: c.title, amount: null, at: Date.now(), seenAt: null };
+          return {
+            ...s,
+            myCoupons: [{ id: uid(), ...c, status: 'available', seen: false, orderId: null, at: Date.now() }, ...s.myCoupons],
+            cash: { ...s.cash, notifications: [notice, ...s.cash.notifications] },
+          };
+        });
+        return added;
+      },
+      async adminCashSummary() {
+        const sum = cashLib.summary(stateRef.current.cash);
+        return { issued: sum.totalReceived, redeemed: sum.redeemed, held: sum.held, expired: sum.expired, cancelled: sum.cancelled, available: sum.available, customers_with_cash: sum.available > 0 ? 1 : 0 };
+      },
+      async adminCustomerCash() {
+        return stateRef.current.cash;
+      },
+      async adminSetSetting(key, value) {
+        if (key === 'qlockit_cash_multi_restaurant') set((s) => ({ ...s, cashMultiRestaurant: value === true }));
+      },
+      async adminRecentIssues() {
+        return stateRef.current.cash.rewards.map((r) => ({ id: r.id, amount: r.amount, reason: r.reason, note: r.note, audience: 'selected', recipients: 1, expiresAt: r.expiresAt, at: r.createdAt }));
       },
 
       // ----- Refer a Restaurant -----
@@ -372,10 +446,12 @@ export function AppProvider({ children }) {
           const next = REFERRAL_STEPS[REFERRAL_STEPS.indexOf(r.status) + 1];
           if (!next) return s;
           const reward = next === 'onboarded' ? REFERRAL_REWARD : 0;
-          const wallet = credit(s.wallet, reward, `Referral reward: ${r.restaurantName} onboarded`);
+          const cash = reward
+            ? cashLib.issue(s.cash, { amount: reward, reason: 'referral', note: `${r.restaurantName} onboarded`, expiresAt: Date.now() + 365 * DAY })
+            : s.cash;
           return {
             ...s,
-            wallet,
+            cash,
             referrals: s.referrals.map((x) => (x.id === id ? { ...x, status: next, reward: x.reward + reward } : x)),
           };
         });
@@ -396,11 +472,11 @@ export function AppProvider({ children }) {
     };
     const emptyCart = { restaurantId: null, lines: [], note: '' };
     return {
-      async placeOrder({ restaurant, couponCode, useWallet, slot, payMethod }) {
+      async placeOrder({ restaurant, couponCode, useCash, cashAmount, slot, payMethod }) {
         needUser();
         const { cart } = stateRef.current;
         const order = await api.placeOrder({
-          restaurantId: restaurant.restaurant_id, lines: cart.lines, note: cart.note, couponCode, useWallet, slot, payMethod,
+          restaurantId: restaurant.restaurant_id, lines: cart.lines, note: cart.note, couponCode, useCash, cashAmount, slot, payMethod,
         });
         setState((s) => ({ ...s, cart: emptyCart, orders: [order, ...s.orders.filter((o) => o.id !== order.id)] }));
         refreshCustomer();
@@ -435,10 +511,35 @@ export function AppProvider({ children }) {
         await api.vendorReady(id);
         await refreshVendor();
       },
-      async topUp(amount) {
-        needUser();
-        await api.topUpWallet(amount);
-        refreshCustomer();
+      async markRewardsSeen() {
+        if (!userId) return;
+        const { cash, myCoupons } = stateRef.current;
+        if (!cash.notifications.some((n) => !n.seenAt) && !myCoupons.some((c) => !c.seen)) return;
+        await api.markRewardsSeen();
+        await refreshCustomer();
+      },
+      async adminIssueCash(input) {
+        const out = await api.adminIssueCash(input);
+        await refreshCustomer();
+        return out;
+      },
+      async adminCancelReward(id, note) {
+        await api.adminCancelReward(id, note);
+        await refreshCustomer();
+      },
+      async adminSetSetting(key, value) {
+        await api.adminSetSetting(key, value);
+        await refreshCustomer();
+      },
+      adminSearchCustomers: api.adminSearchCustomers,
+      adminIssueCoupon: api.adminIssueCoupon,
+      adminCashSummary: api.adminCashSummary,
+      adminCustomerCash: api.adminCustomerCash,
+      adminRecentIssues: api.adminRecentIssues,
+      adminSendRefunds: api.adminSendRefunds,
+      async setUsername(username) {
+        await api.setUsername(needUser(), username);
+        await refreshCustomer();
       },
       async submitReferral(form) {
         const me = needUser();
@@ -470,7 +571,13 @@ export function AppProvider({ children }) {
   const value = useMemo(() => {
     const itemCount = state.cart.lines.reduce((n, l) => n + l.qty, 0);
     const cartTotal = round2(state.cart.lines.reduce((n, l) => n + l.qty * l.unitPrice, 0));
-    const shared = { ...state, hydrated, itemCount, cartTotal, isBackend, catalogVersion: catalog.version, catalogError: catalog.error };
+    const cashSummary = cashLib.summary(state.cash);
+    const usableCash = (restaurantId) => cashLib.usableTotal(state.cash, restaurantId, state.cashMultiRestaurant);
+    const newRewards = cashSummary.newCount + state.myCoupons.filter((c) => !c.seen && c.status === 'available').length;
+    const shared = {
+      ...state, hydrated, itemCount, cartTotal, isBackend, catalogVersion: catalog.version, catalogError: catalog.error,
+      cashSummary, usableCash, newRewards,
+    };
     if (!isBackend) {
       // Demo: the vendor dashboard shows this phone's orders, for the restaurant of the latest order.
       const store = getRestaurant(state.orders[0]?.restaurantId) ?? getRestaurant('r08');

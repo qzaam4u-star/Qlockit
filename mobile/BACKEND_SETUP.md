@@ -97,11 +97,31 @@ npx.cmd supabase@latest functions deploy --use-api
 npx.cmd supabase@latest secrets set RAZORPAY_KEY_ID=rzp_test_xxx RAZORPAY_KEY_SECRET=xxx RAZORPAY_WEBHOOK_SECRET=your-webhook-password SITE_URL=https://qlockit.pages.dev
 ```
 
-Now **Pay & place order** and **Wallet → Add money** open a Razorpay page.
+Now **Pay & place order** opens a Razorpay page. (Qlockit Cash cannot be bought, so there is no "add money" page.)
 - In test mode, use Razorpay's test UPI `success@razorpay` or a test card.
 - The order turns "Waiting for restaurant" the moment Razorpay confirms the payment.
 
 When you go live, generate **Live** keys, add a live webhook the same way, and run the `secrets set` command again with the live values.
+
+### Refunds to the original payment method (every minute)
+
+Money a customer paid online goes back to the way they paid (UPI, card…) when an order is cancelled, declined or not accepted. Refunds wait in the `payment_refunds` table and the `refund-payment` server function sends them to Razorpay.
+
+1. Make up another long random password (the "cron secret") and save it **in your own terminal**:
+
+```powershell
+npx.cmd supabase@latest secrets set REFUNDS_CRON_SECRET=another-long-random-password
+```
+
+2. In Supabase open **Integrations → Cron → Create job**:
+   - Name: `send-refunds`, schedule: every minute (`* * * * *`)
+   - Type: **Supabase Edge Function**, function `refund-payment`, method POST
+   - Add a header `x-cron-secret` with the same password. Type it there yourself.
+3. An admin can also press **Send pending refunds now** in **Profile → Qlockit Cash Management**.
+
+### Username sign-in
+
+Customers can sign in with a **username and password**. The `username-login` server function (deployed with the others in step 2) checks the password with Supabase Auth. Nothing to set up. Accounts made with only a username get a private sign-in address `<username>@users.qlockit.in`; no email is ever sent to it.
 
 ---
 
@@ -191,12 +211,18 @@ The Digital QR in the vendor dashboard now opens the store's menu in any phone b
 | Mark a settlement as paid (after you pay the vendor) | `vendor_ledger` → that `payout` row → set `status` to `completed` |
 | Add a new restaurant | `restaurants` → Insert row (id like `r20`, name, area, address, latitude, longitude, opens, closes, `is_approved` = true), then link the owner as in Part 1 step 11 |
 | Record who referred a new restaurant | `restaurants` → new store → `referred_by` = the referrer's id (their code is in `referral_code`) |
-| Move a customer's restaurant referral along | Sign in as admin → vendor dashboard menu → **Restaurant referrals** |
+| Move a customer's restaurant referral along | Sign in as admin → vendor dashboard menu → **Restaurant referrals** (onboarded gives ₹2,000 Qlockit Cash) |
+| Issue or cancel Qlockit Cash, give coupons, see totals | Sign in as admin → **Profile → Qlockit Cash Management** |
+| Change the welcome Qlockit Cash (₹50, 30 days) or the referral reward | `app_settings` → `welcome_cash` / `referral_cash` |
+| Allow Qlockit Cash at more than one restaurant (only after RBI confirmation) | Qlockit Cash Management → **Use across restaurants** (setting `qlockit_cash_multi_restaurant`) |
+| Make a coupon that only works from My Coupons | `coupons` → `issued_only` = true, then give it in Qlockit Cash Management |
 | Change the Platform Fee rate | `supabase/migrations/...schema.sql` → `place_order` (2% + 18% GST) and `src/lib/pricing.js` |
 
 ## How money flows
 
-- **Customer pays:** Food bill + Platform Fee (covers Razorpay charges). The wallet is used first, then Razorpay for the rest.
+- **Customer pays:** Food bill + Platform Fee (covers Razorpay charges). Coupon first, then Qlockit Cash, then Razorpay for the rest.
+- **Qlockit Cash** is a promotional reward that only the Qlockit team issues (full rules: `docs/qlockit-cash.md`). It is held when the order is placed and spent only once the payment is confirmed. Qlockit funds it: the restaurant still receives the full food bill.
 - **Order completed:** the food bill is added to the vendor's wallet. The vendor requests settlement; you pay them and mark it completed.
-- **Order rejected, not accepted in 10 minutes, or cancelled by the customer before preparation:** 100% instant refund to the customer's Qlockit Wallet.
-- **Payment not finished in 30 minutes:** the order closes and any wallet money used is returned.
+- **Order rejected, not accepted in time, or cancelled by the customer before preparation:** the Qlockit Cash used comes back to the customer, the coupon is freed, and money paid online is refunded to the original payment method (see "Refunds" in Part 2).
+- **Payment not finished in 30 minutes:** the order closes and the Qlockit Cash held for it is released.
+- **Old wallet balances** from before Qlockit Cash stay in the database (`profiles.wallet_balance`, `wallet_txns`) but customers can no longer use them. Decide what to do with them (see `docs/qlockit-cash.md`).

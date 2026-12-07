@@ -7,12 +7,13 @@ import { colors, rupees, shadow, font } from '../../theme';
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { profile, setProfile, wallet, orders, referrals, isBackend, user, email, role, vendorStore, signOut } = useApp();
+  const { profile, setProfile, cashSummary, newRewards, myCoupons, orders, referrals, isBackend, user, email, username, role, vendorStore, signOut, setUsername } = useApp();
   const [editing, setEditing] = useState(!isBackend && !profile.name);
   const [name, setName] = useState(profile.name);
   const [phone, setPhone] = useState(profile.phone);
   const [rewards, setRewards] = useState([]);
   const [error, setError] = useState('');
+  const [uname, setUname] = useState(username ?? '');
   const uid = user?.id;
 
   // Live: rewards earned on restaurant Reward Cards (every 5th completed order).
@@ -32,12 +33,18 @@ export default function ProfileScreen() {
   const startEdit = () => {
     setName(profile.name);
     setPhone(profile.phone);
+    setUname(username ?? '');
     setEditing(true);
   };
   const save = async () => {
     setError('');
     try {
       await setProfile({ name: name.trim(), phone: phone.replace(/\D/g, '').slice(-10) });
+      const u = uname.trim().toLowerCase();
+      if (isBackend && u && u !== username) {
+        if (!/^[a-z0-9_.]{3,20}$/.test(u)) throw new Error('Username: 3–20 letters, numbers, dots or underscores');
+        await setUsername(u);
+      }
       setEditing(false);
     } catch (e) {
       setError(e.message);
@@ -50,7 +57,7 @@ export default function ProfileScreen() {
         <View style={[styles.card, { alignItems: 'center', paddingVertical: 28 }]}>
           <Text style={{ fontSize: 40 }}>👋</Text>
           <Text style={styles.name}>Welcome to Qlockit</Text>
-          <Text style={[styles.text, { textAlign: 'center' }]}>Sign in to order ahead, use your wallet and track your tokens. Restaurant partners sign in here too.</Text>
+          <Text style={[styles.text, { textAlign: 'center' }]}>Register Now & Get Up to ₹50 in Qlockit Cash! Sign in to order ahead and track your tokens.</Text>
           <Pressable style={[styles.btn, { alignSelf: 'stretch' }]} onPress={() => router.push('/login')}>
             <Text style={styles.btnText}>Sign in or create account</Text>
           </Pressable>
@@ -65,7 +72,9 @@ export default function ProfileScreen() {
       : null;
 
   const links = [
-    { emoji: '👛', title: 'Qlockit Wallet', text: `Balance ${rupees(wallet.balance)}`, go: '/wallet' },
+    { emoji: '🎁', title: 'My Qlockit Cash', text: `${rupees(cashSummary.available)} available`, go: '/qlockit-cash', isNew: newRewards > 0 },
+    { emoji: '🎟️', title: 'My Coupons', text: `${myCoupons.filter((c) => c.status === 'available').length} available`, go: '/my-coupons' },
+    role === 'admin' ? { emoji: '🛠️', title: 'Qlockit Cash Management', text: isBackend ? 'Issue and manage rewards (Qlockit team)' : 'Demo of the admin tool', go: '/admin-cash' } : null,
     { emoji: '🍽️', title: 'Refer a Restaurant', text: `Earn up to ₹2,000 · ${referrals.length} referred`, go: '/refer' },
     { emoji: '🧾', title: 'My Orders', text: `${orders.length} orders`, go: '/orders' },
     { emoji: '🔥', title: 'Offers & Streaks', text: 'Monthly streak rewards · coming soon' },
@@ -81,6 +90,12 @@ export default function ProfileScreen() {
             <TextInput value={name} onChangeText={setName} style={styles.input} placeholder="Name" />
             <Text style={styles.label}>Mobile number</Text>
             <TextInput value={phone} onChangeText={setPhone} style={styles.input} placeholder="10-digit mobile" keyboardType="phone-pad" maxLength={14} />
+            {isBackend ? (
+              <>
+                <Text style={styles.label}>Username (to sign in with a password)</Text>
+                <TextInput value={uname} onChangeText={setUname} style={styles.input} placeholder="e.g. riya_k" autoCapitalize="none" maxLength={20} />
+              </>
+            ) : null}
             {error ? <Text style={[styles.note, { color: colors.closed }]}>{error}</Text> : null}
             <Pressable style={styles.btn} onPress={save}><Text style={styles.btnText}>Save</Text></Pressable>
             {!isBackend ? <Text style={styles.note}>Demo mode: details stay on this phone.</Text> : null}
@@ -91,7 +106,8 @@ export default function ProfileScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.name}>{profile.name || 'Guest'}</Text>
               <Text style={styles.text}>{profile.phone || 'No phone added'}</Text>
-              {email ? <Text style={styles.text}>{email}</Text> : null}
+              {username ? <Text style={styles.text}>@{username}</Text> : null}
+              {email && !email.endsWith('@users.qlockit.in') ? <Text style={styles.text}>{email}</Text> : null}
             </View>
             <Pressable onPress={startEdit}><Text style={styles.link}>Edit</Text></Pressable>
           </View>
@@ -102,7 +118,10 @@ export default function ProfileScreen() {
         <Pressable key={l.title} style={styles.item} onPress={l.go ? () => router.push(l.go) : undefined} disabled={!l.go}>
           <Text style={styles.emoji}>{l.emoji}</Text>
           <View style={{ flex: 1 }}>
-            <Text style={styles.itemTitle}>{l.title}</Text>
+            <Text style={styles.itemTitle}>
+              {l.title}
+              {l.isNew ? <Text style={styles.newTag}>  NEW</Text> : null}
+            </Text>
             <Text style={styles.text}>{l.text}</Text>
           </View>
           {l.go ? <Text style={styles.chev}>›</Text> : null}
@@ -111,7 +130,7 @@ export default function ProfileScreen() {
 
       {rewards.length ? (
         <>
-          <Text style={styles.section}>My rewards</Text>
+          <Text style={styles.section}>Restaurant reward cards</Text>
           {rewards.map((w) => {
             return (
               <View key={w.id} style={styles.item}>
@@ -164,4 +183,5 @@ const styles = StyleSheet.create({
   signOut: { marginTop: 4, borderWidth: 1.5, borderColor: colors.closed, borderRadius: 14, paddingVertical: 13, alignItems: 'center' },
   signOutText: { color: colors.closed, fontFamily: font.black, fontSize: 15 },
   section: { marginTop: 8, marginBottom: 8, fontSize: 16, fontFamily: font.black, color: colors.text },
+  newTag: { fontSize: 11, fontFamily: font.black, color: colors.closed },
 });

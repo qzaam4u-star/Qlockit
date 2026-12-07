@@ -9,7 +9,7 @@ const STEPS = [
   ['STEP 01', 'Refer Restaurant', 'Submit restaurant details & contact info'],
   ['STEP 02', 'Team Contacts Them', 'Qlockit onboarding team connects with the owner'],
   ['STEP 03', 'Status Updates Live', 'Track progress as the restaurant gets onboarded'],
-  ['STEP 04', 'Get up to ₹2,000', 'Reward credited directly to your Qlockit Wallet'],
+  ['STEP 04', 'Get up to ₹2,000', 'Reward credited as Qlockit Cash'],
 ];
 
 const phoneOk = (p) => /^[6-9]\d{9}$/.test(p.replace(/\D/g, '').slice(-10)) && p.replace(/\D/g, '').length >= 10;
@@ -66,7 +66,7 @@ export default function ReferScreen() {
         <Text style={styles.kicker}>🍽️ QLOCKIT RESTAURANT REFERRAL PROGRAM</Text>
         <Text style={styles.heroTitle}>Refer a Restaurant & Earn up to <Text style={{ color: colors.lime }}>₹2,000</Text></Text>
         <Text style={styles.heroText}>
-          Recommend your favourite local restaurant, cafe, or cloud kitchen. When our team onboards them, you get rewarded directly into your Qlockit Wallet.
+          Recommend your favourite local restaurant, cafe, or cloud kitchen. When our team onboards them, you get rewarded in Qlockit Cash.
         </Text>
         <View style={styles.steps}>
           {STEPS.map(([n, t, d]) => (

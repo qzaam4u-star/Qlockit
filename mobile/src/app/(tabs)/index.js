@@ -6,6 +6,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import HeroCarousel from '../../components/HeroCarousel';
 import RestaurantCard from '../../components/RestaurantCard';
 import { isOpenNow, timingsText, visiblePartners } from '../../lib/geo';
+import CashCard from '../../components/CashCard';
 import { useApp } from '../../state/AppStore';
 import { MAX_CONTENT_WIDTH, colors, font, rupees } from '../../theme';
 
@@ -29,7 +30,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const { width } = useWindowDimensions();
   const wide = width >= 700;
-  const { wallet, profile, orders } = useApp();
+  const { cashSummary, newRewards, profile, orders } = useApp();
   const [query, setQuery] = useState('');
   const [vegOnly, setVegOnly] = useState(false);
   const [category, setCategory] = useState('All');
@@ -111,7 +112,7 @@ export default function HomeScreen() {
       id: 'refer',
       kicker: 'REFER & EARN',
       title: 'Earn up to\n₹2,000',
-      sub: 'Refer a restaurant. Get rewarded in your Qlockit Wallet.',
+      sub: 'Refer a restaurant. Get rewarded in Qlockit Cash.',
       cta: 'Refer a restaurant',
       emoji: '🤝',
       bg: '#FFFFFF',
@@ -152,9 +153,10 @@ export default function HomeScreen() {
                   <Ionicons name="chevron-down" size={14} color="#C9CCF2" />
                 </Pressable>
               </View>
-              <Pressable style={styles.walletPill} onPress={() => router.push('/wallet')} accessibilityLabel="Qlockit Wallet">
-                <Ionicons name="wallet" size={15} color={colors.navy} />
-                <Text style={styles.walletText}>{rupees(wallet.balance)}</Text>
+              <Pressable style={styles.walletPill} onPress={() => router.push('/qlockit-cash')} accessibilityLabel="Qlockit Cash">
+                <Ionicons name="gift" size={15} color={colors.navy} />
+                <Text style={styles.walletText}>{rupees(cashSummary.available)}</Text>
+                {newRewards > 0 ? <View style={styles.newDot} /> : null}
               </Pressable>
               <Pressable style={styles.avatar} onPress={() => router.push('/profile')} accessibilityLabel="Profile">
                 <Text style={styles.avatarText}>{initial}</Text>
@@ -194,6 +196,7 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.inner}>
+          <CashCard />
           {/* Live order */}
           {live ? (
             <Pressable style={styles.live} onPress={() => router.push(`/order/${live.id}`)}>
@@ -313,6 +316,7 @@ const styles = StyleSheet.create({
   loc: { color: '#fff', fontSize: 14, fontFamily: font.semibold },
   walletPill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.lime, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
   walletText: { fontFamily: font.black, color: colors.navy, fontSize: 14 },
+  newDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.closed },
   avatar: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.navy2, borderWidth: 1.5, borderColor: '#3A3F7A', alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: font.display, fontSize: 16, color: '#fff' },
   greet: { marginTop: 18, color: '#fff', fontSize: 26, fontFamily: font.display },

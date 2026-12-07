@@ -136,21 +136,90 @@ export async function loadCatalog() {
   );
 }
 
+// ----- Qlockit Cash and My Coupons rows -> app objects (same shapes as lib/cash.js) -----
+
+export const userRewardFromRow = (r) => ({
+  id: r.id,
+  rewardId: r.reward_id,
+  userId: r.user_id,
+  amount: Number(r.amount),
+  remaining: Number(r.remaining),
+  held: Number(r.held),
+  redeemed: Number(r.redeemed),
+  expiredAmount: Number(r.expired_amount),
+  cancelledAmount: Number(r.cancelled_amount),
+  status: r.status,
+  reason: r.reason,
+  note: r.note,
+  expiresAt: ms(r.expires_at),
+  restaurantId: r.restaurant_id,
+  lockedRestaurantId: r.locked_restaurant_id,
+  createdAt: ms(r.created_at),
+  updatedAt: ms(r.updated_at),
+});
+
+const redemptionFromRow = (x) => ({
+  id: x.id,
+  rewardId: x.user_reward_id,
+  orderId: x.order_id,
+  restaurantId: x.restaurant_id,
+  amount: Number(x.amount),
+  status: x.status,
+  at: ms(x.created_at),
+  updatedAt: ms(x.updated_at),
+});
+
+const noticeFromRow = (n) => ({
+  id: n.id, kind: n.kind, title: n.title, body: n.body, amount: num(n.amount), at: ms(n.created_at), seenAt: ms(n.seen_at),
+});
+
+export function couponFromRow(c) {
+  return {
+    code: c.code.toUpperCase(),
+    title: c.title || (c.type === 'flat' ? `₹${Number(c.value)} off` : `${Number(c.value)}% off`),
+    type: c.type,
+    value: Number(c.value),
+    maxDiscount: num(c.max_discount) ?? undefined,
+    minOrder: Number(c.min_order),
+    restaurantId: c.restaurant_id,
+    endsAt: ms(c.ends_at),
+  };
+}
+
+const userCouponFromRow = (u) => ({
+  id: u.id,
+  ...couponFromRow(u.coupons),
+  status: u.status === 'available' && u.coupons.ends_at && Date.parse(u.coupons.ends_at) < Date.now() ? 'expired' : u.status,
+  seen: u.seen,
+  orderId: u.order_id,
+  at: ms(u.created_at),
+  usedAt: ms(u.used_at),
+});
+
 export async function loadCustomer(uid) {
-  const [profile, orders, txns, referrals] = await Promise.all([
+  const [profile, orders, referrals, rewards, redemptions, notices, myCoupons, settings] = await Promise.all([
     supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
     supabase.from('orders').select('*').eq('customer_id', uid).order('created_at', { ascending: false }).limit(50),
-    supabase.from('wallet_txns').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(50),
     supabase.from('restaurant_referrals').select('*').order('created_at', { ascending: false }).limit(100),
+    supabase.from('user_rewards').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(200),
+    supabase.from('reward_redemptions').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(200),
+    supabase.from('reward_notifications').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(50),
+    supabase.from('user_coupons').select('*, coupons(*)').eq('user_id', uid).order('created_at', { ascending: false }).limit(100),
+    supabase.from('app_settings').select('key, value'),
   ]).then((all) => all.map(check));
+  const setting = (k) => settings.find((x) => x.key === k)?.value;
   return {
     role: profile?.role ?? 'customer',
     email: profile?.email ?? '',
+    username: profile?.username ?? '',
     profile: { name: profile?.name ?? '', phone: profile?.phone ?? '' },
-    wallet: {
-      balance: Number(profile?.wallet_balance ?? 0),
-      txns: txns.map((t) => ({ id: t.id, type: t.type, amount: Number(t.amount), label: t.label, at: ms(t.created_at) })),
+    cash: {
+      rewards: rewards.map(userRewardFromRow),
+      redemptions: redemptions.map(redemptionFromRow),
+      notifications: notices.map(noticeFromRow),
     },
+    myCoupons: myCoupons.filter((u) => u.coupons).map(userCouponFromRow),
+    cashMultiRestaurant: setting('qlockit_cash_multi_restaurant') === true,
     orders: orders.map(orderFromRow),
     referrals: referrals.map(referralFromRow),
   };
@@ -167,12 +236,15 @@ export async function loadVendor(uid) {
 
 // ----- Live updates -----
 
-// Calls onChange whenever one of the user's orders (or their wallet) changes.
+// Calls onChange whenever one of the user's orders, Qlockit Cash rewards or coupons changes.
 export function watchCustomer(uid, onChange) {
   const ch = supabase
     .channel(`customer-${uid}`)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'orders', filter: `customer_id=eq.${uid}` }, onChange)
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `id=eq.${uid}` }, onChange)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'reward_notifications', filter: `user_id=eq.${uid}` }, onChange)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'user_rewards', filter: `user_id=eq.${uid}` }, onChange)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'user_coupons', filter: `user_id=eq.${uid}` }, onChange)
     .subscribe();
   return () => supabase.removeChannel(ch);
 }
@@ -189,15 +261,17 @@ export function watchRestaurantOrders(restaurantId, onChange) {
 
 const rpc = async (name, args) => check(await supabase.rpc(name, args));
 
-export async function placeOrder({ restaurantId, lines, note, couponCode, useWallet, slot, payMethod }) {
+// Qlockit Cash is held by the server and only spent once the order is paid.
+export async function placeOrder({ restaurantId, lines, note, couponCode, useCash, cashAmount, slot, payMethod }) {
   const row = await rpc('place_order', {
     p_restaurant_id: restaurantId,
     p_lines: lines.map((l) => ({ key: l.key, itemId: l.itemId, qty: l.qty, choiceIds: l.choices.map((c) => c.id) })),
     p_coupon_code: couponCode ?? null,
-    p_use_wallet: !!useWallet,
+    p_use_cash: !!useCash,
     p_slot: slot ?? null,
     p_note: note ?? '',
     p_pay_method: payMethod ?? 'UPI',
+    p_cash_amount: cashAmount ?? null,
   });
   return orderFromRow(row);
 }
@@ -240,10 +314,80 @@ export async function payOrder(orderId) {
   await openPayment(url, returnUrl);
 }
 
-export async function topUpWallet(amount) {
-  const returnUrl = Linking.createURL('wallet');
-  const { url } = await invoke('wallet-topup', { amount, returnUrl });
-  await openPayment(url, returnUrl);
+// ----- Qlockit Cash -----
+
+export const markRewardsSeen = () => rpc('mark_rewards_seen', { p_ids: null });
+
+// ----- Qlockit Cash Management (admin; every function checks the admin role on the server) -----
+
+export async function adminSearchCustomers(query) {
+  const rows = await rpc('admin_search_customers', { p_query: query ?? '', p_limit: 50 });
+  return rows.map((r) => ({
+    id: r.id, name: r.name || 'Customer', phone: r.phone, email: r.email, username: r.username,
+    cash: Number(r.cash_available), at: ms(r.created_at),
+  }));
+}
+
+export async function adminIssueCash({ userIds, all, amount, reason, note, expiresAt, restaurantId }) {
+  const row = await rpc('admin_issue_cash', {
+    p_users: all ? null : userIds, p_all: !!all, p_amount: amount, p_reason: reason, p_note: note ?? '',
+    p_expires_at: new Date(expiresAt).toISOString(), p_restaurant_id: restaurantId ?? null,
+  });
+  return { id: row.id, recipients: row.recipients };
+}
+
+export const adminCancelReward = (id, note) => rpc('admin_cancel_reward', { p_user_reward: id, p_note: note ?? '' });
+export const adminIssueCoupon = ({ code, userIds, all }) => rpc('admin_issue_coupon', { p_code: code, p_users: all ? null : userIds, p_all: !!all });
+export const adminSetSetting = (key, value) => rpc('admin_set_setting', { p_key: key, p_value: value });
+
+export async function adminCashSummary() {
+  const [row] = await rpc('admin_cash_summary', {});
+  return Object.fromEntries(Object.entries(row ?? {}).map(([k, v]) => [k, Number(v ?? 0)]));
+}
+
+export async function adminCustomerCash(userId) {
+  const [rewards, redemptions] = await Promise.all([
+    supabase.from('user_rewards').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(200),
+    supabase.from('reward_redemptions').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(200),
+  ]).then((all) => all.map(check));
+  return { rewards: rewards.map(userRewardFromRow), redemptions: redemptions.map(redemptionFromRow), notifications: [] };
+}
+
+export async function adminRecentIssues() {
+  const rows = check(await supabase.from('rewards').select('*').order('created_at', { ascending: false }).limit(30));
+  return rows.map((r) => ({
+    id: r.id, amount: Number(r.amount), reason: r.reason, note: r.note, audience: r.audience,
+    recipients: r.recipients, expiresAt: ms(r.expires_at), at: ms(r.created_at),
+  }));
+}
+
+// Sends queued refunds to customers' original payment methods (also runs on a timer).
+export const adminSendRefunds = () => invoke('refund-payment', {});
+
+// ----- Username + password sign-in -----
+
+export const USERNAME_RE = /^[a-z0-9_.]{3,20}$/;
+export const cleanUsername = (u) => String(u ?? '').trim().toLowerCase();
+// Accounts created with only a username get this private sign-in address.
+export const usernameEmail = (u) => `${cleanUsername(u)}@users.qlockit.in`;
+
+export const usernameAvailable = (u) => rpc('username_available', { p_username: cleanUsername(u) });
+
+export async function signInWithUsername(username, password) {
+  const tokens = await invoke('username-login', { username: cleanUsername(username), password });
+  const { error } = await supabase.auth.setSession(tokens);
+  if (error) throw new Error(errorText(error));
+}
+
+// New account with a username (no email needed). With an email, use the normal sign-up.
+export async function signUpWithUsername({ username, password, name }) {
+  const tokens = await invoke('username-login', { create: true, username: cleanUsername(username), password, name });
+  const { error } = await supabase.auth.setSession(tokens);
+  if (error) throw new Error(errorText(error));
+}
+
+export async function setUsername(uid, username) {
+  check(await supabase.from('profiles').update({ username: cleanUsername(username) }).eq('id', uid));
 }
 
 export async function submitReferral(uid, form) {
@@ -265,23 +409,18 @@ export async function saveProfile(uid, profile) {
   check(await supabase.from('profiles').update(profile).eq('id', uid));
 }
 
+// Public coupons for this restaurant (coupons given to one customer are in My Coupons).
 export async function availableCoupons(restaurantId) {
   const rows = check(
     await supabase
       .from('coupons')
-      .select('code, title, type, value, max_discount, min_order, restaurant_id, ends_at, usage_limit, used_count')
+      .select('code, title, type, value, max_discount, min_order, restaurant_id, ends_at, usage_limit, used_count, issued_only')
       .eq('active', true)
+      .eq('issued_only', false)
       .or(`restaurant_id.is.null,restaurant_id.eq.${restaurantId}`)
   );
   const now = Date.now();
   return rows
     .filter((c) => (!c.ends_at || Date.parse(c.ends_at) >= now) && (c.usage_limit == null || c.used_count < c.usage_limit))
-    .map((c) => ({
-      code: c.code.toUpperCase(),
-      title: c.title || (c.type === 'flat' ? `₹${Number(c.value)} off` : `${Number(c.value)}% off`),
-      type: c.type,
-      value: Number(c.value),
-      maxDiscount: num(c.max_discount) ?? undefined,
-      minOrder: Number(c.min_order),
-    }));
+    .map(couponFromRow);
 }

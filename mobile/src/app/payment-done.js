@@ -5,15 +5,15 @@ import { colors, font } from '../theme';
 
 // Razorpay sends the customer here after paying (callback_url).
 // - In the phone app the in-app browser closes by itself on the "return" link.
-// - On the website it simply opens the order (or wallet).
+// - On the website it simply opens the order.
 // The order itself is confirmed by Razorpay's webhook, not by this page.
 const appLink = (v) => (typeof v === 'string' && /^(qlockit|exp|exps):\/\//.test(v) ? v : null);
 
 export default function PaymentDone() {
   const router = useRouter();
-  const { order, topup, return: back } = useLocalSearchParams();
+  const { order, return: back } = useLocalSearchParams();
   const inApp = appLink(back);
-  const target = topup ? '/wallet' : typeof order === 'string' ? `/order/${order}` : '/';
+  const target = typeof order === 'string' ? `/order/${order}` : '/';
 
   useEffect(() => {
     if (Platform.OS === 'web' && inApp) {

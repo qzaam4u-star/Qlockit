@@ -89,7 +89,7 @@ export default function OrderScreen() {
         <View style={styles.notice}>
           <Text style={styles.noticeTitle}>⏳ Waiting for {order.restaurantName} to accept</Text>
           <Text style={styles.noticeText}>
-            10-minute protection: if not accepted in {mmss(order.placedAt + ACCEPT_TIMEOUT_MS - now)}, you get a 100% refund to your Qlockit Wallet.
+            If the restaurant does not accept within {mmss(order.placedAt + ACCEPT_TIMEOUT_MS - now)}, the order is cancelled and everything comes back to you.
           </Text>
         </View>
       ) : null}
@@ -110,12 +110,17 @@ export default function OrderScreen() {
         <View style={[styles.notice, { backgroundColor: '#FEF2F2' }]}>
           <Text style={[styles.noticeTitle, { color: colors.closed }]}>{STATUS_LABEL[s]}</Text>
           {order.rejectReason ? <Text style={styles.noticeText}>Reason: {order.rejectReason}{order.rejectNote ? ` · ${order.rejectNote}` : ''}</Text> : null}
+          {order.refund?.cash > 0 ? (
+            <Text style={styles.noticeText}>{rupees(order.refund.cash)} Qlockit Cash is back in your account.</Text>
+          ) : null}
           {order.refund?.wallet > 0 ? (
-            <Text style={styles.noticeText}>{rupees(order.refund.wallet)} refunded instantly to your Qlockit Wallet.</Text>
+            <Text style={styles.noticeText}>{rupees(order.refund.wallet)} of your earlier balance has been returned.</Text>
           ) : null}
           {order.refund?.source > 0 ? (
             <Text style={styles.noticeText}>
-              {rupees(order.refund.source)} will be refunded to your original payment method ({order.payMethod}) within 5–7 working days.
+              {rupees(order.refund.source)}{' '}
+              {order.refund.sourceStatus === 'processed' ? 'has been refunded' : 'will be refunded'} to your original payment method (
+              {order.payMethod.replace('Qlockit Cash + ', '')}). Banks usually take 5–7 working days.
             </Text>
           ) : null}
         </View>
@@ -156,7 +161,8 @@ export default function OrderScreen() {
         <Row label="Food subtotal" value={rupees(order.bill.itemTotal)} />
         {order.bill.discount > 0 ? <Row label={`Discount ${order.couponCode ?? ''}`} value={`− ${rupees(order.bill.discount)}`} /> : null}
         <Row label="Platform Fee" value={rupees(platformFeeOf(order.bill))} />
-        {order.bill.walletUsed > 0 ? <Row label="Paid from wallet" value={rupees(order.bill.walletUsed)} /> : null}
+        {order.bill.cashUsed > 0 ? <Row label="Qlockit Cash" value={`− ${rupees(order.bill.cashUsed)}`} /> : null}
+        {order.bill.walletUsed > 0 ? <Row label="Earlier balance used" value={`− ${rupees(order.bill.walletUsed)}`} /> : null}
         <Row label={unpaid ? 'To pay' : `Paid via ${order.payMethod}`} value={rupees(order.bill.payable)} bold />
       </View>
 
@@ -181,10 +187,9 @@ export default function OrderScreen() {
             <Text style={styles.dialogTitle}>Cancel this order?</Text>
             <Text style={styles.muted}>
               {unpaid
-                ? 'This order has not been paid yet. Any wallet money used comes back instantly.'
-                : isBackend
-                  ? `The full ${rupees(order.bill.total)} comes back instantly to your Qlockit Wallet.`
-                  : `Wallet money comes back instantly. Money paid by ${order.payMethod.replace('Wallet + ', '')} is refunded in 5–7 working days.`}
+                ? 'This order has not been paid yet. Any Qlockit Cash used comes back straight away.'
+                : `${order.bill.cashUsed > 0 ? 'The Qlockit Cash you used comes back straight away. ' : ''}${
+                    order.bill.payable > 0 ? `${rupees(order.bill.payable)} paid online goes back to your original payment method (usually 5–7 working days).` : ''}`}
             </Text>
             <View style={styles.dialogBtns}>
               <Pressable style={[styles.dialogBtn, styles.ghost]} onPress={() => setConfirmCancel(false)}>
