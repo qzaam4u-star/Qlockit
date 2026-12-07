@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-07T16:08:48.053Z",
+  "savedAt": "2026-12-07T17:41:47.874Z",
   "source": "https://qlockit.in/api/vendors",
   "data": [
     {
@@ -153,7 +153,7 @@
       "startingPrice": 10,
       "rating": 0,
       "reviews": 0,
-      "openStatus": "open",
+      "openStatus": "closed",
       "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Taste%20Buds%20Food%20Court%2C%20Ameenpur%20Rd%2C%20beside%20Maisamma%20Temple%2C%20opp.%20Rajender%20Reddy%20Nagar%20Colony%20Road%2C%20Padmaja%20Nagar%2C%20Suraksha%20Colony%2C%20Bandam%20Kommu%2C%20Chanda%20Nagar%2C%20Hyderabad%2C%20Telangana%20502032",
       "locationUrl": "https://www.google.com/maps/search/?api=1&query=Taste%20Buds%20Food%20Court%2C%20Ameenpur%20Rd%2C%20beside%20Maisamma%20Temple%2C%20opp.%20Rajender%20Reddy%20Nagar%20Colony%20Road%2C%20Padmaja%20Nagar%2C%20Suraksha%20Colony%2C%20Bandam%20Kommu%2C%20Chanda%20Nagar%2C%20Hyderabad%2C%20Telangana%20502032",
       "menuCount": 133,

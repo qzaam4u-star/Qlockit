@@ -235,14 +235,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://qlockit.in" />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <script>try{if(sessionStorage.getItem('qlk-splash'))document.documentElement.classList.add('no-splash');sessionStorage.setItem('qlk-splash','1')}catch(e){}</script>
+  <div class="splash" aria-hidden="true"><div class="splash-in"><img src="assets/logo-light.png" alt="" width="150" height="80" /><span>Order ahead. Skip the queue.</span></div></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
+    <a class="offer-bar" href="https://qlockit.in/login-selection"><span class="offer-tag">NEW</span> Register &amp; order now. Get <b>instant ₹50 off</b> your first order <span aria-hidden="true">→</span></a>
     <nav class="container nav" aria-label="Main">
       <a class="brand" href="index.html" aria-label="Qlockit home">
         <img src="assets/logo-dark.png" alt="Qlockit" width="71" height="38" />
@@ -273,13 +276,13 @@
   </header>
 
   <main id="main">
-    <!-- 1. Hero -->
-    <section class="hero hero-dark">
+    <!-- 1. Hero: a turning plate of real dishes from partner stalls -->
+    <section class="hero hero-dark plate-hero" id="top">
       <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="pill"><span class="live-dot" aria-hidden="true"></span><span id="live-pill">Now live in Hyderabad</span></span>
-          <h1 class="rise"><span class="w">Skip</span> <span class="w">the</span> <span class="w">queue.</span><span class="line2"><span class="w hl">Eat it fresh.<svg class="squiggle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 4, 110 24, 170 12 S 270 6, 296 14" /></svg></span></span></h1>
+          <h1 class="mega rise"><span class="w">Skip the queue.</span><span class="w hl">Eat it fresh.</span></h1>
           <p class="lead">Order ahead from top-rated restaurants, cafes, and food courts. Order online, skip the waiting queue, and pick up fresh food right on time.</p>
 
           <form class="search" id="hero-search" role="search" action="#stalls">
@@ -290,53 +293,37 @@
           </form>
 
           <div class="hero-actions">
-            <a class="btn btn-lime shine" href="#stalls">See partner stalls <span class="arrow" aria-hidden="true"></span></a>
-            <div>
-              <a class="btn btn-outline on-dark" href="https://qlockit.in/auth/register?vendor=true">List your stall</a>
-              <span class="btn-note">Free to join · Restaurants, cafés &amp; stalls</span>
-            </div>
+            <a class="btn btn-lime shine" href="https://qlockit.in/login-selection">Register &amp; get ₹50 off <span class="arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-outline on-dark" href="#stalls">See partner stalls</a>
           </div>
 
           <div class="trust">
-            <span>No delivery fee</span>
-            <span>Live order tracking</span>
-            <span>UPI, cards &amp; wallet</span>
+            <span>No packaging fees</span>
+            <span>No delivery fees</span>
+            <span>No extra charges</span>
           </div>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="ring r1"></div>
-          <div class="ring r2"></div>
-          <div class="orbit"><span class="orb o1">🍕</span><span class="orb o2">🥤</span><span class="orb o3">🌯</span><span class="orb o4">🍟</span></div>
-          <figure class="photo-card" id="hero-photo">
-            <figcaption><b id="hero-photo-name">Fresh from our partner stalls</b><span id="hero-photo-area">Order ahead on Qlockit</span></figcaption>
-          </figure>
-          <div class="float-chip chip-fee"><span class="ico">⏱️</span><span>Ready when you arrive<small>Choose your pickup time</small></span></div>
-          <div class="phone" id="demo-phone">
-            <div class="screen">
-              <div class="screen-top">
-                <small>YOUR ORDER</small>
-                <strong>Your favourite stall</strong>
-              </div>
-              <div class="token">
-                <div class="token-ring">
-                  <svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19" /><circle class="fill" id="demo-ring" cx="22" cy="22" r="19" pathLength="100" /></svg>
-                  <span>⏱</span>
-                </div>
-                <div class="token-id"><small class="muted">Pickup token</small><b>A-27</b></div>
-                <span class="badge" id="demo-badge">Preparing</span>
-              </div>
-              <ul class="timeline" id="demo-steps">
-                <li class="done">Order placed</li>
-                <li class="done">Accepted</li>
-                <li class="now">Preparing your food</li>
-                <li>Ready for pickup</li>
-              </ul>
-              <div class="screen-cta">Get directions</div>
+        <div class="turntable">
+          <div class="plate" id="plate">
+            <svg class="plate-text" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="plate-circle" d="M200,200 m-172,0 a172,172 0 1,1 344,0 a172,172 0 1,1 -344,0" /></defs><text><textPath href="#plate-circle">ORDER AHEAD ✦ SKIP THE QUEUE ✦ PICK UP FRESH ✦ NO DELIVERY FEES ✦ NO PACKAGING FEES ✦</textPath></text></svg>
+            <div class="plate-ring" id="plate-ring">
+              <button class="pdish" type="button" aria-label="Pani Puri"><span>🥟</span></button>
+              <button class="pdish" type="button" aria-label="Tacos"><span>🌮</span></button>
+              <button class="pdish" type="button" aria-label="Pizza"><span>🍕</span></button>
+              <button class="pdish" type="button" aria-label="Dumplings"><span>🥟</span></button>
+              <button class="pdish" type="button" aria-label="Juice"><span>🥤</span></button>
+              <button class="pdish" type="button" aria-label="Fried rice"><span>🍛</span></button>
             </div>
-            <div class="confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="plate-center" aria-hidden="true"><img src="assets/logo-dark.png" alt="" width="71" height="38" /></div>
           </div>
-          <div class="float-chip chip-refund" id="ready-chip"><span class="ico">🔔</span><span>Your order is ready!<small>Show token A-27 at the counter</small></span></div>
+          <div class="dish-spot" id="dish-spot" aria-live="polite">
+            <small id="spot-stall">From our partner stalls</small>
+            <b class="spot-name"><span id="spot-1">Fresh</span> <span class="hl" id="spot-2">&amp; hot</span></b>
+            <div class="spot-meta"><span id="spot-price">Real prices</span><span id="spot-prep">⏱️ Ready when you arrive</span></div>
+            <a class="btn btn-lime btn-sm" id="spot-link" href="https://qlockit.in/menu/food">Order ahead <span class="arrow" aria-hidden="true"></span></a>
+          </div>
+          <p class="plate-hint" aria-hidden="true">👆 Tap a dish to see what's inside</p>
         </div>
       </div>
       <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 80 480 0 720 26 S 1200 72 1440 18 V70 H0Z" /></svg>
@@ -362,8 +349,8 @@
 
     <div class="strip" aria-hidden="true">
       <div class="strip-track">
-        <span>Order ahead</span><span>Skip the queue</span><span>Pick up hot</span><span>Zero delivery fee</span><span>Live token tracking</span><span>Pay with UPI</span>
-        <span>Order ahead</span><span>Skip the queue</span><span>Pick up hot</span><span>Zero delivery fee</span><span>Live token tracking</span><span>Pay with UPI</span>
+        <span>No packaging fees</span><span>No delivery fees</span><span>No extra charges</span><span>Real prices</span><span>₹50 off your first order</span><span>Skip the queue</span>
+        <span>No packaging fees</span><span>No delivery fees</span><span>No extra charges</span><span>Real prices</span><span>₹50 off your first order</span><span>Skip the queue</span>
       </div>
     </div>
 
@@ -438,6 +425,8 @@
           </div>
           <a class="btn btn-outline" href="https://qlockit.in/menu/food">See all on Qlockit <span class="arrow" aria-hidden="true"></span></a>
         </div>
+
+        <div class="strips reveal" id="strips" aria-hidden="true"></div>
 
         <div class="stall-tools">
           <button class="toggle" id="open-only" type="button" aria-pressed="false"><span class="live-dot" aria-hidden="true"></span>Open now</button>
@@ -514,6 +503,40 @@
       </div>
     </section>
 
+    <!-- Build your order: real dishes, real bill -->
+    <section class="section build-sec" id="build">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Set your own order</span>
+          <h2>Build your order. <span class="highlight">See the real price.</span></h2>
+          <p class="lead">Add dishes from our partner stalls and watch the bill. No packaging fee, no delivery fee, nothing added at the counter.</p>
+        </div>
+        <div class="build reveal">
+          <div class="tray-wrap">
+            <div class="tray" id="tray" aria-hidden="true"><p class="tray-empty">Your tray is empty.<br />Add a dish →</p></div>
+          </div>
+          <div class="build-menu">
+            <div class="build-tabs" id="build-tabs" role="tablist" aria-label="Partner stalls"></div>
+            <ul class="build-list" id="build-list"><li class="build-loading">Loading dishes…</li></ul>
+          </div>
+          <aside class="bill" aria-label="Your bill">
+            <div class="bill-head"><span>Your Qlockit bill</span><b id="bill-token">A-27</b></div>
+            <ul class="bill-items" id="bill-items"><li class="muted">No dishes yet</li></ul>
+            <dl class="bill-lines">
+              <div><dt>Item total</dt><dd id="bill-sub">₹0</dd></div>
+              <div class="zero"><dt>Packaging fee</dt><dd>₹0</dd></div>
+              <div class="zero"><dt>Delivery fee</dt><dd>₹0</dd></div>
+              <div><dt>Platform fee <small>(2% + 18% GST)</small></dt><dd id="bill-fee">₹0</dd></div>
+              <div class="save"><dt>First-order offer</dt><dd id="bill-off">−₹0</dd></div>
+            </dl>
+            <div class="bill-total"><span>You pay</span><b id="bill-total">₹0</b></div>
+            <a class="btn btn-lime" id="bill-go" href="https://qlockit.in/menu/food">Order on Qlockit <span class="arrow" aria-hidden="true"></span></a>
+            <small class="bill-note">Example bill. The final amount is shown at checkout on qlockit.in.</small>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- 4. Why Qlockit (bento) -->
     <section class="section soft" id="why">
       <div class="container">
@@ -552,37 +575,38 @@
       </div>
     </section>
 
-    <!-- 5. Fees comparison -->
-    <section class="section" id="fees">
+    <!-- 5. Our promises (tap to reveal) -->
+    <section class="section promise-sec" id="promises">
+      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
       <div class="container">
         <div class="section-head center reveal">
-          <span class="eyebrow">Honest pricing</span>
-          <h2>Others add fees. <span class="highlight">We don't.</span></h2>
-          <p class="lead">You pay the stall's menu price plus one small, clearly shown platform fee. That's all.</p>
+          <span class="eyebrow on-dark">The Qlockit promise</span>
+          <h2 class="cover-head" id="promise-head">
+            <span class="cv">Real Prices.</span>
+            <span class="cv">No Hidden Charges.</span>
+            <span class="cv hl">Right in Your City.</span>
+          </h2>
+          <button class="btn btn-lime reveal-all" id="reveal-all" type="button">👆 Tap to reveal</button>
         </div>
-        <div class="compare">
-          <div class="compare-col them reveal">
-            <h3>🛵 Typical delivery apps</h3>
-            <ul>
-              <li><span>Delivery fee</span><span>Usually charged</span></li>
-              <li><span>Packaging / handling fee</span><span>Often extra</span></li>
-              <li><span>Small-order fee</span><span>On small carts</span></li>
-              <li><span>Peak-time or rain surcharge</span><span>Sometimes</span></li>
-              <li><span>Your food</span><span>Waits in a bag</span></li>
-            </ul>
-            <p class="fine">Fees differ by app, city, time and order value.</p>
-          </div>
-          <div class="compare-col us reveal">
-            <h3><img src="assets/logo-light.png" alt="Qlockit" height="28" style="height:28px;width:auto" /></h3>
-            <div class="big-stat">₹0 delivery fee</div>
-            <ul>
-              <li><span>Food price</span><span>Same as the stall's menu</span></li>
-              <li><span>Platform fee</span><span>2% + 18% GST on it</span></li>
-              <li><span>Surge pricing</span><span>Never</span></li>
-              <li><span>Your food</span><span>Straight from the kitchen</span></li>
-            </ul>
-            <p class="fine">The platform fee covers the secure online payment and is shown before you pay.</p>
-          </div>
+        <div class="promises">
+          <button class="promise" type="button" aria-pressed="false">
+            <span class="p-front"><span class="p-q">📦</span><b>Packaging fees?</b><small>Tap to reveal</small></span>
+            <span class="p-back"><span class="p-zero">₹0</span><b>No packaging fees</b><small>Your food is packed at the counter, free.</small></span>
+          </button>
+          <button class="promise" type="button" aria-pressed="false">
+            <span class="p-front"><span class="p-q">🛵</span><b>Delivery fees?</b><small>Tap to reveal</small></span>
+            <span class="p-back"><span class="p-zero">₹0</span><b>No delivery fees</b><small>You pick up, so there is nothing to deliver.</small></span>
+          </button>
+          <button class="promise" type="button" aria-pressed="false">
+            <span class="p-front"><span class="p-q">🧾</span><b>Extra charges?</b><small>Tap to reveal</small></span>
+            <span class="p-back"><span class="p-zero">₹0</span><b>No extra charges</b><small>No surge, no small-order fee, no add-ons at the counter.</small></span>
+          </button>
+        </div>
+        <p class="promise-fine reveal">You pay the stall's own menu price plus one small platform fee (a 2% payment gateway charge + 18% GST on it), always shown before you pay. Nothing is added after that.</p>
+        <div class="offer-card reveal">
+          <div class="offer-coupon" aria-hidden="true"><b>₹50</b><span>OFF</span></div>
+          <div><b>Register and order now</b><p>Get an instant ₹50 off on your first order on Qlockit.</p></div>
+          <a class="btn btn-lime shine" href="https://qlockit.in/login-selection">Register now <span class="arrow" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>

@@ -124,7 +124,7 @@ function page({ up, path, title, description, keywords, body, ld, type = 'articl
   <link rel="apple-touch-icon" href="${p}assets/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${p}css/styles.css" />
   <script src="${p}js/main.js" defer></script>
   <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': ld })}</script>

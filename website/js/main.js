@@ -9,12 +9,16 @@ const SITE = 'https://qlockit.in';
 const VENDORS_API = location.hostname.endsWith('qlockit.in') ? '/api/vendors' : SITE + '/api/vendors';
 const SNAPSHOT = 'data/partners.json';
 const MAX_DISHES = 16;
+// First-order offer shown on the site (₹). Set to 0 to hide it from the example bill.
+const FIRST_ORDER_OFF = 50;
 
 document.addEventListener('DOMContentLoaded', () => {
   setupHeader();
   setupReveal();
   setupFaqTabs();
   setupMotion();
+  setupPromises();
+  setupPlate([]);
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
   if (document.getElementById('stall-grid')) setupStalls();
 });
@@ -174,6 +178,231 @@ function setupMotion() {
   });
 }
 
+/* ---------- Hero: a turning plate of real dishes ---------- */
+const plate = { dishes: [], at: 0, rot: 180, timer: 0, pausedUntil: 0 };
+const ACCENTS = ['#d4ff2a', '#ff6b6b', '#5b4bff', '#f6c744', '#2ee6a8', '#ff9f43'];
+
+// Up to `n` dishes with photos, taking turns between stalls so no single stall dominates.
+function mixDishes(stalls, n) {
+  const lists = stalls.map((st) => st.menu.filter((m) => safeUrl(m.imageUrl)).map((m) => ({ ...m, stall: st })).sort(() => Math.random() - 0.5));
+  const out = [];
+  for (let i = 0; out.length < n && lists.some((l) => l.length); i++) {
+    const l = lists[i % lists.length];
+    if (l.length) out.push(l.shift());
+  }
+  return out;
+}
+
+function setupPlate(stalls) {
+  const ring = document.getElementById('plate-ring');
+  if (!ring) return;
+  const btns = [...ring.children];
+  const step = 360 / btns.length;
+  btns.forEach((b, i) => {
+    b.style.setProperty('--a', `${i * step}deg`);
+    if (!b.dataset.bound) {
+      b.dataset.bound = '1';
+      b.addEventListener('click', () => {
+        plate.pausedUntil = Date.now() + 9000;
+        selectDish(i);
+      });
+    }
+  });
+  if (stalls.length) {
+    plate.dishes = mixDishes(stalls, btns.length);
+    plate.dishes.forEach((d, i) => {
+      btns[i].setAttribute('aria-label', `${titleCase(d.name)}, ${rupees(d.price)}`);
+      btns[i].replaceChildren(el('img', { src: d.imageUrl, alt: '', decoding: 'async' }));
+    });
+    selectDish(0);
+  } else {
+    turnPlate(0);
+  }
+  if (!plate.timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    plate.timer = setInterval(() => {
+      if (document.hidden || Date.now() < plate.pausedUntil || !plate.dishes.length) return;
+      const r = ring.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      selectDish((plate.at + 1) % plate.dishes.length);
+    }, 3400);
+  }
+}
+
+// Rotate the plate so dish `i` sits at the bottom, just above its name.
+function turnPlate(i) {
+  const ring = document.getElementById('plate-ring');
+  const n = ring.children.length;
+  let target = 90 - i * (360 / n);
+  while (target - plate.rot > 180) target -= 360;
+  while (plate.rot - target > 180) target += 360;
+  plate.rot = target;
+  plate.at = i;
+  ring.style.setProperty('--rot', `${target}deg`);
+  [...ring.children].forEach((b, k) => b.classList.toggle('active', k === i));
+}
+
+function selectDish(i) {
+  const d = plate.dishes[i];
+  turnPlate(i);
+  if (!d) return;
+  const words = titleCase(d.name).replace(/\s+/g, ' ').split(' ');
+  const half = Math.ceil(words.length / 2);
+  const spot = document.getElementById('dish-spot');
+  document.getElementById('spot-1').textContent = words.slice(0, half).join(' ');
+  document.getElementById('spot-2').textContent = words.slice(half).join(' ');
+  document.getElementById('spot-stall').textContent = titleCase(d.stall.name);
+  document.getElementById('spot-price').textContent = rupees(d.price);
+  document.getElementById('spot-prep').textContent = d.prepTime ? `⏱️ Ready in ${d.prepTime} min` : '⏱️ Order ahead';
+  document.getElementById('spot-link').href = stallUrl(d.stall);
+  document.querySelector('.plate-hero')?.style.setProperty('--accent', ACCENTS[i % ACCENTS.length]);
+  spot.classList.remove('swap');
+  void spot.offsetWidth; // restart the text animation
+  spot.classList.add('swap');
+}
+
+/* ---------- Build your order: real dishes, real bill ---------- */
+function setupBuild(stalls) {
+  const tabs = document.getElementById('build-tabs');
+  const list = document.getElementById('build-list');
+  if (!tabs || !list || !stalls.length) return;
+  const cart = new Map();
+  let current = stalls[0];
+  let cartStall = null;
+  const token = `A-${20 + Math.floor(Math.random() * 70)}`;
+  document.getElementById('bill-token').textContent = token;
+
+  const showTabs = () =>
+    tabs.replaceChildren(
+      ...stalls.map((st) =>
+        el('button', { type: 'button', role: 'tab', 'aria-selected': String(st === current), text: titleCase(st.name), onclick: () => { current = st; showTabs(); showList(); } })
+      )
+    );
+
+  const dishesOf = (st) => {
+    const seen = new Set();
+    const firstPerCat = st.menu.filter((m) => safeUrl(m.imageUrl) && !seen.has(m.category) && seen.add(m.category));
+    const rest = st.menu.filter((m) => safeUrl(m.imageUrl) && !firstPerCat.includes(m));
+    return [...firstPerCat, ...rest].slice(0, 8);
+  };
+
+  const showList = () =>
+    list.replaceChildren(
+      ...dishesOf(current).map((m) => {
+        const img = el('img', { src: m.imageUrl, alt: '', loading: 'lazy', decoding: 'async' });
+        return el('li', {},
+          img,
+          el('div', { class: 'bl-name' }, el('b', { text: titleCase(m.name) }), el('small', { text: `${titleCase(m.category)}${m.prepTime ? ` · ⏱️ ${m.prepTime} min` : ''}` })),
+          el('span', { class: 'bl-price', text: rupees(m.price) }),
+          el('button', { class: 'bl-add', type: 'button', 'aria-label': `Add ${titleCase(m.name)}`, text: '+', onclick: () => add(m, img) })
+        );
+      })
+    );
+
+  const add = (m, img) => {
+    if (cartStall && cartStall !== current) cart.clear(); // one order = one stall
+    cartStall = current;
+    const row = cart.get(m.id) || { m, qty: 0 };
+    row.qty += 1;
+    cart.set(m.id, row);
+    fly(img);
+    draw();
+  };
+
+  const fly = (img) => {
+    const tray = document.getElementById('tray');
+    if (!img || !tray || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const a = img.getBoundingClientRect(), b = tray.getBoundingClientRect();
+    if (!a.width) return;
+    const ghost = img.cloneNode();
+    ghost.className = 'fly';
+    Object.assign(ghost.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
+    document.body.append(ghost);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    ghost.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 80}px) scale(1.4)`, opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(0.6)`, opacity: 0.2 }], { duration: 650, easing: 'ease-in-out' }).onfinish = () => ghost.remove();
+  };
+
+  const money = (n) => `₹${Number.isInteger(n) ? n : n.toFixed(2)}`;
+  const draw = () => {
+    const rows = [...cart.values()];
+    const sub = rows.reduce((t, r) => t + Number(r.m.price || 0) * r.qty, 0);
+    const fee = Math.round(sub * 0.02 * 1.18 * 100) / 100;
+    const off = sub > 0 ? Math.min(FIRST_ORDER_OFF, sub) : 0;
+    const total = Math.max(0, Math.round((sub + fee - off) * 100) / 100);
+    const tray = document.getElementById('tray');
+    tray.replaceChildren(
+      ...(rows.length
+        ? rows.slice(0, 7).map((r, i) => el('span', { class: 'tray-dish', style: `--i:${i}` }, el('img', { src: r.m.imageUrl, alt: '' }), r.qty > 1 ? el('em', { text: `×${r.qty}` }) : null))
+        : [el('p', { class: 'tray-empty' }, 'Your tray is empty.', el('br'), 'Add a dish →')])
+    );
+    document.getElementById('bill-items').replaceChildren(
+      ...(rows.length
+        ? rows.map((r) =>
+            el('li', {},
+              el('span', { text: `${r.qty} × ${titleCase(r.m.name)}` }),
+              el('span', { text: money(Number(r.m.price || 0) * r.qty) }),
+              el('button', { type: 'button', class: 'bill-x', 'aria-label': `Remove ${titleCase(r.m.name)}`, text: '×', onclick: () => { r.qty > 1 ? (r.qty -= 1) : cart.delete(r.m.id); draw(); } })
+            )
+          )
+        : [el('li', { class: 'muted', text: 'No dishes yet' })])
+    );
+    document.getElementById('bill-sub').textContent = money(sub);
+    document.getElementById('bill-fee').textContent = money(fee);
+    const offRow = document.getElementById('bill-off');
+    offRow.textContent = `−${money(off)}`;
+    offRow.closest('div').hidden = !FIRST_ORDER_OFF;
+    const totalEl = document.getElementById('bill-total');
+    totalEl.textContent = money(total);
+    totalEl.classList.remove('bump');
+    void totalEl.offsetWidth;
+    totalEl.classList.add('bump');
+    document.getElementById('bill-go').href = cartStall ? stallUrl(cartStall) : `${SITE}/menu/food`;
+  };
+
+  showTabs();
+  showList();
+  draw();
+}
+
+/* ---------- Photo strips that open up on hover or tap ---------- */
+function setupStrips(stalls) {
+  const box = document.getElementById('strips');
+  if (!box) return;
+  const picks = mixDishes(stalls, 7);
+  if (picks.length < 4) return (box.hidden = true);
+  box.replaceChildren(
+    ...picks.map((d, i) =>
+      el('div', { class: `strip-item${i === 0 ? ' open' : ''}`, onclick: (e) => { box.querySelectorAll('.open').forEach((x) => x.classList.remove('open')); e.currentTarget.classList.add('open'); }, onmouseenter: (e) => { box.querySelectorAll('.open').forEach((x) => x.classList.remove('open')); e.currentTarget.classList.add('open'); } },
+        el('img', { src: d.imageUrl, alt: '', loading: 'lazy', decoding: 'async' }),
+        el('span', { class: 'strip-label' }, el('b', { text: titleCase(d.name) }), el('small', { text: `${titleCase(d.stall.name)} · ${rupees(d.price)}` }))
+      )
+    )
+  );
+}
+
+/* ---------- Promises: tap to reveal ---------- */
+function setupPromises() {
+  const head = document.getElementById('promise-head');
+  const btn = document.getElementById('reveal-all');
+  const cards = [...document.querySelectorAll('.promise')];
+  if (!head || !cards.length) return;
+  const flip = (c, on = true) => {
+    c.classList.toggle('flipped', on);
+    c.setAttribute('aria-pressed', String(on));
+  };
+  cards.forEach((c) => c.addEventListener('click', () => {
+    flip(c, !c.classList.contains('flipped'));
+    if (cards.every((x) => x.classList.contains('flipped'))) head.classList.add('revealed');
+  }));
+  const all = () => {
+    head.classList.add('revealed');
+    cards.forEach((c, i) => setTimeout(() => flip(c), 500 + i * 250));
+    btn.textContent = '✓ Real prices, always';
+    btn.disabled = true;
+  };
+  btn.addEventListener('click', all);
+  head.addEventListener('click', all);
+}
+
 function setupFaqTabs() {
   const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
   if (!tabs.length) return;
@@ -202,6 +431,7 @@ function el(tag, attrs = {}, ...children) {
     if (v === null || v === undefined || v === false) continue;
     if (k === 'class') node.className = v;
     else if (k === 'text') node.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
     else node.setAttribute(k, v);
   }
   for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) node.append(c);
@@ -346,6 +576,9 @@ function setupStalls() {
       state.stalls = stalls.filter((s) => s.id && s.name);
       buildChips();
       fillHero();
+      setupPlate(state.stalls);
+      setupBuild(state.stalls);
+      setupStrips(state.stalls);
       render();
       if (!live && note) {
         const when = savedAt ? new Date(savedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
