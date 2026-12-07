@@ -37,7 +37,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="offer-bar" href="https://qlockit.in/login-selection"><span class="offer-tag">NEW</span> Register &amp; order now. Get <b>instant ₹50 off</b> your first order <span aria-hidden="true">→</span></a>
+    <a class="offer-bar" href="https://qlockit.in/login-selection"><span class="offer-tag">NEW</span> Register Now &amp; Get <b>Up to ₹50 in Qlockit Cash!</b> <span aria-hidden="true">→</span></a>
     <nav class="container nav" aria-label="Main">
       <a class="brand" href="../index.html" aria-label="Qlockit home">
         <img src="../assets/logo-dark.png" alt="Qlockit" width="71" height="38" />
@@ -49,7 +49,7 @@
         <li><a href="https://qlockit.in/login-selection">Log in</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="btn btn-outline btn-sm biz-btn" href="https://qlockit.in/auth/register?vendor=true">List your business</a>
+        <a class="btn btn-outline btn-sm biz-btn" href="https://qlockit.in/vendor/login">List your business</a>
         <div class="menu-wrap">
           <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu <span class="burger" aria-hidden="true"></span></button>
           <div class="menu-panel" id="site-menu" hidden>
@@ -86,8 +86,13 @@
             <div class="pay-opts" role="radiogroup" aria-label="Payment method">
               <label class="pay-opt"><input type="radio" name="pay" value="UPI" checked /><span>📲 UPI</span><small>GPay, PhonePe, Paytm…</small></label>
               <label class="pay-opt"><input type="radio" name="pay" value="Card" /><span>💳 Debit / credit card</span><small>Visa, Mastercard, RuPay</small></label>
-              <label class="pay-opt"><input type="radio" name="pay" value="Qlockit Wallet" /><span>👛 Qlockit Wallet</span><small id="wallet-bal">Balance ₹0</small></label>
             </div>
+          </div>
+          <div class="flow-card" id="save-card">
+            <h2>Coupons &amp; Qlockit Cash</h2>
+            <label class="cash-toggle"><input type="checkbox" id="c-use-cash" checked /><span><b>🎁 Use Qlockit Cash</b><small id="c-cash-bal">₹0 available</small></span></label>
+            <div class="coupon-pick" id="c-coupons"></div>
+            <a class="flow-link" href="cash.html">My Qlockit Cash →</a> <a class="flow-link" href="coupons.html">My Coupons →</a>
           </div>
         </div>
         <aside class="bill flow-bill" aria-label="Bill">
@@ -96,7 +101,8 @@
             <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
             <div class="zero"><dt>Packaging fee</dt><dd>₹0</dd></div>
             <div class="zero"><dt>Delivery fee</dt><dd>₹0</dd></div>
-            <div class="save" id="c-off-row"><dt>First-order coupon</dt><dd id="c-off">−₹0</dd></div>
+            <div class="save" id="c-off-row"><dt id="c-off-label">Coupon</dt><dd id="c-off">−₹0</dd></div>
+            <div class="save" id="c-cash-row"><dt>Qlockit Cash</dt><dd id="c-cash">−₹0</dd></div>
           </dl>
           <div class="bill-total"><span>To pay</span><b id="c-total">₹0</b></div>
           <p class="bill-who" id="c-who"></p>

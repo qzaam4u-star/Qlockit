@@ -15,8 +15,8 @@ const ROOT = new URL('../', document.currentScript?.src || location.href).href;
 // Demo mode (<html data-demo>): the shareable preview keeps visitors on this site.
 // Links to the live app open the demo ordering pages in demo/ or the matching guide instead.
 const DEMO = document.documentElement.hasAttribute('data-demo');
-// First-order offer shown on the site (₹). Set to 0 to hide it from the example bill.
-const FIRST_ORDER_OFF = 50;
+// Welcome Qlockit Cash (₹): "Register Now & Get Up to ₹50 in Qlockit Cash!". Used in the example bill.
+const WELCOME_CASH = 50;
 
 document.addEventListener('DOMContentLoaded', () => {
   if (DEMO) setupDemoLinks();
@@ -333,7 +333,7 @@ function setupBuild(stalls) {
   const draw = () => {
     const rows = [...cart.values()];
     const sub = rows.reduce((t, r) => t + Number(r.m.price || 0) * r.qty, 0);
-    const off = sub > 0 ? Math.min(FIRST_ORDER_OFF, sub) : 0;
+    const off = sub > 0 ? Math.min(WELCOME_CASH, sub) : 0;
     const total = Math.max(0, Math.round((sub - off) * 100) / 100);
     const tray = document.getElementById('tray');
     tray.replaceChildren(
@@ -355,7 +355,7 @@ function setupBuild(stalls) {
     document.getElementById('bill-sub').textContent = money(sub);
     const offRow = document.getElementById('bill-off');
     offRow.textContent = `−${money(off)}`;
-    offRow.closest('div').hidden = !FIRST_ORDER_OFF;
+    offRow.closest('div').hidden = !WELCOME_CASH;
     const totalEl = document.getElementById('bill-total');
     totalEl.textContent = money(total);
     totalEl.classList.remove('bump');
@@ -462,7 +462,8 @@ const DEMO_ROUTES = [
   [/^\/menu\/[^/]+\/([^/?#]+)/, (m) => `demo/stall.html#${m[1]}`],
   [/^\/menu(\/[^/?#]*)?\/?$/, 'index.html#stalls'],
   [/^\/login-selection/, 'demo/login.html'],
-  [/^\/(auth\/register|vendor)/, 'partners.html'],
+  [/^\/auth\/register/, 'demo/vendor-register.html'],
+  [/^\/vendor/, 'demo/vendor-login.html'],
   [/^\/offers/, 'demo/offers.html'],
   [/^\/customer-hub/, 'demo/orders.html'],
   [/^\/refer-restaurant/, 'guides/refer-a-restaurant/index.html'],
@@ -500,6 +501,12 @@ function setupDemoLinks() {
   document.querySelectorAll('.nav-links a, .menu-panel a').forEach((a) => {
     if (user && /^log ?in$/i.test(a.textContent.trim())) { a.textContent = 'My orders'; a.href = ROOT + 'demo/orders.html'; }
   });
+  // Qlockit Cash: NEW badge on the header link and the credit popup.
+  const unseen = demoCash.get().notes.filter((x) => !x.seen);
+  if (unseen.length) document.querySelectorAll('.nav-links a, .menu-panel a').forEach((a) => {
+    if (/my orders/i.test(a.textContent)) a.append(el('em', { class: 'new-badge', text: 'NEW' }));
+  });
+  demoCash.popup();
   // Floating cart button on every page while the demo cart has items.
   const cart = demoStore.get('qlk-cart');
   const n = cart ? Object.values(cart.items || {}).reduce((t, q) => t + q, 0) : 0;
@@ -520,6 +527,112 @@ const demoStore = (() => {
     },
     del(k) { if (ls) return ls.removeItem(k); const a = all(); delete a[k]; window.name = JSON.stringify(a); },
   };
+})();
+// Qlockit Cash in the preview (same rules as the app, kept in this browser only):
+// promotional rewards issued by Qlockit; cannot be bought, withdrawn or transferred;
+// each reward expires; soonest expiry is used first; returned if an order is cancelled.
+const demoCash = (() => {
+  const DAY = 864e5;
+  const empty = { rewards: [], log: [], notes: [] };
+  const get = () => {
+    const c = demoStore.get('qlk-cash') || empty;
+    let changed = false;
+    for (const r of c.rewards) {
+      if (r.remaining > 0 && r.expiresAt <= Date.now()) {
+        c.log.unshift({ type: 'expired', amount: r.remaining, label: `${r.reason} expired`, at: r.expiresAt });
+        r.expired = (r.expired || 0) + r.remaining;
+        r.remaining = 0;
+        changed = true;
+      }
+    }
+    if (changed) demoStore.set('qlk-cash', c);
+    return c;
+  };
+  const set = (c) => demoStore.set('qlk-cash', c);
+  const fmtDate = (t) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  const round = (n) => Math.round(n * 100) / 100;
+  const api = {
+    get,
+    fmtDate,
+    available: () => round(get().rewards.reduce((t, r) => t + r.remaining, 0)),
+    issue(amount, reason, expiresAt, note = '') {
+      const c = get();
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      c.rewards.unshift({ id, amount, remaining: amount, used: 0, reason, expiresAt, at: Date.now(), note });
+      c.log.unshift({ type: 'credit', amount, label: reason, at: Date.now(), expiresAt });
+      c.notes.unshift({ id, title: `Congratulations! ₹${amount} Qlockit Cash has been added to your account.`, body: `${reason} · use it before ${fmtDate(expiresAt)}`, at: Date.now(), seen: false, popped: false });
+      set(c);
+    },
+    welcome() {
+      if (get().rewards.some((r) => r.reason === 'Welcome Bonus')) return;
+      api.issue(WELCOME_CASH, 'Welcome Bonus', Date.now() + 30 * DAY);
+      const cps = demoStore.get('qlk-coupons') || [];
+      if (!cps.length) {
+        demoStore.set('qlk-coupons', [{ code: 'QLOCK50', title: '₹50 off on orders above ₹249', type: 'flat', value: 50, minOrder: 249, endsAt: Date.now() + 60 * DAY, status: 'available', seen: false, at: Date.now() }]);
+      }
+    },
+    // Use up to `amount` (soonest expiry first). Returns the parts so they can be given back.
+    spend(amount, label) {
+      const c = get();
+      let left = round(amount);
+      const parts = [];
+      for (const r of [...c.rewards].filter((x) => x.remaining > 0).sort((a, b) => a.expiresAt - b.expiresAt)) {
+        if (left <= 0) break;
+        const take = round(Math.min(r.remaining, left));
+        r.remaining = round(r.remaining - take);
+        r.used = round((r.used || 0) + take);
+        parts.push({ id: r.id, amount: take });
+        left = round(left - take);
+      }
+      const used = round(amount - left);
+      if (used) c.log.unshift({ type: 'debit', amount: used, label, at: Date.now() });
+      set(c);
+      return { used, parts };
+    },
+    giveBack(parts, label) {
+      if (!parts || !parts.length) return 0;
+      const c = get();
+      let total = 0;
+      for (const p of parts) {
+        const r = c.rewards.find((x) => x.id === p.id);
+        if (!r) continue;
+        r.remaining = round(r.remaining + p.amount);
+        r.used = round((r.used || 0) - p.amount);
+        if (r.expiresAt <= Date.now() + DAY) r.expiresAt = Date.now() + 7 * DAY;
+        total += p.amount;
+      }
+      c.log.unshift({ type: 'returned', amount: round(total), label, at: Date.now() });
+      set(c);
+      return round(total);
+    },
+    markSeen() {
+      const c = get();
+      c.notes.forEach((x) => (x.seen = x.popped = true));
+      set(c);
+      const cps = demoStore.get('qlk-coupons');
+      if (cps) demoStore.set('qlk-coupons', cps.map((x) => ({ ...x, seen: true })));
+    },
+    // "Congratulations! ₹50 Qlockit Cash has been added to your account." once per credit.
+    popup() {
+      const c = get();
+      const n = c.notes.find((x) => !x.popped);
+      if (!n || document.querySelector('.cash-pop')) return;
+      n.popped = true;
+      set(c);
+      const close = () => box.remove();
+      const box = el('div', { class: 'cash-pop', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'cash-pop-t' },
+        el('div', { class: 'cash-pop-card' },
+          el('span', { class: 'cash-pop-emoji', text: '🎉' }),
+          el('b', { id: 'cash-pop-t', text: n.title }),
+          el('small', { text: n.body }),
+          el('a', { class: 'btn btn-primary', href: ROOT + 'demo/cash.html', text: 'View Rewards' }),
+          el('button', { type: 'button', class: 'link-btn', text: 'Later', onclick: close })));
+      box.addEventListener('click', (e) => { if (e.target === box) close(); });
+      document.body.append(box);
+      box.querySelector('a').focus();
+    },
+  };
+  return api;
 })();
 // "Taste Buds Food Court, …, Chanda Nagar, Hyderabad, Telangana 502032" ->
 // { place: "Taste Buds Food Court", area: "Chanda Nagar", city: "Hyderabad" }

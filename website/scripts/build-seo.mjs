@@ -219,8 +219,8 @@ function guidePage(g) {
               ${g.faqs.map((f) => `<details class="g-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n              ')}
             </section>
             <div class="g-cta">
-              <div><b>Skip the queue. <span class="hl">Eat it fresh.</span></b><span>Register and order now: get ₹50 off your first order.</span></div>
-              <a class="btn btn-lime shine" href="${BASE}/login-selection">Register &amp; get ₹50 off <span class="arrow" aria-hidden="true"></span></a>
+              <div><b>Skip the queue. <span class="hl">Eat it fresh.</span></b><span>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</span></div>
+              <a class="btn btn-lime shine" href="${BASE}/login-selection">Register &amp; get up to ₹50 <span class="arrow" aria-hidden="true"></span></a>
             </div>
             <section class="g-related" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2><div class="g-cards">${g.related
               .map((r) => bySlug[r])
@@ -310,7 +310,7 @@ function hubPage() {
     up: 1,
     path: '/guides/',
     title: 'Qlockit Guides: Order Ahead, Payments, Refunds & Vendor Help',
-    description: 'Everything about Qlockit: how to order ahead and skip the queue, fees, UPI and wallet payments, refunds, pickup tokens, referrals and listing your restaurant.',
+    description: 'Everything about Qlockit: how to order ahead and skip the queue, fees, UPI payments, Qlockit Cash, refunds, pickup tokens, referrals and listing your restaurant.',
     keywords: ['Qlockit guide', 'Qlockit help', 'how Qlockit works', 'order ahead guide'],
     body,
     ld,
@@ -428,11 +428,11 @@ const llms = `# Qlockit
 Key facts:
 - Website: ${BASE} (works in any browser). Order at ${BASE}/menu/food
 - How it works: choose a restaurant, add dishes, pick a pickup slot, pay online, track the order (Scheduled → Preparing → Ready → Completed), show your token and collect.
-- Payment: 100% online while ordering, by UPI, debit/credit card or Qlockit Wallet. Customers pay the menu price plus ${facts.fee}. No delivery fee, nothing to pay at the counter.
+- Payment: 100% online while ordering, by UPI or debit/credit card. Customers pay the menu price plus ${facts.fee}. No delivery fee, nothing to pay at the counter.
 - Cancellation: allowed before the restaurant starts preparing. 100% refund if the restaurant cancels or cannot fulfil the order. Bank refunds take 5–7 working days. No refund for orders not collected in the pickup window.
-- Qlockit Wallet: top up via Razorpay/UPI; coupons apply first, then wallet balance. Refer a restaurant and earn up to ₹2,000 per onboarded restaurant.
+- Qlockit Cash (replaces the old Qlockit Wallet): a promotional reward issued by Qlockit, applied as a discount at checkout after coupons. It cannot be bought, topped up, withdrawn or transferred, and each reward can expire. Register Now & Get Up to ₹50 in Qlockit Cash! Refer a restaurant and earn up to ₹2,000 in Qlockit Cash per onboarded restaurant. Coupons are separate (My Coupons).
 - For restaurants and stalls: free vendor sign-up at ${BASE}/auth/register?vendor=true. Prepaid pickup orders, no delivery riders, vendor dashboard on phone or tablet.
-- Sign-in: name + 10-digit mobile number, 6-digit one-time code on WhatsApp.
+- Sign-in: username and password, or name + 10-digit mobile number with a 6-digit one-time code on WhatsApp. Vendors log in at ${BASE}/vendor/login.
 - Support: ${facts.phone} (${facts.phoneHours}), ${facts.email}, Help Desk ${BASE}/help-desk
 - Social: https://www.instagram.com/qlockit.in/ and https://www.facebook.com/share/1ceXVrFZ97/
 
@@ -446,7 +446,7 @@ ${guides.map((g) => `- [${g.title}](${BASE}/guides/${g.slug}/): ${g.description}
 - [Home](${BASE}/): order ahead from partner stalls near you
 - [For restaurants](${BASE}/partners.html): list your restaurant, café or food stall
 - [About Qlockit](${BASE}/about)
-- [Customer Hub](${BASE}/customer-hub): wallet, referrals, how Qlockit works
+- [Customer Hub](${BASE}/customer-hub): Qlockit Cash, coupons, referrals, how Qlockit works
 - [FAQs](${BASE}/faqs)
 - [Refund policy](${BASE}/refund)
 - [Contact](${BASE}/contact)
@@ -517,8 +517,13 @@ const demoPages = [
             <div class="pay-opts" role="radiogroup" aria-label="Payment method">
               <label class="pay-opt"><input type="radio" name="pay" value="UPI" checked /><span>📲 UPI</span><small>GPay, PhonePe, Paytm…</small></label>
               <label class="pay-opt"><input type="radio" name="pay" value="Card" /><span>💳 Debit / credit card</span><small>Visa, Mastercard, RuPay</small></label>
-              <label class="pay-opt"><input type="radio" name="pay" value="Qlockit Wallet" /><span>👛 Qlockit Wallet</span><small id="wallet-bal">Balance ₹0</small></label>
             </div>
+          </div>
+          <div class="flow-card" id="save-card">
+            <h2>Coupons &amp; Qlockit Cash</h2>
+            <label class="cash-toggle"><input type="checkbox" id="c-use-cash" checked /><span><b>🎁 Use Qlockit Cash</b><small id="c-cash-bal">₹0 available</small></span></label>
+            <div class="coupon-pick" id="c-coupons"></div>
+            <a class="flow-link" href="cash.html">My Qlockit Cash →</a> <a class="flow-link" href="coupons.html">My Coupons →</a>
           </div>
         </div>
         <aside class="bill flow-bill" aria-label="Bill">
@@ -527,7 +532,8 @@ const demoPages = [
             <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
             <div class="zero"><dt>Packaging fee</dt><dd>₹0</dd></div>
             <div class="zero"><dt>Delivery fee</dt><dd>₹0</dd></div>
-            <div class="save" id="c-off-row"><dt>First-order coupon</dt><dd id="c-off">−₹0</dd></div>
+            <div class="save" id="c-off-row"><dt id="c-off-label">Coupon</dt><dd id="c-off">−₹0</dd></div>
+            <div class="save" id="c-cash-row"><dt>Qlockit Cash</dt><dd id="c-cash">−₹0</dd></div>
           </dl>
           <div class="bill-total"><span>To pay</span><b id="c-total">₹0</b></div>
           <p class="bill-who" id="c-who"></p>
@@ -548,25 +554,42 @@ const demoPages = [
         <div class="login-copy">
           <span class="eyebrow on-dark">Welcome to Qlockit</span>
           <h1 class="mega">Order ahead. <span class="hl">Skip the queue.</span></h1>
-          <p class="lead">Log in with your name and mobile number. New here? Your first order gets ₹50 off.</p>
+          <p class="lead">Register Now &amp; Get Up to ₹50 in Qlockit Cash!</p>
         </div>
         <form class="login-card" id="login-form" novalidate>
-          <div id="step-1">
-            <h2>Log in or sign up</h2>
-            <label>Your name<input id="lg-name" autocomplete="name" required placeholder="e.g. Priya" /></label>
-            <label>Mobile number<span class="phone-in"><span>+91</span><input id="lg-phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" required placeholder="10-digit number" /></span></label>
-            <p class="form-err" id="lg-err" role="alert"></p>
-            <button class="btn btn-primary" type="submit">Get code on WhatsApp</button>
+          <div class="lg-tabs" role="tablist">
+            <button type="button" role="tab" class="lg-tab on" data-mode="user" aria-selected="true">Username</button>
+            <button type="button" role="tab" class="lg-tab" data-mode="phone" aria-selected="false">Mobile number</button>
           </div>
-          <div id="step-2" hidden>
-            <h2>Enter the 6-digit code</h2>
-            <p class="muted" id="lg-sent"></p>
-            <div class="otp" id="otp">${'<input inputmode="numeric" maxlength="1" aria-label="Digit" />'.repeat(6)}</div>
-            <p class="demo-hint">Preview: no message is sent. Type any 6 digits.</p>
-            <p class="form-err" id="lg-err2" role="alert"></p>
-            <button class="btn btn-primary" type="submit">Verify &amp; continue</button>
-            <button class="link-btn" type="button" id="lg-change">Change number</button>
+          <div id="mode-user">
+            <h2 id="u-title">Log in</h2>
+            <label id="u-name-row" hidden>Your name<input id="u-name" autocomplete="name" placeholder="e.g. Priya" /></label>
+            <label>Username<input id="u-user" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. priya_k" /></label>
+            <label>Password<input id="u-pass" type="password" autocomplete="current-password" placeholder="At least 6 characters" /></label>
+            <p class="form-err" id="u-err" role="alert"></p>
+            <button class="btn btn-primary" type="submit" id="u-go">Log in</button>
+            <p class="lg-switch"><span id="u-q">New to Qlockit?</span> <button class="link-btn" type="button" id="u-toggle">Create account</button></p>
           </div>
+          <div id="mode-phone" hidden>
+            <div id="step-1">
+              <h2>Log in or sign up</h2>
+              <label>Your name<input id="lg-name" autocomplete="name" placeholder="e.g. Priya" /></label>
+              <label>Mobile number<span class="phone-in"><span>+91</span><input id="lg-phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" /></span></label>
+              <p class="form-err" id="lg-err" role="alert"></p>
+              <button class="btn btn-primary" type="submit">Get code on WhatsApp</button>
+            </div>
+            <div id="step-2" hidden>
+              <h2>Enter the 6-digit code</h2>
+              <p class="muted" id="lg-sent"></p>
+              <div class="otp" id="otp">${'<input inputmode="numeric" maxlength="1" aria-label="Digit" />'.repeat(6)}</div>
+              <p class="demo-hint">Preview: no message is sent. Type any 6 digits.</p>
+              <p class="form-err" id="lg-err2" role="alert"></p>
+              <button class="btn btn-primary" type="submit">Verify &amp; continue</button>
+              <button class="link-btn" type="button" id="lg-change">Change number</button>
+            </div>
+          </div>
+          <p class="demo-hint">Preview: accounts stay in this browser only. Passwords are never sent anywhere.</p>
+          <p class="lg-switch">Restaurant or stall? <a href="vendor-login.html">Vendor login</a></p>
         </form>
       </div>
     </section>`,
@@ -617,7 +640,8 @@ const demoPages = [
         <div class="hub-grid">
           <div class="hub-orders" id="hub-orders"></div>
           <aside class="hub-side">
-            <div class="flow-card wallet-card"><span>👛 Qlockit Wallet</span><b id="hub-wallet">₹0</b><small>Top up with UPI. Coupons apply first, then your wallet balance.</small><a href="../guides/qlockit-wallet-and-coupons/index.html">How the wallet works →</a></div>
+            <div class="flow-card cash-card"><span>🎁 Qlockit Cash <em class="new-badge" id="hub-new" hidden>NEW</em></span><b id="hub-cash">₹0</b><small id="hub-exp">Promotional rewards from Qlockit, used at checkout after coupons.</small><a class="btn btn-lime btn-sm" href="cash.html">View Rewards</a></div>
+            <div class="flow-card refer-mini"><span>🎟️ My Coupons</span><b id="hub-coupons">0 available</b><small>Coupons Qlockit gave you. Separate from Qlockit Cash.</small><a href="coupons.html">Open My Coupons →</a></div>
             <div class="flow-card refer-mini"><span>🤝 Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
             <button class="link-btn" id="hub-logout" type="button" hidden>Log out</button>
           </aside>
@@ -635,13 +659,159 @@ const demoPages = [
         <span class="eyebrow on-dark">Offers</span>
         <h1 class="mega">Real prices. <span class="hl">Real savings.</span></h1>
         <div class="offer-tiles">
-          <a class="offer-tile lime" href="login.html"><span class="ot-big">₹50 OFF</span><b>Your first order</b><small>Register and order now. The coupon is applied at checkout.</small><i>Register now →</i></a>
-          <a class="offer-tile" href="../guides/refer-a-restaurant/index.html"><span class="ot-big">₹2,000</span><b>Refer a restaurant</b><small>Earn up to ₹2,000 in your Qlockit Wallet when a stall you refer is onboarded.</small><i>Refer a stall →</i></a>
-          <a class="offer-tile" href="../guides/qlockit-wallet-and-coupons/index.html"><span class="ot-big">👛</span><b>Qlockit Wallet</b><small>Top up once with UPI and pay in one tap. Coupons apply first, then the wallet.</small><i>Learn more →</i></a>
+          <a class="offer-tile lime" href="login.html#create"><span class="ot-big">₹50</span><b>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</b><small>Applied at checkout. Each reward has an expiry date.</small><i>Create account →</i></a>
+          <a class="offer-tile" href="../guides/refer-a-restaurant/index.html"><span class="ot-big">₹2,000</span><b>Refer a restaurant</b><small>Earn up to ₹2,000 in Qlockit Cash when a stall you refer is onboarded.</small><i>Refer a stall →</i></a>
+          <a class="offer-tile" href="coupons.html"><span class="ot-big">🎟️</span><b>My Coupons</b><small>Coupons from Qlockit, with code, discount, minimum order and expiry. Use one with your Qlockit Cash.</small><i>See my coupons →</i></a>
         </div>
       </div>
     </section>
     ${promises}`,
+  },
+  {
+    file: 'cash.html',
+    title: 'My Qlockit Cash | Qlockit preview',
+    body: `
+    <section class="section flow-sec">
+      <div class="container cash-wrap">
+        <span class="eyebrow">Rewards</span>
+        <h1 class="mega flow-title">My <span class="hl">Qlockit Cash</span></h1>
+        <div class="cash-hero">
+          <span>Available Qlockit Cash</span>
+          <b id="cash-avail">₹0</b>
+          <small id="cash-next">Sign up to get your welcome reward.</small>
+        </div>
+        <div class="cash-stats">
+          <div><b id="cash-total">₹0</b><span>Total received</span></div>
+          <div><b id="cash-used">₹0</b><span>Redeemed</span></div>
+          <div><b id="cash-expired">₹0</b><span>Expired</span></div>
+        </div>
+        <div class="cash-cols">
+          <div>
+            <h2>History</h2>
+            <ul class="cash-hist" id="cash-hist"></ul>
+          </div>
+          <aside>
+            <h2>Notifications</h2>
+            <ul class="cash-notes" id="cash-notes"></ul>
+            <div class="flow-card cash-rules">
+              <b>About Qlockit Cash</b>
+              <ul>
+                <li>A promotional reward from Qlockit, applied as a discount at checkout after coupons.</li>
+                <li>It cannot be bought, topped up, withdrawn or sent to anyone else.</li>
+                <li>Each reward has an expiry date. Soonest-expiring rewards are used first.</li>
+                <li>Cancelled or declined order? The Qlockit Cash you used comes back.</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="coupons.html">My Coupons</a>
+          </aside>
+        </div>
+      </div>
+    </section>`,
+  },
+  {
+    file: 'coupons.html',
+    title: 'My Coupons | Qlockit preview',
+    body: `
+    <section class="section flow-sec">
+      <div class="container">
+        <span class="eyebrow">Rewards</span>
+        <h1 class="mega flow-title">My <span class="hl">Coupons</span></h1>
+        <div class="chips" id="cp-tabs" role="tablist"></div>
+        <div class="coupon-list" id="cp-list"></div>
+        <p class="muted">Apply a coupon at checkout. Coupons are separate from <a href="cash.html">Qlockit Cash</a>, and you can use both on the same order.</p>
+      </div>
+    </section>`,
+  },
+  {
+    file: 'vendor-login.html',
+    title: 'Vendor Portal Login | Qlockit preview',
+    bodyClass: 'vendor-auth',
+    body: `
+    <section class="section flow-sec vendor-sec">
+      <div class="container vendor-wrap">
+        <form class="vendor-card" id="vl-form" novalidate>
+          <h1>Vendor Portal Login</h1>
+          <p class="muted">Manage and grow your business with Qlockit.<br />Log in to your store operations hub.</p>
+          <label class="visually-hidden" for="vl-id">Merchant Email or Mobile Number</label>
+          <input id="vl-id" autocomplete="username" placeholder="Merchant Email or Mobile Number" />
+          <span class="pw-wrap"><label class="visually-hidden" for="vl-pass">Password</label><input id="vl-pass" type="password" autocomplete="current-password" placeholder="Password" /><button type="button" class="pw-eye" aria-label="Show password">👁</button></span>
+          <a class="vl-forgot" href="../guides/qlockit-customer-support/index.html">Forgot Password?</a>
+          <p class="form-err" id="vl-err" role="alert"></p>
+          <button class="btn btn-ink" type="submit">Sign In</button>
+          <p class="vl-alt">Not registered? <a href="vendor-register.html">Create account</a></p>
+          <p class="demo-hint">Preview: nothing is sent. The real Vendor Portal is at qlockit.in/vendor/login.</p>
+        </form>
+        <div class="vendor-dash" id="vl-dash" hidden>
+          <span class="eyebrow">Vendor dashboard preview</span>
+          <h1 class="mega flow-title">Hi <span class="hl" id="vd-name">partner</span></h1>
+          <div class="vd-grid">
+            <div class="flow-card"><b>🔔 Live orders</b><small>New orders arrive with an alert. Accept, prepare and mark Ready.</small></div>
+            <div class="flow-card"><b>🍽️ Menu &amp; items</b><small>Add dishes, prices, photos and prep times.</small></div>
+            <div class="flow-card"><b>🕒 Store &amp; slots</b><small>Opening hours and pickup slots.</small></div>
+            <div class="flow-card"><b>💸 Payouts</b><small>Food bill for every completed order, settled to your bank or UPI.</small></div>
+          </div>
+          <button class="link-btn" id="vd-out" type="button">Log out</button>
+        </div>
+      </div>
+    </section>`,
+  },
+  {
+    file: 'vendor-register.html',
+    title: 'Vendor Onboarding | Qlockit preview',
+    bodyClass: 'vendor-auth',
+    body: `
+    <section class="section flow-sec vendor-sec">
+      <div class="container vendor-wrap">
+        <form class="vendor-card" id="vr-form" novalidate>
+          <h1>Vendor Onboarding</h1>
+          <p class="muted">Fill in your details to create your vendor account and start growing your business with Qlockit.</p>
+          <input id="vr-name" autocomplete="name" placeholder="Full Name" aria-label="Full Name" />
+          <input id="vr-email" type="email" autocomplete="email" placeholder="Email Address" aria-label="Email Address" />
+          <input id="vr-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit Mobile Number" aria-label="10-digit Mobile Number" />
+          <button type="button" class="vr-type on" aria-pressed="true">🍴 Restaurant &amp; Food Vendor</button>
+          <input id="vr-outlet" placeholder="Outlet Name" aria-label="Outlet Name" />
+          <input id="vr-prep" type="number" min="1" max="120" placeholder="Average Prep Time (minutes)" aria-label="Average Prep Time (minutes)" />
+          <textarea id="vr-addr" rows="3" placeholder="Business Address" aria-label="Business Address"></textarea>
+          <label class="vr-check"><input type="checkbox" id="vr-gst" /> Do you have GST?</label>
+          <input id="vr-ref" placeholder="Referral Code (Optional)" aria-label="Referral Code (Optional)" />
+          <input id="vr-pass" type="password" autocomplete="new-password" placeholder="Password" aria-label="Password" />
+          <input id="vr-pass2" type="password" autocomplete="new-password" placeholder="Confirm Password" aria-label="Confirm Password" />
+          <label class="vr-check"><input type="checkbox" id="vr-agree" /> I agree to the <a href="../legal/terms/index.html">Terms &amp; Conditions</a> and <a href="../legal/privacy/index.html">Privacy Policy</a></label>
+          <p class="form-err" id="vr-err" role="alert"></p>
+          <button class="btn btn-ink" type="submit" id="vr-go" disabled>Create Account</button>
+          <p class="vl-alt">Already have an account? <a href="vendor-login.html">Login here</a></p>
+          <p class="demo-hint">Preview: nothing is sent. The real form is at qlockit.in/auth/register?vendor=true.</p>
+        </form>
+      </div>
+    </section>`,
+  },
+  {
+    file: 'admin.html',
+    title: 'Qlockit Cash Management | Qlockit preview',
+    body: `
+    <section class="section flow-sec">
+      <div class="container">
+        <span class="eyebrow">Qlockit team · preview</span>
+        <h1 class="mega flow-title">Qlockit Cash <span class="hl">Management</span></h1>
+        <p class="muted">In this preview the only customer is you (this browser). Issue a reward and watch the customer side update.</p>
+        <div class="cash-stats admin-stats" id="ad-stats"></div>
+        <form class="flow-card admin-form" id="ad-form">
+          <h2>Issue Qlockit Cash</h2>
+          <label>Customers<select id="ad-who"><option value="me">You (this browser)</option><option value="all">All eligible customers</option></select></label>
+          <label>Amount (₹)<input id="ad-amt" type="number" min="1" max="10000" value="50" /></label>
+          <label>Reason<select id="ad-reason"><option>Welcome Bonus</option><option>Referral Reward</option><option selected>Festival Offer</option><option>Compensation</option></select></label>
+          <label>Expires on<input id="ad-exp" type="date" /></label>
+          <p class="form-err" id="ad-err" role="alert"></p>
+          <button class="btn btn-primary" type="submit">Issue Qlockit Cash</button>
+          <p class="ok-msg" id="ad-ok" aria-live="polite"></p>
+        </form>
+        <div class="flow-card">
+          <h2>Rewards issued</h2>
+          <ul class="cash-hist" id="ad-list"></ul>
+        </div>
+        <p class="muted">The real tool is in the Qlockit app for Qlockit admins: search customers, issue to one, several or all, set reason and expiry, cancel unused rewards, see balances, history and totals. Every action is recorded.</p>
+      </div>
+    </section>`,
   },
 ];
 const legal = JSON.parse(await readFile(join(ROOT, 'scripts', 'legal-content.json'), 'utf8'));
@@ -678,8 +848,15 @@ for (const key of ['terms', 'privacy', 'disclaimer']) {
   await writeFile(join(ROOT, 'legal', key, 'index.html'), page({ up: 2, path: `/legal/${key}/`, canonical: `${BASE}/${key}`, title: `${L.title} | Qlockit`, description: `Qlockit ${L.title}.`, body, ld: null, type: 'website', noindex: true }));
 }
 
+// The old wallet guide moved: keep its address working for old links and search results.
+await mkdir(join(ROOT, 'guides', 'qlockit-wallet-and-coupons'), { recursive: true });
+await writeFile(
+  join(ROOT, 'guides', 'qlockit-wallet-and-coupons', 'index.html'),
+  `<!doctype html><html lang="en-IN"><head><meta charset="utf-8" /><title>Qlockit Cash and My Coupons</title><meta name="robots" content="noindex" /><link rel="canonical" href="${BASE}/guides/qlockit-cash-and-coupons/" /><meta http-equiv="refresh" content="0; url=../qlockit-cash-and-coupons/index.html" /></head><body><p>This guide moved to <a href="../qlockit-cash-and-coupons/index.html">Qlockit Cash and My Coupons</a>.</p></body></html>\n`
+);
+
 // Fact checks: words that must never appear on the site (see AGENTS.md).
-const banned = [/10[- ]?minute/i, /within 10 min/i];
+const banned = [/10[- ]?minute/i, /within 10 min/i, /wallet/i];
 for (const g of guides) {
   const all = JSON.stringify(g);
   for (const b of banned) if (b.test(all)) throw new Error(`Guide ${g.slug} mentions ${b}`);

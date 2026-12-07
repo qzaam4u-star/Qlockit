@@ -25,7 +25,7 @@ export const facts = {
 
 export const groups = [
   { id: 'start', title: 'Getting started', intro: 'What Qlockit is and how ordering ahead works.' },
-  { id: 'money', title: 'Payments, wallet & refunds', intro: 'Fees, payment methods, cancellations and the Qlockit Wallet.' },
+  { id: 'money', title: 'Payments, rewards & refunds', intro: 'Fees, payment methods, cancellations, Qlockit Cash and coupons.' },
   { id: 'business', title: 'For restaurants & food stalls', intro: 'Take prepaid pickup orders and shorten your queue.' },
   { id: 'local', title: 'Where to use Qlockit', intro: 'Partner stalls and the places where ordering ahead saves the most time.' },
 ];
@@ -46,7 +46,7 @@ export const guides = [
         html: `<p>Qlockit removes waiting in line. Instead of queuing at the counter to order, pay and then wait again for your food, you do all of that on your phone before you arrive:</p>
 <ul>
 <li><b>Order ahead</b> from the digital menu of a restaurant, café or food stall.</li>
-<li><b>Pay online</b> with UPI, a debit or credit card, or the Qlockit Wallet.</li>
+<li><b>Pay online</b> with UPI or a debit or credit card, and use your Qlockit Cash rewards as a discount.</li>
 <li><b>Track your order live</b> while the kitchen prepares it.</li>
 <li><b>Show your digital token</b> at the counter and collect your food straight away.</li>
 </ul>
@@ -76,7 +76,7 @@ export const guides = [
     ],
     faqs: [
       { q: 'Is Qlockit free to use?', a: 'Creating an account and browsing menus is free. When you order, you pay the restaurant’s menu price plus a small platform fee (2% payment gateway charges plus 18% GST). There is no delivery fee because you pick up your food yourself.' },
-      { q: 'What is the Qlockit website?', a: 'The official website is qlockit.in. You can order, log in, top up your Qlockit Wallet, refer restaurants and contact support there.' },
+      { q: 'What is the Qlockit website?', a: 'The official website is qlockit.in. You can order, log in, see your Qlockit Cash, refer restaurants and contact support there.' },
       { q: 'Does Qlockit deliver food?', a: 'No. Qlockit is an order-ahead pickup and dine-in platform. You order and pay online, then collect your food at the counter with your digital token.' },
       { q: 'How do I contact Qlockit?', a: 'Call +91 63643 99738 (Monday to Sunday, 9 AM to 11 PM IST), email qlockitsupport@gmail.com, or use the Help Desk and live chat on qlockit.in.' },
     ],
@@ -89,14 +89,14 @@ export const guides = [
     group: 'start',
     title: 'How to order food ahead on Qlockit and skip the queue (step by step)',
     short: 'How to order ahead on Qlockit',
-    description: 'Step-by-step: pick a restaurant on qlockit.in, choose dishes and a pickup time, pay by UPI, card or wallet, then collect with your token. No queue, no delivery fee.',
+    description: 'Step-by-step: pick a restaurant on qlockit.in, choose dishes and a pickup time, pay by UPI or card, then collect with your token. No queue, no delivery fee.',
     keywords: ['how to order ahead', 'pre-order food online for pickup', 'order food online and pick up', 'skip the queue at restaurants', 'Qlockit how it works', 'takeaway order online'],
-    answer: 'To order ahead on Qlockit: open qlockit.in, pick a restaurant, café or food stall, add dishes to your cart and choose your pickup time, then pay online with UPI, card or the Qlockit Wallet. You get a digital token and live status updates. When your order shows Ready, go to the counter, show your token and collect your food without queuing.',
+    answer: 'To order ahead on Qlockit: open qlockit.in, pick a restaurant, café or food stall, add dishes to your cart and choose your pickup time, then pay online with UPI or card (Qlockit Cash rewards apply as a discount). You get a digital token and live status updates. When your order shows Ready, go to the counter, show your token and collect your food without queuing.',
     steps: [
       { name: 'Find a restaurant or stall', text: 'Open qlockit.in and browse restaurants, cafés and food stalls. Filter by category such as Restaurants & Dining, Cafés & Bakery or Quick Bites, then open a digital menu.' },
       { name: 'Add dishes and choose your pickup time', text: 'Add your favourite dishes to the cart and pick a pickup or dine-in slot that suits you. Each dish shows the preparation time the restaurant has set.' },
       { name: 'Sign in with your mobile number', text: 'Enter your name and 10-digit mobile number. Qlockit sends a 6-digit one-time code to your number on WhatsApp.' },
-      { name: 'Pay online', text: 'Apply a coupon if you have one, then pay the full amount online with UPI, a debit or credit card, or your Qlockit Wallet balance. The total, including the platform fee, is shown before you pay.' },
+      { name: 'Pay online', text: 'Apply a coupon if you have one and use your Qlockit Cash, then pay the rest online with UPI or a debit or credit card. The total, including the platform fee, is shown before you pay.' },
       { name: 'Get your token and track your order', text: 'You instantly see a confirmation with your unique token code, your slot and a live status page: Scheduled, Preparing, Ready, Completed.' },
       { name: 'Show your token and collect', text: 'When your order is marked Ready, go to the counter, show your digital token and collect your fresh food. No queue, and nothing more to pay.' },
     ],
@@ -118,7 +118,7 @@ export const guides = [
         html: `<ul>
 <li>Order before you set off, not when you arrive.</li>
 <li>Keep the order status page open; it changes to <b>Ready</b> when your food is done.</li>
-<li>Use your ${guide('qlockit-wallet-and-coupons', 'Qlockit Wallet')} for one-tap payment next time.</li>
+<li>Check ${guide('qlockit-cash-and-coupons', 'My Qlockit Cash and My Coupons')} for rewards to use next time.</li>
 <li>At peak hours kitchens can take a little longer, so give yourself a few extra minutes.</li>
 </ul>`,
       },
@@ -178,11 +178,11 @@ export const guides = [
   {
     slug: 'fees-and-payments',
     group: 'money',
-    title: 'Qlockit fees and payment methods: UPI, cards and wallet',
+    title: 'Qlockit fees and payment methods: UPI, cards and Qlockit Cash',
     short: 'Fees & payment methods',
-    description: 'How much Qlockit costs and how to pay: menu price plus a platform fee (2% gateway charges + 18% GST), paid online by UPI, card or Qlockit Wallet. No delivery fee.',
+    description: 'How much Qlockit costs and how to pay: menu price plus a platform fee (2% gateway charges + 18% GST), paid online by UPI or card. Qlockit Cash applies as a discount.',
     keywords: ['Qlockit platform fee', 'Qlockit charges', 'pay with UPI food order', 'no delivery fee food app', 'Qlockit payment methods'],
-    answer: 'On Qlockit you pay the restaurant’s menu price plus a platform fee of 2% payment gateway charges and 18% GST, and there is no delivery fee. You pay 100% of the order online while ordering, using UPI, a debit or credit card, or the Qlockit Wallet. The exact total is shown before you pay, and nothing more is due at the counter.',
+    answer: 'On Qlockit you pay the restaurant’s menu price plus a platform fee of 2% payment gateway charges and 18% GST, and there is no delivery fee. You pay 100% of the order online while ordering, using UPI or a debit or credit card, after any coupon and Qlockit Cash. The exact total is shown before you pay, and nothing more is due at the counter.',
     sections: [
       {
         h: 'What does an order cost?',
@@ -190,12 +190,12 @@ export const guides = [
 <li><b>Menu price</b>: set by the restaurant or stall.</li>
 <li><b>Platform fee</b>: 2% payment gateway charges plus 18% GST, shown at checkout.</li>
 <li><b>Delivery fee</b>: none. You pick up your order yourself.</li>
-<li><b>Coupons</b>: applied before you pay, and you can use your wallet balance on the rest.</li>
+<li><b>Coupons</b>: applied before you pay, and you can use Qlockit Cash on the rest.</li>
 </ul>`,
       },
       {
         h: 'Which payment methods does Qlockit accept?',
-        html: `<p>UPI, debit and credit cards, net banking through the payment gateway, and the ${guide('qlockit-wallet-and-coupons', 'Qlockit Wallet')}. Online payments are handled by verified third-party payment gateways. Wallet top-ups use Razorpay and UPI.</p>`,
+        html: `<p>UPI, debit and credit cards, net banking through the payment gateway, Online payments are handled by verified third-party payment gateways. ${guide('qlockit-cash-and-coupons', 'Qlockit Cash')} rewards are applied as a discount; Qlockit Cash cannot be bought or topped up.</p>`,
       },
       {
         h: 'Why does Qlockit ask me to pay upfront?',
@@ -209,10 +209,10 @@ export const guides = [
     faqs: [
       { q: 'Does Qlockit charge a delivery fee?', a: 'No. Qlockit is pickup and dine-in only, so there is no delivery fee.' },
       { q: 'What is the Qlockit platform fee?', a: 'A platform fee made up of 2% payment gateway charges plus 18% GST. The exact amount is shown before you pay.' },
-      { q: 'Can I pay cash at the counter?', a: 'No. Qlockit orders are paid 100% online while ordering, by UPI, card or Qlockit Wallet.' },
+      { q: 'Can I pay cash at the counter?', a: 'No. Qlockit orders are paid 100% online while ordering, by UPI or card. Qlockit Cash rewards can reduce the amount.' },
       { q: 'Is it safe to pay on Qlockit?', a: 'Payments are processed by verified third-party payment gateways, and Qlockit says it does not sell personal data.' },
     ],
-    related: ['qlockit-wallet-and-coupons', 'cancellation-and-refunds', 'pickup-vs-delivery'],
+    related: ['qlockit-cash-and-coupons', 'cancellation-and-refunds', 'pickup-vs-delivery'],
   },
 
   /* ------------------------------------------------------------------ */
@@ -233,13 +233,13 @@ export const guides = [
         h: 'When do I get a full refund?',
         html: `<ul>
 <li><b>The restaurant cancels</b> (for example, an item is unavailable): 100% refund, started immediately.</li>
-<li><b>The restaurant cannot fulfil your order</b>: 100% refund, credited instantly to your Qlockit Wallet.</li>
+<li><b>The restaurant cannot fulfil your order</b>: 100% refund. Money you paid goes back to your original payment method and any Qlockit Cash you used comes back to your account.</li>
 <li><b>Payment failed, timed out or was deducted twice</b> and no order ID was created: automatic reversal to your account.</li>
 </ul>`,
       },
       {
         h: 'How long do refunds take?',
-        html: `<p>Refunds to your Qlockit Wallet are instant. Approved refunds to your original payment source (UPI, debit or credit card, net banking) take <b>5–7 working days</b>, the standard banking timeline.</p>`,
+        html: `<p>Qlockit Cash you used comes back straight away. Approved refunds to your original payment source (UPI, debit or credit card, net banking) take <b>5–7 working days</b>, the standard banking timeline.</p>`,
       },
       {
         h: 'What if I don’t pick up my order?',
@@ -252,7 +252,7 @@ export const guides = [
     ],
     faqs: [
       { q: 'Money was deducted but my order was not placed. What do I do?', a: 'Refresh your Activity Center. If no order appears within a few minutes, the charge is reversed automatically to your original payment method, usually within 5–7 business days.' },
-      { q: 'How long does a Qlockit refund take?', a: 'Instant when credited to your Qlockit Wallet; 5–7 working days back to UPI, card or net banking.' },
+      { q: 'How long does a Qlockit refund take?', a: '5–7 working days back to UPI, card or net banking. Any Qlockit Cash you used comes back straight away.' },
       { q: 'Can I cancel after the restaurant starts cooking?', a: 'No. Cancellation is allowed only before the order reaches the Preparing stage.' },
     ],
     related: ['fees-and-payments', 'pickup-token-order-status', 'qlockit-customer-support'],
@@ -260,35 +260,46 @@ export const guides = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'qlockit-wallet-and-coupons',
+    slug: 'qlockit-cash-and-coupons',
     group: 'money',
-    title: 'Qlockit Wallet, coupons and rewards: how to save on every order',
-    short: 'Qlockit Wallet & coupons',
-    description: 'How the Qlockit Wallet works: top up via UPI or Razorpay, pay in one tap, get refunds instantly, and combine wallet balance with coupons and streak rewards.',
-    keywords: ['Qlockit Wallet', 'Qlockit coupons', 'Qlockit offers', 'Qlockit cashback', 'food order wallet UPI'],
-    answer: 'The Qlockit Wallet is a prepaid balance for one-tap payments on Qlockit. You top it up with UPI or other methods through Razorpay. At checkout you apply a coupon first, then use your wallet balance on the remaining amount. Refunds can be credited to the wallet instantly, and referral rewards (up to ₹2,000 per restaurant) are paid into it.',
+    title: 'Qlockit Cash and My Coupons: how Qlockit rewards work',
+    short: 'Qlockit Cash & coupons',
+    description: 'Qlockit Cash is a promotional reward from Qlockit, applied as a discount at checkout. Get up to ₹50 when you register, see your rewards, expiry dates and My Coupons.',
+    keywords: ['Qlockit Cash', 'Qlockit rewards', 'Qlockit coupons', 'Qlockit offers', 'Qlockit welcome bonus'],
+    answer: 'Qlockit Cash is a promotional reward that Qlockit gives you, for example a welcome bonus of up to ₹50 when you register, a referral reward or a festival offer. At checkout you apply a coupon first, then use your Qlockit Cash on the rest. Qlockit Cash cannot be bought, topped up, withdrawn or transferred, and each reward has an expiry date. Coupons are separate and live in My Coupons.',
     sections: [
       {
-        h: 'How do I add money to my Qlockit Wallet?',
-        html: `<p>Open ${site('/customer-hub', 'the Customer Hub')} and go to your wallet. Top-ups are instant through Razorpay and UPI.</p>`,
-      },
-      {
-        h: 'Can I use a coupon and my wallet together?',
-        html: `<p>Yes. At checkout, apply your discount coupon first, then use your Qlockit Wallet balance on the remaining payable amount. Current deals are on the ${site('/offers', 'Offers page')}.</p>`,
-      },
-      {
-        h: 'How else can I earn wallet money?',
+        h: 'How do I get Qlockit Cash?',
         html: `<ul>
-<li><b>Refer a restaurant</b>: earn up to ₹2,000 for each restaurant you refer that gets onboarded. See ${guide('refer-a-restaurant', 'how referrals work')}.</li>
-<li><b>Monthly streak rewards</b>: ordering regularly unlocks vouchers and mystery cashback.</li>
-<li><b>Refunds</b>: when a restaurant can't fulfil your order, the refund is credited to your wallet instantly.</li>
+<li><b>Register</b>: Register Now &amp; Get Up to ₹50 in Qlockit Cash!</li>
+<li><b>Refer a restaurant</b>: earn up to ₹2,000 in Qlockit Cash for each restaurant you refer that gets onboarded. See ${guide('refer-a-restaurant', 'how referrals work')}.</li>
+<li><b>Offers from Qlockit</b>: festival offers, compensation and other rewards from the Qlockit team.</li>
+</ul>
+<p>When a reward arrives you see a message like “Congratulations! ₹50 Qlockit Cash has been added to your account.” and a NEW badge.</p>`,
+      },
+      {
+        h: 'How do I use it?',
+        html: `<p>At checkout, apply your coupon first, then switch on <b>Use Qlockit Cash</b> and choose how much to use. The discount and the amount to pay are worked out for you. Rewards that expire soonest are used first.</p>`,
+      },
+      {
+        h: 'Rules',
+        html: `<ul>
+<li>Qlockit Cash is a promotional credit. You cannot add money to it, withdraw it or send it to someone else.</li>
+<li>Each reward has an expiry date, shown in <b>My Qlockit Cash</b> with your history.</li>
+<li>If an order is cancelled, declined or not accepted, the Qlockit Cash you used comes back to you.</li>
+<li>Rewards are subject to eligibility. Some rewards can be used at one restaurant only.</li>
 </ul>`,
+      },
+      {
+        h: 'What is My Coupons?',
+        html: `<p>Coupons are separate from Qlockit Cash. My Coupons shows your available, used and expired coupons with the code, discount, minimum order and expiry date. You can use a coupon and Qlockit Cash on the same order.</p>`,
       },
     ],
     faqs: [
-      { q: 'How do I top up my Qlockit Wallet?', a: 'From the Customer Hub on qlockit.in. Top-ups are instant via Razorpay and UPI.' },
-      { q: 'Can I combine a coupon with my wallet balance?', a: 'Yes. Apply the coupon first, then pay the rest with your wallet balance.' },
-      { q: 'Where do referral rewards go?', a: 'Referral rewards of up to ₹2,000 per onboarded restaurant are credited to your Qlockit Wallet.' },
+      { q: 'What is Qlockit Cash?', a: 'A promotional reward from Qlockit that is applied as a discount at checkout. Register Now & Get Up to ₹50 in Qlockit Cash!' },
+      { q: 'Can I add money to Qlockit Cash or withdraw it?', a: 'No. Qlockit Cash can only be given by Qlockit. It cannot be bought, topped up, withdrawn or transferred.' },
+      { q: 'Does Qlockit Cash expire?', a: 'Yes. Each reward has an expiry date, shown in My Qlockit Cash.' },
+      { q: 'Can I combine a coupon with Qlockit Cash?', a: 'Yes. Apply the coupon first, then use Qlockit Cash on the rest.' },
     ],
     related: ['refer-a-restaurant', 'fees-and-payments', 'cancellation-and-refunds'],
   },
@@ -299,14 +310,14 @@ export const guides = [
     group: 'money',
     title: 'Refer a restaurant to Qlockit and earn up to ₹2,000',
     short: 'Refer a restaurant & earn ₹2,000',
-    description: 'Refer your favourite restaurant, café or cloud kitchen to Qlockit. Once it is onboarded you earn up to ₹2,000 in your Qlockit Wallet. Here is how it works.',
+    description: 'Refer your favourite restaurant, café or cloud kitchen to Qlockit. Once it is onboarded you earn up to ₹2,000 in Qlockit Cash. Here is how it works.',
     keywords: ['Qlockit refer and earn', 'refer a restaurant earn money', 'Qlockit referral', 'earn ₹2000 referral'],
-    answer: 'With Qlockit’s Refer a Restaurant programme you earn up to ₹2,000 for each restaurant, café or cloud kitchen you refer that joins Qlockit. Submit the restaurant’s name, phone number and area on qlockit.in/refer-restaurant. Qlockit’s team contacts the owner, you track the status live, and the reward is credited to your Qlockit Wallet once the restaurant is onboarded.',
+    answer: 'With Qlockit’s Refer a Restaurant programme you earn up to ₹2,000 for each restaurant, café or cloud kitchen you refer that joins Qlockit. Submit the restaurant’s name, phone number and area on qlockit.in/refer-restaurant. Qlockit’s team contacts the owner, you track the status live, and the reward is credited as Qlockit Cash once the restaurant is onboarded.',
     steps: [
       { name: 'Submit the restaurant', text: 'Go to qlockit.in/refer-restaurant and enter your name and phone number, plus the restaurant name, its phone number and its location. The owner or manager name and a note are optional.' },
       { name: 'Qlockit contacts them', text: 'Qlockit’s onboarding team connects with the owner.' },
       { name: 'Track the status live', text: 'Your referrals are tracked under your phone number, and you can see each restaurant’s onboarding status.' },
-      { name: 'Get up to ₹2,000', text: 'When the restaurant is onboarded, your reward of up to ₹2,000 is credited to your Qlockit Wallet.' },
+      { name: 'Get up to ₹2,000', text: 'When the restaurant is onboarded, your reward of up to ₹2,000 is credited as Qlockit Cash.' },
     ],
     sections: [
       {
@@ -324,11 +335,11 @@ export const guides = [
       },
     ],
     faqs: [
-      { q: 'How much can I earn by referring a restaurant to Qlockit?', a: 'Up to ₹2,000 per restaurant that is onboarded, credited to your Qlockit Wallet.' },
+      { q: 'How much can I earn by referring a restaurant to Qlockit?', a: 'Up to ₹2,000 per restaurant that is onboarded, credited as Qlockit Cash.' },
       { q: 'When do I get the referral reward?', a: 'After Qlockit’s team contacts the restaurant and it is onboarded. You can track the status live on the referral page.' },
       { q: 'What details do I need to refer a restaurant?', a: 'Your name and phone number, the restaurant name, the restaurant phone number and its location. The owner name and a note are optional.' },
     ],
-    related: ['qlockit-wallet-and-coupons', 'list-your-restaurant', 'what-is-qlockit'],
+    related: ['qlockit-cash-and-coupons', 'list-your-restaurant', 'what-is-qlockit'],
   },
 
   /* ------------------------------------------------------------------ */
@@ -373,7 +384,7 @@ export const guides = [
     faqs: [
       { q: 'Is it free to list my restaurant on Qlockit?', a: 'Yes, signing up as a vendor is free. Contact Qlockit for partnership details.' },
       { q: 'Do I need delivery riders to use Qlockit?', a: 'No. Qlockit is pickup and dine-in only. Customers collect orders at your counter with a digital token.' },
-      { q: 'How do customers pay my restaurant on Qlockit?', a: 'Online, before they arrive, by UPI, card or Qlockit Wallet. Every order is prepaid.' },
+      { q: 'How do customers pay my restaurant on Qlockit?', a: 'Online, before they arrive, by UPI or card. Every order is prepaid.' },
       { q: 'Where do I log in as a vendor?', a: 'At qlockit.in/vendor/login, or from the Log in page on qlockit.in.' },
     ],
     related: ['what-is-qlockit', 'skip-queues-food-courts-campuses-tech-parks', 'fees-and-payments'],
@@ -438,7 +449,7 @@ export const guides = [
       },
       {
         h: 'For office and tech-park teams',
-        html: `<p>Order from your desk before you leave, pick a slot, and walk up when the status says Ready. Use the wallet for one-tap payments on busy days.</p>`,
+        html: `<p>Order from your desk before you leave, pick a slot, and walk up when the status says Ready. Keep an eye on My Qlockit Cash for rewards to use on busy days.</p>`,
       },
       {
         h: 'For students',
@@ -451,7 +462,7 @@ export const guides = [
     ],
     faqs: [
       { q: 'Can I pre-order food at a food court?', a: 'Yes, at food-court counters that are on Qlockit. Order and pay online, choose a pickup time, then collect with your digital token.' },
-      { q: 'My office canteen isn’t on Qlockit. What can I do?', a: 'Refer it on qlockit.in/refer-restaurant. If it is onboarded, you can earn up to ₹2,000 in your Qlockit Wallet.' },
+      { q: 'My office canteen isn’t on Qlockit. What can I do?', a: 'Refer it on qlockit.in/refer-restaurant. If it is onboarded, you can earn up to ₹2,000 in Qlockit Cash.' },
     ],
     related: ['how-to-order-ahead', 'order-ahead-chanda-nagar-hyderabad', 'list-your-restaurant'],
   },
@@ -480,7 +491,7 @@ export const guides = [
         html: `<ol>
 <li>Open ${'{{STALL_LINK}}'} on Qlockit.</li>
 <li>Add dishes and choose your pickup time.</li>
-<li>Pay with UPI, card or Qlockit Wallet.</li>
+<li>Pay with UPI or card, and use your Qlockit Cash rewards.</li>
 <li>Show your token at the counter when your order is Ready.</li>
 </ol>
 <p>Check the stall's page for today's opening status before you go.</p>`,
@@ -518,7 +529,7 @@ export const guides = [
         html: `<ol>
 <li>Open {{STALL_LINK}} on Qlockit.</li>
 <li>Add dishes and choose your pickup time.</li>
-<li>Pay with UPI, card or Qlockit Wallet.</li>
+<li>Pay with UPI or card, and use your Qlockit Cash rewards.</li>
 <li>Show your token at the counter when your order is Ready.</li>
 </ol>
 <p>Check the stall's page for today's opening status before you go.</p>`,
@@ -538,22 +549,22 @@ export const guides = [
     group: 'start',
     title: 'Qlockit login and sign up: how to create your account',
     short: 'Log in & sign up',
-    description: 'How to sign up and log in to Qlockit with your mobile number and a WhatsApp code, plus vendor login and what to do if the code doesn’t arrive.',
-    keywords: ['Qlockit login', 'Qlockit sign up', 'Qlockit account', 'Qlockit vendor login', 'Qlockit WhatsApp OTP'],
-    answer: 'To log in to Qlockit, go to qlockit.in/login-selection and choose customer or vendor. Customers sign in with their name and 10-digit mobile number; Qlockit sends a 6-digit one-time code to that number on WhatsApp. There is no password to remember. Vendors log in at qlockit.in/vendor/login, and new vendors register at qlockit.in/auth/register?vendor=true.',
+    description: 'How to sign up and log in to Qlockit with a username and password or your mobile number and a WhatsApp code, plus vendor login and sign-up.',
+    keywords: ['Qlockit login', 'Qlockit sign up', 'Qlockit account', 'Qlockit username password', 'Qlockit vendor login', 'Qlockit WhatsApp OTP'],
+    answer: 'To log in to Qlockit, go to qlockit.in/login-selection and choose customer or vendor. Customers can sign in with a username and password, or with their name and 10-digit mobile number and a 6-digit code sent on WhatsApp. New customers: Register Now & Get Up to ₹50 in Qlockit Cash! Vendors log in at qlockit.in/vendor/login; not registered yet? Create an account from there.',
     sections: [
       {
         h: 'Customer sign up and log in',
         html: `<ol>
 <li>Open ${site('/login-selection', 'qlockit.in/login-selection')} and choose to sign in as a customer.</li>
-<li>Enter your name and 10-digit mobile number.</li>
-<li>Enter the 6-digit code Qlockit sends you on WhatsApp.</li>
+<li><b>Username and password</b>: enter your username and password. New? Tap <b>Create account</b>, pick a username and a password.</li>
+<li><b>Or mobile number</b>: enter your name and 10-digit mobile number, then the 6-digit code Qlockit sends you on WhatsApp.</li>
 </ol>
-<p>The same steps create your account the first time and log you in after that.</p>`,
+<p>New customers: Register Now &amp; Get Up to ₹50 in Qlockit Cash! See ${guide('qlockit-cash-and-coupons', 'how Qlockit Cash works')}.</p>`,
       },
       {
         h: 'Vendor log in',
-        html: `<p>Restaurant and stall owners log in at ${site('/vendor/login', 'qlockit.in/vendor/login')}. New to Qlockit? ${guide('list-your-restaurant', 'Create a vendor account')}.</p>`,
+        html: `<p>Restaurant and stall owners log in at the ${site('/vendor/login', 'Vendor Portal Login')} with their merchant email or mobile number and password. Not registered? Tap <b>Register your store here</b> to create a vendor account. ${guide('list-your-restaurant', 'How listing works')}.</p>`,
       },
       {
         h: 'The code didn’t arrive',
@@ -569,8 +580,8 @@ export const guides = [
       },
     ],
     faqs: [
-      { q: 'How do I log in to Qlockit?', a: 'Go to qlockit.in/login-selection, enter your name and 10-digit mobile number, and type the 6-digit code sent to you on WhatsApp.' },
-      { q: 'Does Qlockit have a password?', a: 'No. Customers sign in with a one-time 6-digit code sent on WhatsApp.' },
+      { q: 'How do I log in to Qlockit?', a: 'Go to qlockit.in/login-selection and sign in with your username and password, or with your mobile number and the 6-digit code sent to you on WhatsApp.' },
+      { q: 'Can I log in with a username and password?', a: 'Yes. Customers can create an account with a username and password, or use a one-time code sent on WhatsApp.' },
       { q: 'How do I delete my Qlockit account?', a: 'Request deletion from the customer centre or by opening a support ticket on the Qlockit Help Desk.' },
     ],
     related: ['how-to-order-ahead', 'qlockit-customer-support', 'list-your-restaurant'],
