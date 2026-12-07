@@ -274,11 +274,12 @@
 
   <main id="main">
     <!-- 1. Hero -->
-    <section class="hero">
+    <section class="hero hero-dark">
+      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <span class="pill"><span class="live-dot" aria-hidden="true"></span><span id="live-pill">Now live in Hyderabad</span></span>
-          <h1>Skip the queue.<span class="line2"><span class="highlight">Eat it fresh.</span></span></h1>
+          <h1 class="rise"><span class="w">Skip</span> <span class="w">the</span> <span class="w">queue.</span><span class="line2"><span class="w hl">Eat it fresh.<svg class="squiggle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 4, 110 24, 170 12 S 270 6, 296 14" /></svg></span></span></h1>
           <p class="lead">Order ahead from top-rated restaurants, cafes, and food courts. Order online, skip the waiting queue, and pick up fresh food right on time.</p>
 
           <form class="search" id="hero-search" role="search" action="#stalls">
@@ -289,9 +290,9 @@
           </form>
 
           <div class="hero-actions">
-            <a class="btn btn-lime" href="#stalls">See partner stalls <span class="arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-lime shine" href="#stalls">See partner stalls <span class="arrow" aria-hidden="true"></span></a>
             <div>
-              <a class="btn btn-outline" href="https://qlockit.in/auth/register?vendor=true">List your stall</a>
+              <a class="btn btn-outline on-dark" href="https://qlockit.in/auth/register?vendor=true">List your stall</a>
               <span class="btn-note">Free to join · Restaurants, cafés &amp; stalls</span>
             </div>
           </div>
@@ -304,21 +305,28 @@
         </div>
 
         <div class="hero-visual" aria-hidden="true">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="orbit"><span class="orb o1">🍕</span><span class="orb o2">🥤</span><span class="orb o3">🌯</span><span class="orb o4">🍟</span></div>
           <figure class="photo-card" id="hero-photo">
             <figcaption><b id="hero-photo-name">Fresh from our partner stalls</b><span id="hero-photo-area">Order ahead on Qlockit</span></figcaption>
           </figure>
           <div class="float-chip chip-fee"><span class="ico">⏱️</span><span>Ready when you arrive<small>Choose your pickup time</small></span></div>
-          <div class="phone">
+          <div class="phone" id="demo-phone">
             <div class="screen">
               <div class="screen-top">
                 <small>YOUR ORDER</small>
                 <strong>Your favourite stall</strong>
               </div>
               <div class="token">
-                <div><small class="muted">Pickup token</small><br /><b>A-27</b></div>
-                <span class="badge">Ready in 4 min</span>
+                <div class="token-ring">
+                  <svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19" /><circle class="fill" id="demo-ring" cx="22" cy="22" r="19" pathLength="100" /></svg>
+                  <span>⏱</span>
+                </div>
+                <div class="token-id"><small class="muted">Pickup token</small><b>A-27</b></div>
+                <span class="badge" id="demo-badge">Preparing</span>
               </div>
-              <ul class="timeline">
+              <ul class="timeline" id="demo-steps">
                 <li class="done">Order placed</li>
                 <li class="done">Accepted</li>
                 <li class="now">Preparing your food</li>
@@ -326,10 +334,12 @@
               </ul>
               <div class="screen-cta">Get directions</div>
             </div>
+            <div class="confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </div>
-          <div class="float-chip chip-refund"><span class="ico">🔔</span><span>Your order is ready!<small>Live status updates</small></span></div>
+          <div class="float-chip chip-refund" id="ready-chip"><span class="ico">🔔</span><span>Your order is ready!<small>Show token A-27 at the counter</small></span></div>
         </div>
       </div>
+      <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 80 480 0 720 26 S 1200 72 1440 18 V70 H0Z" /></svg>
     </section>
 
     <!-- Explore by category (same categories as qlockit.in) -->
@@ -357,6 +367,66 @@
       </div>
     </div>
 
+    <!-- Animated scene: the queue vs Qlockit -->
+    <section class="section scene-sec" id="skip" aria-labelledby="skip-h">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">See the difference</span>
+          <h2 id="skip-h">They wait in line. <span class="highlight">You walk straight in.</span></h2>
+          <p class="lead">Everyone else queues to order and waits again for their food. With Qlockit your order is paid and cooking before you arrive, so you go straight to pickup.</p>
+        </div>
+        <div class="scene reveal" aria-hidden="true">
+          <svg viewBox="0 0 1000 360" role="presentation">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0ff"/><stop offset="1" stop-color="#f8f9ff"/></linearGradient>
+              <pattern id="awn" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="20" height="40" fill="#10143f"/><rect x="20" width="20" height="40" fill="#d4ff2a"/></pattern>
+            </defs>
+            <rect width="1000" height="360" fill="url(#sky)"/>
+            <circle class="sun" cx="120" cy="80" r="46" fill="#f6c744" opacity=".35"/>
+            <g class="cloud c1"><ellipse cx="300" cy="70" rx="56" ry="18" fill="#fff"/><ellipse cx="330" cy="58" rx="34" ry="20" fill="#fff"/></g>
+            <g class="cloud c2"><ellipse cx="560" cy="44" rx="44" ry="14" fill="#fff"/><ellipse cx="584" cy="34" rx="26" ry="16" fill="#fff"/></g>
+            <rect y="300" width="1000" height="60" fill="#e2e4f3"/>
+            <rect y="326" width="1000" height="6" fill="#d4ff2a" opacity=".7"/>
+            <!-- Stall -->
+            <g>
+              <rect x="720" y="150" width="250" height="150" rx="6" fill="#fff" stroke="#10143f" stroke-width="4"/>
+              <path d="M700 150 L990 150 L970 104 L720 104 Z" fill="url(#awn)" stroke="#10143f" stroke-width="4"/>
+              <path class="flap" d="M700 150 q18 26 36 0 q18 26 36 0 q18 26 36 0 q18 26 36 0 q18 26 36 0 q18 26 36 0 q18 26 36 0 q18 26 38 0" fill="#d4ff2a" stroke="#10143f" stroke-width="4"/>
+              <rect x="782" y="100" width="4" height="10" fill="#10143f"/><rect x="900" y="100" width="4" height="10" fill="#10143f"/>
+              <rect x="732" y="60" width="108" height="40" rx="10" fill="#10143f"/>
+              <text x="786" y="87" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="18" fill="#fff">ORDER</text>
+              <rect class="pickup-sign" x="848" y="60" width="108" height="40" rx="10" fill="#d4ff2a" stroke="#10143f" stroke-width="3"/>
+              <text x="902" y="87" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="18" fill="#10143f">PICKUP</text>
+              <rect x="738" y="186" width="96" height="62" rx="8" fill="#eceeff"/>
+              <rect class="pickup-win" x="852" y="186" width="100" height="62" rx="8" fill="#d4ff2a"/>
+              <g class="steam"><path d="M890 176 q-8 -12 0 -24 q8 -12 0 -24" stroke="#8a8daa" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M910 176 q-8 -12 0 -24 q8 -12 0 -24" stroke="#8a8daa" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+              <rect x="720" y="248" width="250" height="14" fill="#10143f"/>
+            </g>
+            <!-- The queue -->
+            <g transform="translate(690 300)"><g class="idle" style="animation-delay:0s"><rect x="-13" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="3" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="-22" y="-118" width="44" height="78" rx="20" fill="#9aa3e0"/><circle cx="0" cy="-136" r="18" fill="#c9cdf0"/></g></g><g transform="translate(625 300)"><g class="idle" style="animation-delay:0.4s"><rect x="-13" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="3" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="-22" y="-118" width="44" height="78" rx="20" fill="#f6c744"/><circle cx="0" cy="-136" r="18" fill="#fbe3a0"/></g></g><g transform="translate(560 300)"><g class="idle" style="animation-delay:0.8s"><rect x="-13" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="3" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="-22" y="-118" width="44" height="78" rx="20" fill="#8fd3b6"/><circle cx="0" cy="-136" r="18" fill="#c7ecdc"/><g class="dots" transform="translate(0 -176)"><rect x="-24" y="-16" width="48" height="26" rx="13" fill="#fff"/><circle cx="-10" cy="-3" r="3.5" fill="#8a8daa"/><circle cx="0" cy="-3" r="3.5" fill="#8a8daa"/><circle cx="10" cy="-3" r="3.5" fill="#8a8daa"/></g></g></g><g transform="translate(495 300)"><g class="idle" style="animation-delay:0.2s"><rect x="-13" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="3" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="-22" y="-118" width="44" height="78" rx="20" fill="#f39c9c"/><circle cx="0" cy="-136" r="18" fill="#f8cccc"/></g></g><g transform="translate(430 300)"><g class="idle" style="animation-delay:0.6s"><rect x="-13" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="3" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="-22" y="-118" width="44" height="78" rx="20" fill="#b7a3e8"/><circle cx="0" cy="-136" r="18" fill="#ddd2f6"/></g></g><g transform="translate(365 300)"><g class="idle" style="animation-delay:1.0s"><rect x="-13" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="3" y="-48" width="10" height="48" rx="5" fill="#2a2f66"/><rect x="-22" y="-118" width="44" height="78" rx="20" fill="#9fc5f0"/><circle cx="0" cy="-136" r="18" fill="#d1e4f8"/><g transform="translate(0 -184)"><circle r="20" fill="#fff" stroke="#10143f" stroke-width="3"/><rect class="hand" x="-1.6" y="-13" width="3.2" height="13" rx="1.6" fill="#10143f"/><rect class="hand slow" x="-1.6" y="-9" width="3.2" height="9" rx="1.6" fill="#c62828"/></g></g></g>
+            <!-- Qlockit customer -->
+            <g class="walker">
+              <g transform="translate(0 340)">
+                <g class="bob">
+                  <rect class="leg l1" x="-13" y="-48" width="10" height="48" rx="5" fill="#10143f"/>
+                  <rect class="leg l2" x="3" y="-48" width="10" height="48" rx="5" fill="#10143f"/>
+                  <rect x="-22" y="-118" width="44" height="78" rx="20" fill="#d4ff2a" stroke="#10143f" stroke-width="3"/>
+                  <circle cx="0" cy="-136" r="18" fill="#10143f"/>
+                  <rect class="glow" x="16" y="-98" width="16" height="26" rx="4" fill="#10143f" stroke="#d4ff2a" stroke-width="2"/>
+                  <g class="bag"><rect x="-44" y="-86" width="26" height="30" rx="4" fill="#f6c744" stroke="#10143f" stroke-width="3"/><path d="M-38 -86 q7 -12 14 0" stroke="#10143f" stroke-width="3" fill="none"/></g>
+                </g>
+                <g transform="translate(0 -190)"><g class="tok"><rect x="-58" y="-22" width="116" height="40" rx="20" fill="#10143f"/><text x="0" y="5" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="17" fill="#d4ff2a">A-27 ✓ Ready</text></g></g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="scene-legend">
+          <div class="leg-card reveal"><span class="sw grey"></span><div><b>Without Qlockit</b><p>Queue to order, pay at the counter, then wait again while it cooks.</p></div></div>
+          <div class="leg-card reveal"><span class="sw lime"></span><div><b>With Qlockit</b><p>Order and pay on the way. Walk straight to pickup, show your token, go.</p></div></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. Partner stalls (live from qlockit.in) -->
     <section class="section soft" id="stalls">
       <div class="container">
@@ -381,6 +451,7 @@
 
         <div class="stall-grid" id="stall-grid" aria-live="polite">
           <!-- seo:stalls:start -->
+          <article class="stall stall-static"><div class="stall-body"><h3><a href="https://qlockit.in/menu/food/99ad243d-c0ed-4e24-bbfb-4b683ee7d07c">Tokyo &amp; Fusion</a></h3><p class="stall-addr">📍 C9VV+RFX, Guttala_Begumpet, Kavuri Hills, Madhapur, Hyderabad, Telangana</p><p>Tacos · Kungfu Dumplings · Rice Bowl · Fried Rice · Drinks · Dora Cake</p><p><b>From ₹110</b> · ⏱️ Ready in 15 min</p><a class="btn btn-primary btn-sm" href="https://qlockit.in/menu/food/99ad243d-c0ed-4e24-bbfb-4b683ee7d07c">Order now</a></div></article>
           <article class="stall stall-static"><div class="stall-body"><h3><a href="https://qlockit.in/menu/food/6867e459-b588-4754-b1d8-3f39f4a2446c">Flavoria Chandanagar</a></h3><p class="stall-addr">📍 Taste Buds Food Court, Ameenpur Rd, beside Maisamma Temple, opp. Rajender Reddy Nagar Colony Road, Padmaja Nagar, Suraksha Colony, Bandam Kommu, Chanda Nagar, Hyderabad, Telangana 502032</p><p>Pani Puri &amp; Chaats · Vada Pav &amp; Pav Bhaji · Pizza &amp; Sandwiches · Frankie &amp; Rolls · Momos · Quick Bites</p><p><b>From ₹10</b> · ⏱️ Ready in 15 min</p><a class="btn btn-primary btn-sm" href="https://qlockit.in/menu/food/6867e459-b588-4754-b1d8-3f39f4a2446c">Order now</a></div></article>
           <!-- seo:stalls:end -->
         </div>
@@ -520,6 +591,7 @@
     <section class="section-sm">
       <div class="container">
         <div class="refer reveal">
+          <div class="coins" aria-hidden="true"><i>₹</i><i>₹</i><i>₹</i><i>₹</i><i>₹</i><i>₹</i></div>
           <div>
             <span class="eyebrow on-dark">🍽️ Refer a restaurant</span>
             <h2>Know a great stall? Earn up to ₹2,000.</h2>
@@ -548,11 +620,14 @@
             <a class="btn btn-outline on-dark" href="partners.html">How it works for vendors</a>
           </div>
         </div>
-        <div class="grid grid-2">
-          <article class="card on-dark reveal"><div class="icon">🔔</div><h3>Live orders</h3><p>New orders arrive instantly. Accept, prepare and mark ready in a tap.</p></article>
-          <article class="card on-dark reveal"><div class="icon">⏰</div><h3>Time slots</h3><p>See upcoming pickups by time and plan your kitchen ahead.</p></article>
-          <article class="card on-dark reveal"><div class="icon">📋</div><h3>Digital menu</h3><p>Dishes, prices and photos that customers can browse anytime.</p></article>
-          <article class="card on-dark reveal"><div class="icon">📣</div><h3>Promotions</h3><p>Run offers and coupons that bring customers back.</p></article>
+        <div class="dash reveal" aria-hidden="true">
+          <div class="dash-top"><span><span class="live-dot"></span> Live orders</span><small>Today at your stall</small></div>
+          <ul class="dash-list">
+            <li><b>A-29</b><span>1 × Veg Pizza · Pickup 7:30 PM</span><em class="st new">New</em></li>
+            <li><b>A-28</b><span>1 × Paneer Frankie · Pickup 7:20 PM</span><em class="st prep">Preparing</em></li>
+            <li><b>A-27</b><span>2 × Pani Puri · Pickup 7:10 PM</span><em class="st ready">Ready</em></li>
+          </ul>
+          <div class="dash-foot"><span>Next pickup</span><b>7:30 PM</b><span class="dash-bell">🔔</span></div>
         </div>
       </div>
     </section>
@@ -617,6 +692,7 @@
     <section class="section-sm">
       <div class="container">
         <div class="cta-final reveal">
+          <div class="floaters" aria-hidden="true"><i>🍕</i><i>🥤</i><i>🌯</i><i>🍟</i><i>🧁</i><i>🥟</i></div>
           <h2>Hungry? Your food can be ready when you arrive.</h2>
           <p>Order ahead from a partner stall near you. No queue, no delivery fee.</p>
           <div class="btn-row">

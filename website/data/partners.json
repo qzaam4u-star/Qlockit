@@ -1,7 +1,143 @@
 {
-  "savedAt": "2026-12-04T17:40:46.281Z",
+  "savedAt": "2026-12-07T16:08:48.053Z",
   "source": "https://qlockit.in/api/vendors",
   "data": [
+    {
+      "id": "99ad243d-c0ed-4e24-bbfb-4b683ee7d07c",
+      "name": "Tokyo & Fusion",
+      "vendorType": "food",
+      "address": "C9VV+RFX, Guttala_Begumpet, Kavuri Hills, Madhapur, Hyderabad, Telangana",
+      "city": "",
+      "description": "",
+      "image": "",
+      "profileImage": "",
+      "gallery": [],
+      "startingPrice": 110,
+      "rating": 0,
+      "reviews": 0,
+      "openStatus": "closed",
+      "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=C9VV%2BRFX%2C%20Guttala_Begumpet%2C%20Kavuri%20Hills%2C%20Madhapur%2C%20Hyderabad%2C%20Telangana",
+      "locationUrl": "https://www.google.com/maps/search/?api=1&query=C9VV%2BRFX%2C%20Guttala_Begumpet%2C%20Kavuri%20Hills%2C%20Madhapur%2C%20Hyderabad%2C%20Telangana",
+      "menuCount": 12,
+      "categories": [
+        "TACOS",
+        "KUNGFU DUMPLINGS",
+        "RICE BOWL",
+        "FRIED RICE",
+        "DRINKS",
+        "DORA CAKE"
+      ],
+      "menu": [
+        {
+          "id": "92c66ab3-dec4-4d2c-a04d-2d39a6887c09",
+          "name": "SHOGUN CHICKEN  TACO",
+          "category": "TACOS",
+          "price": 169,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796638743518-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_92c66ab3-dec4-4d2c-a04d-2d39a6887c09-1796638743518.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "b0cb1b68-f6e3-4013-a5ce-7dfa049b8d4d",
+          "name": "SAMURAI CHEESE TACO",
+          "category": "TACOS",
+          "price": 139,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796638629120-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_b0cb1b68-f6e3-4013-a5ce-7dfa049b8d4d-1796638629120.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "685227ef-b297-4dea-990d-92232ea39b7f",
+          "name": "MASTER DUMPLING (CHICKEN)",
+          "category": "KUNGFU DUMPLINGS",
+          "price": 129,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796638285107-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_685227ef-b297-4dea-990d-92232ea39b7f-1796638285107.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "c7ccf0e0-95bd-4916-bd8c-3e5dd85e88d4",
+          "name": "PANDA DUMPLINGS",
+          "category": "KUNGFU DUMPLINGS",
+          "price": 110,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796638181342-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_c7ccf0e0-95bd-4916-bd8c-3e5dd85e88d4-1796638181342.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "5dda12d0-94ef-42d5-816a-d0fa504cde65",
+          "name": "CHICKEN RICE BOWL",
+          "category": "RICE BOWL",
+          "price": 219,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796639049122-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_5dda12d0-94ef-42d5-816a-d0fa504cde65-1796639049122.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "22f223fa-6c41-49b4-91e7-a577619771ff",
+          "name": "VEG RICE BOWL",
+          "category": "RICE BOWL",
+          "price": 199,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796637853442-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_22f223fa-6c41-49b4-91e7-a577619771ff-1796637853442.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "356aa065-95ab-41b3-9c99-23c30c8d22b7",
+          "name": "CHICKEN FRIED RICE",
+          "category": "FRIED RICE",
+          "price": 149,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796637699012-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_356aa065-95ab-41b3-9c99-23c30c8d22b7-1796637699012.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "9f9888da-d637-473f-82f6-16edabbf6b8f",
+          "name": "VEG FRIED RICE",
+          "category": "FRIED RICE",
+          "price": 129,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796637596758-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_9f9888da-d637-473f-82f6-16edabbf6b8f-1796637596758.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "6096c12a-1375-4bb4-8d5a-b9a9f6fad431",
+          "name": "STRAWBERRY BOBA",
+          "category": "DRINKS",
+          "price": 139,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796637490142-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_6096c12a-1375-4bb4-8d5a-b9a9f6fad431-1796637490142.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "b0e79360-bdbb-452e-a4cd-9172a3031d6b",
+          "name": "CHOCALATE BOBA",
+          "category": "DRINKS",
+          "price": 149,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796637317355-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_b0e79360-bdbb-452e-a4cd-9172a3031d6b-1796637317355.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "3dd8dee3-49a3-453e-8170-b78975fee785",
+          "name": "CHOCOLATE DORA CAKE",
+          "category": "DORA CAKE",
+          "price": 129,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796637239340-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_3dd8dee3-49a3-453e-8170-b78975fee785-1796637239340.jpg",
+          "prepTime": 15
+        },
+        {
+          "id": "2cf47241-15bb-4e06-9dac-9ea3193a65de",
+          "name": "STAWBERRY DORA CAKE",
+          "category": "DORA CAKE",
+          "price": 119,
+          "originalPrice": null,
+          "imageUrl": "https://qlockit.in/api/uploads/1796637075798-menu-items_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_2cf47241-15bb-4e06-9dac-9ea3193a65de-1796637075798.jpg",
+          "prepTime": 15
+        }
+      ]
+    },
     {
       "id": "6867e459-b588-4754-b1d8-3f39f4a2446c",
       "name": "FLAVORIA CHANDANAGAR",
@@ -17,7 +153,7 @@
       "startingPrice": 10,
       "rating": 0,
       "reviews": 0,
-      "openStatus": "closed",
+      "openStatus": "open",
       "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Taste%20Buds%20Food%20Court%2C%20Ameenpur%20Rd%2C%20beside%20Maisamma%20Temple%2C%20opp.%20Rajender%20Reddy%20Nagar%20Colony%20Road%2C%20Padmaja%20Nagar%2C%20Suraksha%20Colony%2C%20Bandam%20Kommu%2C%20Chanda%20Nagar%2C%20Hyderabad%2C%20Telangana%20502032",
       "locationUrl": "https://www.google.com/maps/search/?api=1&query=Taste%20Buds%20Food%20Court%2C%20Ameenpur%20Rd%2C%20beside%20Maisamma%20Temple%2C%20opp.%20Rajender%20Reddy%20Nagar%20Colony%20Road%2C%20Padmaja%20Nagar%2C%20Suraksha%20Colony%2C%20Bandam%20Kommu%2C%20Chanda%20Nagar%2C%20Hyderabad%2C%20Telangana%20502032",
       "menuCount": 133,

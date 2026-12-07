@@ -63,7 +63,7 @@ export const guides = [
       },
       {
         h: 'Where is Qlockit available?',
-        html: `<p>Qlockit works in any web browser at <a href="https://qlockit.in">qlockit.in</a>. Its first partner stall is <b>Flavoria Chandanagar</b> at Taste Buds Food Court in Chanda Nagar, Hyderabad, and more restaurants and stalls are being onboarded. The current list is always on the ${site('/menu/food', 'Qlockit restaurants page')}. Know a place that should be on it? You can ${guide('refer-a-restaurant', 'refer it and earn up to ₹2,000')}.</p>`,
+        html: `<p>Qlockit works in any web browser at <a href="https://qlockit.in">qlockit.in</a>. It is live in <b>Hyderabad</b>, with partner stalls including ${guide('order-ahead-chanda-nagar-hyderabad', 'Flavoria Chandanagar')} at Taste Buds Food Court in Chanda Nagar and ${guide('order-ahead-madhapur-hyderabad', 'Tokyo & Fusion')} in Madhapur, and more restaurants and stalls are being onboarded. The current list is always on the ${site('/menu/food', 'Qlockit restaurants page')}. Know a place that should be on it? You can ${guide('refer-a-restaurant', 'refer it and earn up to ₹2,000')}.</p>`,
       },
       {
         h: 'What Qlockit is not',
@@ -464,7 +464,7 @@ export const guides = [
     short: 'Order ahead in Chanda Nagar, Hyderabad',
     description: 'Skip the queue at Taste Buds Food Court, Chanda Nagar. Order pani puri, chaat, vada pav, pav bhaji, pizza, juices and more from Flavoria Chandanagar on Qlockit.',
     keywords: ['Chanda Nagar food court', 'Taste Buds Food Court Chanda Nagar', 'Flavoria Chandanagar', 'pani puri Chanda Nagar', 'order food pickup Hyderabad', 'street food Chandanagar'],
-    stall: true, // adds FoodEstablishment structured data and a live menu summary from data/partners.json
+    stall: /flavoria/i, // adds FoodEstablishment structured data and a menu summary from data/partners.json
     answer: 'You can order ahead from Flavoria Chandanagar at Taste Buds Food Court, Ameenpur Road, Chanda Nagar, Hyderabad on Qlockit. Choose from chaat, pani puri, vada pav, pav bhaji, pizza, sandwiches, juices, shakes and more, pay online, and collect with your token when your order is ready. Dishes start from ₹10 and most are ready in about 15 minutes.',
     sections: [
       {
@@ -492,6 +492,44 @@ export const guides = [
       { q: 'What is the cheapest item at Flavoria Chandanagar?', a: 'Dishes start from ₹10 on Qlockit. Prices are set by the stall and shown on its menu.' },
     ],
     related: ['how-to-order-ahead', 'skip-queues-food-courts-campuses-tech-parks', 'refer-a-restaurant'],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'order-ahead-madhapur-hyderabad',
+    group: 'local',
+    title: 'Order ahead in Madhapur, Hyderabad: Tokyo & Fusion tacos, dumplings and boba',
+    short: 'Order ahead in Madhapur, Hyderabad',
+    description: 'Order tacos, kungfu dumplings, rice bowls, fried rice, boba drinks and Dora cakes from Tokyo & Fusion in Kavuri Hills, Madhapur on Qlockit. Skip the queue.',
+    keywords: ['Tokyo & Fusion Madhapur', 'Tokyo and Fusion Hyderabad', 'tacos Madhapur', 'dumplings Madhapur', 'boba Kavuri Hills', 'order food pickup Madhapur', 'food near Hitech City pickup'],
+    stall: /tokyo/i,
+    answer: 'You can order ahead from Tokyo & Fusion in Kavuri Hills, Madhapur, Hyderabad on Qlockit. The menu has tacos, kungfu dumplings, rice bowls, fried rice, boba drinks and Dora cakes, with dishes from ₹110 and a preparation time of about 15 minutes. Pay online, choose your pickup time and collect with your token, without waiting in line.',
+    sections: [
+      {
+        h: 'Where is Tokyo & Fusion?',
+        html: `<p>In <b>Kavuri Hills, Madhapur</b>, Hyderabad, Telangana (Guttala Begumpet, Google plus code C9VV+RFX). Use the directions link on its Qlockit page to get there. It is a handy pickup stop for people working around Madhapur and Hitech City.</p>`,
+      },
+      {
+        h: 'What can I order?',
+        html: `{{STALL_MENU}}`,
+      },
+      {
+        h: 'How do I order ahead from Tokyo & Fusion?',
+        html: `<ol>
+<li>Open {{STALL_LINK}} on Qlockit.</li>
+<li>Add dishes and choose your pickup time.</li>
+<li>Pay with UPI, card or Qlockit Wallet.</li>
+<li>Show your token at the counter when your order is Ready.</li>
+</ol>
+<p>Check the stall's page for today's opening status before you go.</p>`,
+      },
+    ],
+    faqs: [
+      { q: 'What does Tokyo & Fusion serve?', a: 'Tacos, kungfu dumplings, rice bowls, fried rice, boba drinks and Dora cakes, in veg and chicken options.' },
+      { q: 'How long does Tokyo & Fusion take to prepare food?', a: 'Dishes at Tokyo & Fusion show a preparation time of about 15 minutes on Qlockit.' },
+      { q: 'Can I pre-order from Tokyo & Fusion in Madhapur?', a: 'Yes. Order and pay on Qlockit, choose a pickup time, and collect with your digital token.' },
+    ],
+    related: ['order-ahead-chanda-nagar-hyderabad', 'skip-queues-food-courts-campuses-tech-parks', 'how-to-order-ahead'],
   },
 
   /* ------------------------------------------------------------------ */

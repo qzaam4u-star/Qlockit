@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupHeader();
   setupReveal();
   setupFaqTabs();
+  setupMotion();
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
   if (document.getElementById('stall-grid')) setupStalls();
 });
@@ -62,6 +63,115 @@ function setupReveal() {
     { threshold: 0.12 }
   );
   items.forEach((el) => io.observe(el));
+}
+
+/* ---------- Motion: progress bar, staggered reveals, spotlight, live demos ---------- */
+function setupMotion() {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Thin lime bar at the top that fills as you scroll.
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.append(bar);
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', max > 0 ? String(Math.min(1, scrollY / max)) : '0');
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Items that reveal together come in one after another.
+  const groups = new Map();
+  document.querySelectorAll('.reveal').forEach((n) => {
+    const list = groups.get(n.parentElement) || [];
+    list.push(n);
+    groups.set(n.parentElement, list);
+  });
+  groups.forEach((list) => list.forEach((n, i) => n.style.setProperty('--i', String(Math.min(i, 6)))));
+
+  // A soft lime spotlight follows the pointer over cards.
+  const CARDS = '.tile, .step, .stall, .g-card, .leg-card, .compare-col, .card, .dash';
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest?.(CARDS);
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.classList.add('spot');
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+
+  if (calm) return;
+
+  // Hero picture tilts gently with the pointer.
+  const visual = document.querySelector('.hero-dark .hero-visual');
+  if (visual && matchMedia('(hover: hover)').matches) {
+    visual.parentElement.addEventListener('pointermove', (e) => {
+      const r = visual.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      visual.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+    });
+    visual.parentElement.addEventListener('pointerleave', () => (visual.style.transform = ''));
+    visual.style.transition = 'transform 0.3s ease-out';
+  }
+
+  // The phone in the hero plays an order from "placed" to "ready", then starts again.
+  const steps = [...document.querySelectorAll('#demo-steps li')];
+  const badge = document.getElementById('demo-badge');
+  if (steps.length === 4 && badge && visual) {
+    const labels = ['Placed', 'Accepted', 'Preparing', 'Ready ✓'];
+    let at = 0;
+    const show = (k) => {
+      steps.forEach((li, i) => {
+        li.classList.toggle('done', i < k || (k === 3 && i === 3));
+        li.classList.toggle('now', i === k && k < 3);
+      });
+      badge.textContent = labels[k];
+      document.getElementById('demo-ring')?.style.setProperty('--ring', String(100 - (k + 1) * 25));
+      visual.classList.toggle('is-ready', k === 3);
+    };
+    const tick = () => {
+      at = (at + 1) % 4;
+      show(at);
+      setTimeout(tick, at === 3 ? 3800 : 1700);
+    };
+    show(0);
+    setTimeout(tick, 1700);
+  }
+
+  // Live-orders dashboards: a new order arrives every few seconds and the others move along.
+  const dishes = ['2 × Pani Puri', '1 × Paneer Frankie', '1 × Veg Pizza', '2 × Vada Pav', '1 × Oreo Shake', '1 × Veg Momos', '1 × Fresh Lime', '1 × Pav Bhaji'];
+  const times = ['7:30 PM', '7:40 PM', '7:45 PM', '8:00 PM', '8:10 PM', '8:15 PM'];
+  document.querySelectorAll('.dash').forEach((d) => {
+    const list = d.querySelector('.dash-list');
+    const next = d.querySelector('.dash-foot b');
+    if (!list) return;
+    let n = 30;
+    setInterval(() => {
+      if (document.hidden) return;
+      const items = [...list.children];
+      items.forEach((li) => {
+        const st = li.querySelector('.st');
+        if (st.classList.contains('new')) { st.className = 'st prep'; st.textContent = 'Preparing'; }
+        else if (st.classList.contains('prep')) { st.className = 'st ready'; st.textContent = 'Ready'; }
+      });
+      const last = items[items.length - 1];
+      if (items.length >= 3 && last) {
+        last.classList.add('leave');
+        setTimeout(() => last.remove(), 380);
+      }
+      const t = times[n % times.length];
+      const li = el('li', { class: 'enter' },
+        el('b', { text: `A-${n}` }),
+        el('span', { text: `${dishes[n % dishes.length]} · Pickup ${t}` }),
+        el('em', { class: 'st new', text: 'New' })
+      );
+      list.prepend(li);
+      if (next) next.textContent = t;
+      n = n >= 99 ? 30 : n + 1;
+    }, 2600);
+  });
 }
 
 function setupFaqTabs() {
@@ -280,6 +390,10 @@ function setupStalls() {
     if (area && n) area.textContent = `${n} partner stall${n > 1 ? 's' : ''}${cities.length ? ' in ' + cities.slice(0, 2).join(' & ') : ''}`;
     const pill = document.getElementById('live-pill');
     if (pill && cities.length) pill.textContent = `Now live in ${cities.slice(0, 2).join(' & ')}`;
+    // Real dish photos in the orbiting circles (emoji stay if there are too few).
+    const orbs = [...document.querySelectorAll('.orb')];
+    const shuffled = [...new Set(photos)].sort(() => Math.random() - 0.5).filter((u) => u !== pick);
+    if (shuffled.length >= orbs.length) orbs.forEach((o, i) => o.replaceChildren(el('img', { src: shuffled[i], alt: '', loading: 'lazy', decoding: 'async' })));
   }
 
   function stallMatches(s) {

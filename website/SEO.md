@@ -8,7 +8,7 @@ All three reward the same things: pages a crawler can read without running JavaS
 
 | Item | File(s) | Why it matters |
 |---|---|---|
-| 13 guides plus a guides hub | `guides/`, content in `scripts/guides-content.mjs` | Answer the questions people search ("Qlockit customer care number", "how to order ahead", "Qlockit refund"). Each guide opens with a 40–80 word **Quick answer**, the text Google snippets and AI assistants quote. |
+| 14 guides plus a guides hub | `guides/`, content in `scripts/guides-content.mjs` | Answer the questions people search ("Qlockit customer care number", "how to order ahead", "Qlockit refund"). Each guide opens with a 40–80 word **Quick answer**, the text Google snippets and AI assistants quote. |
 | Structured data on every page | `<script type="application/ld+json">` in each page | Organization, WebSite, FAQPage, HowTo, Article, BreadcrumbList, Service and FoodEstablishment (for Flavoria). Helps Google show rich results and helps AI models understand what Qlockit is. |
 | Titles, descriptions, canonical URLs, Open Graph | every page `<head>` | One unique, keyword-led title and description per page. Clean previews on WhatsApp, Instagram, Facebook and X (`assets/og-image.png`). |
 | Readable without JavaScript | `index.html` (stall list between the `seo:stalls` markers) | ChatGPT's, Perplexity's and Claude's crawlers do not run JavaScript. The partner stalls are now written into the HTML; the live list replaces them in browsers. |
@@ -42,9 +42,10 @@ Each search phrase has one page that should rank for it. Don't make two pages co
 | Comparison | pickup vs delivery, takeaway vs delivery, cheaper than food delivery | `/guides/pickup-vs-delivery/` |
 | Use cases | skip queue food court, canteen pre-order app, tech park food pre-order | `/guides/skip-queues-food-courts-campuses-tech-parks/` |
 | Local | Chanda Nagar food court, Taste Buds Food Court, Flavoria Chandanagar, pani puri Chanda Nagar | `/guides/order-ahead-chanda-nagar-hyderabad/` and the stall page |
+| Local | Tokyo & Fusion Madhapur, tacos Madhapur, dumplings Kavuri Hills, boba Madhapur | `/guides/order-ahead-madhapur-hyderabad/` and the stall page |
 | Vendors | list my restaurant online, food stall online ordering system, restaurant pre-order system India, queue management for restaurants | `/partners.html` and `/guides/list-your-restaurant/` |
 
-**Growing it:** for every new partner stall, add a local guide like the Chanda Nagar one (area name plus food court plus top dishes). For every new city, add a city page. That is the most reliable way to rank for "order food pickup in [area]".
+**Growing it:** for every new partner stall, add a local guide like the Chanda Nagar and Madhapur ones (set `stall: /name/i` and the menu table and map data are filled in automatically) (area name plus food court plus top dishes). For every new city, add a city page. That is the most reliable way to rank for "order food pickup in [area]".
 
 ## For the developer of qlockit.in (most important)
 

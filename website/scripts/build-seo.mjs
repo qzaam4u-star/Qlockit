@@ -152,10 +152,13 @@ const crumbs = (items) => ({
 
 /* ---------- One guide ---------- */
 const bySlug = Object.fromEntries(guides.map((g) => [g.slug, g]));
-const stall = partners[0];
+// A guide with `stall: /name/i` describes that partner stall (menu table + FoodEstablishment data).
+const stallFor = (g) => (g.stall ? partners.find((p) => g.stall.test(p.name)) : null);
 
 function guidePage(g) {
   const path = `/guides/${g.slug}/`;
+  const stall = stallFor(g);
+  if (g.stall && !stall) throw new Error(`Guide ${g.slug}: no partner stall matches ${g.stall} in data/partners.json`);
   const fill = (html) =>
     html
       .replace('{{STALL_MENU}}', stall ? stallMenuHtml(stall) : '<p>See the live menu on Qlockit.</p>')
@@ -175,6 +178,8 @@ function guidePage(g) {
 
   const body = `
     <article class="guide">
+      <div class="g-top">
+      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
       <div class="container g-wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(g.short)}</span></nav>
         <header class="g-head">
@@ -186,6 +191,9 @@ function guidePage(g) {
           <b>Quick answer</b>
           <p>${esc(g.answer)}</p>
         </div>
+      </div>
+      </div>
+      <div class="container g-wrap">
         <div class="g-grid">
           <aside class="g-toc" aria-label="On this page"><b>On this page</b><ol>${toc.map(([id, h]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}</ol></aside>
           <div class="g-body">
@@ -236,7 +244,7 @@ function guidePage(g) {
       step: g.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text, url: `${BASE}${path}#steps` })),
     });
   }
-  if (g.stall && stall) ld.push(foodEstablishment(stall));
+  if (stall) ld.push(foodEstablishment(stall));
 
   return {
     html: page({ up: 2, path, title: `${g.title} | Qlockit`.length <= 70 ? `${g.title} | Qlockit` : g.title, description: g.description, keywords: g.keywords, body, ld }),
@@ -249,6 +257,8 @@ function hubPage() {
   const allFaqs = guides.flatMap((g) => g.faqs.slice(0, 1).map((f) => ({ ...f, slug: g.slug })));
   const body = `
     <section class="guide g-hub">
+      <div class="g-top">
+      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
       <div class="container g-wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Guides</span></nav>
         <header class="g-head">
@@ -257,6 +267,9 @@ function hubPage() {
           <p class="lead">Short, plain answers about ordering ahead on Qlockit, payments and refunds, and taking pickup orders as a restaurant or food stall.</p>
         </header>
         <div class="g-answer"><b>Qlockit in one paragraph</b><p>${esc(guides[0].answer)}</p></div>
+      </div>
+      </div>
+      <div class="container g-wrap">
         ${groups
           .map(
             (gr) => `<section class="g-group" id="${gr.id}"><h2>${esc(gr.title)}</h2><p class="muted">${esc(gr.intro)}</p><div class="g-cards">${guides
