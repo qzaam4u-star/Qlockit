@@ -7,7 +7,8 @@ const SITE = 'https://qlockit.in';
 // origin; anywhere else the browser may block it (CORS), so we fall back to the
 // saved copy in data/partners.json (refresh it with scripts/update-partners.mjs).
 const VENDORS_API = location.hostname.endsWith('qlockit.in') ? '/api/vendors' : SITE + '/api/vendors';
-const SNAPSHOT = 'data/partners.json';
+// Resolved from this script's URL so it also works on pages inside guides/.
+const SNAPSHOT = new URL('../data/partners.json', document.currentScript?.src || location.href).href;
 const MAX_DISHES = 16;
 // First-order offer shown on the site (₹). Set to 0 to hide it from the example bill.
 const FIRST_ORDER_OFF = 50;
