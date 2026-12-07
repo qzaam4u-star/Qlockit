@@ -1,0 +1,170 @@
+{
+ "_source": "Copied from https://qlockit.in/terms, /privacy and /disclaimer on 2026-12-07. Keep in sync with qlockit.in.",
+ "terms": {
+  "title": "Terms of Service",
+  "blocks": [
+   {
+    "t": "h2",
+    "x": "1.1 Introduction"
+   },
+   {
+    "t": "p",
+    "x": "Qlockit is a digital quick-service operating system that facilitates time-based food and retail ordering between customers and vendors. By accessing this platform, you agree to these Terms."
+   },
+   {
+    "t": "h2",
+    "x": "1.2 Platform Role"
+   },
+   {
+    "t": "li",
+    "x": "We do not prepare food, products, or goods."
+   },
+   {
+    "t": "li",
+    "x": "We do not directly control vendor operations or schedules."
+   },
+   {
+    "t": "li",
+    "x": "We do not guarantee the ultimate quality or availability of any items."
+   },
+   {
+    "t": "h2",
+    "x": "1.3 User Responsibilities"
+   },
+   {
+    "t": "li",
+    "x": "Provide accurate identification details including name and valid 10-digit phone number."
+   },
+   {
+    "t": "li",
+    "x": "Select your correct expected pickup time during order placement."
+   },
+   {
+    "t": "li",
+    "x": "Arrive on time to ensure fresh quality upon collection."
+   },
+   {
+    "t": "h2",
+    "x": "1.4 Vendor Responsibilities"
+   },
+   {
+    "t": "li",
+    "x": "Accept orders timely within the vendor dashboard or terminal."
+   },
+   {
+    "t": "li",
+    "x": "Maintain correct menu status (active, stock levels, pricing)."
+   },
+   {
+    "t": "li",
+    "x": "Ensure hygiene and proper quality standards."
+   },
+   {
+    "t": "h2",
+    "x": "1.5 Order Lifecycle"
+   },
+   {
+    "t": "p",
+    "x": "Our operational flow remains strictly structured: Scheduled → Preparing → Ready → Completed."
+   },
+   {
+    "t": "h2",
+    "x": "1.6 Payments"
+   },
+   {
+    "t": "p",
+    "x": "All online transaction methods are handled securely via our verified third-party payment gateways."
+   },
+   {
+    "t": "h2",
+    "x": "1.7 Limitation of Liability"
+   },
+   {
+    "t": "p",
+    "x": "Qlockit is not responsible for food quality, supply issues, or vendor preparation delays."
+   },
+   {
+    "t": "h2",
+    "x": "1.8 Termination"
+   },
+   {
+    "t": "p",
+    "x": "User and Vendor accounts may be immediately suspended for misuse, fraud, or intentional platform exploitation."
+   }
+  ]
+ },
+ "privacy": {
+  "title": "Privacy Policy",
+  "blocks": [
+   {
+    "t": "h2",
+    "x": "Data Collection"
+   },
+   {
+    "t": "li",
+    "x": "Name: To identify you during order collection."
+   },
+   {
+    "t": "li",
+    "x": "Phone number: Used for OTP verification and profile session tracking."
+   },
+   {
+    "t": "li",
+    "x": "Order Data: Saved internally to generate order IDs and maintain your previous history."
+   },
+   {
+    "t": "h2",
+    "x": "Data Usage"
+   },
+   {
+    "t": "p",
+    "x": "Your data is collected and saved exclusively to process your quick-service orders, provide live updates, send notifications, and prevent terminal misuse."
+   },
+   {
+    "t": "h2",
+    "x": "Data Sharing"
+   },
+   {
+    "t": "p",
+    "x": "We do NOT sell your personal data. Your contact details are only shared with the vendor from whom you are ordering to complete the order lifecycle."
+   },
+   {
+    "t": "h2",
+    "x": "Security"
+   },
+   {
+    "t": "p",
+    "x": "We apply industry-standard reasonable protection and encryption measures to ensure your information remains strictly confidential."
+   },
+   {
+    "t": "h2",
+    "x": "User Rights"
+   },
+   {
+    "t": "p",
+    "x": "You may request data deletion or account removal at any time by accessing our customer center or opening a ticket."
+   }
+  ]
+ },
+ "disclaimer": {
+  "title": "Disclaimer",
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Qlockit operates strictly as a technology software platform and does not manufacture, prepare, or directly supply any of the food or items on its menu pages."
+   },
+   {
+    "t": "li",
+    "x": "Food quality: Food freshness, allergens, and ultimate preparation quality depend directly on our third-party vendors."
+   },
+   {
+    "t": "li",
+    "x": "Preparation delays: Delays and preparation timeouts may occur during high-traffic hours."
+   },
+   {
+    "t": "p",
+    "x": "By placing orders via Qlockit, you acknowledge and understand that usage is at your own risk."
+   }
+  ]
+ }
+}

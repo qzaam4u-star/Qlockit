@@ -107,19 +107,19 @@ function foodEstablishment(s) {
 }
 
 /* ---------- Page shell ---------- */
-function page({ up, path, title, description, keywords, body, ld, type = 'article' }) {
+function page({ up, path, title, description, keywords, body, ld, type = 'article', noindex = false, bodyClass = '', scripts = [], canonical }) {
   const p = '../'.repeat(up);
   const url = BASE + path;
   return `<!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN"${bodyClass.includes('demo-page') ? ' data-demo' : ''}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   ${keywords ? `<meta name="keywords" content="${esc(keywords.join(', '))}" />` : ''}
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <link rel="canonical" href="${url}" />
+  <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large'}" />
+  <link rel="canonical" href="${canonical || url}" />
   <meta name="theme-color" content="#10143F" />
   <meta property="og:type" content="${type}" />
   <meta property="og:site_name" content="Qlockit" />
@@ -142,9 +142,9 @@ function page({ up, path, title, description, keywords, body, ld, type = 'articl
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${p}css/styles.css" />
   <script src="${p}js/main.js" defer></script>
-  <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': ld })}</script>
+${scripts.map((x) => `  <script src="${p}${x}" defer></script>\n`).join('')}  ${ld ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': ld })}</script>` : ''}
 </head>
-<body>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
   <a class="skip-link" href="#main">Skip to content</a>
 
   ${relink(header, up)}
@@ -456,6 +456,227 @@ ${guides.map((g) => `- [${g.title}](${BASE}/guides/${g.slug}/): ${g.description}
 `;
 await writeFile(join(ROOT, 'llms.txt'), llms);
 await writeFile(join(ROOT, 'llms-full.txt'), `${llms}\n\n---\n\n${plains.join('\n\n---\n\n')}\n`);
+
+/* ---------- Demo ordering pages (demo/) and legal pages (legal/) ----------
+   demo/ is a clickable preview of the ordering flow in the website's design:
+   stall menu, cart, sign-in, payment and the live order token. It places no
+   real orders. The shareable preview turns on demo mode (<html data-demo>) so
+   links to the live app open these pages; on qlockit.in they stay unused. */
+const demoBanner = `<div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>`;
+const demoPages = [
+  {
+    file: 'stall.html',
+    title: 'Stall menu | Qlockit preview',
+    body: `
+    <section class="stall-hero hero-dark" id="stall-hero">
+      <div class="stall-hero-bg" id="sh-bg" aria-hidden="true"></div>
+      <div class="container stall-hero-in">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../index.html#stalls">Partner stalls</a> <span aria-hidden="true">›</span> <span id="sh-crumb">Stall</span></nav>
+        <div class="sh-row">
+          <img class="sh-logo" id="sh-logo" alt="" hidden />
+          <div>
+            <span class="sh-status" id="sh-status">Loading…</span>
+            <h1 class="mega sh-name" id="sh-name">Loading menu…</h1>
+            <p class="sh-addr" id="sh-addr"></p>
+            <div class="sh-facts" id="sh-facts"></div>
+          </div>
+        </div>
+        <div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span>No waiting time</span></div>
+      </div>
+    </section>
+    <section class="section menu-sec">
+      <div class="container">
+        <div class="menu-tools">
+          <div class="chips" id="menu-cats" role="tablist" aria-label="Menu categories"></div>
+          <label class="menu-search"><span class="visually-hidden">Search this menu</span><input id="menu-q" type="search" placeholder="Search this menu…" autocomplete="off" /></label>
+        </div>
+        <div id="menu-list" class="menu-list"><p class="muted">Loading dishes…</p></div>
+      </div>
+    </section>
+    <a class="cart-bar" id="cart-bar" href="cart.html" hidden><span id="cb-count">0 items</span><b id="cb-total">₹0</b><span class="cb-go">View cart →</span></a>`,
+  },
+  {
+    file: 'cart.html',
+    title: 'Your cart | Qlockit preview',
+    bodyClass: 'demo-cart-page',
+    body: `
+    <section class="section flow-sec">
+      <div class="container flow">
+        <div class="flow-main">
+          <a class="flow-back" id="cart-back" href="../index.html#stalls">← Add more dishes</a>
+          <h1 class="mega flow-title">Your <span class="hl">tray</span></h1>
+          <p class="muted" id="cart-stall"></p>
+          <div id="cart-items" class="cart-items"></div>
+          <div class="flow-card" id="slot-card">
+            <h2>Pickup time</h2>
+            <p class="muted">Pick when you'll arrive. The stall times your food for then.</p>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Pickup time"></div>
+          </div>
+          <div class="flow-card" id="pay-card">
+            <h2>Pay with</h2>
+            <div class="pay-opts" role="radiogroup" aria-label="Payment method">
+              <label class="pay-opt"><input type="radio" name="pay" value="UPI" checked /><span>📲 UPI</span><small>GPay, PhonePe, Paytm…</small></label>
+              <label class="pay-opt"><input type="radio" name="pay" value="Card" /><span>💳 Debit / credit card</span><small>Visa, Mastercard, RuPay</small></label>
+              <label class="pay-opt"><input type="radio" name="pay" value="Qlockit Wallet" /><span>👛 Qlockit Wallet</span><small id="wallet-bal">Balance ₹0</small></label>
+            </div>
+          </div>
+        </div>
+        <aside class="bill flow-bill" aria-label="Bill">
+          <div class="bill-head"><span>Bill summary</span><b>Pickup</b></div>
+          <dl class="bill-lines">
+            <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
+            <div class="zero"><dt>Packaging fee</dt><dd>₹0</dd></div>
+            <div class="zero"><dt>Delivery fee</dt><dd>₹0</dd></div>
+            <div class="save" id="c-off-row"><dt>First-order coupon</dt><dd id="c-off">−₹0</dd></div>
+          </dl>
+          <div class="bill-total"><span>To pay</span><b id="c-total">₹0</b></div>
+          <p class="bill-who" id="c-who"></p>
+          <button class="btn btn-lime shine" id="c-pay" type="button">Pay &amp; place order</button>
+          <small class="bill-note">Preview: no payment is taken.</small>
+        </aside>
+      </div>
+      <div class="paying" id="paying" hidden><div><span class="spinner" aria-hidden="true"></span><b>Confirming your payment…</b><small>Preview: nothing is charged.</small></div></div>
+    </section>`,
+  },
+  {
+    file: 'login.html',
+    title: 'Log in or sign up | Qlockit preview',
+    body: `
+    <section class="section flow-sec login-sec hero-dark">
+      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+      <div class="container login-wrap">
+        <div class="login-copy">
+          <span class="eyebrow on-dark">Welcome to Qlockit</span>
+          <h1 class="mega">Order ahead. <span class="hl">Skip the queue.</span></h1>
+          <p class="lead">Log in with your name and mobile number. New here? Your first order gets ₹50 off.</p>
+        </div>
+        <form class="login-card" id="login-form" novalidate>
+          <div id="step-1">
+            <h2>Log in or sign up</h2>
+            <label>Your name<input id="lg-name" autocomplete="name" required placeholder="e.g. Priya" /></label>
+            <label>Mobile number<span class="phone-in"><span>+91</span><input id="lg-phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" required placeholder="10-digit number" /></span></label>
+            <p class="form-err" id="lg-err" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Get code on WhatsApp</button>
+          </div>
+          <div id="step-2" hidden>
+            <h2>Enter the 6-digit code</h2>
+            <p class="muted" id="lg-sent"></p>
+            <div class="otp" id="otp">${'<input inputmode="numeric" maxlength="1" aria-label="Digit" />'.repeat(6)}</div>
+            <p class="demo-hint">Preview: no message is sent. Type any 6 digits.</p>
+            <p class="form-err" id="lg-err2" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Verify &amp; continue</button>
+            <button class="link-btn" type="button" id="lg-change">Change number</button>
+          </div>
+        </form>
+      </div>
+    </section>`,
+  },
+  {
+    file: 'order.html',
+    title: 'Your order | Qlockit preview',
+    body: `
+    <section class="section flow-sec order-sec hero-dark">
+      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+      <div class="container order-wrap" id="order-wrap">
+        <div class="token-card">
+          <span class="eyebrow">Your pickup token</span>
+          <b class="token-code" id="o-token">·····</b>
+          <p id="o-stall"></p>
+          <div class="o-slot" id="o-slot"></div>
+          <ol class="o-steps" id="o-steps">
+            <li data-s="0"><b>Scheduled</b><small>The stall has your order</small></li>
+            <li data-s="1"><b>Preparing</b><small>Your food is being made</small></li>
+            <li data-s="2"><b>Ready</b><small>Show this token at the counter</small></li>
+            <li data-s="3"><b>Completed</b><small>Enjoy your meal!</small></li>
+          </ol>
+          <p class="o-msg" id="o-msg" aria-live="polite"></p>
+          <div class="o-actions">
+            <button class="btn btn-lime" id="o-collect" type="button" hidden>I've collected my food</button>
+            <button class="btn btn-outline on-dark" id="o-cancel" type="button">Cancel order</button>
+          </div>
+        </div>
+        <div class="o-side">
+          <h2>Order details</h2>
+          <ul class="o-items" id="o-items"></ul>
+          <div class="bill-total"><span>Paid</span><b id="o-paid">₹0</b></div>
+          <p class="muted" id="o-meta"></p>
+          <a class="btn btn-outline" href="orders.html">My orders</a>
+          <a class="o-help" href="../guides/qlockit-customer-support/index.html">Need help with this order?</a>
+        </div>
+      </div>
+    </section>`,
+  },
+  {
+    file: 'orders.html',
+    title: 'My orders | Qlockit preview',
+    body: `
+    <section class="section flow-sec">
+      <div class="container">
+        <span class="eyebrow">Customer hub</span>
+        <h1 class="mega flow-title" id="hub-title">My <span class="hl">orders</span></h1>
+        <div class="hub-grid">
+          <div class="hub-orders" id="hub-orders"></div>
+          <aside class="hub-side">
+            <div class="flow-card wallet-card"><span>👛 Qlockit Wallet</span><b id="hub-wallet">₹0</b><small>Top up with UPI. Coupons apply first, then your wallet balance.</small><a href="../guides/qlockit-wallet-and-coupons/index.html">How the wallet works →</a></div>
+            <div class="flow-card refer-mini"><span>🤝 Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
+            <button class="link-btn" id="hub-logout" type="button" hidden>Log out</button>
+          </aside>
+        </div>
+      </div>
+    </section>`,
+  },
+  {
+    file: 'offers.html',
+    title: 'Offers | Qlockit preview',
+    body: `
+    <section class="section offers-hero hero-dark">
+      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+      <div class="container">
+        <span class="eyebrow on-dark">Offers</span>
+        <h1 class="mega">Real prices. <span class="hl">Real savings.</span></h1>
+        <div class="offer-tiles">
+          <a class="offer-tile lime" href="login.html"><span class="ot-big">₹50 OFF</span><b>Your first order</b><small>Register and order now. The coupon is applied at checkout.</small><i>Register now →</i></a>
+          <a class="offer-tile" href="../guides/refer-a-restaurant/index.html"><span class="ot-big">₹2,000</span><b>Refer a restaurant</b><small>Earn up to ₹2,000 in your Qlockit Wallet when a stall you refer is onboarded.</small><i>Refer a stall →</i></a>
+          <a class="offer-tile" href="../guides/qlockit-wallet-and-coupons/index.html"><span class="ot-big">👛</span><b>Qlockit Wallet</b><small>Top up once with UPI and pay in one tap. Coupons apply first, then the wallet.</small><i>Learn more →</i></a>
+        </div>
+      </div>
+    </section>
+    ${promises}`,
+  },
+];
+const legal = JSON.parse(await readFile(join(ROOT, 'scripts', 'legal-content.json'), 'utf8'));
+await mkdir(join(ROOT, 'demo'), { recursive: true });
+for (const d of demoPages) {
+  const html = page({
+    up: 1,
+    path: `/demo/${d.file}`,
+    title: d.title,
+    description: 'A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token.',
+    body: demoBanner + relink(d.body, 1),
+    ld: null,
+    type: 'website',
+    noindex: true,
+    bodyClass: ['demo-page', d.bodyClass].filter(Boolean).join(' '),
+    scripts: ['js/demo.js'],
+  });
+  await writeFile(join(ROOT, 'demo', d.file), html);
+}
+for (const key of ['terms', 'privacy', 'disclaimer']) {
+  const L = legal[key];
+  const blocks = L.blocks
+    .map((b) => (b.t === 'li' ? `<li>${esc(b.x)}</li>` : b.t === 'p' ? `<p>${esc(b.x)}</p>` : `<h2>${esc(b.x)}</h2>`))
+    .join('\n')
+    .replace(/(?:<li>[\s\S]*?<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`);
+  const body = `
+    <article class="guide">
+      <div class="g-top"><div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+        <div class="container g-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(L.title)}</span></nav>
+        <header class="g-head"><span class="eyebrow">Legal</span><h1>${esc(L.title)}</h1></header></div></div>
+      <div class="container g-wrap"><div class="g-body legal-body">${blocks}</div></div>
+    </article>`;
+  await mkdir(join(ROOT, 'legal', key), { recursive: true });
+  await writeFile(join(ROOT, 'legal', key, 'index.html'), page({ up: 2, path: `/legal/${key}/`, canonical: `${BASE}/${key}`, title: `${L.title} | Qlockit`, description: `Qlockit ${L.title}.`, body, ld: null, type: 'website', noindex: true }));
+}
 
 // Fact checks: words that must never appear on the site (see AGENTS.md).
 const banned = [/10[- ]?minute/i, /within 10 min/i];

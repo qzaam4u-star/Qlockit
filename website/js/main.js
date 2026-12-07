@@ -10,10 +10,16 @@ const VENDORS_API = location.hostname.endsWith('qlockit.in') ? '/api/vendors' : 
 // Resolved from this script's URL so it also works on pages inside guides/.
 const SNAPSHOT = new URL('../data/partners.json', document.currentScript?.src || location.href).href;
 const MAX_DISHES = 16;
+// Site root (folder that holds index.html), worked out from this script's URL.
+const ROOT = new URL('../', document.currentScript?.src || location.href).href;
+// Demo mode (<html data-demo>): the shareable preview keeps visitors on this site.
+// Links to the live app open the demo ordering pages in demo/ or the matching guide instead.
+const DEMO = document.documentElement.hasAttribute('data-demo');
 // First-order offer shown on the site (₹). Set to 0 to hide it from the example bill.
 const FIRST_ORDER_OFF = 50;
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (DEMO) setupDemoLinks();
   setupHeader();
   setupReveal();
   setupFaqTabs();
@@ -355,7 +361,7 @@ function setupBuild(stalls) {
     totalEl.classList.remove('bump');
     void totalEl.offsetWidth;
     totalEl.classList.add('bump');
-    document.getElementById('bill-go').href = cartStall ? stallUrl(cartStall) : `${SITE}/menu/food`;
+    document.getElementById('bill-go').href = cartStall ? stallUrl(cartStall) : DEMO ? `${ROOT}index.html#stalls` : `${SITE}/menu/food`;
   };
 
   showTabs();
@@ -446,12 +452,82 @@ function titleCase(s) {
     .replace(/(^|[\s(/&-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
 }
 function stallUrl(s) {
+  if (DEMO) return `${ROOT}demo/stall.html#${encodeURIComponent(s.id)}`;
   return `${SITE}/menu/${encodeURIComponent(s.vendorType || 'food')}/${encodeURIComponent(s.id)}`;
 }
+
+/* ---------- Demo mode: map live-app links to pages on this site ---------- */
+const DEMO_ROUTES = [
+  [/^\/?$/, 'index.html'],
+  [/^\/menu\/[^/]+\/([^/?#]+)/, (m) => `demo/stall.html#${m[1]}`],
+  [/^\/menu(\/[^/?#]*)?\/?$/, 'index.html#stalls'],
+  [/^\/login-selection/, 'demo/login.html'],
+  [/^\/(auth\/register|vendor)/, 'partners.html'],
+  [/^\/offers/, 'demo/offers.html'],
+  [/^\/customer-hub/, 'demo/orders.html'],
+  [/^\/refer-restaurant/, 'guides/refer-a-restaurant/index.html'],
+  [/^\/(help-desk|contact|report-issue)/, 'guides/qlockit-customer-support/index.html'],
+  [/^\/refund/, 'guides/cancellation-and-refunds/index.html'],
+  [/^\/faqs/, 'guides/index.html#faq'],
+  [/^\/about/, 'guides/what-is-qlockit/index.html'],
+  [/^\/(terms|privacy|disclaimer)/, (m) => `legal/${m[1]}/index.html`],
+  [/^\/guides\/([^?#]*?)\/?(#.*)?$/, (m) => `guides/${m[1] ? m[1] + '/' : ''}index.html${m[2] || ''}`],
+  [/^\/partners\.html/, 'partners.html'],
+];
+function demoUrl(href) {
+  let u;
+  try { u = new URL(href, location.href); } catch { return null; }
+  if (!/(^|\.)qlockit\.in$/.test(u.hostname)) return null;
+  const path = u.pathname + u.hash;
+  for (const [re, to] of DEMO_ROUTES) {
+    const m = path.match(re);
+    if (m) return ROOT + (typeof to === 'function' ? to(m) : to);
+  }
+  return ROOT + 'index.html';
+}
+function setupDemoLinks() {
+  const fix = (a) => { const to = demoUrl(a.href); if (to) { a.href = to; a.removeAttribute('target'); } };
+  document.querySelectorAll('a[href*="qlockit.in"]').forEach(fix);
+  // Links added later by scripts are fixed at click time.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="qlockit.in"]');
+    if (!a) return;
+    const to = demoUrl(a.href);
+    if (to) { e.preventDefault(); location.href = to; }
+  }, true);
+  // Header: once signed in to the demo, "Log in" becomes "My orders".
+  const user = demoStore.get('qlk-user');
+  document.querySelectorAll('.nav-links a, .menu-panel a').forEach((a) => {
+    if (user && /^log ?in$/i.test(a.textContent.trim())) { a.textContent = 'My orders'; a.href = ROOT + 'demo/orders.html'; }
+  });
+  // Floating cart button on every page while the demo cart has items.
+  const cart = demoStore.get('qlk-cart');
+  const n = cart ? Object.values(cart.items || {}).reduce((t, q) => t + q, 0) : 0;
+  if (n && !document.body.classList.contains('demo-cart-page')) {
+    document.body.append(el('a', { class: 'cart-fab', href: ROOT + 'demo/cart.html', 'aria-label': `Cart, ${n} items` }, '🛒 ', el('b', { text: String(n) }), el('span', { text: ' View cart' })));
+  }
+}
+// Storage for the demo: localStorage, or window.name when storage is blocked (it survives page changes in a tab).
+const demoStore = (() => {
+  let ls = null;
+  try { localStorage.setItem('qlk-t', '1'); localStorage.removeItem('qlk-t'); ls = localStorage; } catch {}
+  const all = () => { try { return JSON.parse(window.name || '{}') || {}; } catch { return {}; } };
+  return {
+    get(k) { try { return JSON.parse(ls ? ls.getItem(k) : JSON.stringify(all()[k] ?? null)); } catch { return null; } },
+    set(k, v) {
+      if (ls) return ls.setItem(k, JSON.stringify(v));
+      const a = all(); a[k] = v; window.name = JSON.stringify(a);
+    },
+    del(k) { if (ls) return ls.removeItem(k); const a = all(); delete a[k]; window.name = JSON.stringify(a); },
+  };
+})();
 // "Taste Buds Food Court, …, Chanda Nagar, Hyderabad, Telangana 502032" ->
 // { place: "Taste Buds Food Court", area: "Chanda Nagar", city: "Hyderabad" }
 function splitAddress(address, city) {
-  const parts = String(address || '').split(',').map((p) => p.trim()).filter(Boolean);
+  const parts = String(address || '')
+    .split(',')
+    .map((p) => p.trim().replace(/_/g, ' '))
+    .filter((p) => p && !/^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}$/i.test(p)); // skip Google plus codes like C9VV+RFX
   const pin = parts.findIndex((p) => /\b\d{6}\b/.test(p));
   const c = city || (pin > 0 ? parts[pin - 1] : '');
   const area = pin > 1 ? parts[pin - 2] : '';
