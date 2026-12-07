@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupPlate([]);
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
   if (document.getElementById('stall-grid')) setupStalls();
+  else if (document.getElementById('strips')) loadStalls().then((d) => setupStrips(d.stalls)).catch(() => (document.getElementById('strips').hidden = true));
 });
 
 /* ---------- Header, mobile menu, mobile action bar ---------- */
@@ -371,7 +372,7 @@ function setupStrips(stalls) {
     ...picks.map((d, i) =>
       el('div', { class: `strip-item${i === 0 ? ' open' : ''}`, onclick: (e) => { box.querySelectorAll('.open').forEach((x) => x.classList.remove('open')); e.currentTarget.classList.add('open'); }, onmouseenter: (e) => { box.querySelectorAll('.open').forEach((x) => x.classList.remove('open')); e.currentTarget.classList.add('open'); } },
         el('img', { src: d.imageUrl, alt: '', loading: 'lazy', decoding: 'async' }),
-        el('span', { class: 'strip-label' }, el('b', { text: titleCase(d.name) }), el('small', { text: `${titleCase(d.stall.name)} · ${rupees(d.price)}` }))
+        el('a', { class: 'strip-label', href: stallUrl(d.stall), tabindex: '-1' }, el('b', { text: titleCase(d.name) }), el('small', { text: `${titleCase(d.stall.name)} · ${rupees(d.price)} · Order ahead →` }))
       )
     )
   );

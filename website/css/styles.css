@@ -1300,3 +1300,39 @@ main { overflow-x: clip; }
   .plate-ring, .pdish, .promise, .cv::after, .strip-item { transition: none; }
   .dish-spot.swap > *, .tray-dish, .bill-total b.bump { animation: none; }
 }
+
+/* =====================================================================
+   Guides and partner page in the same style as the home page:
+   condensed uppercase headings, dark CTA, live dish strips, promises.
+   ===================================================================== */
+.g-head h1, .page-hero h1, .band-title, .g-group h2 { font-stretch: 75%; font-variation-settings: 'wdth' 75; text-transform: uppercase; letter-spacing: -0.005em; }
+.g-head h1 { font-size: clamp(2.4rem, 5.4vw, 4.3rem); line-height: 0.95; max-width: 960px; }
+.page-hero h1 { font-size: clamp(3rem, 7vw, 5.8rem); line-height: 0.92; }
+.g-top .trust { color: rgba(255, 255, 255, 0.8); margin: 4px 0 14px; }
+.g-sec h2, .g-related h2 { font-stretch: 80%; font-variation-settings: 'wdth' 80; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.05; }
+.g-group h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1; }
+.g-steps li { transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+.g-steps li:hover { transform: translateX(4px); border-color: var(--navy); box-shadow: var(--shadow); }
+.g-steps li::before { font-family: var(--display); font-size: 1.1rem; box-shadow: 0 0 0 5px rgba(212, 255, 42, 0.25); }
+.g-faq { transition: border-color 0.2s, box-shadow 0.2s; }
+.g-faq[open] { border-color: var(--navy); box-shadow: inset 4px 0 0 var(--lime); }
+.g-cta { position: relative; overflow: hidden; background: var(--navy); padding: 28px 30px; isolation: isolate; }
+.g-cta::before { content: ''; position: absolute; width: 320px; height: 320px; right: -80px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(212, 255, 42, 0.35), transparent 65%); z-index: -1; }
+.g-cta b { color: #fff; font-stretch: 75%; font-variation-settings: 'wdth' 75; text-transform: uppercase; font-family: var(--display); font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1; margin-bottom: 6px; }
+.g-cta b .hl { color: var(--lime); }
+.g-cta span { color: rgba(255, 255, 255, 0.75); }
+.g-card { position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+.g-card::before { content: ''; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: var(--lime); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.35s; }
+.g-card:hover { transform: translateY(-4px); border-color: var(--navy); box-shadow: var(--shadow-lg); }
+.g-card:hover::before { transform: none; }
+.g-card i { margin-top: auto; padding-top: 6px; font-style: normal; font-weight: 800; font-size: 0.88rem; color: var(--navy2); }
+.g-card:hover i { color: var(--navy); }
+.dish-band { padding-top: 24px; }
+.dish-band-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+.band-title { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 0.95; margin: 8px 0 0; }
+.band-title .hl { background: var(--lime); padding: 0 0.18em; border-radius: 8px; }
+a.strip-label { text-decoration: none; }
+a.strip-label:hover b { text-decoration: underline; text-decoration-color: var(--lime); }
+@media (prefers-reduced-motion: reduce) {
+  .g-card, .g-card::before, .g-steps li { transition: none; }
+}

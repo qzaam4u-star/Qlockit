@@ -42,6 +42,21 @@ const pick = (re) => {
 };
 const header = pick(/<header class="site-header">[\s\S]*?<\/header>/);
 const footer = pick(/<footer class="site-footer">[\s\S]*?<\/footer>/);
+// The promise section (tap to reveal + ₹50 offer) is shared with the home page.
+const promises = pick(/<section class="section promise-sec" id="promises">[\s\S]*?<\/section>/);
+const trust = '<div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span>No extra charges</span></div>';
+// Live dish strips (filled by js/main.js) plus the shared promise section, at the end of every guide.
+const extras = (up) => `
+    <section class="section dish-band">
+      <div class="container">
+        <div class="dish-band-head reveal">
+          <div><span class="eyebrow">Hungry already?</span><h2 class="band-title">Popular on Qlockit <span class="hl">right now</span></h2></div>
+          <a class="btn btn-primary" href="${'../'.repeat(up)}index.html#stalls">See partner stalls <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="strips reveal" id="strips" aria-hidden="true"></div>
+      </div>
+    </section>
+    ${relink(promises, up)}`;
 
 // Links in index.html are relative to the site root. Rewrite them for pages `up` folders deep.
 function relink(html, up) {
@@ -185,6 +200,7 @@ function guidePage(g) {
         <header class="g-head">
           <span class="eyebrow">${esc(groups.find((x) => x.id === g.group).title)}</span>
           <h1>${esc(g.title)}</h1>
+          ${trust}
           <p class="g-meta">By the Qlockit team · Updated <time datetime="${UPDATED}">${new Date(UPDATED).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
         </header>
         <div class="g-answer" id="answer">
@@ -203,17 +219,17 @@ function guidePage(g) {
               ${g.faqs.map((f) => `<details class="g-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n              ')}
             </section>
             <div class="g-cta">
-              <div><b>Ready to skip the queue?</b><span>Order ahead from partner stalls near you on Qlockit.</span></div>
-              <a class="btn btn-lime" href="${BASE}/menu/food">Order on Qlockit <span class="arrow" aria-hidden="true"></span></a>
+              <div><b>Skip the queue. <span class="hl">Eat it fresh.</span></b><span>Register and order now: get ₹50 off your first order.</span></div>
+              <a class="btn btn-lime shine" href="${BASE}/login-selection">Register &amp; get ₹50 off <span class="arrow" aria-hidden="true"></span></a>
             </div>
             <section class="g-related" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2><div class="g-cards">${g.related
               .map((r) => bySlug[r])
-              .map((r) => `<a class="g-card" href="../${r.slug}/"><b>${esc(r.short)}</b><span>${esc(r.description)}</span></a>`)
+              .map((r) => `<a class="g-card" href="../${r.slug}/"><b>${esc(r.short)}</b><span>${esc(r.description)}</span><i aria-hidden="true">Read →</i></a>`)
               .join('')}</div></section>
           </div>
         </div>
       </div>
-    </article>`;
+    </article>${extras(2)}`;
 
   const ld = [
     {
@@ -264,6 +280,7 @@ function hubPage() {
         <header class="g-head">
           <span class="eyebrow">Qlockit guides</span>
           <h1>Qlockit guides: order ahead, pay, pick up and grow your stall</h1>
+          ${trust}
           <p class="lead">Short, plain answers about ordering ahead on Qlockit, payments and refunds, and taking pickup orders as a restaurant or food stall.</p>
         </header>
         <div class="g-answer"><b>Qlockit in one paragraph</b><p>${esc(guides[0].answer)}</p></div>
@@ -274,7 +291,7 @@ function hubPage() {
           .map(
             (gr) => `<section class="g-group" id="${gr.id}"><h2>${esc(gr.title)}</h2><p class="muted">${esc(gr.intro)}</p><div class="g-cards">${guides
               .filter((g) => g.group === gr.id)
-              .map((g) => `<a class="g-card" href="${g.slug}/"><b>${esc(g.short)}</b><span>${esc(g.description)}</span></a>`)
+              .map((g) => `<a class="g-card" href="${g.slug}/"><b>${esc(g.short)}</b><span>${esc(g.description)}</span><i aria-hidden="true">Read →</i></a>`)
               .join('')}</div></section>`
           )
           .join('\n        ')}
@@ -282,7 +299,7 @@ function hubPage() {
           ${allFaqs.map((f) => `<details class="g-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)} <a href="${f.slug}/">Read the guide →</a></p></details>`).join('\n          ')}
         </section>
       </div>
-    </section>`;
+    </section>${extras(1)}`;
   const ld = [
     { '@type': 'CollectionPage', '@id': `${BASE}/guides/#page`, name: 'Qlockit guides', url: `${BASE}/guides/`, description: 'Guides to ordering ahead, payments, refunds and listing a restaurant on Qlockit.', publisher, inLanguage: 'en-IN', dateModified: UPDATED },
     { '@type': 'ItemList', itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${BASE}/guides/${g.slug}/`, name: g.title })) },
