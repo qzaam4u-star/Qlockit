@@ -325,9 +325,8 @@ function setupBuild(stalls) {
   const draw = () => {
     const rows = [...cart.values()];
     const sub = rows.reduce((t, r) => t + Number(r.m.price || 0) * r.qty, 0);
-    const fee = Math.round(sub * 0.02 * 1.18 * 100) / 100;
     const off = sub > 0 ? Math.min(FIRST_ORDER_OFF, sub) : 0;
-    const total = Math.max(0, Math.round((sub + fee - off) * 100) / 100);
+    const total = Math.max(0, Math.round((sub - off) * 100) / 100);
     const tray = document.getElementById('tray');
     tray.replaceChildren(
       ...(rows.length
@@ -346,7 +345,6 @@ function setupBuild(stalls) {
         : [el('li', { class: 'muted', text: 'No dishes yet' })])
     );
     document.getElementById('bill-sub').textContent = money(sub);
-    document.getElementById('bill-fee').textContent = money(fee);
     const offRow = document.getElementById('bill-off');
     offRow.textContent = `−${money(off)}`;
     offRow.closest('div').hidden = !FIRST_ORDER_OFF;
