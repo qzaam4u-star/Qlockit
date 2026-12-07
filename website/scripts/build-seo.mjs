@@ -44,7 +44,7 @@ const header = pick(/<header class="site-header">[\s\S]*?<\/header>/);
 const footer = pick(/<footer class="site-footer">[\s\S]*?<\/footer>/);
 // The promise section (tap to reveal + ₹50 offer) is shared with the home page.
 const promises = pick(/<section class="section promise-sec" id="promises">[\s\S]*?<\/section>/);
-const trust = '<div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span>No extra charges</span></div>';
+const trust = '<div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span>No waiting time</span></div>';
 // Live dish strips (filled by js/main.js) plus the shared promise section, at the end of every guide.
 const extras = (up) => `
     <section class="section dish-band">

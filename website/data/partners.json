@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-07T17:41:47.874Z",
+  "savedAt": "2026-12-07T18:24:22.261Z",
   "source": "https://qlockit.in/api/vendors",
   "data": [
     {
@@ -11,7 +11,9 @@
       "description": "",
       "image": "",
       "profileImage": "",
-      "gallery": [],
+      "gallery": [
+        "https://qlockit.in/api/uploads/1796667243374-vendor-images_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_e2e9cce6-b2a9-4650-8e69-d6b6dcbadac8.webp"
+      ],
       "startingPrice": 110,
       "rating": 0,
       "reviews": 0,

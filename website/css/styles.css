@@ -436,7 +436,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .stall-media .stall-logo { position: absolute; left: 14px; bottom: -26px; width: 56px; height: 56px; border-radius: 16px; border: 3px solid #fff; background: #fff; object-fit: contain; box-shadow: var(--shadow); }
 .stall-media.has-logo + .stall-body { padding-top: 34px; }
 .stall-media { overflow: visible; }
-.stall-media > img:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.stall-media > img:first-child { position: absolute; inset: 0; object-position: 50% 12%; border-radius: var(--r-lg) var(--r-lg) 0 0; } /* tall photos must not stretch the card */
 .stall-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .stall-body h3 { margin: 0; font-size: 1.3rem; }
 .stall-addr { color: var(--muted); font-size: 0.92rem; display: flex; gap: 6px; line-height: 1.4; }
