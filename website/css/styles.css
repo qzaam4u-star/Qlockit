@@ -2501,3 +2501,18 @@ h1, h2, h3 { font-weight: 700; }
 .chips .chip.active, .chips .chip[aria-pressed='true'] { background: var(--navy) !important; color: #fff; }
 .eyebrow.on-dark { color: #fff; opacity: 0.9; }
 body.clean .g-top .g-answer b, body.clean .g-answer b { color: var(--navy2); }
+/* Calmer hero: one photo, deeper shade, fewer lines */
+.a-wall { grid-template-columns: 1fr !important; grid-template-rows: 1fr !important; }
+.a-wall img { filter: saturate(0.85); }
+.a-wall::after { background: linear-gradient(180deg, rgba(43, 29, 26, 0.72), rgba(43, 29, 26, 0.82)); }
+.a-links:empty { display: none; }
+.a-pill { font-size: 0.82rem; padding: 5px 12px; background: rgba(255, 255, 255, 0.1); }
+.a-hero .lead { font-weight: 400; }
+@media (max-width: 600px) {
+  .a-hero { min-height: 0; }
+  .a-in { padding-top: 40px; padding-bottom: 40px; }
+  .a-hero h1 { font-size: 2.15rem; max-width: 12ch; }
+  .a-hero .lead { font-size: 1.02rem; margin-bottom: 20px; }
+  .a-search { padding: 5px 5px 5px 14px; }
+  .a-search .btn { min-height: 42px; padding: 0 16px; }
+}

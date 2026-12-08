@@ -1036,7 +1036,8 @@ function setupStalls() {
     }
     if (band && band.classList.contains('a-wall')) {
       // Option A hero: a wall of real partner dishes behind the search box.
-      band.replaceChildren(...pick.map((d, i) => el('img', { src: safeUrl(d.imageUrl), alt: '', loading: i < 2 ? 'eager' : 'lazy', decoding: 'async' })));
+      // One calm photo, not a collage: text stays easy to read.
+      band.replaceChildren(...pick.slice(0, 1).map((d) => el('img', { src: safeUrl(d.imageUrl), alt: '', loading: 'eager', decoding: 'async' })));
     } else if (band) {
       band.replaceChildren(...pick.map((d, i) => el('a', { class: 'db-tile' + (i === 1 ? ' raised' : ''), href: stallUrl(d.stall) },
         el('img', { src: safeUrl(d.imageUrl), alt: titleCase(d.name), loading: i < 2 ? 'eager' : 'lazy', decoding: 'async' }),
