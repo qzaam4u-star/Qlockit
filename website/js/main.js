@@ -507,6 +507,21 @@ function setupDemoLinks() {
     if (/my orders/i.test(a.textContent)) a.append(el('em', { class: 'new-badge', text: 'NEW' }));
   });
   demoCash.popup();
+  // Home screen: a Qlockit Cash section for a signed-in customer.
+  const stallsSec = document.getElementById('stalls');
+  if (user && stallsSec && !document.body.classList.contains('clean')) {
+    const c = demoCash.get();
+    const next = c.rewards.filter((r) => r.remaining > 0).sort((a, b) => a.expiresAt - b.expiresAt)[0];
+    stallsSec.before(el('section', { class: 'home-cash', 'aria-label': 'Qlockit Cash' },
+      el('div', { class: 'container' },
+        el('a', { class: 'home-cash-card', href: ROOT + 'demo/cash.html' },
+          el('span', { class: 'hc-ic', text: '🎁' }),
+          el('span', { class: 'hc-txt' },
+            el('small', {}, 'Qlockit Cash', unseen.length ? el('em', { class: 'new-badge', text: 'NEW' }) : null),
+            el('b', { text: rupees(demoCash.available()) }),
+            el('small', { text: next ? `${rupees(next.remaining)} expires ${demoCash.fmtDate(next.expiresAt)}${next.stallName ? ` · ${next.stallName} only` : ''}` : 'Rewards from Qlockit appear here.' })),
+          el('span', { class: 'hc-go', text: 'View Rewards →' })))));
+  }
   // Floating cart button on every page while the demo cart has items.
   const cart = demoStore.get('qlk-cart');
   const n = cart ? Object.values(cart.items || {}).reduce((t, q) => t + q, 0) : 0;
@@ -554,33 +569,34 @@ const demoCash = (() => {
   const api = {
     get,
     fmtDate,
-    available: () => round(get().rewards.reduce((t, r) => t + r.remaining, 0)),
-    issue(amount, reason, expiresAt, note = '') {
+    // Rewards usable at a restaurant: limited ones only there; a Qlockit-wide one works at the
+    // first restaurant it is used at (until the owner confirms the RBI position).
+    usable: (stallId) => get().rewards.filter((r) => r.remaining > 0 && (!stallId || ((!r.stallId || r.stallId === stallId) && (!r.lockedTo || r.lockedTo === stallId)))),
+    available: (stallId) => round(api.usable(stallId).reduce((t, r) => t + r.remaining, 0)),
+    issue(amount, reason, expiresAt, note = '', stallId = null, stallName = '') {
       const c = get();
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      c.rewards.unshift({ id, amount, remaining: amount, used: 0, reason, expiresAt, at: Date.now(), note });
+      c.rewards.unshift({ id, amount, remaining: amount, used: 0, reason, expiresAt, at: Date.now(), note, stallId, stallName, lockedTo: null, lockedName: '' });
       c.log.unshift({ type: 'credit', amount, label: reason, at: Date.now(), expiresAt });
-      c.notes.unshift({ id, title: `Congratulations! ₹${amount} Qlockit Cash has been added to your account.`, body: `${reason} · use it before ${fmtDate(expiresAt)}`, at: Date.now(), seen: false, popped: false });
+      c.notes.unshift({ id, title: `Congratulations! ₹${amount} Qlockit Cash has been added to your account.`, body: `${reason} · ${stallName ? `use at ${stallName} ` : ''}before ${fmtDate(expiresAt)}`, at: Date.now(), seen: false, popped: false });
       set(c);
     },
     welcome() {
       if (get().rewards.some((r) => r.reason === 'Welcome Bonus')) return;
       api.issue(WELCOME_CASH, 'Welcome Bonus', Date.now() + 30 * DAY);
-      const cps = demoStore.get('qlk-coupons') || [];
-      if (!cps.length) {
-        demoStore.set('qlk-coupons', [{ code: 'QLOCK50', title: '₹50 off on orders above ₹249', type: 'flat', value: 50, minOrder: 249, endsAt: Date.now() + 60 * DAY, status: 'available', seen: false, at: Date.now() }]);
-      }
     },
-    // Use up to `amount` (soonest expiry first). Returns the parts so they can be given back.
-    spend(amount, label) {
+    // Use up to `amount` at a restaurant (soonest expiry first). Returns the parts so they can be given back.
+    spend(amount, label, stallId, stallName = '') {
       const c = get();
       let left = round(amount);
       const parts = [];
-      for (const r of [...c.rewards].filter((x) => x.remaining > 0).sort((a, b) => a.expiresAt - b.expiresAt)) {
+      const ok = new Set(api.usable(stallId).map((r) => r.id));
+      for (const r of [...c.rewards].filter((x) => ok.has(x.id)).sort((a, b) => a.expiresAt - b.expiresAt)) {
         if (left <= 0) break;
         const take = round(Math.min(r.remaining, left));
         r.remaining = round(r.remaining - take);
         r.used = round((r.used || 0) + take);
+        if (!r.stallId && !r.lockedTo) { r.lockedTo = stallId; r.lockedName = stallName; }
         parts.push({ id: r.id, amount: take });
         left = round(left - take);
       }
@@ -598,6 +614,7 @@ const demoCash = (() => {
         if (!r) continue;
         r.remaining = round(r.remaining + p.amount);
         r.used = round((r.used || 0) - p.amount);
+        if (!r.used) { r.lockedTo = null; r.lockedName = ''; }
         if (r.expiresAt <= Date.now() + DAY) r.expiresAt = Date.now() + 7 * DAY;
         total += p.amount;
       }
@@ -609,8 +626,6 @@ const demoCash = (() => {
       const c = get();
       c.notes.forEach((x) => (x.seen = x.popped = true));
       set(c);
-      const cps = demoStore.get('qlk-coupons');
-      if (cps) demoStore.set('qlk-coupons', cps.map((x) => ({ ...x, seen: true })));
     },
     // "Congratulations! ₹50 Qlockit Cash has been added to your account." once per credit.
     popup() {
@@ -631,6 +646,36 @@ const demoCash = (() => {
       document.body.append(box);
       box.querySelector('a').focus();
     },
+  };
+  return api;
+})();
+// Restaurant coupons in the preview. Coupons belong to restaurants (vendors set them);
+// Qlockit Cash is separate. Sample offers are marked as samples; a vendor can add their own
+// in the vendor dashboard preview. Each coupon can be used once per customer.
+const demoCoupons = (() => {
+  const DAY = 864e5;
+  const samples = (stalls) =>
+    stalls.flatMap((s) => {
+      const word = (s.name.match(/[A-Za-z]+/) || ['QLK'])[0].toUpperCase().slice(0, 8);
+      return [
+        { id: `s-${s.id}-1`, stallId: s.id, code: `${word}20`, title: `₹20 off on orders above ₹149`, type: 'flat', value: 20, minOrder: 149, maxDiscount: null, endsAt: Date.now() + 30 * DAY, sample: true },
+        { id: `s-${s.id}-2`, stallId: s.id, code: `${word}10`, title: `10% off up to ₹40 on orders above ₹99`, type: 'percent', value: 10, minOrder: 99, maxDiscount: 40, endsAt: Date.now() + 30 * DAY, sample: true },
+      ];
+    });
+  const mine = () => demoStore.get('qlk-vendor-coupons') || [];
+  const uses = () => demoStore.get('qlk-coupon-uses') || [];
+  const api = {
+    all: (stalls) => [...mine(), ...samples(stalls)],
+    forStall: (stalls, stallId) => api.all(stalls).filter((c) => c.stallId === stallId && c.endsAt > Date.now()),
+    used: (id) => uses().some((u) => u.couponId === id && u.status === 'used'),
+    discount: (c, sub) => (!c || sub < c.minOrder ? 0 : Math.round((c.type === 'flat' ? Math.min(c.value, sub) : Math.min((sub * c.value) / 100, c.maxDiscount || Infinity)) * 100) / 100),
+    label: (c) => `${c.type === 'flat' ? `₹${c.value} off` : `${c.value}% off${c.maxDiscount ? ` up to ₹${c.maxDiscount}` : ''}`}${c.minOrder > 0 ? ` on ₹${c.minOrder}+` : ''}`,
+    use(c, orderId) { demoStore.set('qlk-coupon-uses', [...uses(), { couponId: c.id, code: c.code, stallId: c.stallId, orderId, status: 'used', at: Date.now() }]); },
+    giveBack(orderId) { demoStore.set('qlk-coupon-uses', uses().map((u) => (u.orderId === orderId ? { ...u, status: 'returned' } : u))); },
+    addVendor(c) { demoStore.set('qlk-vendor-coupons', [c, ...mine()]); },
+    removeVendor(id) { demoStore.set('qlk-vendor-coupons', mine().filter((c) => c.id !== id)); },
+    mine,
+    uses,
   };
   return api;
 })();
@@ -674,6 +719,7 @@ function normalizeStall(v) {
       price: m.price,
       originalPrice: m.originalPrice ?? null,
       imageUrl: m.imageUrl || '',
+      description: String(m.description || '').trim(),
       prepTime: Number(m.prepTime) > 0 ? Number(m.prepTime) : null,
     }));
   return {
@@ -692,6 +738,14 @@ function normalizeStall(v) {
     directionsUrl: v.directionsUrl || v.locationUrl || '',
     menuCount: v.menuCount ?? menu.length,
     categories: v.categories || [...new Set(menu.map((m) => m.category).filter(Boolean))],
+    locationUrl: v.locationUrl || '',
+    openingTime: v.openingTime || null,
+    closingTime: v.closingTime || null,
+    prepMinutes: Number(v.averagePrepTime) > 0 ? Number(v.averagePrepTime) : null,
+    offersDineIn: v.offersDineIn !== false,
+    offersTakeaway: v.offersTakeaway !== false,
+    latitude: v.latitude ?? null,
+    longitude: v.longitude ?? null,
     menu,
   };
 }
@@ -709,6 +763,10 @@ async function fetchJson(url, ms = 8000) {
 }
 
 async function loadStalls() {
+  if (DEMO) {
+    const body = await fetchJson(SNAPSHOT);
+    return { stalls: (body.data || []).map(normalizeStall), live: false, savedAt: body.savedAt };
+  }
   try {
     const body = await fetchJson(VENDORS_API);
     if (body && body.success && Array.isArray(body.data)) return { stalls: body.data.map(normalizeStall), live: true };

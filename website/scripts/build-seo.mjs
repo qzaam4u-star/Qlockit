@@ -144,7 +144,7 @@ function page({ up, path, title, description, keywords, body, ld, type = 'articl
   <script src="${p}js/main.js" defer></script>
 ${scripts.map((x) => `  <script src="${p}${x}" defer></script>\n`).join('')}  ${ld ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': ld })}</script>` : ''}
 </head>
-<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+<body class="${['clean', ...bodyClass.split(' ')].filter((c, i, a) => c && a.indexOf(c) === i).join(' ')}">
   <a class="skip-link" href="#main">Skip to content</a>
 
   ${relink(header, up)}
@@ -468,128 +468,153 @@ const demoPages = [
     file: 'stall.html',
     title: 'Stall menu | Qlockit preview',
     body: `
-    <section class="stall-hero hero-dark" id="stall-hero">
-      <div class="stall-hero-bg" id="sh-bg" aria-hidden="true"></div>
-      <div class="container stall-hero-in">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../index.html#stalls">Partner stalls</a> <span aria-hidden="true">›</span> <span id="sh-crumb">Stall</span></nav>
-        <div class="sh-row">
-          <img class="sh-logo" id="sh-logo" alt="" hidden />
-          <div>
-            <span class="sh-status" id="sh-status">Loading…</span>
-            <h1 class="mega sh-name" id="sh-name">Loading menu…</h1>
-            <p class="sh-addr" id="sh-addr"></p>
-            <div class="sh-facts" id="sh-facts"></div>
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <nav class="crumbs cl-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../index.html#stalls">Restaurants</a> <span aria-hidden="true">›</span> <span id="sh-crumb">Stall</span></nav>
+        <header class="rs-head">
+          <div class="rs-logo" id="sh-logo-box"><img id="sh-logo" alt="" hidden /></div>
+          <div class="rs-info">
+            <h1 id="sh-name">Loading menu…</h1>
+            <p class="rs-addr" id="sh-addr"></p>
+            <div class="rs-facts" id="sh-facts"></div>
           </div>
+          <span class="rs-status" id="sh-status"></span>
+        </header>
+        <div class="rs-promise"><span>✓ No packaging fees</span><span>✓ No delivery fees</span><span>✓ No waiting time</span></div>
+        <div class="rs-offers" id="sh-offers" hidden>
+          <h2 class="cl-h2">Offers from this restaurant</h2>
+          <div class="offer-row" id="sh-offer-row"></div>
         </div>
-        <div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span>No waiting time</span></div>
-      </div>
-    </section>
-    <section class="section menu-sec">
-      <div class="container">
-        <div class="menu-tools">
-          <div class="chips" id="menu-cats" role="tablist" aria-label="Menu categories"></div>
-          <label class="menu-search"><span class="visually-hidden">Search this menu</span><input id="menu-q" type="search" placeholder="Search this menu…" autocomplete="off" /></label>
+        <div class="menu-tools cl-tools">
+          <div class="chips cl-chips" id="menu-cats" role="tablist" aria-label="Menu categories"></div>
+          <label class="menu-search"><span class="visually-hidden">Search this menu</span><input id="menu-q" type="search" placeholder="Search for dishes" autocomplete="off" /></label>
         </div>
-        <div id="menu-list" class="menu-list"><p class="muted">Loading dishes…</p></div>
+        <div id="menu-list" class="mi-list"><p class="muted">Loading dishes…</p></div>
+        <section class="rs-map" aria-labelledby="map-h">
+          <h2 class="cl-h2" id="map-h">Location</h2>
+          <div class="map-box" id="map-box"></div>
+          <p class="map-addr" id="map-addr"></p>
+          <a class="btn btn-ink btn-sm" id="map-go" href="#" target="_blank" rel="noopener">🧭 Get Directions</a>
+        </section>
       </div>
     </section>
     <a class="cart-bar" id="cart-bar" href="cart.html" hidden><span id="cb-count">0 items</span><b id="cb-total">₹0</b><span class="cb-go">View cart →</span></a>`,
   },
   {
     file: 'cart.html',
-    title: 'Your cart | Qlockit preview',
+    title: 'Checkout | Qlockit preview',
     bodyClass: 'demo-cart-page',
     body: `
-    <section class="section flow-sec">
-      <div class="container flow">
-        <div class="flow-main">
-          <a class="flow-back" id="cart-back" href="../index.html#stalls">← Add more dishes</a>
-          <h1 class="mega flow-title">Your <span class="hl">tray</span></h1>
-          <p class="muted" id="cart-stall"></p>
-          <div id="cart-items" class="cart-items"></div>
-          <div class="flow-card" id="slot-card">
-            <h2>Pickup time</h2>
-            <p class="muted">Pick when you'll arrive. The stall times your food for then.</p>
-            <div class="slots" id="slots" role="radiogroup" aria-label="Pickup time"></div>
-          </div>
-          <div class="flow-card" id="pay-card">
-            <h2>Pay with</h2>
-            <div class="pay-opts" role="radiogroup" aria-label="Payment method">
-              <label class="pay-opt"><input type="radio" name="pay" value="UPI" checked /><span>📲 UPI</span><small>GPay, PhonePe, Paytm…</small></label>
-              <label class="pay-opt"><input type="radio" name="pay" value="Card" /><span>💳 Debit / credit card</span><small>Visa, Mastercard, RuPay</small></label>
+    <section class="cl-page">
+      <div class="container co-wrap">
+        <a class="cl-back" id="cart-back" href="../index.html#stalls">← Add more items</a>
+        <ol class="co-steps" aria-label="Checkout steps"><li class="on" id="st-1">Order details</li><li id="st-2">Confirm &amp; pay</li></ol>
+        <div class="co-grid" id="co-edit">
+          <div class="co-main">
+            <div class="cl-card">
+              <h1 class="cl-h1" id="cart-stall-name">Your order</h1>
+              <p class="cl-sub" id="cart-stall"></p>
+              <div id="cart-items" class="ci-list"></div>
+            </div>
+            <div class="cl-card" id="type-card">
+              <h2 class="cl-h2">Order type</h2>
+              <div class="seg" id="otype" role="radiogroup" aria-label="Order type"></div>
+            </div>
+            <div class="cl-card" id="slot-card">
+              <h2 class="cl-h2">Arrival time</h2>
+              <p class="cl-sub">Choose when you'll reach the restaurant. Your food is timed for then.</p>
+              <div class="day-row" id="days" role="radiogroup" aria-label="Day"></div>
+              <div class="slot-row" id="slots" role="radiogroup" aria-label="Arrival time"></div>
+              <div class="slot-sum"><div><span>Your arrival</span><b id="arr-label">Not chosen yet</b></div><div><span>Restaurant prep time</span><b id="prep-label">~15 min</b></div></div>
+            </div>
+            <div class="cl-card">
+              <label class="cl-label" for="c-note">Special instructions <span>(optional)</span></label>
+              <textarea id="c-note" rows="2" maxlength="300" placeholder="Less spicy, no onions, extra cutlery…"></textarea>
+              <small class="note-count" id="c-note-n">0/300</small>
+            </div>
+            <div class="cl-card apply-cp">
+              <h2 class="cp-title">Apply a Coupon</h2>
+              <p class="cl-sub">Have a discount promo or streak reward coupon? Enter it below.</p>
+              <h3 class="cp-label"><span aria-hidden="true">🏷️</span> COUPON</h3>
+              <div id="cp-box">
+                <div class="cp-input" id="cp-entry"><label class="visually-hidden" for="cp-code">Coupon code</label><input id="cp-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ENTER COUPON CODE" maxlength="20" /><button type="button" id="cp-apply" disabled>Apply</button></div>
+                <div class="cp-applied" id="cp-applied" hidden><div><b id="cp-a-code"></b><small id="cp-a-save"></small></div><button type="button" class="link-btn" id="cp-remove">Remove</button></div>
+                <p class="form-err" id="cp-err" role="alert"></p>
+                <div class="cp-chips" id="cp-chips"></div>
+              </div>
+            </div>
+            <div class="cl-card cash-pick" id="cash-card">
+              <label class="cash-toggle"><input type="checkbox" id="c-use-cash" /><span><b>🎁 Use Qlockit Cash</b><small id="c-cash-bal">₹0 available</small></span></label>
+              <small class="cl-sub" id="c-cash-note">Qlockit Cash is a reward from Qlockit, applied after coupons.</small>
             </div>
           </div>
-          <div class="flow-card" id="save-card">
-            <h2>Coupons &amp; Qlockit Cash</h2>
-            <label class="cash-toggle"><input type="checkbox" id="c-use-cash" checked /><span><b>🎁 Use Qlockit Cash</b><small id="c-cash-bal">₹0 available</small></span></label>
-            <div class="coupon-pick" id="c-coupons"></div>
-            <a class="flow-link" href="cash.html">My Qlockit Cash →</a> <a class="flow-link" href="coupons.html">My Coupons →</a>
-          </div>
+          <aside class="cl-card co-bill" aria-label="Bill summary">
+            <h2 class="cl-h2">Bill summary</h2>
+            <dl class="bl">
+              <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
+              <div class="free"><dt>Packaging fee</dt><dd><em>FREE</em> ₹0</dd></div>
+              <div class="free"><dt>Delivery fee</dt><dd><em>FREE</em> ₹0</dd></div>
+              <div class="save" id="c-off-row" hidden><dt id="c-off-label">Coupon</dt><dd id="c-off"></dd></div>
+              <div class="save" id="c-cash-row" hidden><dt>Qlockit Cash</dt><dd id="c-cash"></dd></div>
+            </dl>
+            <div class="bl-total"><span>Total</span><b id="c-total">₹0</b></div>
+            <p class="cl-sub" id="c-who"></p>
+            <p class="form-err" id="c-err" role="alert"></p>
+            <button class="btn btn-ink co-go" id="c-next" type="button">Continue →</button>
+          </aside>
         </div>
-        <aside class="bill flow-bill" aria-label="Bill">
-          <div class="bill-head"><span>Bill summary</span><b>Pickup</b></div>
-          <dl class="bill-lines">
-            <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
-            <div class="zero"><dt>Packaging fee</dt><dd>₹0</dd></div>
-            <div class="zero"><dt>Delivery fee</dt><dd>₹0</dd></div>
-            <div class="save" id="c-off-row"><dt id="c-off-label">Coupon</dt><dd id="c-off">−₹0</dd></div>
-            <div class="save" id="c-cash-row"><dt>Qlockit Cash</dt><dd id="c-cash">−₹0</dd></div>
-          </dl>
-          <div class="bill-total"><span>To pay</span><b id="c-total">₹0</b></div>
-          <p class="bill-who" id="c-who"></p>
-          <button class="btn btn-lime shine" id="c-pay" type="button">Pay &amp; place order</button>
-          <small class="bill-note">Preview: no payment is taken.</small>
-        </aside>
+
+        <div class="co-pay" id="co-pay" hidden>
+          <article class="cl-card pay-card" aria-labelledby="pc-h">
+            <h1 class="pc-h" id="pc-h">Order summary</h1>
+            <dl class="pc-dl">
+              <div><dt>Restaurant</dt><dd id="pc-rest"></dd></div>
+              <div><dt>Order type</dt><dd id="pc-type"></dd></div>
+              <div><dt>Arrival time</dt><dd id="pc-arr"></dd></div>
+              <div><dt>Customer</dt><dd id="pc-cust"></dd></div>
+            </dl>
+            <h2 class="pc-sec">Item details</h2>
+            <ul class="pc-items" id="pc-items"></ul>
+            <p class="pc-note" id="pc-note" hidden></p>
+            <h2 class="pc-sec">Bill breakdown</h2>
+            <dl class="bl" id="pc-bill"></dl>
+            <div class="pc-total"><span>Total payable now</span><b id="pc-pay">₹0</b></div>
+            <small class="pc-fine" id="pc-fine"></small>
+            <p class="pc-methods">Pay securely with <b>UPI</b> · <b>Cards</b> · <b>Netbanking</b> <span>via Razorpay</span></p>
+            <label class="pc-agree"><input type="checkbox" id="pc-agree" /> I agree to the <a href="../guides/cancellation-and-refunds/index.html">refund &amp; cancellation policy</a></label>
+            <p class="form-err" id="pc-err" role="alert"></p>
+            <div class="pc-actions"><button class="btn btn-outline" type="button" id="pc-back">Back</button><button class="btn btn-ink" type="button" id="pc-go">Pay</button></div>
+            <small class="pc-fine">Preview: no payment is taken.</small>
+          </article>
+        </div>
       </div>
-      <div class="paying" id="paying" hidden><div><span class="spinner" aria-hidden="true"></span><b>Confirming your payment…</b><small>Preview: nothing is charged.</small></div></div>
+      <div class="paying" id="paying" hidden><div><span class="spinner" aria-hidden="true"></span><b id="paying-t">Confirming your payment…</b><small>Preview: nothing is charged.</small></div></div>
     </section>`,
   },
   {
     file: 'login.html',
     title: 'Log in or sign up | Qlockit preview',
     body: `
-    <section class="section flow-sec login-sec hero-dark">
-      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
-      <div class="container login-wrap">
-        <div class="login-copy">
-          <span class="eyebrow on-dark">Welcome to Qlockit</span>
-          <h1 class="mega">Order ahead. <span class="hl">Skip the queue.</span></h1>
-          <p class="lead">Register Now &amp; Get Up to ₹50 in Qlockit Cash!</p>
-        </div>
-        <form class="login-card" id="login-form" novalidate>
-          <div class="lg-tabs" role="tablist">
-            <button type="button" role="tab" class="lg-tab on" data-mode="user" aria-selected="true">Username</button>
-            <button type="button" role="tab" class="lg-tab" data-mode="phone" aria-selected="false">Mobile number</button>
+    <section class="cl-page">
+      <div class="container auth-wrap">
+        <form class="cl-card auth-card" id="login-form" novalidate>
+          <p class="auth-promo">🎁 Register Now &amp; Get Up to ₹50 in Qlockit Cash!</p>
+          <div class="seg auth-tabs" role="tablist">
+            <button type="button" role="tab" class="on" data-mode="login" aria-selected="true">Log in</button>
+            <button type="button" role="tab" data-mode="create" aria-selected="false">Create account</button>
           </div>
-          <div id="mode-user">
-            <h2 id="u-title">Log in</h2>
-            <label id="u-name-row" hidden>Your name<input id="u-name" autocomplete="name" placeholder="e.g. Priya" /></label>
-            <label>Username<input id="u-user" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. priya_k" /></label>
-            <label>Password<input id="u-pass" type="password" autocomplete="current-password" placeholder="At least 6 characters" /></label>
-            <p class="form-err" id="u-err" role="alert"></p>
-            <button class="btn btn-primary" type="submit" id="u-go">Log in</button>
-            <p class="lg-switch"><span id="u-q">New to Qlockit?</span> <button class="link-btn" type="button" id="u-toggle">Create account</button></p>
-          </div>
-          <div id="mode-phone" hidden>
-            <div id="step-1">
-              <h2>Log in or sign up</h2>
-              <label>Your name<input id="lg-name" autocomplete="name" placeholder="e.g. Priya" /></label>
-              <label>Mobile number<span class="phone-in"><span>+91</span><input id="lg-phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" /></span></label>
-              <p class="form-err" id="lg-err" role="alert"></p>
-              <button class="btn btn-primary" type="submit">Get code on WhatsApp</button>
-            </div>
-            <div id="step-2" hidden>
-              <h2>Enter the 6-digit code</h2>
-              <p class="muted" id="lg-sent"></p>
-              <div class="otp" id="otp">${'<input inputmode="numeric" maxlength="1" aria-label="Digit" />'.repeat(6)}</div>
-              <p class="demo-hint">Preview: no message is sent. Type any 6 digits.</p>
-              <p class="form-err" id="lg-err2" role="alert"></p>
-              <button class="btn btn-primary" type="submit">Verify &amp; continue</button>
-              <button class="link-btn" type="button" id="lg-change">Change number</button>
-            </div>
-          </div>
-          <p class="demo-hint">Preview: accounts stay in this browser only. Passwords are never sent anywhere.</p>
-          <p class="lg-switch">Restaurant or stall? <a href="vendor-login.html">Vendor login</a></p>
+          <h1 class="cl-h1" id="a-title">Welcome back</h1>
+          <label class="cl-label" id="a-name-row" hidden>Full name<input id="a-name" autocomplete="name" placeholder="e.g. Priya Sharma" /></label>
+          <label class="cl-label">Mobile number<span class="phone-in"><span>+91</span><input id="a-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number" /></span></label>
+          <label class="cl-label">Password<span class="pw-wrap"><input id="a-pass" type="password" autocomplete="current-password" placeholder="Password" /><button type="button" class="pw-eye" id="a-eye" aria-label="Show password">👁</button></span></label>
+          <label class="cl-label" id="a-pass2-row" hidden>Confirm password<input id="a-pass2" type="password" autocomplete="new-password" placeholder="Confirm password" /></label>
+          <button type="button" class="link-btn auth-forgot" id="a-forgot">Forgot password?</button>
+          <p class="cl-sub" id="a-forgot-msg" hidden>On qlockit.in you get a 6-digit code on WhatsApp to set a new password. In this preview, create a new account instead.</p>
+          <p class="form-err" id="a-err" role="alert"></p>
+          <button class="btn btn-ink auth-go" type="submit" id="a-go">Log in</button>
+          <a class="btn btn-outline auth-cont" id="a-cont" href="orders.html" hidden>Continue →</a>
+          <p class="cl-sub auth-hint">Preview: accounts stay in this browser only. Passwords are never sent anywhere.</p>
+          <p class="auth-alt">Restaurant or stall? <a href="vendor-login.html">Vendor login</a></p>
         </form>
       </div>
     </section>`,
@@ -598,51 +623,61 @@ const demoPages = [
     file: 'order.html',
     title: 'Your order | Qlockit preview',
     body: `
-    <section class="section flow-sec order-sec hero-dark">
-      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
-      <div class="container order-wrap" id="order-wrap">
-        <div class="token-card">
-          <span class="eyebrow">Your pickup token</span>
-          <b class="token-code" id="o-token">·····</b>
-          <p id="o-stall"></p>
-          <div class="o-slot" id="o-slot"></div>
-          <ol class="o-steps" id="o-steps">
-            <li data-s="0"><b>Scheduled</b><small>The stall has your order</small></li>
-            <li data-s="1"><b>Preparing</b><small>Your food is being made</small></li>
-            <li data-s="2"><b>Ready</b><small>Show this token at the counter</small></li>
-            <li data-s="3"><b>Completed</b><small>Enjoy your meal!</small></li>
-          </ol>
-          <p class="o-msg" id="o-msg" aria-live="polite"></p>
-          <div class="o-actions">
-            <button class="btn btn-lime" id="o-collect" type="button" hidden>I've collected my food</button>
-            <button class="btn btn-outline on-dark" id="o-cancel" type="button">Cancel order</button>
+    <section class="cl-page">
+      <div class="container cl-narrow trk" id="trk">
+        <a class="cl-back" href="orders.html">← Your orders</a>
+        <header class="trk-head">
+          <p class="cl-sub" id="o-rest"></p>
+          <h1 class="cl-h1" id="o-ref">Order</h1>
+          <p class="cl-sub" id="o-type"></p>
+        </header>
+        <div class="cl-card trk-status" id="o-status-card">
+          <div class="trk-banner" id="o-banner" hidden></div>
+          <ol class="tl" id="o-tl"></ol>
+          <div class="trk-ready" id="o-ready" hidden>
+            <span class="tr-tick" aria-hidden="true">✓</span>
+            <div><b>Your food is ready for pickup!</b><small>Show order ID <b id="o-ref2"></b> at the counter, collect your food, and tap below.</small></div>
+            <button class="btn btn-ink" id="o-collect" type="button">✅ Mark as Completed (Food Collected)</button>
           </div>
         </div>
-        <div class="o-side">
-          <h2>Order details</h2>
-          <ul class="o-items" id="o-items"></ul>
-          <div class="bill-total"><span>Paid</span><b id="o-paid">₹0</b></div>
-          <p class="muted" id="o-meta"></p>
-          <a class="btn btn-outline" href="orders.html">My orders</a>
-          <a class="o-help" href="../guides/qlockit-customer-support/index.html">Need help with this order?</a>
+        <div class="trk-facts"><div class="cl-card"><span>Your arrival</span><b id="o-arr"></b></div><div class="cl-card"><span id="o-prep-l">Prep estimate</span><b id="o-prep"></b></div></div>
+        <div class="cl-card">
+          <h2 class="cl-h2">Payment</h2>
+          <dl class="bl" id="o-pay"></dl>
+          <p class="cl-sub" id="o-refund" hidden></p>
         </div>
+        <div class="cl-card">
+          <h2 class="cl-h2">Items</h2>
+          <ul class="pc-items" id="o-items"></ul>
+          <dl class="bl" id="o-bill"></dl>
+          <p class="pc-note" id="o-note" hidden></p>
+        </div>
+        <div class="trk-actions">
+          <a class="btn btn-outline" id="o-dir" href="#" target="_blank" rel="noopener">🧭 Get Directions</a>
+          <button class="btn btn-outline danger" id="o-cancel" type="button" hidden>Cancel order</button>
+        </div>
+        <div class="cl-card trk-confirm" id="o-confirm" hidden>
+          <p id="o-confirm-t"></p>
+          <div class="pc-actions"><button class="btn btn-outline" id="o-keep" type="button">Keep order</button><button class="btn btn-ink danger" id="o-yes" type="button">Yes, cancel</button></div>
+        </div>
+        <p class="cl-sub" id="o-locked" hidden>The restaurant has accepted this order, so it can't be cancelled here. <a href="../guides/qlockit-customer-support/index.html">Contact support</a></p>
       </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </section>`,
   },
   {
     file: 'orders.html',
-    title: 'My orders | Qlockit preview',
+    title: 'Your orders | Qlockit preview',
     body: `
-    <section class="section flow-sec">
-      <div class="container">
-        <span class="eyebrow">Customer hub</span>
-        <h1 class="mega flow-title" id="hub-title">My <span class="hl">orders</span></h1>
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <h1 class="cl-h1" id="hub-title">Your orders</h1>
         <div class="hub-grid">
           <div class="hub-orders" id="hub-orders"></div>
           <aside class="hub-side">
-            <div class="flow-card cash-card"><span>🎁 Qlockit Cash <em class="new-badge" id="hub-new" hidden>NEW</em></span><b id="hub-cash">₹0</b><small id="hub-exp">Promotional rewards from Qlockit, used at checkout after coupons.</small><a class="btn btn-lime btn-sm" href="cash.html">View Rewards</a></div>
-            <div class="flow-card refer-mini"><span>🎟️ My Coupons</span><b id="hub-coupons">0 available</b><small>Coupons Qlockit gave you. Separate from Qlockit Cash.</small><a href="coupons.html">Open My Coupons →</a></div>
-            <div class="flow-card refer-mini"><span>🤝 Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
+            <div class="cl-card qc-card"><span>🎁 Qlockit Cash <em class="new-badge" id="hub-new" hidden>NEW</em></span><b id="hub-cash">₹0</b><small id="hub-exp">Rewards from Qlockit, used at checkout after coupons.</small><a class="btn btn-ink btn-sm" href="cash.html">View Rewards</a></div>
+            <div class="cl-card hub-mini"><span>🏷️ Restaurant offers</span><b id="hub-coupons">0 available</b><small>Coupons come from restaurants. Apply them at checkout.</small><a href="coupons.html">See offers →</a></div>
+            <div class="cl-card hub-mini"><span>🤝 Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000 in Qlockit Cash.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
             <button class="link-btn" id="hub-logout" type="button" hidden>Log out</button>
           </aside>
         </div>
@@ -653,56 +688,59 @@ const demoPages = [
     file: 'offers.html',
     title: 'Offers | Qlockit preview',
     body: `
-    <section class="section offers-hero hero-dark">
-      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
-      <div class="container">
-        <span class="eyebrow on-dark">Offers</span>
-        <h1 class="mega">Real prices. <span class="hl">Real savings.</span></h1>
-        <div class="offer-tiles">
-          <a class="offer-tile lime" href="login.html#create"><span class="ot-big">₹50</span><b>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</b><small>Applied at checkout. Each reward has an expiry date.</small><i>Create account →</i></a>
-          <a class="offer-tile" href="../guides/refer-a-restaurant/index.html"><span class="ot-big">₹2,000</span><b>Refer a restaurant</b><small>Earn up to ₹2,000 in Qlockit Cash when a stall you refer is onboarded.</small><i>Refer a stall →</i></a>
-          <a class="offer-tile" href="coupons.html"><span class="ot-big">🎟️</span><b>My Coupons</b><small>Coupons from Qlockit, with code, discount, minimum order and expiry. Use one with your Qlockit Cash.</small><i>See my coupons →</i></a>
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <h1 class="cl-h1">Offers</h1>
+        <p class="cl-sub">Coupons come from restaurants. Qlockit Cash comes from Qlockit.</p>
+        <div class="offer-tiles cl-tiles">
+          <a class="cl-card offer-tile" href="login.html#create"><span class="ot-big">₹50</span><b>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</b><small>A reward from Qlockit, applied at checkout. Each reward has an expiry date.</small><i>Create account →</i></a>
+          <a class="cl-card offer-tile" href="coupons.html"><span class="ot-big">🏷️</span><b>Restaurant offers</b><small>Coupons that each restaurant sets: discount, minimum order and validity.</small><i>See offers →</i></a>
+          <a class="cl-card offer-tile" href="../guides/refer-a-restaurant/index.html"><span class="ot-big">₹2,000</span><b>Refer a restaurant</b><small>Earn up to ₹2,000 in Qlockit Cash when a stall you refer is onboarded.</small><i>Refer a stall →</i></a>
         </div>
       </div>
-    </section>
-    ${promises}`,
+    </section>`,
   },
   {
     file: 'cash.html',
     title: 'My Qlockit Cash | Qlockit preview',
     body: `
-    <section class="section flow-sec">
-      <div class="container cash-wrap">
-        <span class="eyebrow">Rewards</span>
-        <h1 class="mega flow-title">My <span class="hl">Qlockit Cash</span></h1>
-        <div class="cash-hero">
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <h1 class="cl-h1">My Qlockit Cash</h1>
+        <div class="cl-card qc-hero">
           <span>Available Qlockit Cash</span>
           <b id="cash-avail">₹0</b>
           <small id="cash-next">Sign up to get your welcome reward.</small>
         </div>
-        <div class="cash-stats">
-          <div><b id="cash-total">₹0</b><span>Total received</span></div>
-          <div><b id="cash-used">₹0</b><span>Redeemed</span></div>
-          <div><b id="cash-expired">₹0</b><span>Expired</span></div>
+        <div class="qc-stats">
+          <div class="cl-card"><b id="cash-total">₹0</b><span>Total received</span></div>
+          <div class="cl-card"><b id="cash-used">₹0</b><span>Redeemed</span></div>
+          <div class="cl-card"><b id="cash-expired">₹0</b><span>Expired</span></div>
+        </div>
+        <div class="cl-card">
+          <h2 class="cl-h2">Your rewards</h2>
+          <ul class="rw-list" id="cash-rewards"></ul>
         </div>
         <div class="cash-cols">
-          <div>
-            <h2>History</h2>
+          <div class="cl-card">
+            <h2 class="cl-h2">History</h2>
             <ul class="cash-hist" id="cash-hist"></ul>
           </div>
           <aside>
-            <h2>Notifications</h2>
-            <ul class="cash-notes" id="cash-notes"></ul>
-            <div class="flow-card cash-rules">
+            <div class="cl-card">
+              <h2 class="cl-h2">Notifications</h2>
+              <ul class="cash-notes" id="cash-notes"></ul>
+            </div>
+            <div class="cl-card cash-rules">
               <b>About Qlockit Cash</b>
               <ul>
-                <li>A promotional reward from Qlockit, applied as a discount at checkout after coupons.</li>
+                <li>A reward from Qlockit, applied at checkout after any restaurant coupon.</li>
                 <li>It cannot be bought, topped up, withdrawn or sent to anyone else.</li>
-                <li>Each reward has an expiry date. Soonest-expiring rewards are used first.</li>
+                <li>Each reward has an expiry date and may be limited to certain restaurants. Soonest-expiring rewards are used first.</li>
+                <li>A reward for all restaurants works at the first restaurant you use it at.</li>
                 <li>Cancelled or declined order? The Qlockit Cash you used comes back.</li>
               </ul>
             </div>
-            <a class="btn btn-outline" href="coupons.html">My Coupons</a>
           </aside>
         </div>
       </div>
@@ -710,15 +748,14 @@ const demoPages = [
   },
   {
     file: 'coupons.html',
-    title: 'My Coupons | Qlockit preview',
+    title: 'Restaurant offers | Qlockit preview',
     body: `
-    <section class="section flow-sec">
-      <div class="container">
-        <span class="eyebrow">Rewards</span>
-        <h1 class="mega flow-title">My <span class="hl">Coupons</span></h1>
-        <div class="chips" id="cp-tabs" role="tablist"></div>
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <h1 class="cl-h1">My Coupons</h1>
+        <p class="cl-sub">Coupons come from restaurants, and each works only at its own restaurant. Your <a href="cash.html">Qlockit Cash</a> is separate and can be used on the same order.</p>
+        <div class="chips cl-chips" id="cp-tabs" role="tablist"></div>
         <div class="coupon-list" id="cp-list"></div>
-        <p class="muted">Apply a coupon at checkout. Coupons are separate from <a href="cash.html">Qlockit Cash</a>, and you can use both on the same order.</p>
       </div>
     </section>`,
   },
@@ -727,7 +764,7 @@ const demoPages = [
     title: 'Vendor Portal Login | Qlockit preview',
     bodyClass: 'vendor-auth',
     body: `
-    <section class="section flow-sec vendor-sec">
+    <section class="cl-page">
       <div class="container vendor-wrap">
         <form class="vendor-card" id="vl-form" novalidate>
           <h1>Vendor Portal Login</h1>
@@ -742,14 +779,32 @@ const demoPages = [
           <p class="demo-hint">Preview: nothing is sent. The real Vendor Portal is at qlockit.in/vendor/login.</p>
         </form>
         <div class="vendor-dash" id="vl-dash" hidden>
-          <span class="eyebrow">Vendor dashboard preview</span>
-          <h1 class="mega flow-title">Hi <span class="hl" id="vd-name">partner</span></h1>
+          <h1 class="cl-h1">Hi <span id="vd-name">partner</span></h1>
+          <p class="cl-sub" id="vd-fssai"></p>
           <div class="vd-grid">
-            <div class="flow-card"><b>🔔 Live orders</b><small>New orders arrive with an alert. Accept, prepare and mark Ready.</small></div>
-            <div class="flow-card"><b>🍽️ Menu &amp; items</b><small>Add dishes, prices, photos and prep times.</small></div>
-            <div class="flow-card"><b>🕒 Store &amp; slots</b><small>Opening hours and pickup slots.</small></div>
-            <div class="flow-card"><b>💸 Payouts</b><small>Food bill for every completed order, settled to your bank or UPI.</small></div>
+            <div class="cl-card"><b>🔔 Live orders</b><small>New orders arrive with an alert. Accept, prepare and mark Ready.</small></div>
+            <div class="cl-card"><b>🍽️ Menu &amp; items</b><small>Add dishes, prices, photos and prep times.</small></div>
+            <div class="cl-card"><b>🕒 Store &amp; slots</b><small>Opening hours and pickup slots.</small></div>
+            <div class="cl-card"><b>💸 Payouts</b><small>Food bill for every completed order, settled to your bank or UPI.</small></div>
           </div>
+          <form class="cl-card vc-form" id="vc-form" novalidate>
+            <h2 class="cl-h2">🏷️ Your coupons</h2>
+            <p class="cl-sub">Coupons are yours: you set the discount, minimum order and validity. Customers see them on your menu and at checkout.</p>
+            <label class="cl-label">Restaurant (preview)<select id="vc-stall"></select></label>
+            <div class="vc-row">
+              <label class="cl-label">Code<input id="vc-code" maxlength="15" placeholder="e.g. TACO20" autocapitalize="characters" /></label>
+              <label class="cl-label">Discount<select id="vc-type"><option value="flat">₹ off</option><option value="percent">% off</option></select></label>
+              <label class="cl-label">Value<input id="vc-val" type="number" min="1" placeholder="20" /></label>
+            </div>
+            <div class="vc-row">
+              <label class="cl-label">Minimum order (₹)<input id="vc-min" type="number" min="0" placeholder="149" /></label>
+              <label class="cl-label">Max discount (₹, for %)<input id="vc-max" type="number" min="0" placeholder="Optional" /></label>
+              <label class="cl-label">Valid till<input id="vc-end" type="date" /></label>
+            </div>
+            <p class="form-err" id="vc-err" role="alert"></p>
+            <button class="btn btn-ink btn-sm" type="submit">Create coupon</button>
+            <ul class="vc-list" id="vc-list"></ul>
+          </form>
           <button class="link-btn" id="vd-out" type="button">Log out</button>
         </div>
       </div>
@@ -760,7 +815,7 @@ const demoPages = [
     title: 'Vendor Onboarding | Qlockit preview',
     bodyClass: 'vendor-auth',
     body: `
-    <section class="section flow-sec vendor-sec">
+    <section class="cl-page">
       <div class="container vendor-wrap">
         <form class="vendor-card" id="vr-form" novalidate>
           <h1>Vendor Onboarding</h1>
@@ -772,7 +827,14 @@ const demoPages = [
           <input id="vr-outlet" placeholder="Outlet Name" aria-label="Outlet Name" />
           <input id="vr-prep" type="number" min="1" max="120" placeholder="Average Prep Time (minutes)" aria-label="Average Prep Time (minutes)" />
           <textarea id="vr-addr" rows="3" placeholder="Business Address" aria-label="Business Address"></textarea>
+          <fieldset class="vr-fssai">
+            <legend>FSSAI licence <span>(required)</span></legend>
+            <input id="vr-fssai" inputmode="numeric" maxlength="14" placeholder="14-digit FSSAI licence number" aria-label="14-digit FSSAI licence number" />
+            <label class="vr-file" for="vr-fssai-pdf"><span class="vr-file-btn">📄 Upload FSSAI certificate (PDF)</span><span class="vr-file-name" id="vr-fssai-name">PDF only, up to 5 MB</span></label>
+            <input id="vr-fssai-pdf" type="file" accept="application/pdf,.pdf" class="visually-hidden" />
+          </fieldset>
           <label class="vr-check"><input type="checkbox" id="vr-gst" /> Do you have GST?</label>
+          <input id="vr-gstin" maxlength="15" placeholder="15-digit GSTIN" aria-label="15-digit GSTIN" hidden />
           <input id="vr-ref" placeholder="Referral Code (Optional)" aria-label="Referral Code (Optional)" />
           <input id="vr-pass" type="password" autocomplete="new-password" placeholder="Password" aria-label="Password" />
           <input id="vr-pass2" type="password" autocomplete="new-password" placeholder="Confirm Password" aria-label="Confirm Password" />
@@ -780,7 +842,7 @@ const demoPages = [
           <p class="form-err" id="vr-err" role="alert"></p>
           <button class="btn btn-ink" type="submit" id="vr-go" disabled>Create Account</button>
           <p class="vl-alt">Already have an account? <a href="vendor-login.html">Login here</a></p>
-          <p class="demo-hint">Preview: nothing is sent. The real form is at qlockit.in/auth/register?vendor=true.</p>
+          <p class="demo-hint">Preview: nothing is sent and the PDF never leaves your device. The real form is at qlockit.in/auth/register?vendor=true.</p>
         </form>
       </div>
     </section>`,
@@ -789,27 +851,27 @@ const demoPages = [
     file: 'admin.html',
     title: 'Qlockit Cash Management | Qlockit preview',
     body: `
-    <section class="section flow-sec">
-      <div class="container">
-        <span class="eyebrow">Qlockit team · preview</span>
-        <h1 class="mega flow-title">Qlockit Cash <span class="hl">Management</span></h1>
-        <p class="muted">In this preview the only customer is you (this browser). Issue a reward and watch the customer side update.</p>
-        <div class="cash-stats admin-stats" id="ad-stats"></div>
-        <form class="flow-card admin-form" id="ad-form">
-          <h2>Issue Qlockit Cash</h2>
-          <label>Customers<select id="ad-who"><option value="me">You (this browser)</option><option value="all">All eligible customers</option></select></label>
-          <label>Amount (₹)<input id="ad-amt" type="number" min="1" max="10000" value="50" /></label>
-          <label>Reason<select id="ad-reason"><option>Welcome Bonus</option><option>Referral Reward</option><option selected>Festival Offer</option><option>Compensation</option></select></label>
-          <label>Expires on<input id="ad-exp" type="date" /></label>
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <h1 class="cl-h1">Qlockit Cash Management</h1>
+        <p class="cl-sub">Qlockit team · preview. In this preview the only customer is you (this browser). Issue a reward and watch the customer side update.</p>
+        <div class="qc-stats admin-stats" id="ad-stats"></div>
+        <form class="cl-card admin-form" id="ad-form" novalidate>
+          <h2 class="cl-h2">Issue Qlockit Cash</h2>
+          <label class="cl-label">Customers<select id="ad-who"><option value="me">You (this browser)</option><option value="all">All eligible customers</option></select></label>
+          <label class="cl-label">Amount (₹)<input id="ad-amt" type="number" min="1" max="10000" value="50" /></label>
+          <label class="cl-label">Reward<select id="ad-reason"><option>Welcome Bonus</option><option>Referral Reward</option><option>Festival Offer</option><option selected>Christmas Special Reward</option><option>Secret Santa Reward</option><option>Compensation</option></select></label>
+          <label class="cl-label">Usable at<select id="ad-stall"><option value="">All restaurants</option></select></label>
+          <label class="cl-label">Expires on<input id="ad-exp" type="date" /></label>
           <p class="form-err" id="ad-err" role="alert"></p>
-          <button class="btn btn-primary" type="submit">Issue Qlockit Cash</button>
+          <button class="btn btn-ink" type="submit">Issue Qlockit Cash</button>
           <p class="ok-msg" id="ad-ok" aria-live="polite"></p>
         </form>
-        <div class="flow-card">
-          <h2>Rewards issued</h2>
+        <div class="cl-card">
+          <h2 class="cl-h2">Rewards issued</h2>
           <ul class="cash-hist" id="ad-list"></ul>
         </div>
-        <p class="muted">The real tool is in the Qlockit app for Qlockit admins: search customers, issue to one, several or all, set reason and expiry, cancel unused rewards, see balances, history and totals. Every action is recorded.</p>
+        <p class="cl-sub">The real tool is in the Qlockit app for Qlockit admins: search customers, issue to one, several or all, set the reward, eligible restaurants and expiry, cancel unused rewards, see balances, history and totals. Every action is recorded.</p>
       </div>
     </section>`,
   },

@@ -10,7 +10,12 @@ Two independent projects live here. Work inside the right folder and run command
 - **Qlockit Cash replaces the Wallet.** Never say "wallet" to customers. Qlockit Cash is an admin-issued promotional reward: customers cannot add money, withdraw it or transfer it, and each reward can expire. Coupons are separate ("My Coupons").
 - Welcome promotion text: **"Register Now & Get Up to ₹50 in Qlockit Cash!"**
 - Promises: No packaging fees, No delivery fees, No hidden charges (the website's third promise card says "No waiting time").
-- Customers can log in with a **username and password** (as well as the existing sign-in).
+- Customers log in with **mobile number and password** only (round 2; this replaced the earlier username idea on the website).
+- **Coupons are vendor-based:** each restaurant creates its own (discount, minimum order, validity) and they work only at that restaurant ("Restaurant offers", "My Coupons"). **Qlockit Cash is Qlockit-based:** only the admin issues it (value, expiry, reason such as Welcome, Christmas Special Reward, Secret Santa Reward, and optionally which restaurant it works at). Keep the two completely separate. On an order: coupon first, then Qlockit Cash.
+- Bill rows for Coupon and Qlockit Cash appear only when applied (never "−₹0").
+- The Razorpay charge (2% + 18% GST) is added into **Total Payable Now** automatically. Never show it as "Platform Fee" or as its own row. Total Payable Now must equal the amount sent to Razorpay.
+- Vendors must give an **FSSAI licence number (14 digits) and upload the FSSAI certificate as a PDF** when they create an account.
+- Customer screens are built inside this site (no jump to qlockit.in in the preview). The home page keeps its vibrant branding; every other page uses the clean `body.clean` style (small type, white cards, minimal colour, mobile first).
 - "List your business" opens the **vendor login**, with "Not registered? Create account" leading to vendor sign-up (copied from qlockit.in).
 - Redemption of platform-wide Qlockit Cash across independent restaurants stays switched off until the owner confirms the RBI position (setting `qlockit_cash_multi_restaurant`).
 - Full requirements: `docs/qlockit-cash.md`.

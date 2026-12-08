@@ -15,18 +15,28 @@ import { fileURLToPath } from 'node:url';
 
 const API = 'https://qlockit.in/api/vendors';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'partners.json');
-const PER_CATEGORY = 3; // menu items kept from each category, enough for "popular dishes"
+// Every available dish: the ordering preview shows each stall's full menu.
+const fullMenu = (menu) => menu.filter((m) => m.isAvailable !== false);
 
-// A few available dishes from every category, so the website shows a varied mix.
-function sampleMenu(menu) {
-  const perCategory = new Map();
-  return menu.filter((m) => {
-    if (m.isAvailable === false) return false;
-    const key = (m.category || '').trim();
-    const n = perCategory.get(key) || 0;
-    perCategory.set(key, n + 1);
-    return n < PER_CATEGORY;
-  });
+// Opening hours, prep time, order types and map position come from each stall's own page.
+// Contact details (mobile, email) are not saved.
+async function details(id) {
+  try {
+    const r = await fetch(`${API}/${encodeURIComponent(id)}`, { headers: { Accept: 'application/json' } });
+    if (!r.ok) return {};
+    const v = (await r.json()).data || {};
+    return {
+      openingTime: v.openingTime || null,
+      closingTime: v.closingTime || null,
+      averagePrepTime: v.averagePrepTime ?? null,
+      offersDineIn: v.offersDineIn !== false,
+      offersTakeaway: v.offersTakeaway !== false,
+      latitude: v.latitude ?? null,
+      longitude: v.longitude ?? null,
+    };
+  } catch {
+    return {};
+  }
 }
 
 const res = await fetch(API, { headers: { Accept: 'application/json' } });
@@ -34,7 +44,7 @@ if (!res.ok) throw new Error(`${API} answered HTTP ${res.status}`);
 const body = await res.json();
 if (!body.success || !Array.isArray(body.data)) throw new Error('Unexpected response from ' + API);
 
-const stalls = body.data.map((v) => ({
+const stalls = await Promise.all(body.data.map(async (v) => ({
   id: v.id,
   name: (v.outletName || v.name || '').trim(),
   vendorType: v.vendorType,
@@ -52,16 +62,18 @@ const stalls = body.data.map((v) => ({
   locationUrl: v.locationUrl || '',
   menuCount: Array.isArray(v.menu) ? v.menu.length : 0,
   categories: [...new Set((v.menu || []).map((m) => (m.category || '').trim()).filter(Boolean))],
-  menu: sampleMenu(v.menu || []).map((m) => ({
+  ...(await details(v.id)),
+  menu: fullMenu(v.menu || []).map((m) => ({
     id: m.id,
     name: (m.name || '').trim(),
     category: (m.category || '').trim(),
+    description: (m.description || '').trim(),
     price: m.price,
     originalPrice: m.originalPrice ?? null,
     imageUrl: m.imageUrl || '',
     prepTime: m.prepTime ?? null,
   })),
-}));
+})));
 
 await mkdir(dirname(OUT), { recursive: true });
 await writeFile(OUT, JSON.stringify({ savedAt: new Date().toISOString(), source: API, data: stalls }, null, 2) + '\n');

@@ -33,7 +33,7 @@
   <script src="../js/demo.js" defer></script>
   
 </head>
-<body class="demo-page">
+<body class="clean demo-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,29 +69,34 @@
 
   <main id="main">
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
-    <section class="stall-hero hero-dark" id="stall-hero">
-      <div class="stall-hero-bg" id="sh-bg" aria-hidden="true"></div>
-      <div class="container stall-hero-in">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../index.html#stalls">Partner stalls</a> <span aria-hidden="true">›</span> <span id="sh-crumb">Stall</span></nav>
-        <div class="sh-row">
-          <img class="sh-logo" id="sh-logo" alt="" hidden />
-          <div>
-            <span class="sh-status" id="sh-status">Loading…</span>
-            <h1 class="mega sh-name" id="sh-name">Loading menu…</h1>
-            <p class="sh-addr" id="sh-addr"></p>
-            <div class="sh-facts" id="sh-facts"></div>
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <nav class="crumbs cl-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../index.html#stalls">Restaurants</a> <span aria-hidden="true">›</span> <span id="sh-crumb">Stall</span></nav>
+        <header class="rs-head">
+          <div class="rs-logo" id="sh-logo-box"><img id="sh-logo" alt="" hidden /></div>
+          <div class="rs-info">
+            <h1 id="sh-name">Loading menu…</h1>
+            <p class="rs-addr" id="sh-addr"></p>
+            <div class="rs-facts" id="sh-facts"></div>
           </div>
+          <span class="rs-status" id="sh-status"></span>
+        </header>
+        <div class="rs-promise"><span>✓ No packaging fees</span><span>✓ No delivery fees</span><span>✓ No waiting time</span></div>
+        <div class="rs-offers" id="sh-offers" hidden>
+          <h2 class="cl-h2">Offers from this restaurant</h2>
+          <div class="offer-row" id="sh-offer-row"></div>
         </div>
-        <div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span>No waiting time</span></div>
-      </div>
-    </section>
-    <section class="section menu-sec">
-      <div class="container">
-        <div class="menu-tools">
-          <div class="chips" id="menu-cats" role="tablist" aria-label="Menu categories"></div>
-          <label class="menu-search"><span class="visually-hidden">Search this menu</span><input id="menu-q" type="search" placeholder="Search this menu…" autocomplete="off" /></label>
+        <div class="menu-tools cl-tools">
+          <div class="chips cl-chips" id="menu-cats" role="tablist" aria-label="Menu categories"></div>
+          <label class="menu-search"><span class="visually-hidden">Search this menu</span><input id="menu-q" type="search" placeholder="Search for dishes" autocomplete="off" /></label>
         </div>
-        <div id="menu-list" class="menu-list"><p class="muted">Loading dishes…</p></div>
+        <div id="menu-list" class="mi-list"><p class="muted">Loading dishes…</p></div>
+        <section class="rs-map" aria-labelledby="map-h">
+          <h2 class="cl-h2" id="map-h">Location</h2>
+          <div class="map-box" id="map-box"></div>
+          <p class="map-addr" id="map-addr"></p>
+          <a class="btn btn-ink btn-sm" id="map-go" href="../index.html#" target="_blank" rel="noopener">🧭 Get Directions</a>
+        </section>
       </div>
     </section>
     <a class="cart-bar" id="cart-bar" href="cart.html" hidden><span id="cb-count">0 items</span><b id="cb-total">₹0</b><span class="cb-go">View cart →</span></a>

@@ -192,7 +192,29 @@ Build the same features into the live web app. The website preview at `website/d
    - full audit history;
    - issue coupons;
    - the RBI switch, **off** by default.
-7. **Username + password sign-in** next to mobile-number sign-in. Usernames are 3–20 characters from `a-z 0-9 _ .`, compared in lower case.
+7. **Sign-in with mobile number + password** (see section 7; this replaces the username idea on the web).
 8. **"List your business"** opens `/vendor/login`. It already has "Not registered? Create account" → `/auth/register?vendor=true`, so keep that.
 9. If qlockit.in uses its own database, copy the tables and rules from section 4. The safest choice is to point it at the same Supabase project, so the app and the web app share one balance.
 10. Keep the promises: no packaging, delivery or hidden charges.
+
+## 7. Round 2 decisions (owner, 8 Dec 2026)
+
+These come after sections 1–6 and win where they differ. The website preview (`website/demo/`) shows each one working.
+
+| Topic | Rule |
+| --- | --- |
+| Customer sign-in | **Mobile number + password** only. "Create account" asks for name, mobile and password. |
+| Coupons | **Vendor-based.** A restaurant creates its own coupons (code, ₹ or % off, maximum discount, minimum order, valid till). They work only at that restaurant and show under its offers, at checkout and in My Coupons. Admin-issued coupons from section 4 are no longer the main path. |
+| Qlockit Cash | **Qlockit-based.** Only the admin issues it: amount, reason (Welcome Bonus, Christmas Special Reward, Secret Santa Reward, …), expiry and optionally the restaurant it works at. Shown as its own section on the customer home screen. Not withdrawable. Never mixed with coupons. |
+| Checkout | Order type, arrival time (15-minute slots from now + prep time, within opening hours, next 7 days), optional instructions (max 300 characters, e.g. "less spicy"), an "Apply a Coupon" box with code input and the restaurant's coupon chips, and a Qlockit Cash switch. |
+| Bill | Item total, Packaging fee ₹0, Delivery fee ₹0, then **Coupon** and **Qlockit Cash** rows only when applied (never −₹0), then To pay. |
+| Payment step | An **Order Summary**: restaurant, order type, arrival time, customer (name · mobile), items, instructions, bill breakdown (original item total, food subtotal, coupon, Qlockit Cash, total) and **Total Payable Now**. Payment methods are one short line (UPI · Cards · Netbanking via Razorpay), not big buttons. |
+| Razorpay charge | `charge = round(total × 0.02 × 1.18, 2)` when total > 0, and `payable = total + charge` (₹50 → ₹51.18). It is **inside** Total Payable Now, never a "Platform Fee" row. Total Payable Now must be exactly the amount sent to Razorpay. The preview prints a small "Includes online payment charges." under it; the owner can remove that line. |
+| Order tracking | Restaurant, order ID, type, expected arrival; timeline Payment confirmed → Accepted → Preparing → Ready → Completed with times; acceptance deadline and preparation estimate; payment summary (items, original total, coupon, Qlockit Cash, paid online); Get Directions (Google Maps); Cancel only while the restaurant has not accepted, with the refund note "usually 5–7 working days". |
+| Restaurant page | Compact menu rows (name, price, short description, small photo with ADD), category chips and search, and a location card: map, address and Get Directions, from the restaurant's latitude/longitude, or its address when those are empty (both live restaurants have none today). |
+| Vendor sign-up | qlockit.in's fields plus a required **FSSAI licence number (14 digits)** and **FSSAI certificate upload (PDF, up to 5 MB)**. GSTIN is asked only when "GST registered" is ticked. |
+| Design | The home page keeps its vibrant branding. Every other page is clean: small type, white cards, minimal colour, no big gradients, mobile first. |
+
+**Database changes this needs (not yet in the migration):** `vendors.fssai_number`, `vendors.fssai_certificate_path` (private storage bucket), coupons owned by a restaurant with vendor write access through a checked function, `orders.instructions` (≤ 300), `orders.gateway_charge` and `orders.amount_payable`.
+
+**Mobile app parity (still to do):** the app in `mobile/` still offers username/email sign-in and shows the gateway charge as its own "Platform Fee" row. Bring it in line with this section next.

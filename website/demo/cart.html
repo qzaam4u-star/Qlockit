@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Your cart | Qlockit preview</title>
+  <title>Checkout | Qlockit preview</title>
   <meta name="description" content="A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token." />
   
   <meta name="robots" content="noindex, follow" />
@@ -13,13 +13,13 @@
   <meta property="og:site_name" content="Qlockit" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:url" content="https://qlockit.in/demo/cart.html" />
-  <meta property="og:title" content="Your cart | Qlockit preview" />
+  <meta property="og:title" content="Checkout | Qlockit preview" />
   <meta property="og:description" content="A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token." />
   <meta property="og:image" content="https://qlockit.in/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Your cart | Qlockit preview" />
+  <meta name="twitter:title" content="Checkout | Qlockit preview" />
   <meta name="twitter:description" content="A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token." />
   <meta name="twitter:image" content="https://qlockit.in/assets/og-image.png" />
   
@@ -33,7 +33,7 @@
   <script src="../js/demo.js" defer></script>
   
 </head>
-<body class="demo-page demo-cart-page">
+<body class="clean demo-page demo-cart-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,48 +69,90 @@
 
   <main id="main">
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
-    <section class="section flow-sec">
-      <div class="container flow">
-        <div class="flow-main">
-          <a class="flow-back" id="cart-back" href="../index.html#stalls">← Add more dishes</a>
-          <h1 class="mega flow-title">Your <span class="hl">tray</span></h1>
-          <p class="muted" id="cart-stall"></p>
-          <div id="cart-items" class="cart-items"></div>
-          <div class="flow-card" id="slot-card">
-            <h2>Pickup time</h2>
-            <p class="muted">Pick when you'll arrive. The stall times your food for then.</p>
-            <div class="slots" id="slots" role="radiogroup" aria-label="Pickup time"></div>
-          </div>
-          <div class="flow-card" id="pay-card">
-            <h2>Pay with</h2>
-            <div class="pay-opts" role="radiogroup" aria-label="Payment method">
-              <label class="pay-opt"><input type="radio" name="pay" value="UPI" checked /><span>📲 UPI</span><small>GPay, PhonePe, Paytm…</small></label>
-              <label class="pay-opt"><input type="radio" name="pay" value="Card" /><span>💳 Debit / credit card</span><small>Visa, Mastercard, RuPay</small></label>
+    <section class="cl-page">
+      <div class="container co-wrap">
+        <a class="cl-back" id="cart-back" href="../index.html#stalls">← Add more items</a>
+        <ol class="co-steps" aria-label="Checkout steps"><li class="on" id="st-1">Order details</li><li id="st-2">Confirm &amp; pay</li></ol>
+        <div class="co-grid" id="co-edit">
+          <div class="co-main">
+            <div class="cl-card">
+              <h1 class="cl-h1" id="cart-stall-name">Your order</h1>
+              <p class="cl-sub" id="cart-stall"></p>
+              <div id="cart-items" class="ci-list"></div>
+            </div>
+            <div class="cl-card" id="type-card">
+              <h2 class="cl-h2">Order type</h2>
+              <div class="seg" id="otype" role="radiogroup" aria-label="Order type"></div>
+            </div>
+            <div class="cl-card" id="slot-card">
+              <h2 class="cl-h2">Arrival time</h2>
+              <p class="cl-sub">Choose when you'll reach the restaurant. Your food is timed for then.</p>
+              <div class="day-row" id="days" role="radiogroup" aria-label="Day"></div>
+              <div class="slot-row" id="slots" role="radiogroup" aria-label="Arrival time"></div>
+              <div class="slot-sum"><div><span>Your arrival</span><b id="arr-label">Not chosen yet</b></div><div><span>Restaurant prep time</span><b id="prep-label">~15 min</b></div></div>
+            </div>
+            <div class="cl-card">
+              <label class="cl-label" for="c-note">Special instructions <span>(optional)</span></label>
+              <textarea id="c-note" rows="2" maxlength="300" placeholder="Less spicy, no onions, extra cutlery…"></textarea>
+              <small class="note-count" id="c-note-n">0/300</small>
+            </div>
+            <div class="cl-card apply-cp">
+              <h2 class="cp-title">Apply a Coupon</h2>
+              <p class="cl-sub">Have a discount promo or streak reward coupon? Enter it below.</p>
+              <h3 class="cp-label"><span aria-hidden="true">🏷️</span> COUPON</h3>
+              <div id="cp-box">
+                <div class="cp-input" id="cp-entry"><label class="visually-hidden" for="cp-code">Coupon code</label><input id="cp-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ENTER COUPON CODE" maxlength="20" /><button type="button" id="cp-apply" disabled>Apply</button></div>
+                <div class="cp-applied" id="cp-applied" hidden><div><b id="cp-a-code"></b><small id="cp-a-save"></small></div><button type="button" class="link-btn" id="cp-remove">Remove</button></div>
+                <p class="form-err" id="cp-err" role="alert"></p>
+                <div class="cp-chips" id="cp-chips"></div>
+              </div>
+            </div>
+            <div class="cl-card cash-pick" id="cash-card">
+              <label class="cash-toggle"><input type="checkbox" id="c-use-cash" /><span><b>🎁 Use Qlockit Cash</b><small id="c-cash-bal">₹0 available</small></span></label>
+              <small class="cl-sub" id="c-cash-note">Qlockit Cash is a reward from Qlockit, applied after coupons.</small>
             </div>
           </div>
-          <div class="flow-card" id="save-card">
-            <h2>Coupons &amp; Qlockit Cash</h2>
-            <label class="cash-toggle"><input type="checkbox" id="c-use-cash" checked /><span><b>🎁 Use Qlockit Cash</b><small id="c-cash-bal">₹0 available</small></span></label>
-            <div class="coupon-pick" id="c-coupons"></div>
-            <a class="flow-link" href="cash.html">My Qlockit Cash →</a> <a class="flow-link" href="coupons.html">My Coupons →</a>
-          </div>
+          <aside class="cl-card co-bill" aria-label="Bill summary">
+            <h2 class="cl-h2">Bill summary</h2>
+            <dl class="bl">
+              <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
+              <div class="free"><dt>Packaging fee</dt><dd><em>FREE</em> ₹0</dd></div>
+              <div class="free"><dt>Delivery fee</dt><dd><em>FREE</em> ₹0</dd></div>
+              <div class="save" id="c-off-row" hidden><dt id="c-off-label">Coupon</dt><dd id="c-off"></dd></div>
+              <div class="save" id="c-cash-row" hidden><dt>Qlockit Cash</dt><dd id="c-cash"></dd></div>
+            </dl>
+            <div class="bl-total"><span>Total</span><b id="c-total">₹0</b></div>
+            <p class="cl-sub" id="c-who"></p>
+            <p class="form-err" id="c-err" role="alert"></p>
+            <button class="btn btn-ink co-go" id="c-next" type="button">Continue →</button>
+          </aside>
         </div>
-        <aside class="bill flow-bill" aria-label="Bill">
-          <div class="bill-head"><span>Bill summary</span><b>Pickup</b></div>
-          <dl class="bill-lines">
-            <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
-            <div class="zero"><dt>Packaging fee</dt><dd>₹0</dd></div>
-            <div class="zero"><dt>Delivery fee</dt><dd>₹0</dd></div>
-            <div class="save" id="c-off-row"><dt id="c-off-label">Coupon</dt><dd id="c-off">−₹0</dd></div>
-            <div class="save" id="c-cash-row"><dt>Qlockit Cash</dt><dd id="c-cash">−₹0</dd></div>
-          </dl>
-          <div class="bill-total"><span>To pay</span><b id="c-total">₹0</b></div>
-          <p class="bill-who" id="c-who"></p>
-          <button class="btn btn-lime shine" id="c-pay" type="button">Pay &amp; place order</button>
-          <small class="bill-note">Preview: no payment is taken.</small>
-        </aside>
+
+        <div class="co-pay" id="co-pay" hidden>
+          <article class="cl-card pay-card" aria-labelledby="pc-h">
+            <h1 class="pc-h" id="pc-h">Order summary</h1>
+            <dl class="pc-dl">
+              <div><dt>Restaurant</dt><dd id="pc-rest"></dd></div>
+              <div><dt>Order type</dt><dd id="pc-type"></dd></div>
+              <div><dt>Arrival time</dt><dd id="pc-arr"></dd></div>
+              <div><dt>Customer</dt><dd id="pc-cust"></dd></div>
+            </dl>
+            <h2 class="pc-sec">Item details</h2>
+            <ul class="pc-items" id="pc-items"></ul>
+            <p class="pc-note" id="pc-note" hidden></p>
+            <h2 class="pc-sec">Bill breakdown</h2>
+            <dl class="bl" id="pc-bill"></dl>
+            <div class="pc-total"><span>Total payable now</span><b id="pc-pay">₹0</b></div>
+            <small class="pc-fine" id="pc-fine"></small>
+            <p class="pc-methods">Pay securely with <b>UPI</b> · <b>Cards</b> · <b>Netbanking</b> <span>via Razorpay</span></p>
+            <label class="pc-agree"><input type="checkbox" id="pc-agree" /> I agree to the <a href="../guides/cancellation-and-refunds/index.html">refund &amp; cancellation policy</a></label>
+            <p class="form-err" id="pc-err" role="alert"></p>
+            <div class="pc-actions"><button class="btn btn-outline" type="button" id="pc-back">Back</button><button class="btn btn-ink" type="button" id="pc-go">Pay</button></div>
+            <small class="pc-fine">Preview: no payment is taken.</small>
+          </article>
+        </div>
       </div>
-      <div class="paying" id="paying" hidden><div><span class="spinner" aria-hidden="true"></span><b>Confirming your payment…</b><small>Preview: nothing is charged.</small></div></div>
+      <div class="paying" id="paying" hidden><div><span class="spinner" aria-hidden="true"></span><b id="paying-t">Confirming your payment…</b><small>Preview: nothing is charged.</small></div></div>
     </section>
   </main>
 

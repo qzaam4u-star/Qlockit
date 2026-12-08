@@ -33,7 +33,7 @@
   <script src="../js/demo.js" defer></script>
   
 </head>
-<body class="demo-page">
+<body class="clean demo-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,38 +69,43 @@
 
   <main id="main">
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
-    <section class="section flow-sec">
-      <div class="container cash-wrap">
-        <span class="eyebrow">Rewards</span>
-        <h1 class="mega flow-title">My <span class="hl">Qlockit Cash</span></h1>
-        <div class="cash-hero">
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <h1 class="cl-h1">My Qlockit Cash</h1>
+        <div class="cl-card qc-hero">
           <span>Available Qlockit Cash</span>
           <b id="cash-avail">₹0</b>
           <small id="cash-next">Sign up to get your welcome reward.</small>
         </div>
-        <div class="cash-stats">
-          <div><b id="cash-total">₹0</b><span>Total received</span></div>
-          <div><b id="cash-used">₹0</b><span>Redeemed</span></div>
-          <div><b id="cash-expired">₹0</b><span>Expired</span></div>
+        <div class="qc-stats">
+          <div class="cl-card"><b id="cash-total">₹0</b><span>Total received</span></div>
+          <div class="cl-card"><b id="cash-used">₹0</b><span>Redeemed</span></div>
+          <div class="cl-card"><b id="cash-expired">₹0</b><span>Expired</span></div>
+        </div>
+        <div class="cl-card">
+          <h2 class="cl-h2">Your rewards</h2>
+          <ul class="rw-list" id="cash-rewards"></ul>
         </div>
         <div class="cash-cols">
-          <div>
-            <h2>History</h2>
+          <div class="cl-card">
+            <h2 class="cl-h2">History</h2>
             <ul class="cash-hist" id="cash-hist"></ul>
           </div>
           <aside>
-            <h2>Notifications</h2>
-            <ul class="cash-notes" id="cash-notes"></ul>
-            <div class="flow-card cash-rules">
+            <div class="cl-card">
+              <h2 class="cl-h2">Notifications</h2>
+              <ul class="cash-notes" id="cash-notes"></ul>
+            </div>
+            <div class="cl-card cash-rules">
               <b>About Qlockit Cash</b>
               <ul>
-                <li>A promotional reward from Qlockit, applied as a discount at checkout after coupons.</li>
+                <li>A reward from Qlockit, applied at checkout after any restaurant coupon.</li>
                 <li>It cannot be bought, topped up, withdrawn or sent to anyone else.</li>
-                <li>Each reward has an expiry date. Soonest-expiring rewards are used first.</li>
+                <li>Each reward has an expiry date and may be limited to certain restaurants. Soonest-expiring rewards are used first.</li>
+                <li>A reward for all restaurants works at the first restaurant you use it at.</li>
                 <li>Cancelled or declined order? The Qlockit Cash you used comes back.</li>
               </ul>
             </div>
-            <a class="btn btn-outline" href="coupons.html">My Coupons</a>
           </aside>
         </div>
       </div>

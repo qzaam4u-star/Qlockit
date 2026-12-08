@@ -33,7 +33,7 @@
   <script src="../js/demo.js" defer></script>
   
 </head>
-<body class="demo-page">
+<body class="clean demo-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,27 +69,27 @@
 
   <main id="main">
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
-    <section class="section flow-sec">
-      <div class="container">
-        <span class="eyebrow">Qlockit team · preview</span>
-        <h1 class="mega flow-title">Qlockit Cash <span class="hl">Management</span></h1>
-        <p class="muted">In this preview the only customer is you (this browser). Issue a reward and watch the customer side update.</p>
-        <div class="cash-stats admin-stats" id="ad-stats"></div>
-        <form class="flow-card admin-form" id="ad-form">
-          <h2>Issue Qlockit Cash</h2>
-          <label>Customers<select id="ad-who"><option value="me">You (this browser)</option><option value="all">All eligible customers</option></select></label>
-          <label>Amount (₹)<input id="ad-amt" type="number" min="1" max="10000" value="50" /></label>
-          <label>Reason<select id="ad-reason"><option>Welcome Bonus</option><option>Referral Reward</option><option selected>Festival Offer</option><option>Compensation</option></select></label>
-          <label>Expires on<input id="ad-exp" type="date" /></label>
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <h1 class="cl-h1">Qlockit Cash Management</h1>
+        <p class="cl-sub">Qlockit team · preview. In this preview the only customer is you (this browser). Issue a reward and watch the customer side update.</p>
+        <div class="qc-stats admin-stats" id="ad-stats"></div>
+        <form class="cl-card admin-form" id="ad-form" novalidate>
+          <h2 class="cl-h2">Issue Qlockit Cash</h2>
+          <label class="cl-label">Customers<select id="ad-who"><option value="me">You (this browser)</option><option value="all">All eligible customers</option></select></label>
+          <label class="cl-label">Amount (₹)<input id="ad-amt" type="number" min="1" max="10000" value="50" /></label>
+          <label class="cl-label">Reward<select id="ad-reason"><option>Welcome Bonus</option><option>Referral Reward</option><option>Festival Offer</option><option selected>Christmas Special Reward</option><option>Secret Santa Reward</option><option>Compensation</option></select></label>
+          <label class="cl-label">Usable at<select id="ad-stall"><option value="">All restaurants</option></select></label>
+          <label class="cl-label">Expires on<input id="ad-exp" type="date" /></label>
           <p class="form-err" id="ad-err" role="alert"></p>
-          <button class="btn btn-primary" type="submit">Issue Qlockit Cash</button>
+          <button class="btn btn-ink" type="submit">Issue Qlockit Cash</button>
           <p class="ok-msg" id="ad-ok" aria-live="polite"></p>
         </form>
-        <div class="flow-card">
-          <h2>Rewards issued</h2>
+        <div class="cl-card">
+          <h2 class="cl-h2">Rewards issued</h2>
           <ul class="cash-hist" id="ad-list"></ul>
         </div>
-        <p class="muted">The real tool is in the Qlockit app for Qlockit admins: search customers, issue to one, several or all, set reason and expiry, cancel unused rewards, see balances, history and totals. Every action is recorded.</p>
+        <p class="cl-sub">The real tool is in the Qlockit app for Qlockit admins: search customers, issue to one, several or all, set the reward, eligible restaurants and expiry, cancel unused rewards, see balances, history and totals. Every action is recorded.</p>
       </div>
     </section>
   </main>

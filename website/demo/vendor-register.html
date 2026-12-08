@@ -33,7 +33,7 @@
   <script src="../js/demo.js" defer></script>
   
 </head>
-<body class="demo-page vendor-auth">
+<body class="clean demo-page vendor-auth">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,7 +69,7 @@
 
   <main id="main">
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
-    <section class="section flow-sec vendor-sec">
+    <section class="cl-page">
       <div class="container vendor-wrap">
         <form class="vendor-card" id="vr-form" novalidate>
           <h1>Vendor Onboarding</h1>
@@ -81,7 +81,14 @@
           <input id="vr-outlet" placeholder="Outlet Name" aria-label="Outlet Name" />
           <input id="vr-prep" type="number" min="1" max="120" placeholder="Average Prep Time (minutes)" aria-label="Average Prep Time (minutes)" />
           <textarea id="vr-addr" rows="3" placeholder="Business Address" aria-label="Business Address"></textarea>
+          <fieldset class="vr-fssai">
+            <legend>FSSAI licence <span>(required)</span></legend>
+            <input id="vr-fssai" inputmode="numeric" maxlength="14" placeholder="14-digit FSSAI licence number" aria-label="14-digit FSSAI licence number" />
+            <label class="vr-file" for="vr-fssai-pdf"><span class="vr-file-btn">📄 Upload FSSAI certificate (PDF)</span><span class="vr-file-name" id="vr-fssai-name">PDF only, up to 5 MB</span></label>
+            <input id="vr-fssai-pdf" type="file" accept="application/pdf,.pdf" class="visually-hidden" />
+          </fieldset>
           <label class="vr-check"><input type="checkbox" id="vr-gst" /> Do you have GST?</label>
+          <input id="vr-gstin" maxlength="15" placeholder="15-digit GSTIN" aria-label="15-digit GSTIN" hidden />
           <input id="vr-ref" placeholder="Referral Code (Optional)" aria-label="Referral Code (Optional)" />
           <input id="vr-pass" type="password" autocomplete="new-password" placeholder="Password" aria-label="Password" />
           <input id="vr-pass2" type="password" autocomplete="new-password" placeholder="Confirm Password" aria-label="Confirm Password" />
@@ -89,7 +96,7 @@
           <p class="form-err" id="vr-err" role="alert"></p>
           <button class="btn btn-ink" type="submit" id="vr-go" disabled>Create Account</button>
           <p class="vl-alt">Already have an account? <a href="vendor-login.html">Login here</a></p>
-          <p class="demo-hint">Preview: nothing is sent. The real form is at qlockit.in/auth/register?vendor=true.</p>
+          <p class="demo-hint">Preview: nothing is sent and the PDF never leaves your device. The real form is at qlockit.in/auth/register?vendor=true.</p>
         </form>
       </div>
     </section>

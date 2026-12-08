@@ -33,7 +33,7 @@
   <script src="../js/demo.js" defer></script>
   
 </head>
-<body class="demo-page">
+<body class="clean demo-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,48 +69,26 @@
 
   <main id="main">
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
-    <section class="section flow-sec login-sec hero-dark">
-      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
-      <div class="container login-wrap">
-        <div class="login-copy">
-          <span class="eyebrow on-dark">Welcome to Qlockit</span>
-          <h1 class="mega">Order ahead. <span class="hl">Skip the queue.</span></h1>
-          <p class="lead">Register Now &amp; Get Up to ₹50 in Qlockit Cash!</p>
-        </div>
-        <form class="login-card" id="login-form" novalidate>
-          <div class="lg-tabs" role="tablist">
-            <button type="button" role="tab" class="lg-tab on" data-mode="user" aria-selected="true">Username</button>
-            <button type="button" role="tab" class="lg-tab" data-mode="phone" aria-selected="false">Mobile number</button>
+    <section class="cl-page">
+      <div class="container auth-wrap">
+        <form class="cl-card auth-card" id="login-form" novalidate>
+          <p class="auth-promo">🎁 Register Now &amp; Get Up to ₹50 in Qlockit Cash!</p>
+          <div class="seg auth-tabs" role="tablist">
+            <button type="button" role="tab" class="on" data-mode="login" aria-selected="true">Log in</button>
+            <button type="button" role="tab" data-mode="create" aria-selected="false">Create account</button>
           </div>
-          <div id="mode-user">
-            <h2 id="u-title">Log in</h2>
-            <label id="u-name-row" hidden>Your name<input id="u-name" autocomplete="name" placeholder="e.g. Priya" /></label>
-            <label>Username<input id="u-user" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. priya_k" /></label>
-            <label>Password<input id="u-pass" type="password" autocomplete="current-password" placeholder="At least 6 characters" /></label>
-            <p class="form-err" id="u-err" role="alert"></p>
-            <button class="btn btn-primary" type="submit" id="u-go">Log in</button>
-            <p class="lg-switch"><span id="u-q">New to Qlockit?</span> <button class="link-btn" type="button" id="u-toggle">Create account</button></p>
-          </div>
-          <div id="mode-phone" hidden>
-            <div id="step-1">
-              <h2>Log in or sign up</h2>
-              <label>Your name<input id="lg-name" autocomplete="name" placeholder="e.g. Priya" /></label>
-              <label>Mobile number<span class="phone-in"><span>+91</span><input id="lg-phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" /></span></label>
-              <p class="form-err" id="lg-err" role="alert"></p>
-              <button class="btn btn-primary" type="submit">Get code on WhatsApp</button>
-            </div>
-            <div id="step-2" hidden>
-              <h2>Enter the 6-digit code</h2>
-              <p class="muted" id="lg-sent"></p>
-              <div class="otp" id="otp"><input inputmode="numeric" maxlength="1" aria-label="Digit" /><input inputmode="numeric" maxlength="1" aria-label="Digit" /><input inputmode="numeric" maxlength="1" aria-label="Digit" /><input inputmode="numeric" maxlength="1" aria-label="Digit" /><input inputmode="numeric" maxlength="1" aria-label="Digit" /><input inputmode="numeric" maxlength="1" aria-label="Digit" /></div>
-              <p class="demo-hint">Preview: no message is sent. Type any 6 digits.</p>
-              <p class="form-err" id="lg-err2" role="alert"></p>
-              <button class="btn btn-primary" type="submit">Verify &amp; continue</button>
-              <button class="link-btn" type="button" id="lg-change">Change number</button>
-            </div>
-          </div>
-          <p class="demo-hint">Preview: accounts stay in this browser only. Passwords are never sent anywhere.</p>
-          <p class="lg-switch">Restaurant or stall? <a href="vendor-login.html">Vendor login</a></p>
+          <h1 class="cl-h1" id="a-title">Welcome back</h1>
+          <label class="cl-label" id="a-name-row" hidden>Full name<input id="a-name" autocomplete="name" placeholder="e.g. Priya Sharma" /></label>
+          <label class="cl-label">Mobile number<span class="phone-in"><span>+91</span><input id="a-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number" /></span></label>
+          <label class="cl-label">Password<span class="pw-wrap"><input id="a-pass" type="password" autocomplete="current-password" placeholder="Password" /><button type="button" class="pw-eye" id="a-eye" aria-label="Show password">👁</button></span></label>
+          <label class="cl-label" id="a-pass2-row" hidden>Confirm password<input id="a-pass2" type="password" autocomplete="new-password" placeholder="Confirm password" /></label>
+          <button type="button" class="link-btn auth-forgot" id="a-forgot">Forgot password?</button>
+          <p class="cl-sub" id="a-forgot-msg" hidden>On qlockit.in you get a 6-digit code on WhatsApp to set a new password. In this preview, create a new account instead.</p>
+          <p class="form-err" id="a-err" role="alert"></p>
+          <button class="btn btn-ink auth-go" type="submit" id="a-go">Log in</button>
+          <a class="btn btn-outline auth-cont" id="a-cont" href="orders.html" hidden>Continue →</a>
+          <p class="cl-sub auth-hint">Preview: accounts stay in this browser only. Passwords are never sent anywhere.</p>
+          <p class="auth-alt">Restaurant or stall? <a href="vendor-login.html">Vendor login</a></p>
         </form>
       </div>
     </section>

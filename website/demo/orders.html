@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>My orders | Qlockit preview</title>
+  <title>Your orders | Qlockit preview</title>
   <meta name="description" content="A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token." />
   
   <meta name="robots" content="noindex, follow" />
@@ -13,13 +13,13 @@
   <meta property="og:site_name" content="Qlockit" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:url" content="https://qlockit.in/demo/orders.html" />
-  <meta property="og:title" content="My orders | Qlockit preview" />
+  <meta property="og:title" content="Your orders | Qlockit preview" />
   <meta property="og:description" content="A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token." />
   <meta property="og:image" content="https://qlockit.in/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="My orders | Qlockit preview" />
+  <meta name="twitter:title" content="Your orders | Qlockit preview" />
   <meta name="twitter:description" content="A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token." />
   <meta name="twitter:image" content="https://qlockit.in/assets/og-image.png" />
   
@@ -33,7 +33,7 @@
   <script src="../js/demo.js" defer></script>
   
 </head>
-<body class="demo-page">
+<body class="clean demo-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,16 +69,15 @@
 
   <main id="main">
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
-    <section class="section flow-sec">
-      <div class="container">
-        <span class="eyebrow">Customer hub</span>
-        <h1 class="mega flow-title" id="hub-title">My <span class="hl">orders</span></h1>
+    <section class="cl-page">
+      <div class="container cl-narrow">
+        <h1 class="cl-h1" id="hub-title">Your orders</h1>
         <div class="hub-grid">
           <div class="hub-orders" id="hub-orders"></div>
           <aside class="hub-side">
-            <div class="flow-card cash-card"><span>🎁 Qlockit Cash <em class="new-badge" id="hub-new" hidden>NEW</em></span><b id="hub-cash">₹0</b><small id="hub-exp">Promotional rewards from Qlockit, used at checkout after coupons.</small><a class="btn btn-lime btn-sm" href="cash.html">View Rewards</a></div>
-            <div class="flow-card refer-mini"><span>🎟️ My Coupons</span><b id="hub-coupons">0 available</b><small>Coupons Qlockit gave you. Separate from Qlockit Cash.</small><a href="coupons.html">Open My Coupons →</a></div>
-            <div class="flow-card refer-mini"><span>🤝 Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
+            <div class="cl-card qc-card"><span>🎁 Qlockit Cash <em class="new-badge" id="hub-new" hidden>NEW</em></span><b id="hub-cash">₹0</b><small id="hub-exp">Rewards from Qlockit, used at checkout after coupons.</small><a class="btn btn-ink btn-sm" href="cash.html">View Rewards</a></div>
+            <div class="cl-card hub-mini"><span>🏷️ Restaurant offers</span><b id="hub-coupons">0 available</b><small>Coupons come from restaurants. Apply them at checkout.</small><a href="coupons.html">See offers →</a></div>
+            <div class="cl-card hub-mini"><span>🤝 Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000 in Qlockit Cash.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
             <button class="link-btn" id="hub-logout" type="button" hidden>Log out</button>
           </aside>
         </div>

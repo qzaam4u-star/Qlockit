@@ -33,7 +33,7 @@
   <script src="../js/demo.js" defer></script>
   
 </head>
-<body class="demo-page">
+<body class="clean demo-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,35 +69,46 @@
 
   <main id="main">
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
-    <section class="section flow-sec order-sec hero-dark">
-      <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
-      <div class="container order-wrap" id="order-wrap">
-        <div class="token-card">
-          <span class="eyebrow">Your pickup token</span>
-          <b class="token-code" id="o-token">·····</b>
-          <p id="o-stall"></p>
-          <div class="o-slot" id="o-slot"></div>
-          <ol class="o-steps" id="o-steps">
-            <li data-s="0"><b>Scheduled</b><small>The stall has your order</small></li>
-            <li data-s="1"><b>Preparing</b><small>Your food is being made</small></li>
-            <li data-s="2"><b>Ready</b><small>Show this token at the counter</small></li>
-            <li data-s="3"><b>Completed</b><small>Enjoy your meal!</small></li>
-          </ol>
-          <p class="o-msg" id="o-msg" aria-live="polite"></p>
-          <div class="o-actions">
-            <button class="btn btn-lime" id="o-collect" type="button" hidden>I've collected my food</button>
-            <button class="btn btn-outline on-dark" id="o-cancel" type="button">Cancel order</button>
+    <section class="cl-page">
+      <div class="container cl-narrow trk" id="trk">
+        <a class="cl-back" href="orders.html">← Your orders</a>
+        <header class="trk-head">
+          <p class="cl-sub" id="o-rest"></p>
+          <h1 class="cl-h1" id="o-ref">Order</h1>
+          <p class="cl-sub" id="o-type"></p>
+        </header>
+        <div class="cl-card trk-status" id="o-status-card">
+          <div class="trk-banner" id="o-banner" hidden></div>
+          <ol class="tl" id="o-tl"></ol>
+          <div class="trk-ready" id="o-ready" hidden>
+            <span class="tr-tick" aria-hidden="true">✓</span>
+            <div><b>Your food is ready for pickup!</b><small>Show order ID <b id="o-ref2"></b> at the counter, collect your food, and tap below.</small></div>
+            <button class="btn btn-ink" id="o-collect" type="button">✅ Mark as Completed (Food Collected)</button>
           </div>
         </div>
-        <div class="o-side">
-          <h2>Order details</h2>
-          <ul class="o-items" id="o-items"></ul>
-          <div class="bill-total"><span>Paid</span><b id="o-paid">₹0</b></div>
-          <p class="muted" id="o-meta"></p>
-          <a class="btn btn-outline" href="orders.html">My orders</a>
-          <a class="o-help" href="../guides/qlockit-customer-support/index.html">Need help with this order?</a>
+        <div class="trk-facts"><div class="cl-card"><span>Your arrival</span><b id="o-arr"></b></div><div class="cl-card"><span id="o-prep-l">Prep estimate</span><b id="o-prep"></b></div></div>
+        <div class="cl-card">
+          <h2 class="cl-h2">Payment</h2>
+          <dl class="bl" id="o-pay"></dl>
+          <p class="cl-sub" id="o-refund" hidden></p>
         </div>
+        <div class="cl-card">
+          <h2 class="cl-h2">Items</h2>
+          <ul class="pc-items" id="o-items"></ul>
+          <dl class="bl" id="o-bill"></dl>
+          <p class="pc-note" id="o-note" hidden></p>
+        </div>
+        <div class="trk-actions">
+          <a class="btn btn-outline" id="o-dir" href="../index.html#" target="_blank" rel="noopener">🧭 Get Directions</a>
+          <button class="btn btn-outline danger" id="o-cancel" type="button" hidden>Cancel order</button>
+        </div>
+        <div class="cl-card trk-confirm" id="o-confirm" hidden>
+          <p id="o-confirm-t"></p>
+          <div class="pc-actions"><button class="btn btn-outline" id="o-keep" type="button">Keep order</button><button class="btn btn-ink danger" id="o-yes" type="button">Yes, cancel</button></div>
+        </div>
+        <p class="cl-sub" id="o-locked" hidden>The restaurant has accepted this order, so it can't be cancelled here. <a href="../guides/qlockit-customer-support/index.html">Contact support</a></p>
       </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </section>
   </main>
 

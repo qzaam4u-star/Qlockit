@@ -33,7 +33,7 @@
   <script src="../js/demo.js" defer></script>
   
 </head>
-<body class="demo-page vendor-auth">
+<body class="clean demo-page vendor-auth">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,7 +69,7 @@
 
   <main id="main">
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
-    <section class="section flow-sec vendor-sec">
+    <section class="cl-page">
       <div class="container vendor-wrap">
         <form class="vendor-card" id="vl-form" novalidate>
           <h1>Vendor Portal Login</h1>
@@ -84,14 +84,32 @@
           <p class="demo-hint">Preview: nothing is sent. The real Vendor Portal is at qlockit.in/vendor/login.</p>
         </form>
         <div class="vendor-dash" id="vl-dash" hidden>
-          <span class="eyebrow">Vendor dashboard preview</span>
-          <h1 class="mega flow-title">Hi <span class="hl" id="vd-name">partner</span></h1>
+          <h1 class="cl-h1">Hi <span id="vd-name">partner</span></h1>
+          <p class="cl-sub" id="vd-fssai"></p>
           <div class="vd-grid">
-            <div class="flow-card"><b>🔔 Live orders</b><small>New orders arrive with an alert. Accept, prepare and mark Ready.</small></div>
-            <div class="flow-card"><b>🍽️ Menu &amp; items</b><small>Add dishes, prices, photos and prep times.</small></div>
-            <div class="flow-card"><b>🕒 Store &amp; slots</b><small>Opening hours and pickup slots.</small></div>
-            <div class="flow-card"><b>💸 Payouts</b><small>Food bill for every completed order, settled to your bank or UPI.</small></div>
+            <div class="cl-card"><b>🔔 Live orders</b><small>New orders arrive with an alert. Accept, prepare and mark Ready.</small></div>
+            <div class="cl-card"><b>🍽️ Menu &amp; items</b><small>Add dishes, prices, photos and prep times.</small></div>
+            <div class="cl-card"><b>🕒 Store &amp; slots</b><small>Opening hours and pickup slots.</small></div>
+            <div class="cl-card"><b>💸 Payouts</b><small>Food bill for every completed order, settled to your bank or UPI.</small></div>
           </div>
+          <form class="cl-card vc-form" id="vc-form" novalidate>
+            <h2 class="cl-h2">🏷️ Your coupons</h2>
+            <p class="cl-sub">Coupons are yours: you set the discount, minimum order and validity. Customers see them on your menu and at checkout.</p>
+            <label class="cl-label">Restaurant (preview)<select id="vc-stall"></select></label>
+            <div class="vc-row">
+              <label class="cl-label">Code<input id="vc-code" maxlength="15" placeholder="e.g. TACO20" autocapitalize="characters" /></label>
+              <label class="cl-label">Discount<select id="vc-type"><option value="flat">₹ off</option><option value="percent">% off</option></select></label>
+              <label class="cl-label">Value<input id="vc-val" type="number" min="1" placeholder="20" /></label>
+            </div>
+            <div class="vc-row">
+              <label class="cl-label">Minimum order (₹)<input id="vc-min" type="number" min="0" placeholder="149" /></label>
+              <label class="cl-label">Max discount (₹, for %)<input id="vc-max" type="number" min="0" placeholder="Optional" /></label>
+              <label class="cl-label">Valid till<input id="vc-end" type="date" /></label>
+            </div>
+            <p class="form-err" id="vc-err" role="alert"></p>
+            <button class="btn btn-ink btn-sm" type="submit">Create coupon</button>
+            <ul class="vc-list" id="vc-list"></ul>
+          </form>
           <button class="link-btn" id="vd-out" type="button">Log out</button>
         </div>
       </div>
