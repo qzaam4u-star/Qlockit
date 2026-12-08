@@ -1,11 +1,11 @@
 /* Qlockit ordering preview (demo/ pages).
    A clickable preview of ordering ahead: restaurant menu, checkout (order type, arrival
-   time, instructions, restaurant coupon, Qlockit Cash), the order summary and payment,
+   time, instructions, restaurant coupon), the order summary and payment,
    and live order tracking. Nothing is sent anywhere: accounts, cart and orders live in
    this browser only (demoStore in main.js). Uses helpers from main.js.
 
    Money rules (same as qlockit.in):
-   - a restaurant coupon is applied first, then Qlockit Cash, then the rest is paid online;
+   - a restaurant coupon is applied first, then the rest is paid online;
    - online payments include the payment gateway charge (2% + 18% GST), folded into the
      amount payable, so "Total payable now" always equals what is sent to Razorpay. */
 
@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const page = location.pathname.split('/').pop();
   const run = {
     'stall.html': demoStall, 'cart.html': demoCart, 'login.html': demoLogin, 'order.html': demoOrder, 'orders.html': demoOrders,
-    'cash.html': demoCashPage, 'coupons.html': demoCouponsPage, 'vendor-login.html': demoVendorLogin,
-    'vendor-register.html': demoVendorRegister, 'admin.html': demoAdmin,
+    'coupons.html': demoCouponsPage, 'vendor-login.html': demoVendorLogin,
+    'vendor-register.html': demoVendorRegister,
   }[page];
   if (run) run();
 });
@@ -355,23 +355,15 @@ async function demoCart() {
   code.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (code.value) tryCoupon(code.value); } });
   document.getElementById('cp-remove').addEventListener('click', () => { coupon = null; draw(); });
 
-  // Qlockit Cash
-  const useCash = document.getElementById('c-use-cash');
-  const avail = user ? demoCash.available(s.id) : 0;
-  useCash.checked = avail > 0;
-  useCash.disabled = !avail;
-  useCash.addEventListener('change', () => draw());
-
   function calc() {
     const c = cartGet();
     const rows = s.menu.filter((m) => c.items[m.id]);
     const orig = r2(rows.reduce((t, m) => t + Number(m.originalPrice > m.price ? m.originalPrice : m.price) * c.items[m.id], 0));
     const sub = r2(rows.reduce((t, m) => t + Number(m.price) * c.items[m.id], 0));
     const off = coupon ? demoCoupons.discount(coupon, sub) : 0;
-    const cash = useCash.checked ? r2(Math.min(avail, sub - off)) : 0;
-    const total = r2(sub - off - cash);
+    const total = r2(sub - off);
     const fee = total > 0 ? r2(total * GATEWAY_RATE) : 0;
-    return { c, rows, orig, sub, restOff: r2(orig - sub), off, cash, total, fee, payNow: r2(total + fee) };
+    return { c, rows, orig, sub, restOff: r2(orig - sub), off, total, fee, payNow: r2(total + fee) };
   }
 
   const wrap = document.getElementById('cart-items');
@@ -402,18 +394,11 @@ async function demoCart() {
         el('button', { type: 'button', class: 'cp-chip', title: c.title, onclick: () => tryCoupon(c.code) },
           el('span', { class: 'cp-chip-code', text: c.code }), el('span', { text: demoCoupons.label(c) }))))
     );
-    // Qlockit Cash
-    const next = user && demoCash.usable(s.id).sort((a, b) => a.expiresAt - b.expiresAt)[0];
-    document.getElementById('c-cash-bal').textContent = !user
-      ? 'Log in to use your Qlockit Cash'
-      : avail ? `${money2(avail)} available here${x.cash ? ` · ${money2(x.cash)} applied` : ''}${next ? ` · expires ${demoCash.fmtDate(next.expiresAt)}` : ''}` : 'No Qlockit Cash usable at this restaurant';
-    // Bill summary: coupon and cash rows only when applied
+    // Bill summary: the coupon row only when applied
     document.getElementById('c-sub').textContent = money2(x.sub);
     document.getElementById('c-off-row').hidden = !x.off;
     document.getElementById('c-off-label').textContent = coupon ? `Coupon (${coupon.code})` : 'Coupon';
     document.getElementById('c-off').textContent = `−${money2(x.off)}`;
-    document.getElementById('c-cash-row').hidden = !x.cash;
-    document.getElementById('c-cash').textContent = `−${money2(x.cash)}`;
     document.getElementById('c-total').textContent = money2(x.total);
     document.getElementById('c-next').textContent = user ? 'Continue →' : 'Log in to continue →';
     return x;
@@ -461,13 +446,12 @@ async function demoCart() {
       x.restOff ? row('Restaurant discounts', `−${money2(x.restOff)}`, 'save') : '',
       row('Food Order Subtotal', money2(x.sub)),
       x.off ? row(`Coupon (${coupon.code})`, `−${money2(x.off)}`, 'save') : '',
-      x.cash ? row('Qlockit Cash', `−${money2(x.cash)}`, 'save') : '',
       row('Total', money2(x.total), 'tot')
     );
     document.getElementById('pc-pay').textContent = money2(x.payNow);
-    document.getElementById('pc-fine').textContent = x.fee ? 'Includes online payment charges.' : x.cash ? 'Fully covered by Qlockit Cash. Nothing to pay online.' : '';
+    document.getElementById('pc-fine').textContent = x.fee ? 'Includes online payment charges.' : '';
     document.querySelector('.pc-methods').hidden = !x.payNow;
-    document.getElementById('pc-go').textContent = x.payNow > 0 ? `Pay ${money2(x.payNow)} now` : `Confirm Order (${money2(x.cash)} Qlockit Cash)`;
+    document.getElementById('pc-go').textContent = x.payNow > 0 ? `Pay ${money2(x.payNow)} now` : 'Confirm Order';
     show(2);
   });
   document.getElementById('pc-back').addEventListener('click', () => show(1));
@@ -485,16 +469,14 @@ async function demoCart() {
     document.getElementById('paying').hidden = false;
     setTimeout(() => (payingT.textContent = x.payNow > 0 ? 'Confirming your payment…' : 'Confirming with the restaurant…'), 900);
     setTimeout(() => {
-      // Spent only once the (preview) payment goes through.
-      const spent = x.cash ? demoCash.spend(x.cash, `Used on order ${ref}`, s.id, name) : { used: 0, parts: [] };
       if (coupon) demoCoupons.use(coupon, id);
       const now = Date.now();
       const order = {
         id, ref, stallId: s.id, stallName: name, directionsUrl: safeUrl(s.directionsUrl) || '',
         otype, arrivalAt: slot, prep: prep(),
         items: x.rows.map((m) => ({ name: titleCase(m.name), qty: x.c.items[m.id], price: m.price })),
-        orig: x.orig, restOff: x.restOff, sub: x.sub, off: x.off, coupon: coupon ? coupon.code : null, cash: spent.used, cashParts: spent.parts,
-        total: x.total, fee: x.fee, paid: x.payNow, payBy: x.payNow > 0 ? 'UPI / card via Razorpay' : 'Qlockit Cash',
+        orig: x.orig, restOff: x.restOff, sub: x.sub, off: x.off, coupon: coupon ? coupon.code : null,
+        total: x.total, fee: x.fee, paid: x.payNow, payBy: 'UPI / card via Razorpay',
         note: note.value.trim(), customer: { name: u.name, phone: phoneText(u) },
         placedAt: now, acceptBy: now + ACCEPT_MINUTES * 60000, status: 'pending', at: { pending: now },
       };
@@ -507,8 +489,7 @@ async function demoCart() {
 }
 
 /* ---------- Log in / create account: mobile number and password ----------
-   Accounts are kept in this browser only: the password is stored only as a SHA-256 hash.
-   New accounts get the welcome Qlockit Cash: "Register Now & Get Up to ₹50 in Qlockit Cash!" */
+   Accounts are kept in this browser only: the password is stored only as a SHA-256 hash. */
 async function sha256(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -546,7 +527,6 @@ function demoLogin() {
   draw();
   const signIn = (user, isNew) => {
     demoStore.set('qlk-user', user);
-    if (isNew) demoCash.welcome();
     document.getElementById('a-go').textContent = isNew ? 'Account created ✓' : 'Logged in ✓';
     go(back, cont);
   };
@@ -605,7 +585,6 @@ function demoOrder() {
     row('Original item total', money2(order.orig)),
     order.restOff ? row('Restaurant discounts', `−${money2(order.restOff)}`, 'save') : '',
     order.off ? row(`Coupon (${order.coupon})`, `−${money2(order.off)}`, 'save') : '',
-    order.cash ? row('Qlockit Cash', `−${money2(order.cash)}`, 'save') : '',
     row('Total', money2(order.total), 'tot')
   );
   if (order.note) { $('o-note').hidden = false; $('o-note').replaceChildren(el('b', { text: 'Instructions: ' }), order.note); }
@@ -642,7 +621,6 @@ function demoOrder() {
     // Payment
     $('o-pay').replaceChildren(
       row('Final amount', money2(order.total)),
-      order.cash ? row('Qlockit Cash used', money2(order.cash)) : '',
       row(order.fee ? 'Paid online (incl. payment charges)' : 'Paid online', order.paid ? money2(order.paid) : '—'),
       row('Paid by', order.payBy)
     );
@@ -650,7 +628,6 @@ function demoOrder() {
     rf.hidden = !dead;
     if (dead) rf.replaceChildren(
       order.paid ? el('span', {}, el('b', { text: `Refund ${money2(order.paid)}` }), ' · Refund initiated to your original payment method · usually 5–7 working days. ') : '',
-      order.cash ? el('span', { text: `${money2(order.cash)} Qlockit Cash is back in your account. ` }) : '',
       order.coupon ? el('span', { text: `Coupon ${order.coupon} can be used again.` }) : ''
     );
     $('o-cancel').hidden = order.status !== 'pending';
@@ -677,7 +654,7 @@ function demoOrder() {
     }
   };
   $('o-cancel').addEventListener('click', () => {
-    $('o-confirm-t').replaceChildren('Cancel this order? ', order.paid ? el('b', { text: money2(order.paid) }) : '', order.paid ? ' will be refunded to your original payment method' : '', order.cash ? `${order.paid ? ' and ' : ''}${money2(order.cash)} Qlockit Cash comes back` : '', '.');
+    $('o-confirm-t').replaceChildren('Cancel this order? ', order.paid ? el('b', { text: money2(order.paid) }) : '', order.paid ? ' will be refunded to your original payment method' : '', '.');
     $('o-confirm').hidden = false;
     $('o-cancel').hidden = true;
   });
@@ -686,7 +663,6 @@ function demoOrder() {
     if (order.status !== 'pending') { $('o-confirm').hidden = true; return draw(); }
     order.status = 'cancelled';
     order.at.cancelled = Date.now();
-    demoCash.giveBack(order.cashParts, `Order ${order.ref} cancelled · returned`);
     if (order.coupon) demoCoupons.giveBack(order.id);
     save();
     $('o-confirm').hidden = true;
@@ -708,11 +684,6 @@ async function demoOrders() {
     out.hidden = false;
     out.addEventListener('click', () => { demoStore.del('qlk-user'); location.reload(); });
   }
-  const cash = demoCash.get();
-  document.getElementById('hub-cash').textContent = money2(demoCash.available());
-  document.getElementById('hub-new').hidden = !cash.notes.some((n) => !n.seen);
-  const live = cash.rewards.filter((r) => r.remaining > 0).sort((a, b) => a.expiresAt - b.expiresAt)[0];
-  if (live) document.getElementById('hub-exp').textContent = `${money(live.remaining)} expires ${demoCash.fmtDate(live.expiresAt)}`;
   const stalls = await stallsOnce();
   document.getElementById('hub-coupons').textContent = `${demoCoupons.all(stalls).filter((c) => c.endsAt > Date.now() && !demoCoupons.used(c.id)).length} available`;
   const box = document.getElementById('hub-orders');
@@ -721,7 +692,7 @@ async function demoOrders() {
       el('div', { class: 'cl-card empty-orders' },
         el('span', { text: '🧾' }),
         el('b', { text: 'No orders yet' }),
-        el('p', { class: 'cl-sub', text: user ? 'Pick a restaurant to place your first order.' : 'Log in to see your orders. Register Now & Get Up to ₹50 in Qlockit Cash!' }),
+        el('p', { class: 'cl-sub', text: user ? 'Pick a restaurant to place your first order.' : 'Log in to see your orders.' }),
         el('a', { class: 'btn btn-ink btn-sm', href: user ? '../index.html#stalls' : 'login.html', text: user ? 'Browse restaurants' : 'Log in or sign up' }))
     );
     return;
@@ -733,47 +704,6 @@ async function demoOrders() {
         el('span', { class: `or-status s-${o.status}`, text: STATUS_TEXT[o.status] || o.status }),
         el('b', { text: money2(o.total) })))
   );
-}
-
-/* ---------- My Qlockit Cash ---------- */
-function demoCashPage() {
-  const user = userGet();
-  const c = demoCash.get();
-  const sum = (k) => c.rewards.reduce((t, r) => t + (r[k] || 0), 0);
-  document.getElementById('cash-avail').textContent = money2(demoCash.available());
-  document.getElementById('cash-total').textContent = money(sum('amount'));
-  document.getElementById('cash-used').textContent = money(sum('used'));
-  document.getElementById('cash-expired').textContent = money(sum('expired'));
-  const live = c.rewards.filter((r) => r.remaining > 0).sort((a, b) => a.expiresAt - b.expiresAt)[0];
-  document.getElementById('cash-next').replaceChildren(
-    live ? `${money(live.remaining)} expires on ${demoCash.fmtDate(live.expiresAt)}` : user ? 'No Qlockit Cash right now.' : 'Register Now & Get Up to ₹50 in Qlockit Cash! ',
-    !user ? el('a', { href: 'login.html#create', text: 'Create account →' }) : ''
-  );
-  document.getElementById('cash-rewards').replaceChildren(
-    ...(c.rewards.length
-      ? c.rewards.map((r) => el('li', { class: r.remaining > 0 ? '' : 'off' },
-          el('span', { class: 'ch-i', text: '🎁' }),
-          el('div', {},
-            el('b', { text: r.reason }),
-            el('small', { text: `${r.stallName ? `Usable at ${r.stallName}` : r.lockedName ? `Usable at ${r.lockedName} (first used there)` : 'Usable at all restaurants'} · ${r.remaining > 0 ? `expires ${demoCash.fmtDate(r.expiresAt)}` : r.expired ? 'expired' : 'used'}` })),
-          el('b', { class: 'ch-amt', text: `${money(r.remaining)} / ${money(r.amount)}` })))
-      : [el('li', { class: 'muted', text: 'No rewards yet.' })])
-  );
-  const icon = { credit: '🎁', debit: '🍽️', returned: '↩︎', expired: '⌛' };
-  const sign = { credit: '+', returned: '+', debit: '−', expired: '' };
-  document.getElementById('cash-hist').replaceChildren(
-    ...(c.log.length
-      ? c.log.map((h) => el('li', { class: `ch-${h.type}` }, el('span', { class: 'ch-i', text: icon[h.type] || '•' }),
-          el('div', {}, el('b', { text: h.label }), el('small', { text: `${new Date(h.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })}${h.expiresAt ? ` · expires ${demoCash.fmtDate(h.expiresAt)}` : ''}` })),
-          el('b', { class: 'ch-amt', text: `${sign[h.type]}${money(h.amount)}` })))
-      : [el('li', { class: 'muted', text: 'No Qlockit Cash yet.' })])
-  );
-  document.getElementById('cash-notes').replaceChildren(
-    ...(c.notes.length
-      ? c.notes.map((n) => el('li', {}, n.seen ? null : el('em', { class: 'new-badge', text: 'NEW' }), el('b', { text: n.title }), el('small', { text: n.body })))
-      : [el('li', { class: 'muted', text: 'No notifications yet.' })])
-  );
-  demoCash.markSeen(); // viewing clears the NEW badge
 }
 
 /* ---------- My Coupons: restaurant offers ---------- */
@@ -798,7 +728,7 @@ async function demoCouponsPage() {
             el('div', { class: 'cc-body' },
               el('b', { text: c.code }),
               el('span', { text: `${nameOf(c.stallId)} · ${demoCoupons.label(c)}` }),
-              el('small', { text: tab === 'used' ? `Used ${demoCash.fmtDate(c.usedAt)}` : `Valid till ${demoCash.fmtDate(c.endsAt)}${c.sample ? ' · sample offer (preview)' : ''}` })),
+              el('small', { text: tab === 'used' ? `Used ${fmtDate(c.usedAt)}` : `Valid till ${fmtDate(c.endsAt)}${c.sample ? ' · sample offer (preview)' : ''}` })),
             tab === 'available' && s ? el('a', { class: 'btn btn-outline btn-sm', href: stallUrl(s), text: 'Order' }) : null);
         })
       : [el('p', { class: 'cl-sub', text: tab === 'available' ? 'No restaurant offers right now.' : 'No used coupons yet.' })]));
@@ -865,49 +795,3 @@ function demoVendorRegister() {
   });
 }
 
-/* ---------- Qlockit Cash Management (admin preview) ---------- */
-async function demoAdmin() {
-  const stalls = await stallsOnce();
-  const sel = document.getElementById('ad-stall');
-  sel.append(...stalls.map((s) => el('option', { value: s.id, text: `${titleCase(s.name)} only` })));
-  const exp = document.getElementById('ad-exp');
-  exp.value = new Date(Date.now() + 30 * 864e5).toLocaleDateString('en-CA');
-  exp.min = new Date(Date.now() + 864e5).toLocaleDateString('en-CA');
-  const draw = () => {
-    const c = demoCash.get();
-    const sum = (k) => c.rewards.reduce((t, r) => t + (r[k] || 0), 0);
-    document.getElementById('ad-stats').replaceChildren(
-      ...[['Issued', sum('amount')], ['Redeemed', sum('used')], ['Expired', sum('expired')], ['Available', demoCash.available()]].map(([l, n]) => el('div', { class: 'cl-card' }, el('b', { text: money(n) }), el('span', { text: l })))
-    );
-    document.getElementById('ad-list').replaceChildren(
-      ...(c.rewards.length
-        ? c.rewards.map((r) => el('li', {}, el('span', { class: 'ch-i', text: '🎁' }),
-            el('div', {}, el('b', { text: `${r.reason} · ${money(r.amount)}` }), el('small', { text: `${money(r.remaining)} left · ${r.stallName || 'All restaurants'}${r.lockedName ? ` (locked to ${r.lockedName})` : ''} · expires ${demoCash.fmtDate(r.expiresAt)}` })),
-            r.remaining > 0 ? el('button', { type: 'button', class: 'link-btn', text: 'Cancel unused', onclick: async () => {
-              if (!(await ask(`Cancel the unused ${money(r.remaining)} of this reward?`, 'Cancel unused', 'Keep'))) return;
-              const all = demoCash.get();
-              const x = all.rewards.find((y) => y.id === r.id);
-              all.log.unshift({ type: 'expired', amount: x.remaining, label: `${x.reason} withdrawn by Qlockit`, at: Date.now() });
-              x.remaining = 0;
-              demoStore.set('qlk-cash', all);
-              draw();
-            } }) : null))
-        : [el('li', { class: 'muted', text: 'Nothing issued yet.' })])
-    );
-  };
-  document.getElementById('ad-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const amt = Number(document.getElementById('ad-amt').value);
-    const err = document.getElementById('ad-err');
-    const until = new Date(`${exp.value}T23:59:59`).getTime();
-    if (!(amt >= 1 && amt <= 10000)) return (err.textContent = 'Enter an amount between ₹1 and ₹10,000.');
-    if (!(until > Date.now())) return (err.textContent = 'Pick an expiry date in the future.');
-    err.textContent = '';
-    const stall = stalls.find((s) => s.id === sel.value);
-    demoCash.issue(r2(amt), document.getElementById('ad-reason').value, until, '', stall ? stall.id : null, stall ? titleCase(stall.name) : '');
-    document.getElementById('ad-ok').textContent = `✓ ${money(amt)} Qlockit Cash issued${stall ? ` for ${titleCase(stall.name)}` : ''}. The customer gets a notification now.`;
-    draw();
-    demoCash.popup();
-  });
-  draw();
-}

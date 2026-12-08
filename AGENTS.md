@@ -8,6 +8,7 @@ Two independent projects live here. Work inside the right folder and run command
 ## Product decisions from the owner (keep these everywhere)
 
 - **Qlockit Cash replaces the Wallet.** Never say "wallet" to customers. Qlockit Cash is an admin-issued promotional reward: customers cannot add money, withdraw it or transfer it, and each reward can expire. Coupons are separate ("My Coupons").
+- **No Qlockit Cash on the website (owner, December 2026).** The website and its preview show restaurant coupons only: no Qlockit Cash, no ₹50 welcome offer, no My Qlockit Cash or admin Cash pages. Old guide addresses forward to `guides/restaurant-coupons/`. The build fails if a guide says "Qlockit Cash". The rules below about Qlockit Cash now apply to the app only.
 - Welcome promotion text: **"Register Now & Get Up to ₹50 in Qlockit Cash!"**
 - **Brand palette and font (approved December 2026, homepage Option A "search over food"):**
   - tomato red `#D93A25` for the brand, buttons and bands, always with white text (`#B92E1C` deeper tomato for links and hover);

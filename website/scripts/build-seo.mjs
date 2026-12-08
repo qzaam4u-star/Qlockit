@@ -42,7 +42,7 @@ const pick = (re) => {
 };
 const header = pick(/<header class="site-header">[\s\S]*?<\/header>/);
 const footer = pick(/<footer class="site-footer">[\s\S]*?<\/footer>/);
-// The "What you pay" section (fees + ₹50 offer) is shared with the home page.
+// The "What you pay" section (fees) is shared with the home page.
 const promises = pick(/<section class="section[^"]*promise-sec[^"]*" id="promises">[\s\S]*?<\/section>/);
 const trust = '<div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span>No waiting time</span></div>';
 // The shared "What you pay" section from the home page, at the end of every guide.
@@ -210,8 +210,8 @@ function guidePage(g) {
               ${g.faqs.map((f) => `<details class="g-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n              ')}
             </section>
             <div class="g-cta">
-              <div><b>Order ahead and skip the queue.</b><span>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</span></div>
-              <a class="btn btn-lime" href="${BASE}/login-selection">Register &amp; get up to ₹50 <span class="arrow" aria-hidden="true"></span></a>
+              <div><b>Order ahead and skip the queue.</b><span>Pick a stall, pay online and collect with your token.</span></div>
+              <a class="btn btn-lime" href="${BASE}/menu/food">Order now <span class="arrow" aria-hidden="true"></span></a>
             </div>
             <section class="g-related" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2><div class="g-cards">${g.related
               .map((r) => bySlug[r])
@@ -301,7 +301,7 @@ function hubPage() {
     up: 1,
     path: '/guides/',
     title: 'Qlockit Guides: Order Ahead, Payments, Refunds & Vendor Help',
-    description: 'Everything about Qlockit: how to order ahead and skip the queue, fees, UPI payments, Qlockit Cash, refunds, pickup tokens, referrals and listing your restaurant.',
+    description: 'Everything about Qlockit: how to order ahead and skip the queue, fees, UPI payments, coupons, refunds, pickup tokens, referrals and listing your restaurant.',
     keywords: ['Qlockit guide', 'Qlockit help', 'how Qlockit works', 'order ahead guide'],
     body,
     ld,
@@ -421,7 +421,7 @@ Key facts:
 - How it works: choose a restaurant, add dishes, pick a pickup slot, pay online, track the order (Scheduled → Preparing → Ready → Completed), show your token and collect.
 - Payment: 100% online while ordering, by UPI or debit/credit card. Customers pay the menu price plus ${facts.fee}. No delivery fee, nothing to pay at the counter.
 - Cancellation: allowed before the restaurant starts preparing. 100% refund if the restaurant cancels or cannot fulfil the order. Bank refunds take 5–7 working days. No refund for orders not collected in the pickup window.
-- Qlockit Cash (replaces the old Qlockit Wallet): a promotional reward issued by Qlockit, applied as a discount at checkout after coupons. It cannot be bought, topped up, withdrawn or transferred, and each reward can expire. Register Now & Get Up to ₹50 in Qlockit Cash! Refer a restaurant and earn up to ₹2,000 in Qlockit Cash per onboarded restaurant. Coupons are separate (My Coupons).
+- Coupons: each restaurant creates its own coupons (discount, minimum order, validity); a coupon works only at that restaurant and is applied at checkout.
 - For restaurants and stalls: free vendor sign-up at ${BASE}/auth/register?vendor=true. Prepaid pickup orders, no delivery riders, vendor dashboard on phone or tablet.
 - Sign-in: username and password, or name + 10-digit mobile number with a 6-digit one-time code on WhatsApp. Vendors log in at ${BASE}/vendor/login.
 - Support: ${facts.phone} (${facts.phoneHours}), ${facts.email}, Help Desk ${BASE}/help-desk
@@ -437,7 +437,7 @@ ${guides.map((g) => `- [${g.title}](${BASE}/guides/${g.slug}/): ${g.description}
 - [Home](${BASE}/): order ahead from partner stalls near you
 - [For restaurants](${BASE}/partners.html): list your restaurant, café or food stall
 - [About Qlockit](${BASE}/about)
-- [Customer Hub](${BASE}/customer-hub): Qlockit Cash, coupons, referrals, how Qlockit works
+- [Customer Hub](${BASE}/customer-hub): coupons, referrals, how Qlockit works
 - [FAQs](${BASE}/faqs)
 - [Refund policy](${BASE}/refund)
 - [Contact](${BASE}/contact)
@@ -541,10 +541,6 @@ const demoPages = [
                 <div class="cp-chips" id="cp-chips"></div>
               </div>
             </div>
-            <div class="cl-card cash-pick" id="cash-card">
-              <label class="cash-toggle"><input type="checkbox" id="c-use-cash" /><span><b>Use Qlockit Cash</b><small id="c-cash-bal">₹0 available</small></span></label>
-              <small class="cl-sub" id="c-cash-note">Qlockit Cash is a reward from Qlockit, applied after coupons.</small>
-            </div>
           </div>
           <aside class="cl-card co-bill" aria-label="Bill summary">
             <h2 class="cl-h2">Bill summary</h2>
@@ -552,7 +548,6 @@ const demoPages = [
               <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
               <div class="free"><dt>Packaging fee</dt><dd><em>FREE</em> ₹0</dd></div>
               <div class="save" id="c-off-row" hidden><dt id="c-off-label">Coupon</dt><dd id="c-off"></dd></div>
-              <div class="save" id="c-cash-row" hidden><dt>Qlockit Cash</dt><dd id="c-cash"></dd></div>
             </dl>
             <div class="bl-total"><span>Total</span><b id="c-total">₹0</b></div>
             <p class="cl-sub" id="c-who"></p>
@@ -595,7 +590,6 @@ const demoPages = [
     <section class="cl-page">
       <div class="container auth-wrap">
         <form class="cl-card auth-card" id="login-form" novalidate>
-          <p class="auth-promo">Register Now &amp; Get Up to ₹50 in Qlockit Cash!</p>
           <div class="seg auth-tabs" role="tablist">
             <button type="button" role="tab" class="on" data-mode="login" aria-selected="true">Log in</button>
             <button type="button" role="tab" data-mode="create" aria-selected="false">Create account</button>
@@ -672,9 +666,8 @@ const demoPages = [
         <div class="hub-grid">
           <div class="hub-orders" id="hub-orders"></div>
           <aside class="hub-side">
-            <div class="cl-card qc-card"><span>Qlockit Cash <em class="new-badge" id="hub-new" hidden>NEW</em></span><b id="hub-cash">₹0</b><small id="hub-exp">Rewards from Qlockit, used at checkout after coupons.</small><a class="btn btn-ink btn-sm" href="cash.html">View Rewards</a></div>
             <div class="cl-card hub-mini"><span>Restaurant offers</span><b id="hub-coupons">0 available</b><small>Coupons come from restaurants. Apply them at checkout.</small><a href="coupons.html">See offers →</a></div>
-            <div class="cl-card hub-mini"><span>Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000 in Qlockit Cash.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
+            <div class="cl-card hub-mini"><span>Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
             <button class="link-btn" id="hub-logout" type="button" hidden>Log out</button>
           </aside>
         </div>
@@ -688,57 +681,10 @@ const demoPages = [
     <section class="cl-page">
       <div class="container cl-narrow">
         <h1 class="cl-h1">Offers</h1>
-        <p class="cl-sub">Coupons come from restaurants. Qlockit Cash comes from Qlockit.</p>
+        <p class="cl-sub">Coupons come from restaurants. Each works only at its own restaurant.</p>
         <div class="offer-tiles cl-tiles">
-          <a class="cl-card offer-tile" href="login.html#create"><span class="ot-big">₹50</span><b>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</b><small>A reward from Qlockit, applied at checkout. Each reward has an expiry date.</small><i>Create account →</i></a>
           <a class="cl-card offer-tile" href="coupons.html"><b>Restaurant offers</b><small>Coupons that each restaurant sets: discount, minimum order and validity.</small><i>See offers →</i></a>
-          <a class="cl-card offer-tile" href="../guides/refer-a-restaurant/index.html"><span class="ot-big">₹2,000</span><b>Refer a restaurant</b><small>Earn up to ₹2,000 in Qlockit Cash when a stall you refer is onboarded.</small><i>Refer a stall →</i></a>
-        </div>
-      </div>
-    </section>`,
-  },
-  {
-    file: 'cash.html',
-    title: 'My Qlockit Cash | Qlockit preview',
-    body: `
-    <section class="cl-page">
-      <div class="container cl-narrow">
-        <h1 class="cl-h1">My Qlockit Cash</h1>
-        <div class="cl-card qc-hero">
-          <span>Available Qlockit Cash</span>
-          <b id="cash-avail">₹0</b>
-          <small id="cash-next">Sign up to get your welcome reward.</small>
-        </div>
-        <div class="qc-stats">
-          <div class="cl-card"><b id="cash-total">₹0</b><span>Total received</span></div>
-          <div class="cl-card"><b id="cash-used">₹0</b><span>Redeemed</span></div>
-          <div class="cl-card"><b id="cash-expired">₹0</b><span>Expired</span></div>
-        </div>
-        <div class="cl-card">
-          <h2 class="cl-h2">Your rewards</h2>
-          <ul class="rw-list" id="cash-rewards"></ul>
-        </div>
-        <div class="cash-cols">
-          <div class="cl-card">
-            <h2 class="cl-h2">History</h2>
-            <ul class="cash-hist" id="cash-hist"></ul>
-          </div>
-          <aside>
-            <div class="cl-card">
-              <h2 class="cl-h2">Notifications</h2>
-              <ul class="cash-notes" id="cash-notes"></ul>
-            </div>
-            <div class="cl-card cash-rules">
-              <b>About Qlockit Cash</b>
-              <ul>
-                <li>A reward from Qlockit, applied at checkout after any restaurant coupon.</li>
-                <li>It cannot be bought, topped up, withdrawn or sent to anyone else.</li>
-                <li>Each reward has an expiry date and may be limited to certain restaurants. Soonest-expiring rewards are used first.</li>
-                <li>A reward for all restaurants works at the first restaurant you use it at.</li>
-                <li>Cancelled or declined order? The Qlockit Cash you used comes back.</li>
-              </ul>
-            </div>
-          </aside>
+          <a class="cl-card offer-tile" href="../guides/refer-a-restaurant/index.html"><span class="ot-big">₹2,000</span><b>Refer a restaurant</b><small>Earn up to ₹2,000 when a stall you refer is onboarded.</small><i>Refer a stall →</i></a>
         </div>
       </div>
     </section>`,
@@ -750,7 +696,7 @@ const demoPages = [
     <section class="cl-page">
       <div class="container cl-narrow">
         <h1 class="cl-h1">My Coupons</h1>
-        <p class="cl-sub">Coupons come from restaurants, and each works only at its own restaurant. Your <a href="cash.html">Qlockit Cash</a> is separate and can be used on the same order.</p>
+        <p class="cl-sub">Coupons come from restaurants, and each works only at its own restaurant.</p>
         <div class="chips cl-chips" id="cp-tabs" role="tablist"></div>
         <div class="coupon-list" id="cp-list"></div>
       </div>
@@ -816,34 +762,6 @@ const demoPages = [
       </div>
     </section>`,
   },
-  {
-    file: 'admin.html',
-    title: 'Qlockit Cash Management | Qlockit preview',
-    body: `
-    <section class="cl-page">
-      <div class="container cl-narrow">
-        <h1 class="cl-h1">Qlockit Cash Management</h1>
-        <p class="cl-sub">Qlockit team · preview. In this preview the only customer is you (this browser). Issue a reward and watch the customer side update.</p>
-        <div class="qc-stats admin-stats" id="ad-stats"></div>
-        <form class="cl-card admin-form" id="ad-form" novalidate>
-          <h2 class="cl-h2">Issue Qlockit Cash</h2>
-          <label class="cl-label">Customers<select id="ad-who"><option value="me">You (this browser)</option><option value="all">All eligible customers</option></select></label>
-          <label class="cl-label">Amount (₹)<input id="ad-amt" type="number" min="1" max="10000" value="50" /></label>
-          <label class="cl-label">Reward<select id="ad-reason"><option>Welcome Bonus</option><option>Referral Reward</option><option>Festival Offer</option><option selected>Christmas Special Reward</option><option>Secret Santa Reward</option><option>Compensation</option></select></label>
-          <label class="cl-label">Usable at<select id="ad-stall"><option value="">All restaurants</option></select></label>
-          <label class="cl-label">Expires on<input id="ad-exp" type="date" /></label>
-          <p class="form-err" id="ad-err" role="alert"></p>
-          <button class="btn btn-ink" type="submit">Issue Qlockit Cash</button>
-          <p class="ok-msg" id="ad-ok" aria-live="polite"></p>
-        </form>
-        <div class="cl-card">
-          <h2 class="cl-h2">Rewards issued</h2>
-          <ul class="cash-hist" id="ad-list"></ul>
-        </div>
-        <p class="cl-sub">The real tool is in the Qlockit app for Qlockit admins: search customers, issue to one, several or all, set the reward, eligible restaurants and expiry, cancel unused rewards, see balances, history and totals. Every action is recorded.</p>
-      </div>
-    </section>`,
-  },
 ];
 const legal = JSON.parse(await readFile(join(ROOT, 'scripts', 'legal-content.json'), 'utf8'));
 await mkdir(join(ROOT, 'demo'), { recursive: true });
@@ -868,15 +786,17 @@ await writeFile(
   join(ROOT, 'explore', 'index.html'),
   `<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8" /><title>Qlockit</title><meta name="robots" content="noindex" /><link rel="canonical" href="${BASE}/" /><meta http-equiv="refresh" content="0; url=../index.html#stalls" /></head><body><p><a href="../index.html#stalls">See Qlockit partner stalls</a></p></body></html>\n`
 );
-// The old wallet guide moved: keep its address working for old links and search results.
-await mkdir(join(ROOT, 'guides', 'qlockit-wallet-and-coupons'), { recursive: true });
-await writeFile(
-  join(ROOT, 'guides', 'qlockit-wallet-and-coupons', 'index.html'),
-  `<!doctype html><html lang="en-IN"><head><meta charset="utf-8" /><title>Qlockit Cash and My Coupons</title><meta name="robots" content="noindex" /><link rel="canonical" href="${BASE}/guides/qlockit-cash-and-coupons/" /><meta http-equiv="refresh" content="0; url=../qlockit-cash-and-coupons/index.html" /></head><body><p>This guide moved to <a href="../qlockit-cash-and-coupons/index.html">Qlockit Cash and My Coupons</a>.</p></body></html>\n`
-);
+// Old guide addresses (wallet, then Qlockit Cash) now go to the restaurant coupons guide.
+for (const old of ['qlockit-wallet-and-coupons', 'qlockit-cash-and-coupons']) {
+  await mkdir(join(ROOT, 'guides', old), { recursive: true });
+  await writeFile(
+    join(ROOT, 'guides', old, 'index.html'),
+    `<!doctype html><html lang="en-IN"><head><meta charset="utf-8" /><title>Restaurant coupons</title><meta name="robots" content="noindex" /><link rel="canonical" href="${BASE}/guides/restaurant-coupons/" /><meta http-equiv="refresh" content="0; url=../restaurant-coupons/index.html" /></head><body><p>This guide moved to <a href="../restaurant-coupons/index.html">Restaurant coupons</a>.</p></body></html>\n`
+  );
+}
 
 // Fact checks: words that must never appear on the site (see AGENTS.md).
-const banned = [/10[- ]?minute/i, /within 10 min/i, /wallet/i];
+const banned = [/10[- ]?minute/i, /within 10 min/i, /wallet/i, /qlockit cash/i];
 for (const g of guides) {
   const all = JSON.stringify(g);
   for (const b of banned) if (b.test(all)) throw new Error(`Guide ${g.slug} mentions ${b}`);

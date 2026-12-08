@@ -35,7 +35,7 @@ Each search phrase has one page that should rank for it. Don't make two pages co
 | Costs | qlockit platform fee, qlockit charges, no delivery fee food app, pay with UPI food order | `/guides/fees-and-payments/` |
 | Refunds | qlockit refund, qlockit cancel order, payment deducted order not placed | `/guides/cancellation-and-refunds/` |
 | Order tracking | qlockit token, digital pickup token, qlockit order status | `/guides/pickup-token-order-status/` |
-| Wallet and offers | qlockit wallet, qlockit coupons, qlockit cashback | `/guides/qlockit-wallet-and-coupons/` |
+| Coupons and offers | qlockit coupons, qlockit offers | `/guides/restaurant-coupons/` |
 | Referral | qlockit refer and earn, refer a restaurant earn money | `/guides/refer-a-restaurant/` |
 | Account | qlockit login, qlockit sign up, qlockit vendor login | `/guides/how-to-sign-up-and-log-in/` |
 | Support | qlockit customer care number, qlockit contact, qlockit help desk | `/guides/qlockit-customer-support/` |

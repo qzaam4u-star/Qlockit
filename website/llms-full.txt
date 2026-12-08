@@ -7,7 +7,7 @@ Key facts:
 - How it works: choose a restaurant, add dishes, pick a pickup slot, pay online, track the order (Scheduled → Preparing → Ready → Completed), show your token and collect.
 - Payment: 100% online while ordering, by UPI or debit/credit card. Customers pay the menu price plus an online payment charge of 2% plus 18% GST on that charge, already included in the total. No delivery fee, nothing to pay at the counter.
 - Cancellation: allowed before the restaurant starts preparing. 100% refund if the restaurant cancels or cannot fulfil the order. Bank refunds take 5–7 working days. No refund for orders not collected in the pickup window.
-- Qlockit Cash (replaces the old Qlockit Wallet): a promotional reward issued by Qlockit, applied as a discount at checkout after coupons. It cannot be bought, topped up, withdrawn or transferred, and each reward can expire. Register Now & Get Up to ₹50 in Qlockit Cash! Refer a restaurant and earn up to ₹2,000 in Qlockit Cash per onboarded restaurant. Coupons are separate (My Coupons).
+- Coupons: each restaurant creates its own coupons (discount, minimum order, validity); a coupon works only at that restaurant and is applied at checkout.
 - For restaurants and stalls: free vendor sign-up at https://qlockit.in/auth/register?vendor=true. Prepaid pickup orders, no delivery riders, vendor dashboard on phone or tablet.
 - Sign-in: username and password, or name + 10-digit mobile number with a 6-digit one-time code on WhatsApp. Vendors log in at https://qlockit.in/vendor/login.
 - Support: +91 63643 99738 (Monday to Sunday, 9:00 AM to 11:00 PM IST), qlockitsupport@gmail.com, Help Desk https://qlockit.in/help-desk
@@ -21,10 +21,10 @@ Key facts:
 - [What is Qlockit? The order-ahead food pickup platform explained](https://qlockit.in/guides/what-is-qlockit/): Qlockit is an order-ahead platform: order and pay online from restaurants, cafés and food courts, skip the queue and pick up fresh food on time. No delivery.
 - [How to order food ahead on Qlockit and skip the queue (step by step)](https://qlockit.in/guides/how-to-order-ahead/): Step-by-step: pick a restaurant on qlockit.in, choose dishes and a pickup time, pay by UPI or card, then collect with your token. No queue, no delivery fee.
 - [Qlockit pickup tokens and order status explained](https://qlockit.in/guides/pickup-token-order-status/): What your Qlockit digital token is, what Scheduled, Preparing, Ready and Completed mean, and what to do if your order is delayed.
-- [Qlockit fees and payment methods: UPI, cards and Qlockit Cash](https://qlockit.in/guides/fees-and-payments/): How much Qlockit costs and how to pay: menu price plus the online payment charge (2% + 18% GST), paid online by UPI or card. Qlockit Cash applies as a discount.
+- [Qlockit fees and payment methods: UPI and cards](https://qlockit.in/guides/fees-and-payments/): How much Qlockit costs and how to pay: menu price plus the online payment charge (2% + 18% GST), paid online by UPI or card. Restaurant coupons apply as a discount.
 - [Qlockit cancellation and refund policy, explained simply](https://qlockit.in/guides/cancellation-and-refunds/): When you can cancel a Qlockit order, when you get a full refund, how long refunds take (5–7 working days to bank) and what happens if you don’t pick up.
-- [Qlockit Cash and My Coupons: how Qlockit rewards work](https://qlockit.in/guides/qlockit-cash-and-coupons/): Qlockit Cash is a promotional reward from Qlockit, applied as a discount at checkout. Get up to ₹50 when you register, see your rewards, expiry dates and My Coupons.
-- [Refer a restaurant to Qlockit and earn up to ₹2,000](https://qlockit.in/guides/refer-a-restaurant/): Refer your favourite restaurant, café or cloud kitchen to Qlockit. Once it is onboarded you earn up to ₹2,000 in Qlockit Cash. Here is how it works.
+- [Restaurant coupons and My Coupons on Qlockit](https://qlockit.in/guides/restaurant-coupons/): Each restaurant on Qlockit makes its own coupons: the discount, minimum order and dates. How to find them, use them at checkout and track them in My Coupons.
+- [Refer a restaurant to Qlockit and earn up to ₹2,000](https://qlockit.in/guides/refer-a-restaurant/): Refer your favourite restaurant, café or cloud kitchen to Qlockit. Once it is onboarded you earn up to ₹2,000. Here is how it works.
 - [How to list your restaurant, café or food stall on Qlockit](https://qlockit.in/guides/list-your-restaurant/): Get your restaurant, café, food court counter or food stall on Qlockit: free sign-up, prepaid pickup orders, no delivery riders. Step-by-step onboarding guide.
 - [Order-ahead pickup vs food delivery: which is better?](https://qlockit.in/guides/pickup-vs-delivery/): Order-ahead pickup vs home delivery compared: cost, freshness, waiting time and when each makes sense. Why pickup with Qlockit has no delivery fee.
 - [How to skip lunch queues at food courts, campuses and tech parks](https://qlockit.in/guides/skip-queues-food-courts-campuses-tech-parks/): Long lines at the food court, college canteen or tech-park counter? How ordering ahead lets you skip the queue, and how outlets handle peak-hour rush.
@@ -37,7 +37,7 @@ Key facts:
 - [Home](https://qlockit.in/): order ahead from partner stalls near you
 - [For restaurants](https://qlockit.in/partners.html): list your restaurant, café or food stall
 - [About Qlockit](https://qlockit.in/about)
-- [Customer Hub](https://qlockit.in/customer-hub): Qlockit Cash, coupons, referrals, how Qlockit works
+- [Customer Hub](https://qlockit.in/customer-hub): coupons, referrals, how Qlockit works
 - [FAQs](https://qlockit.in/faqs)
 - [Refund policy](https://qlockit.in/refund)
 - [Contact](https://qlockit.in/contact)
@@ -58,7 +58,7 @@ Qlockit removes waiting in line. Instead of queuing at the counter to order, pay
 
 - Order ahead from the digital menu of a restaurant, café or food stall.
 
-- Pay online with UPI or a debit or credit card, and use your Qlockit Cash rewards as a discount.
+- Pay online with UPI or a debit or credit card, and apply a restaurant coupon if you have one.
 
 - Track your order live while the kitchen prepares it.
 
@@ -89,7 +89,7 @@ Q: Is Qlockit free to use?
 A: Creating an account and browsing menus is free. When you order, you pay the restaurant’s menu price plus the online payment charge (2% plus 18% GST on that charge), already included in the total you see. There is no delivery fee because you pick up your food yourself.
 
 Q: What is the Qlockit website?
-A: The official website is qlockit.in. You can order, log in, see your Qlockit Cash, refer restaurants and contact support there.
+A: The official website is qlockit.in. You can order, log in, see your coupons, refer restaurants and contact support there.
 
 Q: Does Qlockit deliver food?
 A: No. Qlockit is an order-ahead pickup and dine-in platform. You order and pay online, then collect your food at the counter with your digital token.
@@ -102,13 +102,13 @@ A: Call +91 63643 99738 (Monday to Sunday, 9 AM to 11 PM IST), email qlockitsupp
 # How to order food ahead on Qlockit and skip the queue (step by step)
 URL: https://qlockit.in/guides/how-to-order-ahead/
 
-To order ahead on Qlockit: open qlockit.in, pick a restaurant, café or food stall, add dishes to your cart and choose your pickup time, then pay online with UPI or card (Qlockit Cash rewards apply as a discount). You get a digital token and live status updates. When your order shows Ready, go to the counter, show your token and collect your food without queuing.
+To order ahead on Qlockit: open qlockit.in, pick a restaurant, café or food stall, add dishes to your cart and choose your pickup time, then pay online with UPI or card. You get a digital token and live status updates. When your order shows Ready, go to the counter, show your token and collect your food without queuing.
 
 Steps:
 1. Find a restaurant or stall: Open qlockit.in and browse restaurants, cafés and food stalls. Filter by category such as Restaurants & Dining, Cafés & Bakery or Quick Bites, then open a digital menu.
 2. Add dishes and choose your pickup time: Add your favourite dishes to the cart and pick a pickup or dine-in slot that suits you. Each dish shows the preparation time the restaurant has set.
 3. Sign in with your mobile number: Enter your name and 10-digit mobile number. Qlockit sends a 6-digit one-time code to your number on WhatsApp.
-4. Pay online: Apply a coupon if you have one and use your Qlockit Cash, then pay the rest online with UPI or a debit or credit card. The total you see already includes the online payment charge, and that is the amount you pay.
+4. Pay online: Apply a restaurant coupon if you have one, then pay online with UPI or a debit or credit card. The total you see already includes the online payment charge, and that is the amount you pay.
 5. Get your token and track your order: You instantly see a confirmation with your unique token code, your slot and a live status page: Scheduled, Preparing, Ready, Completed.
 6. Show your token and collect: When your order is marked Ready, go to the counter, show your digital token and collect your fresh food. No queue, and nothing more to pay.
 
@@ -126,7 +126,7 @@ Try to arrive within your pickup window so your food is fresh. According to Qloc
 
 - Keep the order status page open; it changes to Ready when your food is done.
 
-- Check My Qlockit Cash and My Coupons for rewards to use next time.
+- Check My Coupons for offers to use next time.
 
 - At peak hours kitchens can take a little longer, so give yourself a few extra minutes.
 
@@ -182,10 +182,10 @@ A: No. Cancellation is allowed only before the restaurant starts preparing your 
 
 ---
 
-# Qlockit fees and payment methods: UPI, cards and Qlockit Cash
+# Qlockit fees and payment methods: UPI and cards
 URL: https://qlockit.in/guides/fees-and-payments/
 
-On Qlockit you pay the restaurant’s menu price plus the online payment charge (2% plus 18% GST on that charge), which is already in the total, and there is no delivery fee. You pay 100% of the order online while ordering, using UPI or a debit or credit card, after any coupon and Qlockit Cash. The exact total is shown before you pay, and nothing more is due at the counter.
+On Qlockit you pay the restaurant’s menu price plus the online payment charge (2% plus 18% GST on that charge), which is already in the total, and there is no delivery fee. You pay 100% of the order online while ordering, using UPI or a debit or credit card, after any coupon. The exact total is shown before you pay, and nothing more is due at the counter.
 
 ## What does an order cost?
 - Menu price: set by the restaurant or stall.
@@ -194,10 +194,10 @@ On Qlockit you pay the restaurant’s menu price plus the online payment charge 
 
 - Delivery fee: none. You pick up your order yourself.
 
-- Coupons: applied before you pay, and you can use Qlockit Cash on the rest.
+- Coupons: each restaurant’s own coupons are applied before you pay.
 
 ## Which payment methods does Qlockit accept?
-UPI, debit and credit cards, net banking through the payment gateway, Online payments are handled by verified third-party payment gateways. Qlockit Cash rewards are applied as a discount; Qlockit Cash cannot be bought or topped up.
+UPI, debit and credit cards, net banking through the payment gateway, Online payments are handled by verified third-party payment gateways. Restaurant coupons are applied as a discount.
 
 ## Why does Qlockit ask me to pay upfront?
 Paying upfront is what makes zero-wait pickup work. The restaurant only starts cooking for orders that are confirmed and paid, so your food is ready on time and you don't queue at the counter to pay.
@@ -213,7 +213,7 @@ Q: Is there a payment charge?
 A: Yes, the online payment charge: 2% plus 18% GST on that charge. It is already included in the total you see before you pay, not added as a separate fee.
 
 Q: Can I pay cash at the counter?
-A: No. Qlockit orders are paid 100% online while ordering, by UPI or card. Qlockit Cash rewards can reduce the amount.
+A: No. Qlockit orders are paid 100% online while ordering, by UPI or card. A restaurant coupon can reduce the amount.
 
 Q: Is it safe to pay on Qlockit?
 A: Payments are processed by verified third-party payment gateways, and Qlockit says it does not sell personal data.
@@ -231,12 +231,12 @@ Yes, but only before the order moves to Preparing. Once the kitchen has started 
 ## When do I get a full refund?
 - The restaurant cancels (for example, an item is unavailable): 100% refund, started immediately.
 
-- The restaurant cannot fulfil your order: 100% refund. Money you paid goes back to your original payment method and any Qlockit Cash you used comes back to your account.
+- The restaurant cannot fulfil your order: 100% refund. Money you paid goes back to your original payment method.
 
 - Payment failed, timed out or was deducted twice and no order ID was created: automatic reversal to your account.
 
 ## How long do refunds take?
-Qlockit Cash you used comes back straight away. Approved refunds to your original payment source (UPI, debit or credit card, net banking) take 5–7 working days, the standard banking timeline.
+Approved refunds to your original payment source (UPI, debit or credit card, net banking) take 5–7 working days, the standard banking timeline.
 
 ## What if I don’t pick up my order?
 No refund is given for orders that are not collected within the pickup or slot window. If you're running late, contact the outlet or Qlockit support as early as you can.
@@ -249,67 +249,56 @@ Q: Money was deducted but my order was not placed. What do I do?
 A: Refresh your Activity Center. If no order appears within a few minutes, the charge is reversed automatically to your original payment method, usually within 5–7 business days.
 
 Q: How long does a Qlockit refund take?
-A: 5–7 working days back to UPI, card or net banking. Any Qlockit Cash you used comes back straight away.
+A: 5–7 working days back to UPI, card or net banking.
 
 Q: Can I cancel after the restaurant starts cooking?
 A: No. Cancellation is allowed only before the order reaches the Preparing stage.
 
 ---
 
-# Qlockit Cash and My Coupons: how Qlockit rewards work
-URL: https://qlockit.in/guides/qlockit-cash-and-coupons/
+# Restaurant coupons and My Coupons on Qlockit
+URL: https://qlockit.in/guides/restaurant-coupons/
 
-Qlockit Cash is a promotional reward that Qlockit gives you, for example a welcome bonus of up to ₹50 when you register, a referral reward or a festival offer. At checkout you apply a coupon first, then use your Qlockit Cash on the rest. Qlockit Cash cannot be bought, topped up, withdrawn or transferred, and each reward has an expiry date. Coupons are separate and live in My Coupons.
+Coupons on Qlockit come from the restaurants themselves. Each restaurant sets its own discount, minimum order and validity dates, and a coupon works only at the restaurant that made it. Apply it at checkout before you pay. My Coupons shows your available, used and expired coupons.
 
-## How do I get Qlockit Cash?
-- Register: Register Now & Get Up to ₹50 in Qlockit Cash!
+## Where do coupons come from?
+Every partner restaurant creates its own coupons in its Qlockit account. A stall with active coupons shows an offers tag on its card, and the coupons are listed on its menu page.
 
-- Refer a restaurant: earn up to ₹2,000 in Qlockit Cash for each restaurant you refer that gets onboarded. See how referrals work.
-
-- Offers from Qlockit: festival offers, compensation and other rewards from the Qlockit team.
-
-When a reward arrives you see a message like “Congratulations! ₹50 Qlockit Cash has been added to your account.” and a NEW badge.
-
-## How do I use it?
-At checkout, apply your coupon first, then switch on Use Qlockit Cash and choose how much to use. The discount and the amount to pay are worked out for you. Rewards that expire soonest are used first.
+## How do I use a coupon?
+Add dishes from the restaurant, open your cart and apply the coupon before you pay. The discount and the amount to pay are worked out for you. The coupon must meet its minimum order and be within its dates.
 
 ## Rules
-- Qlockit Cash is a promotional credit. You cannot add money to it, withdraw it or send it to someone else.
+- A coupon works only at the restaurant that created it.
 
-- Each reward has an expiry date, shown in My Qlockit Cash with your history.
+- Each coupon has a minimum order and an expiry date.
 
-- If an order is cancelled, declined or not accepted, the Qlockit Cash you used comes back to you.
-
-- Rewards are subject to eligibility. Some rewards can be used at one restaurant only.
+- One coupon per order.
 
 ## What is My Coupons?
-Coupons are separate from Qlockit Cash. My Coupons shows your available, used and expired coupons with the code, discount, minimum order and expiry date. You can use a coupon and Qlockit Cash on the same order.
+My Coupons shows your available, used and expired coupons with the code, discount, minimum order and expiry date.
 
 ## FAQ
-Q: What is Qlockit Cash?
-A: A promotional reward from Qlockit that is applied as a discount at checkout. Register Now & Get Up to ₹50 in Qlockit Cash!
+Q: Who makes the coupons on Qlockit?
+A: Each restaurant makes its own coupons and decides the discount, the minimum order and the dates.
 
-Q: Can I add money to Qlockit Cash or withdraw it?
-A: No. Qlockit Cash can only be given by Qlockit. It cannot be bought, topped up, withdrawn or transferred.
+Q: Can I use a coupon at any restaurant?
+A: No. A coupon works only at the restaurant that created it.
 
-Q: Does Qlockit Cash expire?
-A: Yes. Each reward has an expiry date, shown in My Qlockit Cash.
-
-Q: Can I combine a coupon with Qlockit Cash?
-A: Yes. Apply the coupon first, then use Qlockit Cash on the rest.
+Q: Do coupons expire?
+A: Yes. Each coupon has an expiry date, shown in My Coupons.
 
 ---
 
 # Refer a restaurant to Qlockit and earn up to ₹2,000
 URL: https://qlockit.in/guides/refer-a-restaurant/
 
-With Qlockit’s Refer a Restaurant programme you earn up to ₹2,000 for each restaurant, café or cloud kitchen you refer that joins Qlockit. Submit the restaurant’s name, phone number and area on qlockit.in/refer-restaurant. Qlockit’s team contacts the owner, you track the status live, and the reward is credited as Qlockit Cash once the restaurant is onboarded.
+With Qlockit’s Refer a Restaurant programme you earn up to ₹2,000 for each restaurant, café or cloud kitchen you refer that joins Qlockit. Submit the restaurant’s name, phone number and area on qlockit.in/refer-restaurant. Qlockit’s team contacts the owner, you track the status live, and the reward is credited to your Qlockit account once the restaurant is onboarded.
 
 Steps:
 1. Submit the restaurant: Go to qlockit.in/refer-restaurant and enter your name and phone number, plus the restaurant name, its phone number and its location. The owner or manager name and a note are optional.
 2. Qlockit contacts them: Qlockit’s onboarding team connects with the owner.
 3. Track the status live: Your referrals are tracked under your phone number, and you can see each restaurant’s onboarding status.
-4. Get up to ₹2,000: When the restaurant is onboarded, your reward of up to ₹2,000 is credited as Qlockit Cash.
+4. Get up to ₹2,000: When the restaurant is onboarded, your reward of up to ₹2,000 is credited to your Qlockit account.
 
 ## Which places can I refer?
 Any local restaurant, café or cloud kitchen you love, including food stalls and food-court counters that get long queues. Places that would benefit most are busy at fixed times, such as lunch near offices or evenings near colleges.
@@ -325,7 +314,7 @@ Refer a restaurant now →
 
 ## FAQ
 Q: How much can I earn by referring a restaurant to Qlockit?
-A: Up to ₹2,000 per restaurant that is onboarded, credited as Qlockit Cash.
+A: Up to ₹2,000 per restaurant that is onboarded, credited to your Qlockit account.
 
 Q: When do I get the referral reward?
 A: After Qlockit’s team contacts the restaurant and it is onboarded. You can track the status live on the referral page.
@@ -429,7 +418,7 @@ To skip queues at food courts, college canteens and tech-park counters, order ah
 Everyone arrives in the same short window: the lunch hour at an office, the gap between classes, the evening rush at a food court. Each customer queues once to order and pay, then waits again while the food is made. Ordering ahead moves both steps to your phone.
 
 ## For office and tech-park teams
-Order from your desk before you leave, pick a slot, and walk up when the status says Ready. Keep an eye on My Qlockit Cash for rewards to use on busy days.
+Order from your desk before you leave, pick a slot, and walk up when the status says Ready. Keep an eye on restaurant coupons in My Coupons.
 
 ## For students
 Order between classes and collect on the way. Prices are the outlet's own, and there's no delivery fee.
@@ -442,7 +431,7 @@ Q: Can I pre-order food at a food court?
 A: Yes, at food-court counters that are on Qlockit. Order and pay online, choose a pickup time, then collect with your digital token.
 
 Q: My office canteen isn’t on Qlockit. What can I do?
-A: Refer it on qlockit.in/refer-restaurant. If it is onboarded, you can earn up to ₹2,000 in Qlockit Cash.
+A: Refer it on qlockit.in/refer-restaurant. If it is onboarded, you can earn up to ₹2,000.
 
 ---
 
@@ -499,7 +488,7 @@ Prices and availability can change. See the full live menu on Qlockit.
 
 - Add dishes and choose your pickup time.
 
-- Pay with UPI or card, and use your Qlockit Cash rewards.
+- Pay with UPI or card, and apply a restaurant coupon if there is one.
 
 - Show your token at the counter when your order is Ready.
 
@@ -549,7 +538,7 @@ Prices and availability can change. See the full live menu on Qlockit.
 
 - Add dishes and choose your pickup time.
 
-- Pay with UPI or card, and use your Qlockit Cash rewards.
+- Pay with UPI or card, and apply a restaurant coupon if there is one.
 
 - Show your token at the counter when your order is Ready.
 
@@ -570,7 +559,7 @@ A: Yes. Order and pay on Qlockit, choose a pickup time, and collect with your di
 # Qlockit login and sign up: how to create your account
 URL: https://qlockit.in/guides/how-to-sign-up-and-log-in/
 
-To log in to Qlockit, go to qlockit.in/login-selection and choose customer or vendor. Customers can sign in with a username and password, or with their name and 10-digit mobile number and a 6-digit code sent on WhatsApp. New customers: Register Now & Get Up to ₹50 in Qlockit Cash! Vendors log in at qlockit.in/vendor/login; not registered yet? Create an account from there.
+To log in to Qlockit, go to qlockit.in/login-selection and choose customer or vendor. Customers can sign in with a username and password, or with their name and 10-digit mobile number and a 6-digit code sent on WhatsApp. Vendors log in at qlockit.in/vendor/login; not registered yet? Create an account from there.
 
 ## Customer sign up and log in
 - Open qlockit.in/login-selection and choose to sign in as a customer.
@@ -578,8 +567,6 @@ To log in to Qlockit, go to qlockit.in/login-selection and choose customer or ve
 - Username and password: enter your username and password. New? Tap Create account, pick a username and a password.
 
 - Or mobile number: enter your name and 10-digit mobile number, then the 6-digit code Qlockit sends you on WhatsApp.
-
-New customers: Register Now & Get Up to ₹50 in Qlockit Cash! See how Qlockit Cash works.
 
 ## Vendor log in
 Restaurant and stall owners log in at the Vendor Portal Login with their merchant email or mobile number and password. Not registered? Tap Register your store here to create a vendor account. How listing works.

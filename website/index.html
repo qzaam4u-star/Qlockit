@@ -156,14 +156,6 @@
     },
     {
      "@type": "Question",
-     "name": "Can I use Qlockit Cash and a coupon together?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. At checkout, apply your coupon first, then use your Qlockit Cash on the remaining amount."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "How do I know my order is confirmed?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -245,7 +237,6 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="offer-bar" href="https://qlockit.in/login-selection">Register Now &amp; Get <b>Up to ₹50 in Qlockit Cash!</b> <span aria-hidden="true">→</span></a>
     <nav class="container nav" aria-label="Main">
       <a class="brand" href="index.html" aria-label="Qlockit home">
         <img src="assets/logo-dark.png" alt="Qlockit" width="71" height="38" />
@@ -276,20 +267,21 @@
   </header>
 
   <main id="main">
-    <section class="hero a-hero" id="top">
-      <div class="a-wall" id="hero-photo" aria-hidden="true"></div>
+    <section class="hero a-hero a-light" id="top">
       <div class="container a-in">
         <p class="a-pill" id="live-pill">Now live in Hyderabad</p>
-        <h1>Your food, ready when you arrive</h1>
-        <p class="lead">Order and pay on your phone. Pick it up at the counter, no queue.</p>
+        <h1>Order ahead.<span class="h1-red">Skip the queue.</span></h1>
+        <p class="lead">Order from your favourite food stalls, cafés and restaurants, pay online and pick it up at the counter with your token.</p>
         <form class="search a-search" id="hero-search" role="search" action="#stalls">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <label class="visually-hidden" for="hero-q">Search a dish, a stall or an area</label>
+          <label class="visually-hidden" for="hero-q">Search dishes or stalls</label>
           <input id="hero-q" name="q" type="search" placeholder="Dishes or stalls" autocomplete="off" />
-          <button class="btn btn-lime" type="submit">Search</button>
+          <button class="btn btn-primary" type="submit">Search</button>
         </form>
+        <p class="a-note">No delivery fee · No packaging fee · Pay by UPI or card</p>
         <div class="hero-actions a-links"></div>
       </div>
+      <div class="a-wall" id="hero-photo" aria-hidden="true"></div>
     </section>
 
     <section class="a-cats-sec" aria-label="Food types">
@@ -339,7 +331,6 @@
       <div class="container">
         <h2 id="offers-h">Offers</h2>
         <div class="promo-row">
-          <a class="promo p-cash reg-cap" href="https://qlockit.in/login-selection"><div><b>Up to ₹50 Qlockit Cash</b><span>When you register</span></div><img alt="" loading="lazy" hidden /></a>
           <a class="promo p-coupon" href="#stalls"><div><b>Restaurant coupons</b><span>Each stall sets its own. Look for the offers tag on a card.</span></div><img alt="" loading="lazy" hidden /></a>
           <a class="promo p-free" href="#promises"><div><b>₹0 delivery, ₹0 packaging</b><span>You pick it up yourself</span></div><img alt="" loading="lazy" hidden /></a>
         </div>
@@ -364,7 +355,7 @@
             <div class="sc-visual" aria-hidden="true">
               <div class="mock mock-pay"><small>Total payable now</small><b>₹169</b><span class="mp-btn">Pay with UPI or card</span></div>
             </div>
-            <div class="sc-cap"><span class="sc-n">2</span><div><b>Pay online</b><small>Apply a restaurant coupon, then your Qlockit Cash. The kitchen starts on your order.</small></div></div>
+            <div class="sc-cap"><span class="sc-n">2</span><div><b>Pay online</b><small>Apply a restaurant coupon if you have one. The kitchen starts on your order.</small></div></div>
           </li>
           <li class="step-card">
             <div class="sc-visual" aria-hidden="true">
@@ -402,10 +393,6 @@
             <p>Your food is timed for when you arrive. Show your token and collect it.</p>
           </div>
         </div>
-        <div class="offer-card">
-          <div><b>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</b><p>Qlockit Cash is a reward from Qlockit that comes off your bill at checkout. It can’t be bought, withdrawn or transferred, and each reward has an expiry date.</p></div>
-          <a class="btn btn-lime" href="https://qlockit.in/login-selection">Register</a>
-        </div>
       </div>
     </section>
 
@@ -419,7 +406,7 @@
           <article class="f-card"><span class="fi fi-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span><h3>Pickup or dine-in slots</h3><p>Choose when you’ll arrive. Your food is timed for then, for takeaway or dine-in.</p></article>
           <article class="f-card"><span class="fi fi-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Stalls near you</h3><p>Search by dish, stall or area and see which partner stalls are open now.</p></article>
           <article class="f-card"><span class="fi fi-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><h3>Restaurant coupons</h3><p>Each restaurant makes its own coupons: the discount, the minimum order and the dates. They work only at that restaurant and show in My Coupons.</p></article>
-          <article class="f-card"><span class="fi fi-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M9 12h6M11 9c2 0 3 1 3 3s-1 3-3 3l3 3"/></svg></span><h3>Qlockit Cash</h3><p>Rewards that Qlockit gives you, each with a value and expiry date. At checkout the coupon comes off first, then your Qlockit Cash. <a href="https://qlockit.in/refer-restaurant">Refer a restaurant</a> to earn up to ₹2,000.</p></article>
+          <article class="f-card"><span class="fi fi-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><h3>Pay online, before you go</h3><p>Pay by UPI or card. The total you see already includes everything, so there is nothing to pay at the counter.</p></article>
         </div>
       </div>
     </section>
@@ -470,7 +457,6 @@
             <details><summary>Is Qlockit a delivery app?</summary><p>No. Qlockit is for pickup and dine-in. You collect your food at the counter, which is why there's no delivery fee and your food is fresh from the kitchen.</p></details>
             <details><summary>How much does it cost?</summary><p>You pay the stall's menu price and the online payment charge (2% plus 18% GST on that 2%). Both are already in the total you see before you pay. There are no packaging or delivery fees.</p></details>
             <details><summary>Can I cancel my order?</summary><p>Yes, any time before the stall starts preparing your food.</p></details>
-            <details><summary>Can I use Qlockit Cash and a coupon together?</summary><p>Yes. At checkout, apply your coupon first, then use your Qlockit Cash on the remaining amount. Qlockit Cash is a promotional reward: it cannot be bought, withdrawn or transferred, and each reward can expire.</p></details>
             <details><summary>How do I know my order is confirmed?</summary><p>You'll see an instant confirmation with your token code, pickup slot and a live status page.</p></details>
             <details><summary>I paid but didn't get a confirmation. What now?</summary><p>Refresh your Activity Center. If it still doesn't update within a few minutes, any unallocated charge is automatically refunded to your original payment method. You can also reach us at the <a href="https://qlockit.in/help-desk">Help Desk</a>.</p></details>
           </div>
@@ -496,10 +482,10 @@
           <!-- seo:guides:start -->
           <a class="g-card" href="guides/what-is-qlockit/"><b>What is Qlockit?</b><span>Qlockit is an order-ahead platform: order and pay online from restaurants, cafés and food courts, skip the queue and pick up fresh food on time. No delivery.</span></a>
           <a class="g-card" href="guides/how-to-order-ahead/"><b>How to order ahead on Qlockit</b><span>Step-by-step: pick a restaurant on qlockit.in, choose dishes and a pickup time, pay by UPI or card, then collect with your token. No queue, no delivery fee.</span></a>
-          <a class="g-card" href="guides/fees-and-payments/"><b>Fees &amp; payment methods</b><span>How much Qlockit costs and how to pay: menu price plus the online payment charge (2% + 18% GST), paid online by UPI or card. Qlockit Cash applies as a discount.</span></a>
+          <a class="g-card" href="guides/fees-and-payments/"><b>Fees &amp; payment methods</b><span>How much Qlockit costs and how to pay: menu price plus the online payment charge (2% + 18% GST), paid online by UPI or card. Restaurant coupons apply as a discount.</span></a>
           <a class="g-card" href="guides/cancellation-and-refunds/"><b>Cancellations &amp; refunds</b><span>When you can cancel a Qlockit order, when you get a full refund, how long refunds take (5–7 working days to bank) and what happens if you don’t pick up.</span></a>
           <a class="g-card" href="guides/list-your-restaurant/"><b>List your restaurant on Qlockit</b><span>Get your restaurant, café, food court counter or food stall on Qlockit: free sign-up, prepaid pickup orders, no delivery riders. Step-by-step onboarding guide.</span></a>
-          <a class="g-card" href="guides/refer-a-restaurant/"><b>Refer a restaurant &amp; earn ₹2,000</b><span>Refer your favourite restaurant, café or cloud kitchen to Qlockit. Once it is onboarded you earn up to ₹2,000 in Qlockit Cash. Here is how it works.</span></a>
+          <a class="g-card" href="guides/refer-a-restaurant/"><b>Refer a restaurant &amp; earn ₹2,000</b><span>Refer your favourite restaurant, café or cloud kitchen to Qlockit. Once it is onboarded you earn up to ₹2,000. Here is how it works.</span></a>
           <!-- seo:guides:end -->
         </div>
       </div>

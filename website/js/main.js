@@ -15,8 +15,7 @@ const ROOT = new URL('../', document.currentScript?.src || location.href).href;
 // Demo mode (<html data-demo>): the shareable preview keeps visitors on this site.
 // Links to the live app open the demo ordering pages in demo/ or the matching guide instead.
 const DEMO = document.documentElement.hasAttribute('data-demo');
-// Welcome Qlockit Cash (₹): "Register Now & Get Up to ₹50 in Qlockit Cash!". Used in the example bill.
-const WELCOME_CASH = 50;
+const fmtDate = (t) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 // Feature board: switch the cards between what customers get and what restaurants get.
 function setupBoard() {
@@ -348,8 +347,7 @@ function setupBuild(stalls) {
   const draw = () => {
     const rows = [...cart.values()];
     const sub = rows.reduce((t, r) => t + Number(r.m.price || 0) * r.qty, 0);
-    const off = sub > 0 ? Math.min(WELCOME_CASH, sub) : 0;
-    const total = Math.max(0, Math.round((sub - off) * 100) / 100);
+    const total = Math.round(sub * 100) / 100;
     const tray = document.getElementById('tray');
     tray.replaceChildren(
       ...(rows.length
@@ -368,9 +366,6 @@ function setupBuild(stalls) {
         : [el('li', { class: 'muted', text: 'No dishes yet' })])
     );
     document.getElementById('bill-sub').textContent = money(sub);
-    const offRow = document.getElementById('bill-off');
-    offRow.textContent = `−${money(off)}`;
-    offRow.closest('div').hidden = !WELCOME_CASH;
     const totalEl = document.getElementById('bill-total');
     totalEl.textContent = money(total);
     totalEl.classList.remove('bump');
@@ -539,9 +534,6 @@ function setupDemoLinks() {
     if (to) { e.preventDefault(); location.href = to; }
   }, true);
   setupAuthUi();
-  const user = demoStore.get('qlk-user');
-  const unseen = demoCash.get().notes.filter((x) => !x.seen);
-  demoCash.popup();
   heroRewards();
   addEventListener('storage', heroRewards);
   addEventListener('pageshow', heroRewards);
@@ -574,7 +566,6 @@ function setupAuthUi() {
       const box = el('div', { class: 'menu-acct', 'data-auth': 'in', hidden: true },
         el('div', { class: 'ma-head' }, el('span', { class: 'acct-av', 'aria-hidden': 'true' }), el('span', {}, el('b', { class: 'ma-name' }), el('small', { class: 'ma-phone' }))),
         el('a', { class: 'menu-item', href: ROOT + 'demo/orders.html' }, 'My orders'),
-        el('a', { class: 'menu-item', href: ROOT + 'demo/cash.html' }, 'Qlockit Cash ', el('b', { class: 'ma-cash' })),
         el('a', { class: 'menu-item', href: ROOT + 'demo/coupons.html' }, 'My Coupons'),
         el('button', { type: 'button', class: 'menu-item ma-out', onclick: () => { demoStore.del('qlk-user'); location.reload(); } }, '↩ Log out'));
       first ? first.after(box) : panel.prepend(box);
@@ -582,7 +573,7 @@ function setupAuthUi() {
   };
   mk();
   applyAuthUi();
-  addEventListener('storage', (e) => { if (!e.key || e.key === 'qlk-user' || e.key === 'qlk-cash') applyAuthUi(); });
+  addEventListener('storage', (e) => { if (!e.key || e.key === 'qlk-user') applyAuthUi(); });
   addEventListener('pageshow', (e) => { if (e.persisted) applyAuthUi(); });
   addEventListener('focus', applyAuthUi);
 }
@@ -596,15 +587,6 @@ function applyAuthUi() {
   document.querySelectorAll('.acct-name').forEach((n) => { n.textContent = first; });
   document.querySelectorAll('.ma-name').forEach((n) => { n.textContent = user ? `Hi, ${first}` : ''; });
   document.querySelectorAll('.ma-phone').forEach((n) => { n.textContent = user && user.phone ? `+91 ${user.phone}` : ''; });
-  const cash = user ? demoCash.available() : 0;
-  document.querySelectorAll('.ma-cash').forEach((n) => { n.textContent = user ? rupees(cash) : ''; });
-  // NEW badge for unseen Qlockit Cash on "My orders".
-  const unseen = user ? demoCash.get().notes.some((x) => !x.seen) : false;
-  document.querySelectorAll('.nav-orders').forEach((a) => {
-    const b = a.querySelector('.new-badge');
-    if (unseen && !b) a.append(el('em', { class: 'new-badge', text: 'NEW' }));
-    if (!unseen && b) b.remove();
-  });
   // The menu page's own account row.
   const row = document.getElementById('sh-acct');
   if (row) {
@@ -612,8 +594,8 @@ function applyAuthUi() {
     row.replaceChildren(...(user
       ? [el('span', { class: 'sa-hi' }, el('span', { class: 'acct-av', 'aria-hidden': 'true', text: initials }), `Hi, ${first}`),
          el('a', { href: ROOT + 'demo/orders.html', text: 'My orders' }),
-         el('a', { href: ROOT + 'demo/cash.html' }, 'Qlockit Cash ', el('b', { text: rupees(cash) }))]
-      : [el('span', { class: 'sa-hi', text: 'Log in to place an order and use your rewards.' }),
+         el('a', { href: ROOT + 'demo/coupons.html', text: 'My Coupons' })]
+      : [el('span', { class: 'sa-hi', text: 'Log in to place an order and use restaurant coupons.' }),
          el('a', { class: 'sa-login', href: ROOT + 'demo/login.html', text: 'Log in / Sign up' })]));
   }
 }
@@ -632,146 +614,27 @@ const demoStore = (() => {
     del(k) { if (ls) return ls.removeItem(k); const a = all(); delete a[k]; window.name = JSON.stringify(a); },
   };
 })();
-// Qlockit Cash in the preview (same rules as the app, kept in this browser only):
-// promotional rewards issued by Qlockit; cannot be bought, withdrawn or transferred;
-// each reward expires; soonest expiry is used first; returned if an order is cancelled.
-const demoCash = (() => {
-  const DAY = 864e5;
-  const empty = { rewards: [], log: [], notes: [] };
-  const get = () => {
-    const c = demoStore.get('qlk-cash') || empty;
-    let changed = false;
-    for (const r of c.rewards) {
-      if (r.remaining > 0 && r.expiresAt <= Date.now()) {
-        c.log.unshift({ type: 'expired', amount: r.remaining, label: `${r.reason} expired`, at: r.expiresAt });
-        r.expired = (r.expired || 0) + r.remaining;
-        r.remaining = 0;
-        changed = true;
-      }
-    }
-    if (changed) demoStore.set('qlk-cash', c);
-    return c;
-  };
-  const set = (c) => demoStore.set('qlk-cash', c);
-  const fmtDate = (t) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-  const round = (n) => Math.round(n * 100) / 100;
-  const api = {
-    get,
-    fmtDate,
-    // Rewards usable at a restaurant: limited ones only there; a Qlockit-wide one works at the
-    // first restaurant it is used at (until the owner confirms the RBI position).
-    usable: (stallId) => get().rewards.filter((r) => r.remaining > 0 && (!stallId || ((!r.stallId || r.stallId === stallId) && (!r.lockedTo || r.lockedTo === stallId)))),
-    available: (stallId) => round(api.usable(stallId).reduce((t, r) => t + r.remaining, 0)),
-    issue(amount, reason, expiresAt, note = '', stallId = null, stallName = '') {
-      const c = get();
-      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      c.rewards.unshift({ id, amount, remaining: amount, used: 0, reason, expiresAt, at: Date.now(), note, stallId, stallName, lockedTo: null, lockedName: '' });
-      c.log.unshift({ type: 'credit', amount, label: reason, at: Date.now(), expiresAt });
-      c.notes.unshift({ id, title: `Congratulations! ₹${amount} Qlockit Cash has been added to your account.`, body: `${reason} · ${stallName ? `use at ${stallName} ` : ''}before ${fmtDate(expiresAt)}`, at: Date.now(), seen: false, popped: false });
-      set(c);
-    },
-    welcome() {
-      if (get().rewards.some((r) => r.reason === 'Welcome Bonus')) return;
-      api.issue(WELCOME_CASH, 'Welcome Bonus', Date.now() + 30 * DAY);
-    },
-    // Use up to `amount` at a restaurant (soonest expiry first). Returns the parts so they can be given back.
-    spend(amount, label, stallId, stallName = '') {
-      const c = get();
-      let left = round(amount);
-      const parts = [];
-      const ok = new Set(api.usable(stallId).map((r) => r.id));
-      for (const r of [...c.rewards].filter((x) => ok.has(x.id)).sort((a, b) => a.expiresAt - b.expiresAt)) {
-        if (left <= 0) break;
-        const take = round(Math.min(r.remaining, left));
-        r.remaining = round(r.remaining - take);
-        r.used = round((r.used || 0) + take);
-        if (!r.stallId && !r.lockedTo) { r.lockedTo = stallId; r.lockedName = stallName; }
-        parts.push({ id: r.id, amount: take });
-        left = round(left - take);
-      }
-      const used = round(amount - left);
-      if (used) c.log.unshift({ type: 'debit', amount: used, label, at: Date.now() });
-      set(c);
-      return { used, parts };
-    },
-    giveBack(parts, label) {
-      if (!parts || !parts.length) return 0;
-      const c = get();
-      let total = 0;
-      for (const p of parts) {
-        const r = c.rewards.find((x) => x.id === p.id);
-        if (!r) continue;
-        r.remaining = round(r.remaining + p.amount);
-        r.used = round((r.used || 0) - p.amount);
-        if (!r.used) { r.lockedTo = null; r.lockedName = ''; }
-        if (r.expiresAt <= Date.now() + DAY) r.expiresAt = Date.now() + 7 * DAY;
-        total += p.amount;
-      }
-      c.log.unshift({ type: 'returned', amount: round(total), label, at: Date.now() });
-      set(c);
-      return round(total);
-    },
-    markSeen() {
-      const c = get();
-      c.notes.forEach((x) => (x.seen = x.popped = true));
-      set(c);
-    },
-    // "Congratulations! ₹50 Qlockit Cash has been added to your account." once per credit.
-    popup() {
-      const c = get();
-      const n = c.notes.find((x) => !x.popped);
-      if (!n || document.querySelector('.cash-pop')) return;
-      n.popped = true;
-      set(c);
-      const close = () => box.remove();
-      const box = el('div', { class: 'cash-pop', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'cash-pop-t' },
-        el('div', { class: 'cash-pop-card' },
-          el('b', { id: 'cash-pop-t', text: n.title }),
-          el('small', { text: n.body }),
-          el('a', { class: 'btn btn-primary', href: ROOT + 'demo/cash.html', text: 'View Rewards' }),
-          el('button', { type: 'button', class: 'link-btn', text: 'Later', onclick: close })));
-      box.addEventListener('click', (e) => { if (e.target === box) close(); });
-      document.body.append(box);
-      box.querySelector('a').focus();
-    },
-  };
-  return api;
-})();
-// Home hero for a signed-in customer: the "New here? Register…" line and the offer bar give way
-// to a "Your rewards" toggle that lists Qlockit Cash rewards and restaurant coupons together.
-// The two stay separate products: each row says which one it is and where it works.
+// Home hero for a signed-in customer: a "Your coupons" toggle listing restaurant coupons they can use.
 let heroStalls = [];
 function heroRewards() {
   if (!DEMO) return;
   const user = demoStore.get('qlk-user');
-  // The welcome offer is only for people who haven't registered yet.
-  document.querySelectorAll('.offer-card, .offer-bar').forEach((n) => (n.hidden = !!user));
-  document.querySelectorAll('.reg-cap').forEach((n) => (n.hidden = !!user));
   const actions = document.querySelector('#top .hero-actions');
   if (!actions) return;
-  const reg = actions.querySelector('.reg-link');
-  const bar = document.querySelector('.offer-bar');
   actions.querySelector('.hero-rewards')?.remove();
-  if (reg) reg.hidden = !!user;
-  if (bar) bar.hidden = !!user;
   if (!user) return;
-  const cash = demoCash.get().rewards.filter((r) => r.remaining > 0);
   const nameOf = (id) => titleCase(heroStalls.find((x) => x.id === id)?.name || '');
-  const coupons = heroStalls.length ? demoCoupons.all(heroStalls).filter((c) => c.endsAt > Date.now() && !demoCoupons.used(c.id)) : [];
-  const rows = [
-    ...cash.map((r) => ({ at: r.expiresAt, kind: 'Qlockit Cash', main: `${rupees(r.remaining)} · ${r.reason}`, sub: `${r.stallName ? `Only at ${r.stallName}` : 'Used at checkout after any coupon'} · expires ${demoCash.fmtDate(r.expiresAt)}`, href: ROOT + 'demo/cash.html' })),
-    ...coupons.map((c) => ({ at: c.endsAt, kind: 'Restaurant coupon', main: `${demoCoupons.label(c)} · code ${c.code}`, sub: `Only at ${nameOf(c.stallId)} · valid till ${demoCash.fmtDate(c.endsAt)}${c.sample ? ' · sample offer (preview)' : ''}`, href: stallUrl({ id: c.stallId, vendorType: 'food' }) })),
-  ].sort((a, b) => a.at - b.at);
-  const total = demoCash.available();
-  const summary = [total > 0 ? `${rupees(total)} Qlockit Cash` : '', coupons.length ? `${coupons.length} coupon${coupons.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ') || 'No rewards right now';
+  const coupons = heroStalls.length ? demoCoupons.all(heroStalls).filter((c) => c.endsAt > Date.now() && !demoCoupons.used(c.id)).sort((a, b) => a.endsAt - b.endsAt) : [];
+  if (!coupons.length) return;
+  const summary = `${coupons.length} coupon${coupons.length > 1 ? 's' : ''}`;
   const list = el('ul', { class: 'hr-list', id: 'hr-list', hidden: true },
-    ...(rows.length ? rows.map((r) => el('li', {}, el('a', { href: r.href },
-      el('span', { class: 'hr-kind' + (r.kind === 'Qlockit Cash' ? ' cash' : ''), text: r.kind }),
-      el('b', { text: r.main }), el('small', { text: r.sub }))))
-      : [el('li', { class: 'hr-empty', text: 'Rewards from Qlockit and offers from restaurants will show up here.' })]),
-    el('li', { class: 'hr-links' }, el('a', { href: ROOT + 'demo/cash.html', text: 'My Qlockit Cash' }), el('a', { href: ROOT + 'demo/coupons.html', text: 'My Coupons' })));
+    ...coupons.map((c) => el('li', {}, el('a', { href: stallUrl({ id: c.stallId, vendorType: 'food' }) },
+      el('span', { class: 'hr-kind', text: 'Restaurant coupon' }),
+      el('b', { text: `${demoCoupons.label(c)} · code ${c.code}` }),
+      el('small', { text: `Only at ${nameOf(c.stallId)} · valid till ${fmtDate(c.endsAt)}${c.sample ? ' · sample offer (preview)' : ''}` })))),
+    el('li', { class: 'hr-links' }, el('a', { href: ROOT + 'demo/coupons.html', text: 'My Coupons' })));
   const btn = el('button', { type: 'button', class: 'hr-toggle', 'aria-expanded': 'false', 'aria-controls': 'hr-list' },
-    el('span', {}, 'Your rewards: ', el('b', { text: summary })), el('span', { class: 'hr-caret', 'aria-hidden': 'true' }));
+    el('span', {}, 'Your coupons: ', el('b', { text: summary })), el('span', { class: 'hr-caret', 'aria-hidden': 'true' }));
   btn.addEventListener('click', () => { list.hidden = !list.hidden; btn.setAttribute('aria-expanded', String(!list.hidden)); });
   actions.append(el('div', { class: 'hero-rewards' }, btn, list));
 }
@@ -794,8 +657,8 @@ function offerBox(s, all) {
       el('span', { class: 'so-label', text: demoCoupons.label(c) }),
       el('small', { text: [c.code ? `Code ${c.code}` : '', c.minOrder > 0 ? `min. order ₹${c.minOrder}` : '', c.endsAt ? `valid till ${new Date(c.endsAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : '', c.sample ? 'sample (preview)' : ''].filter(Boolean).join(' · ') }))));
 }
-// Restaurant coupons in the preview. Coupons belong to restaurants (vendors set them);
-// Qlockit Cash is separate. Sample offers are marked as samples; a vendor can add their own
+// Restaurant coupons in the preview. Coupons belong to restaurants (vendors set them).
+// Sample offers are marked as samples; a vendor can add their own
 // in the vendor dashboard preview. Each coupon can be used once per customer.
 const demoCoupons = (() => {
   const DAY = 864e5;
@@ -1029,15 +892,15 @@ function setupStalls() {
     const pick = [];
     const seen = new Set();
     for (const d of [...dishes].sort(() => Math.random() - 0.5)) {
-      if (pick.length >= 4) break;
+      if (pick.length >= 5) break;
       if (seen.has(d.imageUrl)) continue;
       seen.add(d.imageUrl);
       pick.push(d);
     }
     if (band && band.classList.contains('a-wall')) {
       // Option A hero: a wall of real partner dishes behind the search box.
-      // One calm photo, not a collage: text stays easy to read.
-      band.replaceChildren(...pick.slice(0, 1).map((d) => el('img', { src: safeUrl(d.imageUrl), alt: '', loading: 'eager', decoding: 'async' })));
+      // A row of real partner dishes under the text (never behind it).
+      band.replaceChildren(...pick.map((d, i) => el('span', { class: 'aw-tile' }, el('img', { src: safeUrl(d.imageUrl), alt: '', loading: i < 2 ? 'eager' : 'lazy', decoding: 'async' }))));
     } else if (band) {
       band.replaceChildren(...pick.map((d, i) => el('a', { class: 'db-tile' + (i === 1 ? ' raised' : ''), href: stallUrl(d.stall) },
         el('img', { src: safeUrl(d.imageUrl), alt: titleCase(d.name), loading: i < 2 ? 'eager' : 'lazy', decoding: 'async' }),
