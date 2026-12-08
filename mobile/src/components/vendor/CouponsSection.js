@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { supabase } from '../../lib/supabase';
 import { Badge, Btn, Chips, Empty, ErrorText, Field, Loading, Panel, dbq, ui, useAction, useLoader } from './ui';
-import { colors } from '../../theme';
 
 // Coupons: discount codes for this store. Customers enter them at checkout.
 const blank = { code: '', title: '', type: 'percent', value: '', max_discount: '', min_order: '', usage_limit: '', per_customer: '1', starts: '', ends: '' };
@@ -154,7 +153,7 @@ function CouponForm({ initial, storeId, onCancel, onSaved }) {
     });
 
   return (
-    <View style={[ui.card, { gap: 12, borderColor: colors.navy }]}>
+    <View style={[ui.card, { gap: 12, borderColor: '#10143F' }]}>
       <Text style={ui.strong}>{f.id ? 'Edit coupon' : 'New coupon'}</Text>
       <View style={ui.twoCol}>
         <Field style={ui.col} label="CODE *" value={f.code} onChangeText={(v) => set('code')(v.toUpperCase().replace(/[^A-Z0-9_-]/g, ''))} autoCapitalize="characters" maxLength={20} placeholder="DOSA10" />

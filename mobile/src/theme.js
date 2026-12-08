@@ -1,49 +1,46 @@
-// QLOCKIT brand system. ORDER AHEAD. SKIP THE QUEUE.
-// Spice palette: muted charcoal surfaces, mustard highlights on dark, chili red for links
-// and active states, warm cream background. Key names are kept from the old navy/lime
-// theme so every screen picks up the new colours without code changes.
+// QLOCKIT brand system. ORDER AHEAD. SKIP THE WAIT.
+// Deep navy surfaces, lime for the one main action on a screen, off-white background.
 export const colors = {
-  navy: '#2B2725', // muted charcoal: primary dark surface
-  navy2: '#3D3734', // lighter charcoal
-  lime: '#D9A23A', // toasted mustard: highlight on dark surfaces
-  primary: '#C8312A', // chili red: links, active chips, highlights on light surfaces
-  primaryDark: '#2B2725',
-  ink: '#2B2725', // main call-to-action buttons (charcoal with mustard text)
-  text: '#221E1C',
-  muted: '#6E635C',
-  faint: '#9A8F86',
-  border: '#E6DACB',
-  background: '#F6EFE4', // warm cream
-  card: '#FFFAF2',
-  tint: '#F3E7D6', // soft cream tint for chips and info boxes
-  limeTint: '#F6E3BC', // mustard tint
-  paprika: '#E0662F', // promotional accents
-  open: '#4E7A3A',
-  closed: '#C8312A',
+  navy: '#10143F', // primary brand colour
+  navy2: '#1B2166', // secondary brand colour
+  lime: '#D4FF2A', // highlight / action
+  primary: '#1B2166', // links, active chips, highlights on light surfaces
+  primaryDark: '#10143F',
+  ink: '#10143F', // main call-to-action buttons (navy with lime text)
+  text: '#10143F',
+  muted: '#5F6388',
+  faint: '#8A8DAA',
+  border: '#E2E4F3',
+  background: '#F4F5FF',
+  card: '#FFFFFF',
+  tint: '#ECEEFF', // soft navy tint for chips and info boxes
+  limeTint: '#F3FFC9',
+  open: '#12A150',
+  closed: '#E5484D',
   warn: '#B45309',
   warnBg: '#FFF4DB',
-  offer: '#C8312A',
-  offerBg: '#FBE6DF',
-  veg: '#2E7D32',
+  offer: '#1B2166',
+  offerBg: '#ECEEFF',
+  veg: '#12A150',
   nonVeg: '#C62828',
-  star: '#D9A23A',
+  star: '#12A150',
 };
 
-// Outfit for everything: medium weights for headings, regular for text.
+// Bricolage Grotesque for headings and numbers, DM Sans for everything else.
 // Names match the keys loaded with useFonts in src/app/_layout.js.
 export const font = {
-  display: 'Outfit_600SemiBold',
-  displayBold: 'Outfit_600SemiBold',
-  displaySemi: 'Outfit_500Medium',
-  regular: 'Outfit_400Regular',
-  medium: 'Outfit_500Medium',
-  semibold: 'Outfit_600SemiBold',
-  bold: 'Outfit_700Bold',
-  black: 'Outfit_700Bold',
+  display: 'BricolageGrotesque_800ExtraBold',
+  displayBold: 'BricolageGrotesque_700Bold',
+  displaySemi: 'BricolageGrotesque_600SemiBold',
+  regular: 'DMSans_400Regular',
+  medium: 'DMSans_500Medium',
+  semibold: 'DMSans_600SemiBold',
+  bold: 'DMSans_700Bold',
+  black: 'DMSans_800ExtraBold',
 };
 
 export const shadow = {
-  shadowColor: '#2B2725',
+  shadowColor: '#10143F',
   shadowOpacity: 0.07,
   shadowRadius: 12,
   shadowOffset: { width: 0, height: 4 },
