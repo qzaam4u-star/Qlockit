@@ -1,4 +1,4 @@
-# Qlockit backend setup (Supabase + Razorpay + Firebase + Cloudflare)
+# Qlockit backend setup (Supabase + Razorpay + Firebase + Cloudflare + Google Maps)
 
 The app works in two modes:
 
@@ -180,6 +180,66 @@ npm.cmd run deploy:web
 4. Optional: in Cloudflare, open **Workers & Pages → qlockit → Custom domains** to use your own domain (for example `app.qlockit.in`).
 
 The Digital QR in the vendor dashboard now opens the store's menu in any phone browser.
+
+---
+
+## Part 5: Google Maps (Nearby and Along my route), about 25 minutes
+
+The Nearby and Explore tabs use Google Maps on Android. You make two keys. Never paste either one into chat or into a file inside the project.
+
+1. Go to console.cloud.google.com and sign in.
+   - Top bar → project picker → **New project** → name it `qlockit` → **Create**. (Or reuse the project Firebase made in Part 3.)
+   - Left menu → **Billing** → link a billing account.
+   - **Billing → Budgets & alerts → Create budget**, for example ₹2,000 a month, with email alerts at 50%, 90% and 100%.
+2. Left menu → **APIs & Services → Library**. Search for each and press **Enable**:
+   - **Maps SDK for Android**
+   - **Routes API**
+   - **Places API (New)**
+   - **Geocoding API**
+3. **Android key** (shows the map inside the app):
+   - **APIs & Services → Credentials → Create credentials → API key**. Copy it to a safe place.
+   - Open the key → **Edit**. Name: `Qlockit Android`.
+   - **API restrictions → Restrict key** → tick only **Maps SDK for Android** → **Save**.
+   - Leave **Application restrictions** for now. You lock it to the app in step 7.
+4. **Server key** (routes, address search, area names):
+   - **Create credentials → API key** again. Name: `Qlockit Server`.
+   - **API restrictions → Restrict key** → tick **Routes API**, **Places API (New)**, **Geocoding API** → **Save**.
+5. Give the server key to Supabase and switch on the map function (type your key in place of the example):
+
+```powershell
+npx.cmd supabase@latest secrets set GOOGLE_MAPS_SERVER_KEY=your-server-key
+```
+
+```powershell
+npx.cmd supabase@latest functions deploy maps --use-api
+```
+
+6. Give the Android key to Expo, then build the app:
+
+```powershell
+npx.cmd eas-cli@latest env:create --name GOOGLE_MAPS_ANDROID_API_KEY --value your-android-key --environment preview --environment production --visibility sensitive
+```
+
+```powershell
+npx.cmd eas-cli@latest build -p android --profile preview
+```
+
+7. Lock the Android key to your app:
+   - Run the command below → **Android** → **preview**. Copy the **SHA1 Fingerprint** it shows.
+
+```powershell
+npx.cmd eas-cli@latest credentials
+```
+
+   - Google Cloud → **Credentials** → `Qlockit Android` → **Application restrictions → Android apps → Add**.
+   - Package name: `in.qlockit.app`. SHA-1: the fingerprint you copied → **Done → Save**.
+   - When you publish on Google Play, add a second entry with the **App signing key** SHA-1 from Play Console → **Test and release → App integrity**. Without it, the map is grey for Play Store users.
+
+**Check on the phone:** Nearby shows a Google map with black and lime pins, and the header names your area. In Explore, address suggestions come from Google, and Bike/Car/Walk routes show real times with no "Times are estimates" note.
+
+Without the server key (or in demo mode) the app still works: address search and routes fall back to free OpenStreetMap services (fine for testing, not for real customers), and bike and walk times are marked as estimates.
+
+**Outlet locations:** every restaurant needs its real `latitude` and `longitude` in the `restaurants` table. Outlets without them are counted but never placed on the map, so check new outlets before approving them.
 
 ---
 

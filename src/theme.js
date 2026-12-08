@@ -26,6 +26,25 @@ export const colors = {
   star: '#12A150',
 };
 
+// Map screens (Nearby, Explore) follow the Qlockit APK: black pins and buttons with
+// lime, lime for the selected outlet, grey for closed. Google blue only for the route line.
+export const mapColors = {
+  ink: '#000000',
+  lime: '#D4FF00',
+  closed: '#9AA0A8',
+  route: '#1A73E8',
+  routeCasing: '#1557B0',
+  routeAlt: '#A8B3C4',
+  surface: '#FFFFFF',
+  chip: '#F1F2F4',
+  ready: '#0B7A46',
+  readyBg: '#E3F6EC',
+  wait: '#A15C00',
+  waitBg: '#FFF1DC',
+  later: '#5F6388',
+  laterBg: '#F1F2F4',
+};
+
 // Bricolage Grotesque for headings and numbers, DM Sans for everything else.
 // Names match the keys loaded with useFonts in src/app/_layout.js.
 export const font = {

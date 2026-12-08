@@ -29,6 +29,8 @@ export default function TabLayout() {
         name="nearby"
         options={{
           title: 'Nearby',
+          // Full-screen map with its own floating header.
+          headerShown: false,
           tabBarIcon: icon('location'),
           // Admin can switch the Nearby feature off (PRD 3.4).
           href: mapSettings.nearby_enabled ? undefined : null,
@@ -38,7 +40,7 @@ export default function TabLayout() {
         name="explore"
         options={{
           title: 'Explore',
-          headerTitle: 'Explore Qlockit Maps',
+          headerShown: false,
           tabBarIcon: icon('map'),
           href: mapSettings.route_maps_enabled ? undefined : null,
         }}

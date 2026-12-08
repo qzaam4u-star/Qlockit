@@ -11,3 +11,8 @@ verify_jwt = false
 
 [functions.razorpay-webhook]
 verify_jwt = false
+
+# Map lookups for every visitor, signed in or not (Nearby works before login).
+# The Google key stays on the server; limit its daily quota in Google Cloud.
+[functions.maps]
+verify_jwt = false

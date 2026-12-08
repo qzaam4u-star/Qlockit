@@ -8,10 +8,20 @@ import { createClient } from '@supabase/supabase-js';
 // Both are safe to ship in the app (row level security protects the data).
 // Without them the app runs in DEMO mode with the local sample data.
 
-const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+const url = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').trim();
+const key = (process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '').trim();
 
-export const isBackend = Boolean(url && key);
+// A mistyped value (an example left in, spaces, symbols such as "→") would make every request
+// fail, and Android can even close the app over a bad header. Such values mean DEMO mode instead.
+function looksValid(u, k) {
+  if (!/^https:\/\/[A-Za-z0-9.-]+(:\d+)?\/?$/.test(u) || /YOUR|EXAMPLE/i.test(u)) return false;
+  return k.length >= 20 && /^[\x21-\x7E]+$/.test(k) && !/YOUR|EXAMPLE/i.test(k);
+}
+
+export const isBackend = Boolean(url && key) && looksValid(url, key);
+if (url && key && !isBackend) {
+  console.warn('Supabase URL or key looks wrong (example text or symbols?): running in demo mode.');
+}
 
 export const supabase = isBackend
   ? createClient(url, key, {

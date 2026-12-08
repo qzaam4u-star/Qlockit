@@ -50,6 +50,12 @@
           "photosPermission": "Qlockit uses your photos so you can add pictures of your outlet and dishes."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "95e81ec2-2dbc-48be-8840-82417cf1cf92"
+      }
+    },
+    "owner": "uzmaqlockit"
   }
 }
