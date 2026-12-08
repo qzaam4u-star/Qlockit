@@ -42,20 +42,11 @@ const pick = (re) => {
 };
 const header = pick(/<header class="site-header">[\s\S]*?<\/header>/);
 const footer = pick(/<footer class="site-footer">[\s\S]*?<\/footer>/);
-// The promise section (tap to reveal + ₹50 offer) is shared with the home page.
-const promises = pick(/<section class="section promise-sec" id="promises">[\s\S]*?<\/section>/);
+// The "What you pay" section (fees + ₹50 offer) is shared with the home page.
+const promises = pick(/<section class="section[^"]*promise-sec[^"]*" id="promises">[\s\S]*?<\/section>/);
 const trust = '<div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span>No waiting time</span></div>';
-// Live dish strips (filled by js/main.js) plus the shared promise section, at the end of every guide.
+// The shared "What you pay" section from the home page, at the end of every guide.
 const extras = (up) => `
-    <section class="section dish-band">
-      <div class="container">
-        <div class="dish-band-head reveal">
-          <div><span class="eyebrow">Hungry already?</span><h2 class="band-title">Popular on Qlockit <span class="hl">right now</span></h2></div>
-          <a class="btn btn-primary" href="${'../'.repeat(up)}index.html#stalls">See partner stalls <span class="arrow" aria-hidden="true"></span></a>
-        </div>
-        <div class="strips reveal" id="strips" aria-hidden="true"></div>
-      </div>
-    </section>
     ${relink(promises, up)}`;
 
 // Links in index.html are relative to the site root. Rewrite them for pages `up` folders deep.
@@ -120,7 +111,7 @@ function page({ up, path, title, description, keywords, body, ld, type = 'articl
   ${keywords ? `<meta name="keywords" content="${esc(keywords.join(', '))}" />` : ''}
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large'}" />
   <link rel="canonical" href="${canonical || url}" />
-  <meta name="theme-color" content="#10143F" />
+  <meta name="theme-color" content="#D93A25" />
   <meta property="og:type" content="${type}" />
   <meta property="og:site_name" content="Qlockit" />
   <meta property="og:locale" content="en_IN" />
@@ -139,7 +130,7 @@ function page({ up, path, title, description, keywords, body, ld, type = 'articl
   <link rel="apple-touch-icon" href="${p}assets/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,600..800&display=swap" rel="stylesheet" />
 ${styles.map((x) => `  <link rel="stylesheet" href="${p}${x}" />\n`).join('')}  <link rel="stylesheet" href="${p}css/styles.css" />
   <script src="${p}js/main.js" defer></script>
 ${scripts.map((x) => `  <script src="${p}${x}" defer></script>\n`).join('')}  ${ld ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': ld })}</script>` : ''}
@@ -219,8 +210,8 @@ function guidePage(g) {
               ${g.faqs.map((f) => `<details class="g-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n              ')}
             </section>
             <div class="g-cta">
-              <div><b>Skip the queue. <span class="hl">Eat it fresh.</span></b><span>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</span></div>
-              <a class="btn btn-lime shine" href="${BASE}/login-selection">Register &amp; get up to ₹50 <span class="arrow" aria-hidden="true"></span></a>
+              <div><b>Order ahead and skip the queue.</b><span>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</span></div>
+              <a class="btn btn-lime" href="${BASE}/login-selection">Register &amp; get up to ₹50 <span class="arrow" aria-hidden="true"></span></a>
             </div>
             <section class="g-related" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2><div class="g-cards">${g.related
               .map((r) => bySlug[r])
@@ -332,7 +323,7 @@ await writeFile(join(ROOT, 'guides', 'index.html'), hubPage());
 // Partner stalls as plain HTML inside #stall-grid. main.js replaces them with live cards.
 const staticStalls = partners
   .map(
-    (s) => `<article class="stall stall-static"><div class="stall-body"><h3><a href="${stallUrl(s)}">${esc(titleCase(s.name))}</a></h3><p class="stall-addr">📍 ${esc(s.address)}</p><p>${esc(s.categories.slice(0, 6).map(titleCase).join(' · '))}</p><p><b>From ₹${esc(s.startingPrice)}</b>${prepOf(s) ? ` · ⏱️ Ready in ${prepOf(s)}` : ''}</p><a class="btn btn-primary btn-sm" href="${stallUrl(s)}">Order now</a></div></article>`
+    (s) => `<article class="stall stall-static"><div class="stall-body"><h3><a href="${stallUrl(s)}">${esc(titleCase(s.name))}</a></h3><p class="stall-addr">${esc(s.address)}</p><p>${esc(s.categories.slice(0, 6).map(titleCase).join(' · '))}</p><p><b>From ₹${esc(s.startingPrice)}</b>${prepOf(s) ? ` · Ready in ${prepOf(s)}` : ''}</p><a class="btn btn-primary btn-sm" href="${stallUrl(s)}">Order now</a></div></article>`
   )
   .join('\n          ');
 const HOME_GUIDES = ['what-is-qlockit', 'how-to-order-ahead', 'fees-and-payments', 'cancellation-and-refunds', 'list-your-restaurant', 'refer-a-restaurant'];
@@ -482,7 +473,7 @@ const demoPages = [
           <span class="rs-status" id="sh-status"></span>
         </header>
         <div class="rs-acct" id="sh-acct" hidden></div>
-        <section class="rs-gallery" id="sh-gallery" aria-label="Stall photos" hidden>
+        <section class="rs-gallery" id="sh-gallery" aria-label="Stall photos">
           <div class="rg-track" id="sh-gal-track" tabindex="0"></div>
           <button type="button" class="rg-nav prev" id="sh-gal-prev" aria-label="Previous photo">‹</button>
           <button type="button" class="rg-nav next" id="sh-gal-next" aria-label="Next photo">›</button>
@@ -502,7 +493,7 @@ const demoPages = [
           <h2 class="cl-h2" id="map-h">Location</h2>
           <div class="map-box" id="map-box"></div>
           <p class="map-addr" id="map-addr"></p>
-          <a class="btn btn-ink btn-sm" id="map-go" href="#" target="_blank" rel="noopener">🧭 Get Directions</a>
+          <a class="btn btn-ink btn-sm" id="map-go" href="#" target="_blank" rel="noopener">Get directions</a>
         </section>
       </div>
     </section>
@@ -543,7 +534,7 @@ const demoPages = [
             <div class="cl-card apply-cp">
               <h2 class="cp-title">Apply a Coupon</h2>
               <p class="cl-sub">Have a discount promo or streak reward coupon? Enter it below.</p>
-              <h3 class="cp-label"><span aria-hidden="true">🏷️</span> COUPON</h3>
+              <h3 class="cp-label">Coupon</h3>
               <div id="cp-box">
                 <div class="cp-input" id="cp-entry"><label class="visually-hidden" for="cp-code">Coupon code</label><input id="cp-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ENTER COUPON CODE" maxlength="20" /><button type="button" id="cp-apply" disabled>Apply</button></div>
                 <div class="cp-applied" id="cp-applied" hidden><div><b id="cp-a-code"></b><small id="cp-a-save"></small></div><button type="button" class="link-btn" id="cp-remove">Remove</button></div>
@@ -552,7 +543,7 @@ const demoPages = [
               </div>
             </div>
             <div class="cl-card cash-pick" id="cash-card">
-              <label class="cash-toggle"><input type="checkbox" id="c-use-cash" /><span><b>🎁 Use Qlockit Cash</b><small id="c-cash-bal">₹0 available</small></span></label>
+              <label class="cash-toggle"><input type="checkbox" id="c-use-cash" /><span><b>Use Qlockit Cash</b><small id="c-cash-bal">₹0 available</small></span></label>
               <small class="cl-sub" id="c-cash-note">Qlockit Cash is a reward from Qlockit, applied after coupons.</small>
             </div>
           </div>
@@ -561,7 +552,6 @@ const demoPages = [
             <dl class="bl">
               <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
               <div class="free"><dt>Packaging fee</dt><dd><em>FREE</em> ₹0</dd></div>
-              <div class="free"><dt>Delivery fee</dt><dd><em>FREE</em> ₹0</dd></div>
               <div class="save" id="c-off-row" hidden><dt id="c-off-label">Coupon</dt><dd id="c-off"></dd></div>
               <div class="save" id="c-cash-row" hidden><dt>Qlockit Cash</dt><dd id="c-cash"></dd></div>
             </dl>
@@ -606,7 +596,7 @@ const demoPages = [
     <section class="cl-page">
       <div class="container auth-wrap">
         <form class="cl-card auth-card" id="login-form" novalidate>
-          <p class="auth-promo">🎁 Register Now &amp; Get Up to ₹50 in Qlockit Cash!</p>
+          <p class="auth-promo">Register Now &amp; Get Up to ₹50 in Qlockit Cash!</p>
           <div class="seg auth-tabs" role="tablist">
             <button type="button" role="tab" class="on" data-mode="login" aria-selected="true">Log in</button>
             <button type="button" role="tab" data-mode="create" aria-selected="false">Create account</button>
@@ -661,7 +651,7 @@ const demoPages = [
           <p class="pc-note" id="o-note" hidden></p>
         </div>
         <div class="trk-actions">
-          <a class="btn btn-outline" id="o-dir" href="#" target="_blank" rel="noopener">🧭 Get Directions</a>
+          <a class="btn btn-outline" id="o-dir" href="#" target="_blank" rel="noopener">Get directions</a>
           <button class="btn btn-outline danger" id="o-cancel" type="button" hidden>Cancel order</button>
         </div>
         <div class="cl-card trk-confirm" id="o-confirm" hidden>
@@ -683,9 +673,9 @@ const demoPages = [
         <div class="hub-grid">
           <div class="hub-orders" id="hub-orders"></div>
           <aside class="hub-side">
-            <div class="cl-card qc-card"><span>🎁 Qlockit Cash <em class="new-badge" id="hub-new" hidden>NEW</em></span><b id="hub-cash">₹0</b><small id="hub-exp">Rewards from Qlockit, used at checkout after coupons.</small><a class="btn btn-ink btn-sm" href="cash.html">View Rewards</a></div>
-            <div class="cl-card hub-mini"><span>🏷️ Restaurant offers</span><b id="hub-coupons">0 available</b><small>Coupons come from restaurants. Apply them at checkout.</small><a href="coupons.html">See offers →</a></div>
-            <div class="cl-card hub-mini"><span>🤝 Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000 in Qlockit Cash.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
+            <div class="cl-card qc-card"><span>Qlockit Cash <em class="new-badge" id="hub-new" hidden>NEW</em></span><b id="hub-cash">₹0</b><small id="hub-exp">Rewards from Qlockit, used at checkout after coupons.</small><a class="btn btn-ink btn-sm" href="cash.html">View Rewards</a></div>
+            <div class="cl-card hub-mini"><span>Restaurant offers</span><b id="hub-coupons">0 available</b><small>Coupons come from restaurants. Apply them at checkout.</small><a href="coupons.html">See offers →</a></div>
+            <div class="cl-card hub-mini"><span>Refer a restaurant</span><b>Earn up to ₹2,000</b><small>Know a great stall? Refer it. Once it's onboarded, you earn up to ₹2,000 in Qlockit Cash.</small><a href="../guides/refer-a-restaurant/index.html">How referrals work →</a></div>
             <button class="link-btn" id="hub-logout" type="button" hidden>Log out</button>
           </aside>
         </div>
@@ -702,7 +692,7 @@ const demoPages = [
         <p class="cl-sub">Coupons come from restaurants. Qlockit Cash comes from Qlockit.</p>
         <div class="offer-tiles cl-tiles">
           <a class="cl-card offer-tile" href="login.html#create"><span class="ot-big">₹50</span><b>Register Now &amp; Get Up to ₹50 in Qlockit Cash!</b><small>A reward from Qlockit, applied at checkout. Each reward has an expiry date.</small><i>Create account →</i></a>
-          <a class="cl-card offer-tile" href="coupons.html"><span class="ot-big">🏷️</span><b>Restaurant offers</b><small>Coupons that each restaurant sets: discount, minimum order and validity.</small><i>See offers →</i></a>
+          <a class="cl-card offer-tile" href="coupons.html"><b>Restaurant offers</b><small>Coupons that each restaurant sets: discount, minimum order and validity.</small><i>See offers →</i></a>
           <a class="cl-card offer-tile" href="../guides/refer-a-restaurant/index.html"><span class="ot-big">₹2,000</span><b>Refer a restaurant</b><small>Earn up to ₹2,000 in Qlockit Cash when a stall you refer is onboarded.</small><i>Refer a stall →</i></a>
         </div>
       </div>
@@ -797,14 +787,14 @@ const demoPages = [
           <input id="vr-name" autocomplete="name" placeholder="Full Name" aria-label="Full Name" />
           <input id="vr-email" type="email" autocomplete="email" placeholder="Email Address" aria-label="Email Address" />
           <input id="vr-mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit Mobile Number" aria-label="10-digit Mobile Number" />
-          <button type="button" class="vr-type on" aria-pressed="true">🍴 Restaurant &amp; Food Vendor</button>
+          <button type="button" class="vr-type on" aria-pressed="true">Restaurant &amp; Food Vendor</button>
           <input id="vr-outlet" placeholder="Outlet Name" aria-label="Outlet Name" />
           <input id="vr-prep" type="number" min="1" max="120" placeholder="Average Prep Time (minutes)" aria-label="Average Prep Time (minutes)" />
           <textarea id="vr-addr" rows="3" placeholder="Business Address" aria-label="Business Address"></textarea>
           <fieldset class="vr-fssai">
             <legend>FSSAI licence <span>(required)</span></legend>
             <input id="vr-fssai" inputmode="numeric" maxlength="14" placeholder="14-digit FSSAI licence number" aria-label="14-digit FSSAI licence number" />
-            <label class="vr-file" for="vr-fssai-pdf"><span class="vr-file-btn">📄 Upload FSSAI certificate (PDF)</span><span class="vr-file-name" id="vr-fssai-name">PDF only, up to 5 MB</span></label>
+            <label class="vr-file" for="vr-fssai-pdf"><span class="vr-file-btn">Upload FSSAI certificate (PDF)</span><span class="vr-file-name" id="vr-fssai-name">PDF only, up to 5 MB</span></label>
             <input id="vr-fssai-pdf" type="file" accept="application/pdf,.pdf" class="visually-hidden" />
           </fieldset>
           <label class="vr-check"><input type="checkbox" id="vr-gst" /> Do you have GST?</label>
@@ -894,13 +884,13 @@ await writeFile(join(ROOT, 'explore', 'index.html'), page({
           <p class="cl-sub"><span id="ex-count">Loading partner restaurants…</span>. Only Qlockit partners are shown.</p>
         </header>
         <div class="ex-tabs" role="tablist" aria-label="Explore">
-          <button type="button" role="tab" class="ex-tab on" data-mode="near" aria-selected="true" aria-controls="ex-near">📍 Near me</button>
-          <button type="button" role="tab" class="ex-tab" data-mode="route" aria-selected="false" aria-controls="ex-route">🛣️ Along my route</button>
+          <button type="button" role="tab" class="ex-tab on" data-mode="near" aria-selected="true" aria-controls="ex-near">Near me</button>
+          <button type="button" role="tab" class="ex-tab" data-mode="route" aria-selected="false" aria-controls="ex-route">Along my route</button>
         </div>
         <div class="ex-grid">
           <div class="ex-side">
             <div class="ex-panel" id="ex-near" role="tabpanel">
-              <button type="button" class="btn btn-ink ex-locate" id="ex-locate">📍 Use my location</button>
+              <button type="button" class="btn btn-ink ex-locate" id="ex-locate">Use my location</button>
               <div class="ex-area" id="ex-area-row" hidden>
                 <form id="ex-area-form" class="ex-inline" novalidate>
                   <label class="visually-hidden" for="ex-area">Your area or address</label>

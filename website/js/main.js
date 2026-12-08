@@ -18,12 +18,27 @@ const DEMO = document.documentElement.hasAttribute('data-demo');
 // Welcome Qlockit Cash (₹): "Register Now & Get Up to ₹50 in Qlockit Cash!". Used in the example bill.
 const WELCOME_CASH = 50;
 
+// Feature board: switch the cards between what customers get and what restaurants get.
+function setupBoard() {
+  const board = document.querySelector('.board');
+  const btn = document.getElementById('sw-btn');
+  if (!board || !btn) return;
+  btn.addEventListener('click', () => {
+    const toR = board.dataset.mode !== 'restaurant';
+    board.dataset.mode = toR ? 'restaurant' : 'customer';
+    board.querySelectorAll('[data-c]').forEach((n) => (n.textContent = toR ? n.dataset.r : n.dataset.c));
+    document.getElementById('sw-title').textContent = toR ? 'For restaurants' : 'For customers';
+    btn.textContent = toR ? 'See it for customers' : 'See it for restaurants';
+    btn.setAttribute('aria-pressed', String(toR));
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   if (DEMO) setupDemoLinks();
   setupHeader();
   setupReveal();
   setupFaqTabs();
-  setupMotion();
+  setupBoard();
   setupPromises();
   setupPlate([]);
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
@@ -132,7 +147,7 @@ function setupMotion() {
   const steps = [...document.querySelectorAll('#demo-steps li')];
   const badge = document.getElementById('demo-badge');
   if (steps.length === 4 && badge && visual) {
-    const labels = ['Placed', 'Accepted', 'Preparing', 'Ready ✓'];
+    const labels = ['Placed', 'Accepted', 'Preparing', 'Ready'];
     let at = 0;
     const show = (k) => {
       steps.forEach((li, i) => {
@@ -188,7 +203,7 @@ function setupMotion() {
 
 /* ---------- Hero: a turning plate of real dishes ---------- */
 const plate = { dishes: [], at: 0, rot: 180, timer: 0, pausedUntil: 0 };
-const ACCENTS = ['#d4ff2a', '#ff6b6b', '#5b4bff', '#f6c744', '#2ee6a8', '#ff9f43'];
+const ACCENTS = ['#f5b43c', '#ff6347', '#e8743b', '#f6c744', '#d93a25', '#ff9f43'];
 
 // Up to `n` dishes with photos, taking turns between stalls so no single stall dominates.
 function mixDishes(stalls, n) {
@@ -402,7 +417,7 @@ function setupPromises() {
   const all = () => {
     head.classList.add('revealed');
     cards.forEach((c, i) => setTimeout(() => flip(c), 500 + i * 250));
-    btn.textContent = '✓ Real prices, always';
+    btn.textContent = 'Real prices, always';
     btn.disabled = true;
   };
   btn.addEventListener('click', all);
@@ -469,9 +484,10 @@ function mapsFor(s) {
 }
 const PIN_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 // A small map-pin link that opens the restaurant in Google Maps.
-function pinLink(s) {
-  const a = el('a', { class: 'pin-link', href: mapsFor(s).view, target: '_blank', rel: 'noopener', title: 'Open location in Google Maps', 'aria-label': `Open ${titleCase(s.name)} location in Google Maps` });
+function pinLink(s, label) {
+  const a = el('a', { class: 'pin-link' + (label ? ' labeled' : ''), href: mapsFor(s).view, target: '_blank', rel: 'noopener', title: 'Open location in Google Maps', 'aria-label': `Open ${titleCase(s.name)} location in Google Maps` });
   a.innerHTML = PIN_SVG; // fixed markup written here, not data
+  if (label) a.append(el('span', { text: label }));
   return a;
 }
 const clock = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); if (!m) return ''; const h = Number(m[1]) % 24; return `${h % 12 || 12}${m[2] === '00' ? '' : ':' + m[2]} ${h < 12 ? 'am' : 'pm'}`; };
@@ -526,26 +542,14 @@ function setupDemoLinks() {
   const user = demoStore.get('qlk-user');
   const unseen = demoCash.get().notes.filter((x) => !x.seen);
   demoCash.popup();
-  // Home screen: a Qlockit Cash section for a signed-in customer.
-  const stallsSec = document.getElementById('stalls');
-  if (user && stallsSec && !document.body.classList.contains('clean')) {
-    const c = demoCash.get();
-    const next = c.rewards.filter((r) => r.remaining > 0).sort((a, b) => a.expiresAt - b.expiresAt)[0];
-    stallsSec.before(el('section', { class: 'home-cash', 'aria-label': 'Qlockit Cash' },
-      el('div', { class: 'container' },
-        el('a', { class: 'home-cash-card', href: ROOT + 'demo/cash.html' },
-          el('span', { class: 'hc-ic', text: '🎁' }),
-          el('span', { class: 'hc-txt' },
-            el('small', {}, 'Qlockit Cash', unseen.length ? el('em', { class: 'new-badge', text: 'NEW' }) : null),
-            el('b', { text: rupees(demoCash.available()) }),
-            el('small', { text: next ? `${rupees(next.remaining)} expires ${demoCash.fmtDate(next.expiresAt)}${next.stallName ? ` · ${next.stallName} only` : ''}` : 'Rewards from Qlockit appear here.' })),
-          el('span', { class: 'hc-go', text: 'View Rewards →' })))));
-  }
+  heroRewards();
+  addEventListener('storage', heroRewards);
+  addEventListener('pageshow', heroRewards);
   // Floating cart button on every page while the demo cart has items.
   const cart = demoStore.get('qlk-cart');
   const n = cart ? Object.values(cart.items || {}).reduce((t, q) => t + q, 0) : 0;
   if (n && !document.body.classList.contains('demo-cart-page')) {
-    document.body.append(el('a', { class: 'cart-fab', href: ROOT + 'demo/cart.html', 'aria-label': `Cart, ${n} items` }, '🛒 ', el('b', { text: String(n) }), el('span', { text: ' View cart' })));
+    document.body.append(el('a', { class: 'cart-fab', href: ROOT + 'demo/cart.html', 'aria-label': `Cart, ${n} items` }, 'Cart ', el('b', { text: String(n) }), el('span', { text: ' View cart' })));
   }
 }
 // Customer sign-in state in the header and on the menu page. Signed out: "Log in" and
@@ -569,9 +573,9 @@ function setupAuthUi() {
       const first = panel.querySelector('.menu-title');
       const box = el('div', { class: 'menu-acct', 'data-auth': 'in', hidden: true },
         el('div', { class: 'ma-head' }, el('span', { class: 'acct-av', 'aria-hidden': 'true' }), el('span', {}, el('b', { class: 'ma-name' }), el('small', { class: 'ma-phone' }))),
-        el('a', { class: 'menu-item', href: ROOT + 'demo/orders.html' }, '🧾 My orders'),
-        el('a', { class: 'menu-item', href: ROOT + 'demo/cash.html' }, '🎁 Qlockit Cash ', el('b', { class: 'ma-cash' })),
-        el('a', { class: 'menu-item', href: ROOT + 'demo/coupons.html' }, '🏷️ My Coupons'),
+        el('a', { class: 'menu-item', href: ROOT + 'demo/orders.html' }, 'My orders'),
+        el('a', { class: 'menu-item', href: ROOT + 'demo/cash.html' }, 'Qlockit Cash ', el('b', { class: 'ma-cash' })),
+        el('a', { class: 'menu-item', href: ROOT + 'demo/coupons.html' }, 'My Coupons'),
         el('button', { type: 'button', class: 'menu-item ma-out', onclick: () => { demoStore.del('qlk-user'); location.reload(); } }, '↩ Log out'));
       first ? first.after(box) : panel.prepend(box);
     }
@@ -722,7 +726,6 @@ const demoCash = (() => {
       const close = () => box.remove();
       const box = el('div', { class: 'cash-pop', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'cash-pop-t' },
         el('div', { class: 'cash-pop-card' },
-          el('span', { class: 'cash-pop-emoji', text: '🎉' }),
           el('b', { id: 'cash-pop-t', text: n.title }),
           el('small', { text: n.body }),
           el('a', { class: 'btn btn-primary', href: ROOT + 'demo/cash.html', text: 'View Rewards' }),
@@ -734,6 +737,63 @@ const demoCash = (() => {
   };
   return api;
 })();
+// Home hero for a signed-in customer: the "New here? Register…" line and the offer bar give way
+// to a "Your rewards" toggle that lists Qlockit Cash rewards and restaurant coupons together.
+// The two stay separate products: each row says which one it is and where it works.
+let heroStalls = [];
+function heroRewards() {
+  if (!DEMO) return;
+  const user = demoStore.get('qlk-user');
+  // The welcome offer is only for people who haven't registered yet.
+  document.querySelectorAll('.offer-card, .offer-bar').forEach((n) => (n.hidden = !!user));
+  document.querySelectorAll('.reg-cap').forEach((n) => (n.hidden = !!user));
+  const actions = document.querySelector('#top .hero-actions');
+  if (!actions) return;
+  const reg = actions.querySelector('.reg-link');
+  const bar = document.querySelector('.offer-bar');
+  actions.querySelector('.hero-rewards')?.remove();
+  if (reg) reg.hidden = !!user;
+  if (bar) bar.hidden = !!user;
+  if (!user) return;
+  const cash = demoCash.get().rewards.filter((r) => r.remaining > 0);
+  const nameOf = (id) => titleCase(heroStalls.find((x) => x.id === id)?.name || '');
+  const coupons = heroStalls.length ? demoCoupons.all(heroStalls).filter((c) => c.endsAt > Date.now() && !demoCoupons.used(c.id)) : [];
+  const rows = [
+    ...cash.map((r) => ({ at: r.expiresAt, kind: 'Qlockit Cash', main: `${rupees(r.remaining)} · ${r.reason}`, sub: `${r.stallName ? `Only at ${r.stallName}` : 'Used at checkout after any coupon'} · expires ${demoCash.fmtDate(r.expiresAt)}`, href: ROOT + 'demo/cash.html' })),
+    ...coupons.map((c) => ({ at: c.endsAt, kind: 'Restaurant coupon', main: `${demoCoupons.label(c)} · code ${c.code}`, sub: `Only at ${nameOf(c.stallId)} · valid till ${demoCash.fmtDate(c.endsAt)}${c.sample ? ' · sample offer (preview)' : ''}`, href: stallUrl({ id: c.stallId, vendorType: 'food' }) })),
+  ].sort((a, b) => a.at - b.at);
+  const total = demoCash.available();
+  const summary = [total > 0 ? `${rupees(total)} Qlockit Cash` : '', coupons.length ? `${coupons.length} coupon${coupons.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ') || 'No rewards right now';
+  const list = el('ul', { class: 'hr-list', id: 'hr-list', hidden: true },
+    ...(rows.length ? rows.map((r) => el('li', {}, el('a', { href: r.href },
+      el('span', { class: 'hr-kind' + (r.kind === 'Qlockit Cash' ? ' cash' : ''), text: r.kind }),
+      el('b', { text: r.main }), el('small', { text: r.sub }))))
+      : [el('li', { class: 'hr-empty', text: 'Rewards from Qlockit and offers from restaurants will show up here.' })]),
+    el('li', { class: 'hr-links' }, el('a', { href: ROOT + 'demo/cash.html', text: 'My Qlockit Cash' }), el('a', { href: ROOT + 'demo/coupons.html', text: 'My Coupons' })));
+  const btn = el('button', { type: 'button', class: 'hr-toggle', 'aria-expanded': 'false', 'aria-controls': 'hr-list' },
+    el('span', {}, 'Your rewards: ', el('b', { text: summary })), el('span', { class: 'hr-caret', 'aria-hidden': 'true' }));
+  btn.addEventListener('click', () => { list.hidden = !list.hidden; btn.setAttribute('aria-expanded', String(!list.hidden)); });
+  actions.append(el('div', { class: 'hero-rewards' }, btn, list));
+}
+// Offers a restaurant has set (its own coupons). In the preview they come from the demo store;
+// on the live site only if the vendors API sends them.
+function stallOffers(s, all) {
+  if (DEMO) return demoCoupons.forStall(all, s.id).filter((c) => !demoCoupons.used(c.id));
+  return (s.coupons || []).filter((c) => !c.endsAt || c.endsAt > Date.now());
+}
+// Highlighted count of the restaurant's active offers; none when it has no active offers.
+function offerBadge(n) {
+  if (!n) return null;
+  return el('span', { class: 'offer-badge', text: `🎁 ${n} ${n === 1 ? 'OFFER' : 'OFFERS'} AVAILABLE` });
+}
+function offerBox(s, all) {
+  const offers = stallOffers(s, all);
+  if (!offers.length) return null;
+  return el('div', { class: 'stall-offers' },
+    ...offers.map((c) => el('div', { class: 'so-row' },
+      el('span', { class: 'so-label', text: demoCoupons.label(c) }),
+      el('small', { text: [c.code ? `Code ${c.code}` : '', c.minOrder > 0 ? `min. order ₹${c.minOrder}` : '', c.endsAt ? `valid till ${new Date(c.endsAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : '', c.sample ? 'sample (preview)' : ''].filter(Boolean).join(' · ') }))));
+}
 // Restaurant coupons in the preview. Coupons belong to restaurants (vendors set them);
 // Qlockit Cash is separate. Sample offers are marked as samples; a vendor can add their own
 // in the vendor dashboard preview. Each coupon can be used once per customer.
@@ -777,12 +837,12 @@ function splitAddress(address, city) {
   return { place: parts[0] || '', area, city: c };
 }
 const CATEGORY_EMOJI = [
-  [/pani|chaat|puri/i, '🥙'], [/vada|pav|bhaji/i, '🍔'], [/pizza|sandwich/i, '🍕'], [/frank|roll|wrap/i, '🌯'],
-  [/momo|dumpling/i, '🥟'], [/fries|starter|quick|bite|snack/i, '🍟'], [/maggi|noodle|pasta/i, '🍜'],
+  [/biryani|rice/i, '🍚'], [/pani|chaat|puri/i, '🥙'], [/vada|pav|bhaji/i, '🍔'], [/pizza|sandwich/i, '🍕'], [/frank|roll|wrap/i, '🌯'],
+  [/taco/i, '🌮'], [/momo|dumpling/i, '🥟'], [/fries|starter|quick|bite|snack/i, '🍟'], [/maggi|noodle|pasta/i, '🍜'],
   [/juice/i, '🧃'], [/shake/i, '🥤'], [/mojito|cooler|mocktail/i, '🍹'], [/beverage|drink|soda/i, '🥤'],
-  [/coffee|tea|chai/i, '☕'], [/dessert|sweet|ice/i, '🍨'], [/omelet|egg/i, '🍳'], [/bun|bread|bak/i, '🍞'],
-  [/chip/i, '🥔'], [/biryani|rice/i, '🍚'], [/dosa|idli|south/i, '🥞'], [/burger/i, '🍔'], [/chicken|meat/i, '🍗'],
-];
+  [/coffee|tea|chai/i, '☕'], [/cake/i, '🍰'], [/dessert|sweet|\bice/i, '🍨'], [/omelet|egg/i, '🍳'], [/bun|bread|bak/i, '🍞'],
+  [/chip/i, '🥔'], [/dosa|idli|south/i, '🥞'], [/burger/i, '🍔'], [/chicken|meat/i, '🍗'],
+]
 const catEmoji = (c) => (CATEGORY_EMOJI.find(([re]) => re.test(c)) || [null, '🍽️'])[1];
 const isAddOn = (c) => /add-?on|extra/i.test(c);
 // Preparation time the vendor set for its dishes, e.g. "15 min" or "10–20 min".
@@ -828,6 +888,12 @@ function normalizeStall(v) {
     closingTime: v.closingTime || null,
     prepMinutes: Number(v.averagePrepTime) > 0 ? Number(v.averagePrepTime) : null,
     offersDineIn: v.offersDineIn !== false,
+    // Restaurant coupons, if the vendors API includes them (it does not yet).
+    coupons: (Array.isArray(v.coupons) ? v.coupons : []).filter((c) => c && c.isActive !== false).map((c) => ({
+      code: String(c.code || '').toUpperCase(), type: /percent/i.test(c.discountType || c.type || '') ? 'percent' : 'flat',
+      value: Number(c.discountValue ?? c.value ?? 0), minOrder: Number(c.minOrderAmount ?? c.minOrder ?? 0),
+      maxDiscount: c.maxDiscount != null ? Number(c.maxDiscount) : null, endsAt: c.validUntil || c.endsAt ? new Date(c.validUntil || c.endsAt).getTime() : null,
+    })).filter((c) => c.value > 0),
     offersTakeaway: v.offersTakeaway !== false,
     latitude: v.latitude ?? null,
     longitude: v.longitude ?? null,
@@ -908,6 +974,8 @@ function setupStalls() {
       state.stalls = stalls.filter((s) => s.id && s.name);
       buildChips();
       fillHero();
+      heroStalls = state.stalls;
+      if (DEMO) heroRewards();
       setupPlate(state.stalls);
       setupBuild(state.stalls);
       setupStrips(state.stalls);
@@ -928,13 +996,24 @@ function setupStalls() {
     const counts = new Map();
     state.stalls.forEach((s) => s.menu.forEach((m) => m.category && !isAddOn(m.category) && counts.set(m.category, (counts.get(m.category) || 0) + 1)));
     const cats = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
+    // Round food photos (Option A): the first dish photo a partner uploaded in each category.
+    const circles = chips.classList.contains('a-cats');
+    const photoFor = (cat) => {
+      for (const s of state.stalls) for (const m of s.menu) if ((!cat || m.category === cat) && safeUrl(m.imageUrl)) return safeUrl(m.imageUrl);
+      return null;
+    };
     const make = (cat, label, emoji) => {
-      const b = el('button', { class: 'chip', type: 'button', 'aria-pressed': String(state.cat === cat) }, el('span', { class: 'e', 'aria-hidden': 'true', text: emoji }), label);
+      const pic = circles && cat ? photoFor(cat) : null;
+      const face = circles
+        ? el('span', { class: 'cc-img' + (pic ? '' : ' cc-txt'), 'aria-hidden': 'true' }, pic ? el('img', { src: pic, alt: '', loading: 'lazy', decoding: 'async' }) : cat ? emoji : 'All')
+        : el('span', { class: 'e', 'aria-hidden': 'true', text: emoji });
+      const b = el('button', { class: 'chip' + (circles ? ' cat-c' : ''), type: 'button', 'aria-pressed': String(state.cat === cat) }, face, el('span', { class: 'cc-l', text: label }));
       b.addEventListener('click', () => {
         state.cat = state.cat === cat ? '' : cat;
         chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
         chips.querySelector(`[data-cat="${CSS.escape(state.cat)}"]`)?.setAttribute('aria-pressed', 'true');
         render();
+        if (circles) document.getElementById('stalls').scrollIntoView({ behavior: 'smooth' });
       });
       b.dataset.cat = cat;
       return b;
@@ -944,21 +1023,42 @@ function setupStalls() {
   }
 
   function fillHero() {
-    // A random dish photo from any partner stall, so the hero isn't about one stall.
-    const photos = state.stalls.flatMap((x) => x.menu.map((m) => safeUrl(m.imageUrl)).filter(Boolean));
-    const pick = photos[Math.floor(Math.random() * photos.length)] || safeUrl(state.stalls[0]?.gallery[0]);
-    const photo = document.getElementById('hero-photo');
-    if (photo && pick) photo.prepend(el('img', { src: pick, alt: '', loading: 'eager', decoding: 'async' }));
+    // A wide band of real dishes from different partner stalls: photo, dish, price, stall and prep time.
+    const band = document.getElementById('hero-photo');
+    const dishes = state.stalls.flatMap((x) => x.menu.filter((m) => safeUrl(m.imageUrl) && !isAddOn(m.category || '')).map((m) => ({ ...m, stall: x })));
+    const pick = [];
+    const seen = new Set();
+    for (const d of [...dishes].sort(() => Math.random() - 0.5)) {
+      if (pick.length >= 4) break;
+      if (seen.has(d.imageUrl)) continue;
+      seen.add(d.imageUrl);
+      pick.push(d);
+    }
+    if (band && band.classList.contains('a-wall')) {
+      // Option A hero: a wall of real partner dishes behind the search box.
+      band.replaceChildren(...pick.map((d, i) => el('img', { src: safeUrl(d.imageUrl), alt: '', loading: i < 2 ? 'eager' : 'lazy', decoding: 'async' })));
+    } else if (band) {
+      band.replaceChildren(...pick.map((d, i) => el('a', { class: 'db-tile' + (i === 1 ? ' raised' : ''), href: stallUrl(d.stall) },
+        el('img', { src: safeUrl(d.imageUrl), alt: titleCase(d.name), loading: i < 2 ? 'eager' : 'lazy', decoding: 'async' }),
+        el('span', { class: 'db-cap' }, el('b', { text: `${titleCase(d.name)} · ${rupees(d.price)}` }), el('small', { text: `${titleCase(d.stall.name)}${d.prepTime ? ` · ready in ~${d.prepTime} min` : ''}` })))));
+      band.hidden = !pick.length;
+    }
+    // Offer tiles: one real dish photo each.
+    const rest = dishes.filter((d) => !seen.has(d.imageUrl)).sort(() => Math.random() - 0.5);
+    document.querySelectorAll('.promo img').forEach((img, i) => {
+      const d = rest[i] || pick[i];
+      if (d) { img.src = safeUrl(d.imageUrl); img.hidden = false; }
+    });
+    // Step 2 of "How it works": a real dish from a partner stall.
+    const stepImg = document.querySelector('#step-dish img');
+    const d0 = pick[0] || dishes[0];
+    if (stepImg && d0) { stepImg.src = safeUrl(d0.imageUrl); stepImg.alt = titleCase(d0.name); stepImg.hidden = false; }
+    // Partner logos on the feature board.
+    const wall = document.getElementById('logo-wall');
+    if (wall) wall.replaceChildren(...state.stalls.filter((x) => safeUrl(x.logo)).slice(0, 8).map((x) => el('a', { class: 'lw-logo', href: stallUrl(x), title: titleCase(x.name) }, el('img', { src: safeUrl(x.logo), alt: titleCase(x.name), loading: 'lazy' }))));
     const cities = [...new Set(state.stalls.map((x) => splitAddress(x.address, x.city).city).filter(Boolean))];
-    const n = state.stalls.length;
-    const area = document.getElementById('hero-photo-area');
-    if (area && n) area.textContent = `${n} partner stall${n > 1 ? 's' : ''}${cities.length ? ' in ' + cities.slice(0, 2).join(' & ') : ''}`;
     const pill = document.getElementById('live-pill');
-    if (pill && cities.length) pill.textContent = `Now live in ${cities.slice(0, 2).join(' & ')}`;
-    // Real dish photos in the orbiting circles (emoji stay if there are too few).
-    const orbs = [...document.querySelectorAll('.orb')];
-    const shuffled = [...new Set(photos)].sort(() => Math.random() - 0.5).filter((u) => u !== pick);
-    if (shuffled.length >= orbs.length) orbs.forEach((o, i) => o.replaceChildren(el('img', { src: shuffled[i], alt: '', loading: 'lazy', decoding: 'async' })));
+    if (pill && cities.length) pill.textContent = `Now live in ${cities.slice(0, 2).join(' and ')}`;
   }
 
   function stallMatches(s) {
@@ -989,15 +1089,15 @@ function setupStalls() {
     const photos = s.gallery.map(safeUrl).filter(Boolean);
     const photo = photos[0] || null;
     const logo = safeUrl(s.logo) || (safeUrl(s.image) !== photo ? safeUrl(s.image) : null);
-    const hours = s.openingTime && s.closingTime ? `🕒 ${clock(s.openingTime)} – ${clock(s.closingTime)}` : '';
+    const hours = s.openingTime && s.closingTime ? `${clock(s.openingTime)} – ${clock(s.closingTime)}` : '';
     const open = s.openStatus === 'open';
     const status = s.openStatus
       ? el('span', { class: 'badge ' + (open ? 'open' : 'closed') }, open ? '● Open now' : 'Closed now')
       : null;
     const rating = s.reviews > 0
       ? el('span', { class: 'badge rating' }, `★ ${s.rating.toFixed(1)} (${s.reviews})`)
-      : el('span', { class: 'badge rating' }, '✨ New on Qlockit');
-    const tags = s.categories.filter((c) => !isAddOn(c)).slice(0, 3).map((c) => el('span', { class: 'tag', text: `${catEmoji(c)} ${titleCase(c)}` }));
+      : el('span', { class: 'badge rating' }, 'New on Qlockit');
+    const tags = s.categories.filter((c) => !isAddOn(c)).slice(0, 3).map((c) => el('span', { class: 'tag', text: titleCase(c) }));
     const more = s.categories.filter((c) => !isAddOn(c)).length - tags.length;
     if (more > 0) tags.push(el('span', { class: 'tag', text: `+${more} more` }));
     return el(
@@ -1010,7 +1110,7 @@ function setupStalls() {
           ? photoCarousel(photos, s)
           : photo
           ? el('img', { class: 'stall-photo', src: photo, alt: `${titleCase(s.name)} stall`, loading: 'lazy', decoding: 'async' })
-          : el('div', { class: 'stall-ph', 'aria-hidden': 'true' }, el('span', { text: catEmoji(s.categories[0] || '') }), el('small', { text: 'Stall photos coming soon' })),
+          : el('div', { class: 'stall-ph', 'aria-hidden': 'true' }, el('small', { text: 'Stall photos coming soon' })),
         status,
         rating,
         logo ? el('img', { class: 'stall-logo', src: logo, alt: '', loading: 'lazy', decoding: 'async' }) : null
@@ -1020,12 +1120,13 @@ function setupStalls() {
         { class: 'stall-body' },
         el('h3', {}, el('a', { class: 'stall-link', href: stallUrl(s), text: titleCase(s.name) })),
         el('div', { class: 'stall-addr', title: s.address }, [place, area, city].filter(Boolean).join(', ')),
+        offerBadge(stallOffers(s, state.stalls).length),
         el('div', { class: 'tags' }, tags),
         el(
           'div',
           { class: 'stall-meta' },
           el('span', {}, s.startingPrice != null ? ['From ', el('b', { text: rupees(s.startingPrice) })] : ''),
-          prepText(s.menu) ? el('span', { class: 'prep', title: 'Preparation time set by the stall' }, `⏱️ Ready in ${prepText(s.menu)}`) : el('span')
+          prepText(s.menu) ? el('span', { class: 'prep', title: 'Preparation time set by the stall' }, `Ready in ${prepText(s.menu)}`) : el('span')
         ),
         el('div', { class: 'stall-time' }, el('span', { text: hours || (s.openStatus === 'open' ? 'Taking orders now' : 'Opening hours on the menu') }), pinLink(s)),
         el(
@@ -1056,7 +1157,6 @@ function setupStalls() {
     return el(
       'article',
       { class: 'stall join' },
-      el('span', { class: 'big', 'aria-hidden': 'true', text: '🏪' }),
       el('h3', { text: 'Your stall could be here' }),
       el('p', { text: 'Join Qlockit and let customers order ahead from you. Free to sign up.' }),
       el('div', { class: 'btn-row' }, el('a', { class: 'btn btn-primary', href: SITE + '/auth/register?vendor=true' }, 'List your business')),
@@ -1087,7 +1187,7 @@ function setupStalls() {
       if (picked.length >= MAX_DISHES) break;
     }
     dishesWrap.hidden = picked.length === 0;
-    document.getElementById('dishes-title').textContent = state.cat ? `${catEmoji(state.cat)} ${titleCase(state.cat)}` : state.q ? 'Matching dishes' : 'Popular at our stalls';
+    document.getElementById('dishes-title').textContent = state.cat ? titleCase(state.cat) : state.q ? 'Matching dishes' : 'Popular at our stalls';
     document.getElementById('dishes-count').textContent = picked.length ? `Tap a dish to order` : '';
     dishRow.replaceChildren(
       ...picked.map((d) =>
@@ -1104,7 +1204,7 @@ function setupStalls() {
               'div',
               { class: 'dish-meta' },
               el('span', { class: 'dish-price' }, rupees(d.price), d.originalPrice && d.originalPrice > d.price ? el('s', { text: rupees(d.originalPrice) }) : null),
-              d.prepTime ? el('small', { title: 'Preparation time', text: `⏱️ ${d.prepTime} min` }) : null
+              d.prepTime ? el('small', { title: 'Preparation time', text: `${d.prepTime} min` }) : null
             )
           )
         )

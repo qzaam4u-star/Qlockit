@@ -118,7 +118,7 @@ async function demoStall() {
   const types = [s.offersTakeaway && 'Takeaway', s.offersDineIn && 'Dine-in'].filter(Boolean).join(' · ');
   document.getElementById('sh-facts').replaceChildren(
     ...[`⏱ ~${prepOf(s, s.menu)} min prep`, types].filter(Boolean).map((t) => el('span', { text: t })),
-    el('span', { class: 'rs-time' }, s.openingTime ? `🕒 ${hmText(s.openingTime)} – ${hmText(s.closingTime)}` : '🕒 Hours not set', pinLink(s)),
+    el('span', { class: 'rs-time' }, s.openingTime ? `${hmText(s.openingTime)} – ${hmText(s.closingTime)}` : 'Hours not set', pinLink(s, 'Location')),
     el('span', { text: `${s.menu.length} items` })
   );
   gallery(photos, name);
@@ -126,6 +126,9 @@ async function demoStall() {
   // Offers: this restaurant's coupons.
   const offers = demoCoupons.forStall(stalls, s.id).filter((c) => !demoCoupons.used(c.id));
   document.getElementById('sh-offers').hidden = !offers.length;
+  document.querySelector('.rs-head .offer-badge')?.remove();
+  const badge = offerBadge(offers.length);
+  if (badge) document.getElementById('sh-facts').after(badge);
   document.getElementById('sh-offer-row').replaceChildren(
     ...offers.map((c) => el('div', { class: 'offer-chip' }, el('span', { class: 'oc-ic', text: '🏷️' }), el('span', {}, el('b', { text: demoCoupons.label(c) }), el('small', { text: `Use code ${c.code}${c.sample ? ' · sample offer (preview)' : ''}` }))))
   );
@@ -230,7 +233,8 @@ function gallery(photos, name) {
   box.classList.toggle('many', many);
   const at = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
   const show = () => { count.textContent = many ? `${at() + 1} / ${photos.length}` : '1 photo'; };
-  const step = (d) => track.children[Math.min(photos.length - 1, Math.max(0, at() + d))]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+  // Scroll only the photo strip sideways; the page itself never moves up or down.
+  const step = (d) => track.scrollTo({ left: Math.min(photos.length - 1, Math.max(0, at() + d)) * track.clientWidth, behavior: 'smooth' });
   document.getElementById('sh-gal-prev').onclick = () => step(-1);
   document.getElementById('sh-gal-next').onclick = () => step(1);
   track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });

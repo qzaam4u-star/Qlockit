@@ -108,10 +108,10 @@ function leafletProvider() {
       if (popup) m.bindPopup(() => popup(), { maxWidth: 260, minWidth: 220, closeButton: true, autoPanPadding: [16, 16] });
       return { open: () => m.openPopup() };
     },
-    circle(c, km) { L.circle(c, { radius: km * 1000, color: '#10143F', weight: 1, opacity: 0.35, fillColor: '#D4FF2A', fillOpacity: 0.12 }).addTo(this.layer); },
+    circle(c, km) { L.circle(c, { radius: km * 1000, color: '#D93A25', weight: 1, opacity: 0.35, fillColor: '#F5B43C', fillOpacity: 0.12 }).addTo(this.layer); },
     line(path) {
       L.polyline(path, { color: '#ffffff', weight: 8, opacity: 0.9 }).addTo(this.layer);
-      L.polyline(path, { color: '#10143F', weight: 4, opacity: 0.9 }).addTo(this.layer);
+      L.polyline(path, { color: '#D93A25', weight: 4, opacity: 0.9 }).addTo(this.layer);
     },
     fit(points) {
       if (!points.length) return;
@@ -192,11 +192,11 @@ function googleProvider(key) {
       this.items.push(o);
       return { open };
     },
-    circle(c, km) { this.items.push(new google.maps.Circle({ map: this.map, center: { lat: c[0], lng: c[1] }, radius: km * 1000, strokeColor: '#10143F', strokeOpacity: 0.35, strokeWeight: 1, fillColor: '#D4FF2A', fillOpacity: 0.12, clickable: false })); },
+    circle(c, km) { this.items.push(new google.maps.Circle({ map: this.map, center: { lat: c[0], lng: c[1] }, radius: km * 1000, strokeColor: '#D93A25', strokeOpacity: 0.35, strokeWeight: 1, fillColor: '#F5B43C', fillOpacity: 0.12, clickable: false })); },
     line(path) {
       const pts = path.map(([lat, lng]) => ({ lat, lng }));
       this.items.push(new google.maps.Polyline({ map: this.map, path: pts, strokeColor: '#ffffff', strokeWeight: 8, strokeOpacity: 0.9, clickable: false }));
-      this.items.push(new google.maps.Polyline({ map: this.map, path: pts, strokeColor: '#10143F', strokeWeight: 4, strokeOpacity: 0.9, clickable: false }));
+      this.items.push(new google.maps.Polyline({ map: this.map, path: pts, strokeColor: '#D93A25', strokeWeight: 4, strokeOpacity: 0.9, clickable: false }));
     },
     fit(points) {
       if (!points.length) return;

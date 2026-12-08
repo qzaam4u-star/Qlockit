@@ -20,7 +20,7 @@ export const facts = {
   phoneTel: '+916364399738',
   email: 'qlockitsupport@gmail.com',
   phoneHours: 'Monday to Sunday, 9:00 AM to 11:00 PM IST',
-  fee: 'a platform fee of 2% payment gateway charges plus 18% GST',
+  fee: 'an online payment charge of 2% plus 18% GST on that charge, already included in the total',
 };
 
 export const groups = [
@@ -75,7 +75,7 @@ export const guides = [
       },
     ],
     faqs: [
-      { q: 'Is Qlockit free to use?', a: 'Creating an account and browsing menus is free. When you order, you pay the restaurant’s menu price plus a small platform fee (2% payment gateway charges plus 18% GST). There is no delivery fee because you pick up your food yourself.' },
+      { q: 'Is Qlockit free to use?', a: 'Creating an account and browsing menus is free. When you order, you pay the restaurant’s menu price plus the online payment charge (2% plus 18% GST on that charge), already included in the total you see. There is no delivery fee because you pick up your food yourself.' },
       { q: 'What is the Qlockit website?', a: 'The official website is qlockit.in. You can order, log in, see your Qlockit Cash, refer restaurants and contact support there.' },
       { q: 'Does Qlockit deliver food?', a: 'No. Qlockit is an order-ahead pickup and dine-in platform. You order and pay online, then collect your food at the counter with your digital token.' },
       { q: 'How do I contact Qlockit?', a: 'Call +91 63643 99738 (Monday to Sunday, 9 AM to 11 PM IST), email qlockitsupport@gmail.com, or use the Help Desk and live chat on qlockit.in.' },
@@ -96,7 +96,7 @@ export const guides = [
       { name: 'Find a restaurant or stall', text: 'Open qlockit.in and browse restaurants, cafés and food stalls. Filter by category such as Restaurants & Dining, Cafés & Bakery or Quick Bites, then open a digital menu.' },
       { name: 'Add dishes and choose your pickup time', text: 'Add your favourite dishes to the cart and pick a pickup or dine-in slot that suits you. Each dish shows the preparation time the restaurant has set.' },
       { name: 'Sign in with your mobile number', text: 'Enter your name and 10-digit mobile number. Qlockit sends a 6-digit one-time code to your number on WhatsApp.' },
-      { name: 'Pay online', text: 'Apply a coupon if you have one and use your Qlockit Cash, then pay the rest online with UPI or a debit or credit card. The total, including the platform fee, is shown before you pay.' },
+      { name: 'Pay online', text: 'Apply a coupon if you have one and use your Qlockit Cash, then pay the rest online with UPI or a debit or credit card. The total you see already includes the online payment charge, and that is the amount you pay.' },
       { name: 'Get your token and track your order', text: 'You instantly see a confirmation with your unique token code, your slot and a live status page: Scheduled, Preparing, Ready, Completed.' },
       { name: 'Show your token and collect', text: 'When your order is marked Ready, go to the counter, show your digital token and collect your fresh food. No queue, and nothing more to pay.' },
     ],
@@ -180,15 +180,15 @@ export const guides = [
     group: 'money',
     title: 'Qlockit fees and payment methods: UPI, cards and Qlockit Cash',
     short: 'Fees & payment methods',
-    description: 'How much Qlockit costs and how to pay: menu price plus a platform fee (2% gateway charges + 18% GST), paid online by UPI or card. Qlockit Cash applies as a discount.',
-    keywords: ['Qlockit platform fee', 'Qlockit charges', 'pay with UPI food order', 'no delivery fee food app', 'Qlockit payment methods'],
-    answer: 'On Qlockit you pay the restaurant’s menu price plus a platform fee of 2% payment gateway charges and 18% GST, and there is no delivery fee. You pay 100% of the order online while ordering, using UPI or a debit or credit card, after any coupon and Qlockit Cash. The exact total is shown before you pay, and nothing more is due at the counter.',
+    description: 'How much Qlockit costs and how to pay: menu price plus the online payment charge (2% + 18% GST), paid online by UPI or card. Qlockit Cash applies as a discount.',
+    keywords: ['Qlockit payment charge', 'Qlockit charges', 'pay with UPI food order', 'no delivery fee food app', 'Qlockit payment methods'],
+    answer: 'On Qlockit you pay the restaurant’s menu price plus the online payment charge (2% plus 18% GST on that charge), which is already in the total, and there is no delivery fee. You pay 100% of the order online while ordering, using UPI or a debit or credit card, after any coupon and Qlockit Cash. The exact total is shown before you pay, and nothing more is due at the counter.',
     sections: [
       {
         h: 'What does an order cost?',
         html: `<ul>
 <li><b>Menu price</b>: set by the restaurant or stall.</li>
-<li><b>Platform fee</b>: 2% payment gateway charges plus 18% GST, shown at checkout.</li>
+<li><b>Online payment charge</b>: 2% plus 18% GST on that charge, already included in the Total Payable Now.</li>
 <li><b>Delivery fee</b>: none. You pick up your order yourself.</li>
 <li><b>Coupons</b>: applied before you pay, and you can use Qlockit Cash on the rest.</li>
 </ul>`,
@@ -203,12 +203,12 @@ export const guides = [
       },
       {
         h: 'Do restaurants pay to be on Qlockit?',
-        html: `<p>Signing up as a vendor is free. The customer pays the platform fee at checkout, on top of the menu price. Restaurants can ${site('/contact', 'contact Qlockit')} for the details of a partnership. See ${guide('list-your-restaurant', 'how to list your restaurant')}.</p>`,
+        html: `<p>Signing up as a vendor is free. The customer pays the online payment charge, which is included in their total at checkout. Restaurants can ${site('/contact', 'contact Qlockit')} for the details of a partnership. See ${guide('list-your-restaurant', 'how to list your restaurant')}.</p>`,
       },
     ],
     faqs: [
       { q: 'Does Qlockit charge a delivery fee?', a: 'No. Qlockit is pickup and dine-in only, so there is no delivery fee.' },
-      { q: 'What is the Qlockit platform fee?', a: 'A platform fee made up of 2% payment gateway charges plus 18% GST. The exact amount is shown before you pay.' },
+      { q: 'Is there a payment charge?', a: 'Yes, the online payment charge: 2% plus 18% GST on that charge. It is already included in the total you see before you pay, not added as a separate fee.' },
       { q: 'Can I pay cash at the counter?', a: 'No. Qlockit orders are paid 100% online while ordering, by UPI or card. Qlockit Cash rewards can reduce the amount.' },
       { q: 'Is it safe to pay on Qlockit?', a: 'Payments are processed by verified third-party payment gateways, and Qlockit says it does not sell personal data.' },
     ],
@@ -374,7 +374,7 @@ export const guides = [
       },
       {
         h: 'How much does it cost?',
-        html: `<p>Signing up is free. Customers pay the platform fee at checkout on top of your menu price. For partnership details, call ${facts.phone} or email ${facts.email}.</p>`,
+        html: `<p>Signing up is free. Customers pay the online payment charge, which is included in their total at checkout. For partnership details, call ${facts.phone} or email ${facts.email}.</p>`,
       },
       {
         h: 'Which businesses is Qlockit made for?',
@@ -427,7 +427,7 @@ export const guides = [
       },
     ],
     faqs: [
-      { q: 'Is pickup cheaper than delivery?', a: 'Usually yes, because there is no delivery fee. On Qlockit you pay the menu price plus a small platform fee (2% gateway charges plus 18% GST).' },
+      { q: 'Is pickup cheaper than delivery?', a: 'Usually yes, because there is no delivery fee. On Qlockit you pay the menu price plus the online payment charge (2% plus 18% GST on that charge), which is already in the total you see.' },
       { q: 'What is order-ahead pickup?', a: 'You order and pay online before you arrive, the restaurant prepares your food for your chosen time, and you collect it at the counter without queuing.' },
     ],
     related: ['what-is-qlockit', 'how-to-order-ahead', 'fees-and-payments'],

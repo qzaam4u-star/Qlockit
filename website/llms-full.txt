@@ -5,7 +5,7 @@
 Key facts:
 - Website: https://qlockit.in (works in any browser). Order at https://qlockit.in/menu/food
 - How it works: choose a restaurant, add dishes, pick a pickup slot, pay online, track the order (Scheduled → Preparing → Ready → Completed), show your token and collect.
-- Payment: 100% online while ordering, by UPI or debit/credit card. Customers pay the menu price plus a platform fee of 2% payment gateway charges plus 18% GST. No delivery fee, nothing to pay at the counter.
+- Payment: 100% online while ordering, by UPI or debit/credit card. Customers pay the menu price plus an online payment charge of 2% plus 18% GST on that charge, already included in the total. No delivery fee, nothing to pay at the counter.
 - Cancellation: allowed before the restaurant starts preparing. 100% refund if the restaurant cancels or cannot fulfil the order. Bank refunds take 5–7 working days. No refund for orders not collected in the pickup window.
 - Qlockit Cash (replaces the old Qlockit Wallet): a promotional reward issued by Qlockit, applied as a discount at checkout after coupons. It cannot be bought, topped up, withdrawn or transferred, and each reward can expire. Register Now & Get Up to ₹50 in Qlockit Cash! Refer a restaurant and earn up to ₹2,000 in Qlockit Cash per onboarded restaurant. Coupons are separate (My Coupons).
 - For restaurants and stalls: free vendor sign-up at https://qlockit.in/auth/register?vendor=true. Prepaid pickup orders, no delivery riders, vendor dashboard on phone or tablet.
@@ -21,7 +21,7 @@ Key facts:
 - [What is Qlockit? The order-ahead food pickup platform explained](https://qlockit.in/guides/what-is-qlockit/): Qlockit is an order-ahead platform: order and pay online from restaurants, cafés and food courts, skip the queue and pick up fresh food on time. No delivery.
 - [How to order food ahead on Qlockit and skip the queue (step by step)](https://qlockit.in/guides/how-to-order-ahead/): Step-by-step: pick a restaurant on qlockit.in, choose dishes and a pickup time, pay by UPI or card, then collect with your token. No queue, no delivery fee.
 - [Qlockit pickup tokens and order status explained](https://qlockit.in/guides/pickup-token-order-status/): What your Qlockit digital token is, what Scheduled, Preparing, Ready and Completed mean, and what to do if your order is delayed.
-- [Qlockit fees and payment methods: UPI, cards and Qlockit Cash](https://qlockit.in/guides/fees-and-payments/): How much Qlockit costs and how to pay: menu price plus a platform fee (2% gateway charges + 18% GST), paid online by UPI or card. Qlockit Cash applies as a discount.
+- [Qlockit fees and payment methods: UPI, cards and Qlockit Cash](https://qlockit.in/guides/fees-and-payments/): How much Qlockit costs and how to pay: menu price plus the online payment charge (2% + 18% GST), paid online by UPI or card. Qlockit Cash applies as a discount.
 - [Qlockit cancellation and refund policy, explained simply](https://qlockit.in/guides/cancellation-and-refunds/): When you can cancel a Qlockit order, when you get a full refund, how long refunds take (5–7 working days to bank) and what happens if you don’t pick up.
 - [Qlockit Cash and My Coupons: how Qlockit rewards work](https://qlockit.in/guides/qlockit-cash-and-coupons/): Qlockit Cash is a promotional reward from Qlockit, applied as a discount at checkout. Get up to ₹50 when you register, see your rewards, expiry dates and My Coupons.
 - [Refer a restaurant to Qlockit and earn up to ₹2,000](https://qlockit.in/guides/refer-a-restaurant/): Refer your favourite restaurant, café or cloud kitchen to Qlockit. Once it is onboarded you earn up to ₹2,000 in Qlockit Cash. Here is how it works.
@@ -86,7 +86,7 @@ Qlockit works in any web browser at qlockit.in. It is live in Hyderabad, with pa
 
 ## FAQ
 Q: Is Qlockit free to use?
-A: Creating an account and browsing menus is free. When you order, you pay the restaurant’s menu price plus a small platform fee (2% payment gateway charges plus 18% GST). There is no delivery fee because you pick up your food yourself.
+A: Creating an account and browsing menus is free. When you order, you pay the restaurant’s menu price plus the online payment charge (2% plus 18% GST on that charge), already included in the total you see. There is no delivery fee because you pick up your food yourself.
 
 Q: What is the Qlockit website?
 A: The official website is qlockit.in. You can order, log in, see your Qlockit Cash, refer restaurants and contact support there.
@@ -108,7 +108,7 @@ Steps:
 1. Find a restaurant or stall: Open qlockit.in and browse restaurants, cafés and food stalls. Filter by category such as Restaurants & Dining, Cafés & Bakery or Quick Bites, then open a digital menu.
 2. Add dishes and choose your pickup time: Add your favourite dishes to the cart and pick a pickup or dine-in slot that suits you. Each dish shows the preparation time the restaurant has set.
 3. Sign in with your mobile number: Enter your name and 10-digit mobile number. Qlockit sends a 6-digit one-time code to your number on WhatsApp.
-4. Pay online: Apply a coupon if you have one and use your Qlockit Cash, then pay the rest online with UPI or a debit or credit card. The total, including the platform fee, is shown before you pay.
+4. Pay online: Apply a coupon if you have one and use your Qlockit Cash, then pay the rest online with UPI or a debit or credit card. The total you see already includes the online payment charge, and that is the amount you pay.
 5. Get your token and track your order: You instantly see a confirmation with your unique token code, your slot and a live status page: Scheduled, Preparing, Ready, Completed.
 6. Show your token and collect: When your order is marked Ready, go to the counter, show your digital token and collect your fresh food. No queue, and nothing more to pay.
 
@@ -185,12 +185,12 @@ A: No. Cancellation is allowed only before the restaurant starts preparing your 
 # Qlockit fees and payment methods: UPI, cards and Qlockit Cash
 URL: https://qlockit.in/guides/fees-and-payments/
 
-On Qlockit you pay the restaurant’s menu price plus a platform fee of 2% payment gateway charges and 18% GST, and there is no delivery fee. You pay 100% of the order online while ordering, using UPI or a debit or credit card, after any coupon and Qlockit Cash. The exact total is shown before you pay, and nothing more is due at the counter.
+On Qlockit you pay the restaurant’s menu price plus the online payment charge (2% plus 18% GST on that charge), which is already in the total, and there is no delivery fee. You pay 100% of the order online while ordering, using UPI or a debit or credit card, after any coupon and Qlockit Cash. The exact total is shown before you pay, and nothing more is due at the counter.
 
 ## What does an order cost?
 - Menu price: set by the restaurant or stall.
 
-- Platform fee: 2% payment gateway charges plus 18% GST, shown at checkout.
+- Online payment charge: 2% plus 18% GST on that charge, already included in the Total Payable Now.
 
 - Delivery fee: none. You pick up your order yourself.
 
@@ -203,14 +203,14 @@ UPI, debit and credit cards, net banking through the payment gateway, Online pay
 Paying upfront is what makes zero-wait pickup work. The restaurant only starts cooking for orders that are confirmed and paid, so your food is ready on time and you don't queue at the counter to pay.
 
 ## Do restaurants pay to be on Qlockit?
-Signing up as a vendor is free. The customer pays the platform fee at checkout, on top of the menu price. Restaurants can contact Qlockit for the details of a partnership. See how to list your restaurant.
+Signing up as a vendor is free. The customer pays the online payment charge, which is included in their total at checkout. Restaurants can contact Qlockit for the details of a partnership. See how to list your restaurant.
 
 ## FAQ
 Q: Does Qlockit charge a delivery fee?
 A: No. Qlockit is pickup and dine-in only, so there is no delivery fee.
 
-Q: What is the Qlockit platform fee?
-A: A platform fee made up of 2% payment gateway charges plus 18% GST. The exact amount is shown before you pay.
+Q: Is there a payment charge?
+A: Yes, the online payment charge: 2% plus 18% GST on that charge. It is already included in the total you see before you pay, not added as a separate fee.
 
 Q: Can I pay cash at the counter?
 A: No. Qlockit orders are paid 100% online while ordering, by UPI or card. Qlockit Cash rewards can reduce the amount.
@@ -361,7 +361,7 @@ Steps:
 A smartphone, tablet or counter computer with internet, your menu and your opening hours. The vendor dashboard shows new orders instantly, upcoming orders by pickup time, and lets you update your menu, prices and stock at any time.
 
 ## How much does it cost?
-Signing up is free. Customers pay the platform fee at checkout on top of your menu price. For partnership details, call +91 63643 99738 or email qlockitsupport@gmail.com.
+Signing up is free. Customers pay the online payment charge, which is included in their total at checkout. For partnership details, call +91 63643 99738 or email qlockitsupport@gmail.com.
 
 ## Which businesses is Qlockit made for?
 Quick-service outlets with peak-hour queues: food stalls, food-court counters, cafés, bakeries, campus canteens, tech-park counters, juice and chaat stalls, and restaurants that do a lot of takeaway. Read more on the Qlockit for restaurants page.
@@ -413,7 +413,7 @@ Follow our step-by-step guide, or go straight to the restaurants on Qlockit.
 
 ## FAQ
 Q: Is pickup cheaper than delivery?
-A: Usually yes, because there is no delivery fee. On Qlockit you pay the menu price plus a small platform fee (2% gateway charges plus 18% GST).
+A: Usually yes, because there is no delivery fee. On Qlockit you pay the menu price plus the online payment charge (2% plus 18% GST on that charge), which is already in the total you see.
 
 Q: What is order-ahead pickup?
 A: You order and pay online before you arrive, the restaurant prepares your food for your chosen time, and you collect it at the counter without queuing.
