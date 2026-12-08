@@ -1,13 +1,16 @@
+import { forwardRef, useImperativeHandle } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { formatKm } from '../lib/geo';
 import { colors, font } from '../theme';
 
 // react-native-maps does not run in a web browser. This stand-in lists the journey
 // in order for quick checks on the computer; the real map shows on phones.
-export default function RouteMap({ from, to, routes, activeRoute, restaurants, selectedId, onSelect }) {
+const RouteMap = forwardRef(function RouteMap({ from, to, routes, activeRoute, restaurants, selectedId, onSelect, padding }, ref) {
+  // Same camera methods as the phone map; nothing to move in this list preview.
+  useImperativeHandle(ref, () => ({ focus() {}, fitRoute() {} }));
   const active = routes[activeRoute];
   return (
-    <View style={styles.box}>
+    <View style={[styles.box, { paddingTop: (padding?.top ?? 0) + 16, paddingBottom: (padding?.bottom ?? 0) + 16 }]}>
       <Text style={styles.title}>🗺️ Route preview</Text>
       <Text style={styles.text}>
         The interactive map shows on your phone in Expo Go. Route has {active?.coordinates.length ?? 0} points.
@@ -21,7 +24,7 @@ export default function RouteMap({ from, to, routes, activeRoute, restaurants, s
             style={[styles.pin, selectedId === r.restaurant_id && styles.pinSelected]}
           >
             <Text>
-              {r.emoji} {r.restaurant_name} · at {formatKm(r.distance_from_start_km)} · {formatKm(r.distance_from_route_km)} off route
+              {r.stopNumber ? `${r.stopNumber}. ` : ''}{r.emoji} {r.restaurant_name} · at {formatKm(r.distance_from_start_km)} · {formatKm(r.distance_from_route_km)} off route
             </Text>
           </Pressable>
         ))}
@@ -29,7 +32,9 @@ export default function RouteMap({ from, to, routes, activeRoute, restaurants, s
       </ScrollView>
     </View>
   );
-}
+});
+
+export default RouteMap;
 
 const styles = StyleSheet.create({
   box: { ...StyleSheet.absoluteFillObject, backgroundColor: '#E8EEF8', padding: 16 },

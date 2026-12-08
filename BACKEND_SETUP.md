@@ -1,4 +1,4 @@
-# Qlockit backend setup (Supabase + Razorpay + Firebase + Cloudflare)
+# Qlockit backend setup (Supabase + Razorpay + Firebase + Cloudflare + Google Maps)
 
 The app works in two modes:
 
@@ -182,6 +182,30 @@ npm.cmd run deploy:web
 The Digital QR in the vendor dashboard now opens the store's menu in any phone browser.
 
 ---
+
+## Part 5: Google Maps (Nearby and Along my route), about 20 minutes
+
+The Nearby and Explore tabs use Google Maps on Android. Two keys, never committed to git:
+
+1. In [Google Cloud Console](https://console.cloud.google.com) pick a project with billing on, and set a **budget alert** (Billing → Budgets & alerts).
+2. **APIs & Services → Library**: enable **Maps SDK for Android**, **Routes API**, **Places API (New)** and **Geocoding API**.
+3. **Android key** (shows the map in the app): Credentials → Create API key →
+   - Application restriction: *Android apps*, package `in.qlockit.app`, and the SHA-1 fingerprints of **both** your upload key and the **Play App Signing** key (Play Console → Test and release → App integrity). For EAS builds, `npx eas-cli credentials` shows the SHA-1. Missing a SHA-1 is the usual reason the map is grey in a store build.
+   - API restriction: *Maps SDK for Android* only.
+   - Add it to EAS as an environment variable named `GOOGLE_MAPS_ANDROID_API_KEY` (expo.dev → project → Environment variables, for **preview** and **production**). `app.config.js` puts it into the Android build.
+4. **Server key** (routes, address search, area names): Credentials → Create API key →
+   - API restriction: *Routes API*, *Places API (New)*, *Geocoding API*.
+   - Optional: set per-day quotas for each API (APIs & Services → each API → Quotas) as a spending cap.
+   - Save it as a Supabase secret and deploy the function:
+     ```bash
+     npx supabase secrets set GOOGLE_MAPS_SERVER_KEY=your-server-key
+     npx supabase functions deploy maps
+     ```
+5. Build a test APK: `npx eas-cli build -p android --profile preview`.
+
+Without the server key (or in demo mode) the app still works: address search and routes fall back to free OpenStreetMap services (fine for testing, not for real traffic), and travel times for bike and walk are marked as estimates.
+
+**Outlet locations:** every restaurant needs its real `latitude` and `longitude` in the `restaurants` table. Outlets without them are counted but never placed on the map, so check new outlets before approving them.
 
 ## Everyday admin jobs (Supabase dashboard → Table Editor)
 

@@ -13,3 +13,13 @@ export async function openDirections(r) {
     await Linking.openURL(google);
   }
 }
+
+// Along my route: opens Google Maps with the restaurant as a stop on the way to TO.
+// A FROM of "Current location" is left out so Google Maps starts from the phone's GPS.
+export async function openNavigationVia(from, stop, to, mode = 'bike') {
+  const p = (x) => `${x.latitude},${x.longitude}`;
+  const travel = mode === 'walk' ? 'walking' : 'driving';
+  const origin = from?.id === 'current' ? '' : `&origin=${p(from)}`;
+  const url = `https://www.google.com/maps/dir/?api=1${origin}&destination=${p(to)}&waypoints=${p(stop)}&travelmode=${travel}`;
+  await Linking.openURL(url);
+}

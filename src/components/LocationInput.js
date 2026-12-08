@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { bengaluruAreas } from '../config/mapSettings';
-import { searchPlaces } from '../lib/mapProvider';
+import { newSearchSession, resolvePlace, searchPlaces } from '../lib/mapProvider';
 import { colors, font } from '../theme';
 
 const MIN_CHARS = 3;
@@ -9,13 +9,16 @@ const DEBOUNCE_MS = 400;
 
 // A FROM or TO field with address search suggestions (PRD 4.3).
 // `value` is a chosen place { name, latitude, longitude } or null.
-export default function LocationInput({ label, dotColor, value, onChange, onUseCurrentLocation, locating }) {
+// `near` biases suggestions toward the customer's area.
+export default function LocationInput({ label, dotColor, value, onChange, onUseCurrentLocation, locating, near = null }) {
   const [text, setText] = useState(value?.name ?? '');
   const [focused, setFocused] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
   const [searching, setSearching] = useState(false);
   const [error, setError] = useState(null);
   const requestRef = useRef(0);
+  // One Google autocomplete session per place the customer picks.
+  const sessionRef = useRef(newSearchSession());
 
   // Keep the text in sync when the place is set from outside (swap, current location).
   const [shownValue, setShownValue] = useState(value);
@@ -33,7 +36,7 @@ export default function LocationInput({ label, dotColor, value, onChange, onUseC
       setSearching(true);
       setError(null);
       try {
-        const results = await searchPlaces(query);
+        const results = await searchPlaces(query, { near, session: sessionRef.current });
         if (request === requestRef.current) setSuggestions(results);
       } catch {
         if (request === requestRef.current) {
@@ -45,6 +48,7 @@ export default function LocationInput({ label, dotColor, value, onChange, onUseC
       }
     }, DEBOUNCE_MS);
     return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, focused, value?.name]);
 
   const onChangeText = (t) => {
@@ -58,12 +62,28 @@ export default function LocationInput({ label, dotColor, value, onChange, onUseC
     }
   };
 
-  const choose = (place) => {
+  const choose = async (place) => {
     requestRef.current += 1;
     setSuggestions([]);
-    setSearching(false);
     setFocused(false);
-    onChange(place);
+    if (place.latitude != null && place.longitude != null) {
+      setSearching(false);
+      onChange(place);
+      return;
+    }
+    // Google suggestions get their coordinates only when picked.
+    setSearching(true);
+    setText(place.name);
+    try {
+      const full = await resolvePlace(place, { session: sessionRef.current });
+      onChange(full);
+    } catch {
+      setError("Couldn't load that place. Please pick another suggestion.");
+      setFocused(true);
+    } finally {
+      setSearching(false);
+      sessionRef.current = newSearchSession();
+    }
   };
 
   const showPanel = focused && !value;
@@ -103,6 +123,7 @@ export default function LocationInput({ label, dotColor, value, onChange, onUseC
           {suggestions.map((s) => (
             <Pressable key={s.id} style={styles.row} onPress={() => choose(s)}>
               <Text style={styles.rowText} numberOfLines={1}>{s.name}</Text>
+              {s.secondary ? <Text style={styles.rowSub} numberOfLines={1}>{s.secondary}</Text> : null}
             </Pressable>
           ))}
           {typedEnough && !searching && !error && suggestions.length === 0 ? (
@@ -153,6 +174,7 @@ const styles = StyleSheet.create({
   },
   row: { paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
   rowText: { fontSize: 15, fontFamily: font.regular, color: colors.text },
+  rowSub: { marginTop: 2, fontSize: 12.5, fontFamily: font.regular, color: colors.muted },
   hint: { paddingHorizontal: 14, paddingVertical: 10, fontSize: 13, fontFamily: font.regular, color: colors.muted },
   popular: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 6, fontSize: 12, fontFamily: font.bold, color: colors.muted },
   chip: {
