@@ -98,6 +98,6 @@ const styles = StyleSheet.create({
   step: { fontSize: 22, color: colors.primary, fontFamily: font.display },
   qty: { fontSize: 17, fontFamily: font.display, color: colors.text },
   addBtn: { flex: 1, backgroundColor: colors.ink, borderRadius: 12, paddingVertical: 15, alignItems: 'center' },
-  addText: { color: colors.lime, fontSize: 16, fontFamily: font.black },
+  addText: { color: colors.onBrand, fontSize: 16, fontFamily: font.black },
   strike: { textDecorationLine: 'line-through', color: '#BBB', fontFamily: font.semibold },
 });

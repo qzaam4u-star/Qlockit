@@ -79,7 +79,7 @@ export default function OrderScreen() {
             Pay {rupees(order.bill.payable)} to send this order to {order.restaurantName}. Unpaid orders are cancelled after 30 minutes.
           </Text>
           <Pressable style={[styles.limeBtn, { backgroundColor: colors.navy }, busy && { opacity: 0.5 }]} disabled={busy} onPress={() => act(() => payOrder(order.id))}>
-            {busy ? <ActivityIndicator color={colors.lime} /> : <Text style={[styles.limeBtnText, { color: colors.lime }]}>Pay {rupees(order.bill.payable)} now</Text>}
+            {busy ? <ActivityIndicator color={colors.onBrand} /> : <Text style={[styles.limeBtnText, { color: colors.onBrand }]}>Pay {rupees(order.bill.payable)} now</Text>}
           </Pressable>
           <Text style={[styles.muted, { marginTop: 8 }]}>Already paid? It can take a few seconds to show here.</Text>
         </View>
@@ -96,7 +96,7 @@ export default function OrderScreen() {
 
       {s === 'ready' ? (
         <View style={[styles.notice, { backgroundColor: colors.ink }]}>
-          <Text style={[styles.noticeTitle, { color: colors.lime, fontSize: 22 }]}>🎉 Your Order Is Ready!</Text>
+          <Text style={[styles.noticeTitle, { color: colors.onBrand, fontSize: 22 }]}>🎉 Your Order Is Ready!</Text>
           <Text style={[styles.noticeText, { color: '#DADDF7' }]}>
             Go to the counter and show token {order.token}. After collecting, tap Mark as Completed.
           </Text>
@@ -248,7 +248,7 @@ function RateCard({ order, onRate }) {
       <TextInput value={text} onChangeText={setText} maxLength={300} placeholder="Tell the restaurant what you liked (optional)" placeholderTextColor={colors.faint} style={styles.input} multiline />
       {error ? <Text style={[styles.error, { marginTop: 8 }]}>{error}</Text> : null}
       <Pressable style={[styles.limeBtn, { backgroundColor: colors.navy }, (!stars || busy) && { opacity: 0.45 }]} disabled={!stars || busy} onPress={send}>
-        <Text style={[styles.limeBtnText, { color: colors.lime }]}>Submit rating</Text>
+        <Text style={[styles.limeBtnText, { color: colors.onBrand }]}>Submit rating</Text>
       </Pressable>
     </View>
   );
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
   input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, minHeight: 60, fontSize: 14, fontFamily: font.regular, color: colors.text, textAlignVertical: 'top' },
   token: { backgroundColor: colors.ink, borderRadius: 22, padding: 20, alignItems: 'center', marginBottom: 12 },
   tokenLabel: { color: '#AEB3E8', fontSize: 12, fontFamily: font.black, letterSpacing: 1.5 },
-  tokenCode: { color: colors.lime, fontSize: 44, fontFamily: font.display, letterSpacing: 3, marginTop: 4 },
+  tokenCode: { color: colors.onBrand, fontSize: 44, fontFamily: font.display, letterSpacing: 3, marginTop: 4 },
   tokenRest: { color: '#fff', fontSize: 16, fontFamily: font.bold, marginTop: 6 },
   tokenSlot: { color: '#C9CCF2', fontSize: 13, fontFamily: font.regular, marginTop: 2 },
   statusPill: { marginTop: 12, backgroundColor: colors.offerBg, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 6 },
@@ -278,7 +278,7 @@ const styles = StyleSheet.create({
   noticeTitle: { fontSize: 16, fontFamily: font.black, color: colors.text },
   noticeText: { marginTop: 6, fontSize: 14, fontFamily: font.regular, color: colors.text, lineHeight: 20 },
   limeBtn: { marginTop: 14, backgroundColor: colors.lime, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
-  limeBtnText: { color: colors.ink, fontFamily: font.black, fontSize: 16 },
+  limeBtnText: { color: colors.text, fontFamily: font.black, fontSize: 16 },
   card: { backgroundColor: colors.card, borderRadius: 18, padding: 16, marginBottom: 12, ...shadow },
   cardTitle: { fontSize: 16, fontFamily: font.black, color: colors.text, marginBottom: 6 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6 },

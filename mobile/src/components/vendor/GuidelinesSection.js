@@ -16,7 +16,7 @@ export default function GuidelinesSection({ onDone }) {
       {RULES.map(([title, text], i) => (
         <View key={title} style={[ui.card, ui.row, { alignItems: 'flex-start' }]}>
           <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: colors.navy, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ color: colors.lime, fontFamily: font.black }}>{i + 1}</Text>
+            <Text style={{ color: colors.onBrand, fontFamily: font.black }}>{i + 1}</Text>
           </View>
           <View style={{ flex: 1, gap: 4 }}>
             <Text style={ui.strong}>{title}</Text>

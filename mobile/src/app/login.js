@@ -138,7 +138,7 @@ export default function LoginScreen() {
           <View style={styles.modes}>
             {MODES.map((m) => (
               <Pressable key={m.id} onPress={() => { setMode(m.id); setError(''); setInfo(''); }} style={[styles.mode, mode === m.id && styles.modeOn]}>
-                <Text style={[styles.modeText, mode === m.id && { color: colors.lime }]}>{m.label}</Text>
+                <Text style={[styles.modeText, mode === m.id && { color: colors.onBrand }]}>{m.label}</Text>
               </Pressable>
             ))}
           </View>
@@ -205,7 +205,7 @@ function Field({ label, ...props }) {
 function Button({ label, onPress, disabled, busy }) {
   return (
     <Pressable style={[styles.btn, disabled && { opacity: 0.45 }]} onPress={onPress} disabled={disabled}>
-      {busy ? <ActivityIndicator color={colors.lime} /> : <Text style={styles.btnText}>{label}</Text>}
+      {busy ? <ActivityIndicator color={colors.onBrand} /> : <Text style={styles.btnText}>{label}</Text>}
     </Pressable>
   );
 }
@@ -215,23 +215,23 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 8, maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' },
   hero: { backgroundColor: colors.navy, borderRadius: 24, padding: 22, alignItems: 'center', gap: 4 },
   brand: { fontSize: 30, fontFamily: font.display, color: '#fff', letterSpacing: 1 },
-  tag: { fontSize: 11, fontFamily: font.black, color: colors.lime, letterSpacing: 1.5 },
+  tag: { fontSize: 11, fontFamily: font.black, color: colors.onBrand, letterSpacing: 1.5 },
   card: { backgroundColor: '#fff', borderRadius: 24, borderWidth: 1, borderColor: colors.border, padding: 20, gap: 14 },
-  title: { fontSize: 22, fontFamily: font.display, color: colors.navy },
+  title: { fontSize: 22, fontFamily: font.display, color: colors.text },
   sub: { fontSize: 13, fontFamily: font.regular, color: colors.muted, textAlign: 'left' },
   modes: { flexDirection: 'row', backgroundColor: colors.tint, borderRadius: 999, padding: 4 },
   mode: { flex: 1, borderRadius: 999, paddingVertical: 9, alignItems: 'center' },
   modeOn: { backgroundColor: colors.navy },
   modeText: { fontSize: 13, fontFamily: font.bold, color: colors.navy2 },
   label: { fontSize: 11, fontFamily: font.black, letterSpacing: 0.8, color: colors.muted },
-  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, fontFamily: font.regular, color: colors.navy, backgroundColor: '#fff' },
+  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, fontFamily: font.regular, color: colors.text, backgroundColor: '#fff' },
   hint: { marginTop: -8, fontSize: 12, fontFamily: font.regular, color: colors.faint },
   btn: { backgroundColor: colors.navy, borderRadius: 999, paddingVertical: 14, alignItems: 'center' },
-  btnText: { color: colors.lime, fontSize: 15, fontFamily: font.black },
+  btnText: { color: colors.onBrand, fontSize: 15, fontFamily: font.black },
   link: { alignItems: 'center', paddingVertical: 4 },
   linkText: { fontSize: 13, fontFamily: font.bold, color: colors.navy2 },
   info: { fontSize: 13, fontFamily: font.medium, color: '#047857', backgroundColor: '#ECFDF5', borderRadius: 12, padding: 10 },
   promo: { backgroundColor: colors.lime, borderRadius: 18, padding: 14 },
-  promoText: { fontFamily: font.display, fontSize: 16, color: colors.navy, textAlign: 'center' },
+  promoText: { fontFamily: font.display, fontSize: 16, color: colors.text, textAlign: 'center' },
   error: { fontSize: 13, fontFamily: font.medium, color: '#B91C1C', backgroundColor: '#FEF2F2', borderRadius: 12, padding: 10 },
 });

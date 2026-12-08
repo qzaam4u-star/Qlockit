@@ -64,7 +64,7 @@ export default function ReferScreen() {
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
       <View style={styles.hero}>
         <Text style={styles.kicker}>🍽️ QLOCKIT RESTAURANT REFERRAL PROGRAM</Text>
-        <Text style={styles.heroTitle}>Refer a Restaurant & Earn up to <Text style={{ color: colors.lime }}>₹2,000</Text></Text>
+        <Text style={styles.heroTitle}>Refer a Restaurant & Earn up to <Text style={{ color: colors.onBrand }}>₹2,000</Text></Text>
         <Text style={styles.heroText}>
           Recommend your favourite local restaurant, cafe, or cloud kitchen. When our team onboards them, you get rewarded in Qlockit Cash.
         </Text>
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
   heroText: { color: '#C9CCF2', fontSize: 14, fontFamily: font.regular, lineHeight: 20, marginTop: 8 },
   steps: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
   step: { width: '48%', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 14, padding: 10 },
-  stepNum: { color: colors.lime, fontSize: 11, fontFamily: font.black },
+  stepNum: { color: colors.onBrand, fontSize: 11, fontFamily: font.black },
   stepTitle: { color: '#fff', fontFamily: font.black, marginTop: 4 },
   stepText: { color: '#AEB3E8', fontSize: 12, fontFamily: font.regular, marginTop: 2 },
   card: { backgroundColor: colors.card, borderRadius: 18, padding: 16, marginBottom: 14, ...shadow },
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
   input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 15, fontFamily: font.regular, color: colors.text, backgroundColor: '#FAFAFF', marginTop: 6 },
   error: { marginTop: 4, color: colors.closed, fontSize: 12, fontFamily: font.regular },
   btn: { marginTop: 16, backgroundColor: colors.ink, borderRadius: 14, paddingVertical: 15, alignItems: 'center' },
-  btnText: { color: colors.lime, fontSize: 16, fontFamily: font.black },
+  btnText: { color: colors.onBrand, fontSize: 16, fontFamily: font.black },
   success: { marginTop: 10, color: colors.open, fontFamily: font.bold },
   emptyBox: { alignItems: 'center', paddingVertical: 20 },
   emptyTitle: { marginTop: 6, fontSize: 15, fontFamily: font.black, color: colors.text },

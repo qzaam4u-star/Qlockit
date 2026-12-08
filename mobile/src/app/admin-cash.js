@@ -261,7 +261,7 @@ export default function AdminCashScreen() {
         />
         <Pressable style={[styles.btn, !canIssue && { opacity: 0.4 }]} disabled={!canIssue} onPress={issue}>
           {busy ? (
-            <ActivityIndicator color={colors.lime} />
+            <ActivityIndicator color={colors.onBrand} />
           ) : (
             <Text style={styles.btnText}>
               {confirm === 'issue' ? `Tap again to give ${amountOk ? rupees(value) : ''} to ${who}` : `Issue ${amountOk ? rupees(value) : ''} Qlockit Cash`}
@@ -372,7 +372,7 @@ export default function AdminCashScreen() {
 function Chip({ on, onPress, label }) {
   return (
     <Pressable style={[styles.chip, on && styles.chipOn]} onPress={onPress}>
-      <Text style={[styles.chipText, on && { color: colors.lime }]}>{label}</Text>
+      <Text style={[styles.chipText, on && { color: colors.onBrand }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -382,10 +382,10 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tile: { flexGrow: 1, flexBasis: '30%', backgroundColor: colors.ink, borderRadius: 14, padding: 12 },
-  tileValue: { color: colors.lime, fontFamily: font.display, fontSize: 18 },
+  tileValue: { color: colors.onBrand, fontFamily: font.display, fontSize: 18 },
   tileLabel: { color: '#C9CCF2', fontFamily: font.semibold, fontSize: 11, marginTop: 2 },
   card: { backgroundColor: colors.card, borderRadius: 18, padding: 14, marginTop: 12, ...shadow },
-  h2: { fontFamily: font.display, fontSize: 17, color: colors.navy, marginBottom: 6 },
+  h2: { fontFamily: font.display, fontSize: 17, color: colors.text, marginBottom: 6 },
   label: { fontFamily: font.bold, color: colors.text, marginTop: 8 },
   meta: { fontFamily: font.regular, color: colors.muted, fontSize: 12, marginTop: 4 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
   customer: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
   check: { width: 24, height: 24, borderRadius: 7, borderWidth: 1.5, borderColor: colors.navy, alignItems: 'center', justifyContent: 'center' },
   checkOn: { backgroundColor: colors.navy },
-  checkMark: { color: colors.lime, fontFamily: font.black },
+  checkMark: { color: colors.onBrand, fontFamily: font.black },
   name: { fontFamily: font.bold, color: colors.text },
   link: { fontFamily: font.bold, color: colors.primary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
@@ -404,9 +404,9 @@ const styles = StyleSheet.create({
   chipOn: { backgroundColor: colors.ink, borderColor: colors.ink },
   chipText: { fontFamily: font.bold, color: colors.text, fontSize: 13 },
   btn: { marginTop: 14, backgroundColor: colors.ink, borderRadius: 14, paddingVertical: 15, alignItems: 'center' },
-  btnText: { color: colors.lime, fontSize: 15, fontFamily: font.black },
+  btnText: { color: colors.onBrand, fontSize: 15, fontFamily: font.black },
   btnGhost: { marginTop: 10, borderWidth: 1.5, borderColor: colors.navy, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14, alignItems: 'center' },
-  btnGhostText: { color: colors.navy, fontFamily: font.black },
+  btnGhostText: { color: colors.text, fontFamily: font.black },
   ok: { marginTop: 12, color: colors.open, fontFamily: font.bold },
   error: { marginTop: 8, color: colors.closed, fontFamily: font.semibold },
 });

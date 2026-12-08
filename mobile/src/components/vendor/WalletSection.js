@@ -60,7 +60,7 @@ export default function WalletSection({ store, orders, onChanged }) {
       <View style={[ui.panel, { backgroundColor: colors.navy, borderColor: colors.navy, padding: 22, gap: 8 }]}>
         <Text style={[ui.label, { color: '#AEB3E8' }]}>MERCHANT SETTLEMENT & EARNINGS</Text>
         <Text style={[ui.label, { color: '#fff', marginTop: 6 }]}>AVAILABLE WALLET BALANCE</Text>
-        <Text style={{ fontSize: 36, color: colors.lime, fontFamily: font.display }}>{inr(balance)}</Text>
+        <Text style={{ fontSize: 36, color: colors.onBrand, fontFamily: font.display }}>{inr(balance)}</Text>
         <Text style={{ color: '#C9CCF2', fontSize: 13 }}>Includes completed orders and referral rewards ready for settlement.</Text>
         <View style={[ui.stats, { marginTop: 8 }]}>
           <View style={[ui.stat, { backgroundColor: colors.navy2, borderColor: colors.navy2 }]}>

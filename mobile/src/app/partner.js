@@ -214,7 +214,7 @@ export default function PartnerScreen() {
           <Ionicons name="help-circle-outline" size={18} color={colors.navy2} />
         </Pressable>
         <View style={[styles.hBtn, { backgroundColor: '#F4F4F5' }]}>
-          <Text style={{ color: colors.navy, fontFamily: font.black }}>{store.restaurant_name.charAt(0)}</Text>
+          <Text style={{ color: colors.text, fontFamily: font.black }}>{store.restaurant_name.charAt(0)}</Text>
         </View>
         <Pressable style={[styles.hBtn, { backgroundColor: '#FEF2F2', borderColor: '#FECACA' }]} onPress={isBackend ? logOut : leave} accessibilityLabel={isBackend ? 'Log out' : 'Leave vendor dashboard'}>
           <Ionicons name="log-out-outline" size={18} color={colors.closed} />
@@ -243,7 +243,7 @@ export default function PartnerScreen() {
                 <View style={styles.stats}>
                   <StatCard title="LIVE QUEUE" value={active.length} foot={incoming.length ? 'ACTION NEEDED' : 'IN FLOW'} footColor={incoming.length ? colors.warn : '#059669'} icon={<View style={[styles.liveDot, incoming.length && { backgroundColor: '#F59E0B' }]} />} />
                   <StatCard title="SCHEDULED TODAY" value={scheduled.filter((o) => isToday(o.slot.at)).length} foot="Upcoming Slots" icon={<Ionicons name="calendar-outline" size={18} color="#2563EB" />} />
-                  <StatCard title="TOTAL VOLUME" value={`₹${gmv.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} foot="Today's GMV" icon={<View style={styles.rupeeIcon}><Text style={{ fontSize: 11, fontFamily: font.black, color: colors.navy }}>₹</Text></View>} />
+                  <StatCard title="TOTAL VOLUME" value={`₹${gmv.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} foot="Today's GMV" icon={<View style={styles.rupeeIcon}><Text style={{ fontSize: 11, fontFamily: font.black, color: colors.text }}>₹</Text></View>} />
                   <StatCard title="STORE RATING" value={store.rating} foot={`${store.ratingCount} Reviews`} icon={<Ionicons name="star" size={18} color="#F59E0B" />} />
                 </View>
 
@@ -286,7 +286,7 @@ export default function PartnerScreen() {
                       <Pressable key={t.id} onPress={() => setTab(t.id)} style={[styles.tab, on && styles.tabOn]}>
                         <Text style={[styles.tabText, on && { color: '#fff' }]}>{t.label}</Text>
                         <View style={[styles.tabCount, on && { backgroundColor: '#fff' }]}>
-                          <Text style={[styles.tabCountText, on && { color: colors.navy }]}>{n}</Text>
+                          <Text style={[styles.tabCountText, on && { color: colors.text }]}>{n}</Text>
                         </View>
                       </Pressable>
                     );
@@ -481,12 +481,12 @@ function OrderCard({ order: o, now, onAccept, onReject, onReady }) {
       </View>
 
       {o.rejectReason ? (
-        <Text style={styles.reasonLine}><Text style={{ fontFamily: font.bold, color: colors.navy }}>Reason: </Text>{o.rejectReason}{o.rejectNote ? ` · ${o.rejectNote}` : ''}</Text>
+        <Text style={styles.reasonLine}><Text style={{ fontFamily: font.bold, color: colors.text }}>Reason: </Text>{o.rejectReason}{o.rejectNote ? ` · ${o.rejectNote}` : ''}</Text>
       ) : null}
-      {o.status === 'cancelled' ? <Text style={styles.reasonLine}><Text style={{ fontFamily: font.bold, color: colors.navy }}>Reason: </Text>Cancelled by the customer</Text> : null}
+      {o.status === 'cancelled' ? <Text style={styles.reasonLine}><Text style={{ fontFamily: font.bold, color: colors.text }}>Reason: </Text>Cancelled by the customer</Text> : null}
       {o.refund ? (
         <Text style={styles.reasonLine}>
-          <Text style={{ fontFamily: font.bold, color: colors.navy }}>Returned {rupees((o.refund.cash ?? 0) + (o.refund.wallet ?? 0) + (o.refund.source ?? 0))}: </Text>
+          <Text style={{ fontFamily: font.bold, color: colors.text }}>Returned {rupees((o.refund.cash ?? 0) + (o.refund.wallet ?? 0) + (o.refund.source ?? 0))}: </Text>
           {o.refund.source > 0 ? 'Refund initiated · usually 5–7 working days' : 'Refunded'}
         </Text>
       ) : null}
@@ -592,18 +592,18 @@ function SumRow({ label, value, strong }) {
 
 const styles = StyleSheet.create({
   gate: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12, width: '100%', maxWidth: 420, alignSelf: 'center' },
-  gateTitle: { fontSize: 22, fontFamily: font.display, color: colors.navy },
+  gateTitle: { fontSize: 22, fontFamily: font.display, color: colors.text },
   actionError: { backgroundColor: '#FEF2F2', borderWidth: 1, borderColor: '#FECACA', borderRadius: 14, padding: 12 },
   actionErrorText: { fontSize: 13, fontFamily: font.semibold, color: '#B91C1C' },
   safe: { flex: 1, backgroundColor: '#fff' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E4E4E7' },
-  headerTitle: { flex: 1, marginLeft: 8, fontSize: 16, fontFamily: font.display, color: colors.navy },
+  headerTitle: { flex: 1, marginLeft: 8, fontSize: 16, fontFamily: font.display, color: colors.text },
   hBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'transparent' },
   page: { padding: 16, paddingBottom: 48, gap: 14, backgroundColor: '#FAFAFA', flexGrow: 1, width: '100%', maxWidth: 900, alignSelf: 'center' },
   stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   stat: { flexGrow: 1, flexBasis: 260, backgroundColor: '#fff', borderRadius: 24, borderWidth: 1, borderColor: '#E4E4E7', padding: 20 },
   statTitle: { fontSize: 12, fontFamily: font.black, letterSpacing: 1, color: '#71717A' },
-  statValue: { fontSize: 28, fontFamily: font.display, color: colors.navy },
+  statValue: { fontSize: 28, fontFamily: font.display, color: colors.text },
   statFoot: { fontSize: 11, fontFamily: font.medium, color: '#A1A1AA' },
   liveDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#34D399' },
   rupeeIcon: { width: 24, height: 24, borderRadius: 12, borderWidth: 1, borderColor: '#E4E4E7', alignItems: 'center', justifyContent: 'center' },
@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
   alertBtnText: { fontSize: 12, fontFamily: font.black, color: '#fff' },
   panel: { backgroundColor: '#fff', borderRadius: 24, borderWidth: 1, borderColor: '#E4E4E7', overflow: 'hidden' },
   panelHead: { padding: 20, gap: 4 },
-  panelTitle: { fontSize: 20, fontFamily: font.display, color: colors.navy },
+  panelTitle: { fontSize: 20, fontFamily: font.display, color: colors.text },
   panelSub: { fontSize: 13, fontFamily: font.regular, color: '#71717A' },
   search: { marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FAFAFA', borderWidth: 1, borderColor: '#E4E4E7', borderRadius: 999, paddingHorizontal: 14, height: 40, maxWidth: 320 },
   searchInput: { flex: 1, fontSize: 13, fontFamily: font.regular, color: colors.text },
@@ -627,24 +627,24 @@ const styles = StyleSheet.create({
   tabCountText: { fontSize: 11, fontFamily: font.black, color: '#52525B' },
   empty: { alignItems: 'center', paddingVertical: 32, gap: 6 },
   emptyIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#F4F4F5', alignItems: 'center', justifyContent: 'center' },
-  emptyTitle: { fontSize: 16, fontFamily: font.displayBold, color: colors.navy },
+  emptyTitle: { fontSize: 16, fontFamily: font.displayBold, color: colors.text },
   card: { borderWidth: 1, borderColor: '#E4E4E7', borderRadius: 24, padding: 18, backgroundColor: '#fff' },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   badges: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  token: { fontSize: 18, fontFamily: font.display, color: colors.navy },
+  token: { fontSize: 18, fontFamily: font.display, color: colors.text },
   badge: { borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
   badgeText: { fontSize: 12, fontFamily: font.bold },
   customer: { marginTop: 8, fontSize: 14, fontFamily: font.regular, color: '#71717A' },
-  arriving: { marginTop: 4, fontSize: 15, fontFamily: font.bold, color: colors.navy },
+  arriving: { marginTop: 4, fontSize: 15, fontFamily: font.bold, color: colors.text },
   readyBy: { marginTop: 2, fontSize: 12, fontFamily: font.regular, color: '#71717A' },
-  item: { flex: 1, fontSize: 14, fontFamily: font.medium, color: colors.navy },
+  item: { flex: 1, fontSize: 14, fontFamily: font.medium, color: colors.text },
   itemPrice: { fontSize: 14, fontFamily: font.regular, color: '#71717A' },
   note: { fontSize: 13, fontFamily: font.semibold, color: colors.warn, backgroundColor: colors.warnBg, borderRadius: 10, padding: 8 },
   sumBox: { marginTop: 14, backgroundColor: '#FAFAFA', borderRadius: 14, padding: 12, gap: 4 },
   sumRow: { flexDirection: 'row', justifyContent: 'space-between' },
   sumLabel: { fontSize: 13, fontFamily: font.regular, color: '#71717A' },
   sumValue: { fontSize: 13, fontFamily: font.regular, color: '#71717A' },
-  sumStrong: { fontFamily: font.black, color: colors.navy },
+  sumStrong: { fontFamily: font.black, color: colors.text },
   reasonLine: { marginTop: 10, fontSize: 13, fontFamily: font.regular, color: '#52525B' },
   actionBox: { marginTop: 14, borderWidth: 1, borderColor: '#E4E4E7', borderRadius: 14, padding: 12, gap: 10 },
   countdown: { fontSize: 13, fontFamily: font.bold, color: colors.warn },
@@ -657,12 +657,12 @@ const styles = StyleSheet.create({
   darkBtn: { backgroundColor: colors.navy, borderRadius: 999, paddingVertical: 13, alignItems: 'center' },
   darkText: { color: '#fff', fontSize: 14, fontFamily: font.black },
   outlineBtn: { borderWidth: 1, borderColor: '#E4E4E7', borderRadius: 999, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center', backgroundColor: '#fff' },
-  outlineText: { fontSize: 14, fontFamily: font.bold, color: colors.navy },
+  outlineText: { fontSize: 14, fontFamily: font.bold, color: colors.text },
   radioRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   radio: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: '#D4D4D8' },
   radioOn: { borderColor: colors.navy, borderWidth: 6 },
-  radioText: { fontSize: 14, fontFamily: font.medium, color: colors.navy },
-  input: { borderWidth: 1, borderColor: '#E4E4E7', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, fontFamily: font.regular, color: colors.navy },
+  radioText: { fontSize: 14, fontFamily: font.medium, color: colors.text },
+  input: { borderWidth: 1, borderColor: '#E4E4E7', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, fontFamily: font.regular, color: colors.text },
   autoNote: { marginTop: 14, fontSize: 13, fontFamily: font.semibold, color: colors.navy2, backgroundColor: colors.tint, borderRadius: 12, padding: 10 },
   readyBox: { marginTop: 14, backgroundColor: '#ECFEFF', borderWidth: 1, borderColor: '#A5F3FC', borderRadius: 16, padding: 14, gap: 6 },
   readyTitle: { fontSize: 14, fontFamily: font.black, color: '#164E63' },
@@ -672,10 +672,10 @@ const styles = StyleSheet.create({
   scrim: { flex: 1, backgroundColor: 'rgba(16,20,63,0.45)' },
   drawer: { width: 290, backgroundColor: '#fff' },
   drawerHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: '#F4F4F5' },
-  logo: { fontSize: 24, fontFamily: font.display, color: colors.navy },
+  logo: { fontSize: 24, fontFamily: font.display, color: colors.text },
   storeBox: { margin: 14, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FAFAFA', borderWidth: 1, borderColor: '#E4E4E7', borderRadius: 16, padding: 12 },
   storeIcon: { width: 34, height: 34, borderRadius: 17, backgroundColor: '#fff', borderWidth: 1, borderColor: '#E4E4E7', alignItems: 'center', justifyContent: 'center' },
-  storeName: { fontSize: 13, fontFamily: font.black, color: colors.navy },
+  storeName: { fontSize: 13, fontFamily: font.black, color: colors.text },
   storeLive: { marginTop: 2, fontSize: 10, fontFamily: font.black, letterSpacing: 0.8, color: '#10B981' },
   group: { marginTop: 14, marginBottom: 6, paddingHorizontal: 22, fontSize: 11, fontFamily: font.black, letterSpacing: 1, color: '#A1A1AA' },
   navItem: { marginHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 14 },
@@ -683,10 +683,10 @@ const styles = StyleSheet.create({
   navText: { fontSize: 15, fontFamily: font.bold, color: '#3F3F46' },
   navTextSmall: { fontSize: 14, fontFamily: font.semibold, color: '#3F3F46' },
   navBadge: { backgroundColor: colors.lime, borderRadius: 999, paddingHorizontal: 6, paddingVertical: 1 },
-  navBadgeText: { fontSize: 10, fontFamily: font.black, color: colors.navy },
+  navBadgeText: { fontSize: 10, fontFamily: font.black, color: colors.text },
   navCount: { minWidth: 22, height: 22, borderRadius: 11, backgroundColor: '#F4F4F5', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
-  navCountText: { fontSize: 11, fontFamily: font.black, color: colors.navy },
+  navCountText: { fontSize: 11, fontFamily: font.black, color: colors.text },
   drawerFoot: { borderTopWidth: 1, borderTopColor: '#F4F4F5', padding: 14, gap: 4 },
   footRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 8, paddingVertical: 10 },
-  footText: { fontSize: 14, fontFamily: font.semibold, color: colors.navy },
+  footText: { fontSize: 14, fontFamily: font.semibold, color: colors.text },
 });

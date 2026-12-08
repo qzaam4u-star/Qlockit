@@ -1,46 +1,49 @@
 // QLOCKIT brand system. ORDER AHEAD. SKIP THE WAIT.
-// Deep navy surfaces, lime for the one main action on a screen, off-white background.
+// Tomato red for the brand and main actions, white surfaces, saffron for the one highlight,
+// warm dark brown for text. No blue; green only for veg marks and "Open now".
+// The key names (navy, lime, ink) are kept so every screen picks up the new colours.
 export const colors = {
-  navy: '#10143F', // primary brand colour
-  navy2: '#1B2166', // secondary brand colour
-  lime: '#D4FF2A', // highlight / action
-  primary: '#1B2166', // links, active chips, highlights on light surfaces
-  primaryDark: '#10143F',
-  ink: '#10143F', // main call-to-action buttons (navy with lime text)
-  text: '#10143F',
-  muted: '#5F6388',
-  faint: '#8A8DAA',
-  border: '#E2E4F3',
-  background: '#F4F5FF',
+  navy: '#D93A25', // tomato red: brand surfaces, headers, main buttons (white text)
+  navy2: '#B92E1C', // deeper tomato
+  lime: '#F5B43C', // saffron: highlight backgrounds (dark text on it)
+  onBrand: '#FFFFFF', // text and icons on tomato
+  primary: '#B92E1C', // links, active chips, highlights on light surfaces
+  primaryDark: '#D93A25',
+  ink: '#D93A25', // main call-to-action buttons (tomato with white text)
+  text: '#2B1D1A',
+  muted: '#7A6560',
+  faint: '#8F7A74',
+  border: '#F2DED7',
+  background: '#FFF8F5',
   card: '#FFFFFF',
-  tint: '#ECEEFF', // soft navy tint for chips and info boxes
-  limeTint: '#F3FFC9',
+  tint: '#FFEDE7', // blush: chips and info boxes
+  limeTint: '#FFF1D6',
   open: '#12A150',
-  closed: '#E5484D',
+  closed: '#B3261E',
   warn: '#B45309',
   warnBg: '#FFF4DB',
-  offer: '#1B2166',
-  offerBg: '#ECEEFF',
+  offer: '#B92E1C',
+  offerBg: '#FFEDE7',
   veg: '#12A150',
-  nonVeg: '#C62828',
+  nonVeg: '#B3261E',
   star: '#12A150',
 };
 
-// Bricolage Grotesque for headings and numbers, DM Sans for everything else.
+// Urbanist everywhere (the prsnn.in look): semibold/bold for headings, regular for text.
 // Names match the keys loaded with useFonts in src/app/_layout.js.
 export const font = {
-  display: 'BricolageGrotesque_800ExtraBold',
-  displayBold: 'BricolageGrotesque_700Bold',
-  displaySemi: 'BricolageGrotesque_600SemiBold',
-  regular: 'DMSans_400Regular',
-  medium: 'DMSans_500Medium',
-  semibold: 'DMSans_600SemiBold',
-  bold: 'DMSans_700Bold',
-  black: 'DMSans_800ExtraBold',
+  display: 'Urbanist_700Bold',
+  displayBold: 'Urbanist_700Bold',
+  displaySemi: 'Urbanist_600SemiBold',
+  regular: 'Urbanist_400Regular',
+  medium: 'Urbanist_500Medium',
+  semibold: 'Urbanist_600SemiBold',
+  bold: 'Urbanist_700Bold',
+  black: 'Urbanist_800ExtraBold',
 };
 
 export const shadow = {
-  shadowColor: '#10143F',
+  shadowColor: '#2B1D1A',
   shadowOpacity: 0.07,
   shadowRadius: 12,
   shadowOffset: { width: 0, height: 4 },

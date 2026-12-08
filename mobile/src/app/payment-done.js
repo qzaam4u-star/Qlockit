@@ -39,8 +39,8 @@ export default function PaymentDone() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 8, backgroundColor: colors.background },
-  title: { fontSize: 22, fontFamily: font.display, color: colors.navy },
+  title: { fontSize: 22, fontFamily: font.display, color: colors.text },
   sub: { fontSize: 14, fontFamily: font.regular, color: colors.muted, textAlign: 'center' },
   btn: { marginTop: 12, backgroundColor: colors.navy, borderRadius: 999, paddingHorizontal: 22, paddingVertical: 13 },
-  btnText: { color: colors.lime, fontSize: 15, fontFamily: font.black },
+  btnText: { color: colors.onBrand, fontSize: 15, fontFamily: font.black },
 });

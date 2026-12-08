@@ -32,5 +32,5 @@ const styles = StyleSheet.create({
   title: { fontSize: 13, fontFamily: font.bold, color: colors.muted },
   address: { marginTop: 2, fontSize: 14, fontFamily: font.regular, color: colors.text },
   btn: { backgroundColor: colors.ink, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10 },
-  btnText: { color: colors.lime, fontFamily: font.black, fontSize: 14 },
+  btnText: { color: colors.onBrand, fontFamily: font.black, fontSize: 14 },
 });

@@ -69,7 +69,7 @@ export default function RewardSection({ store, onChanged }) {
         <Chips options={TABS} value={tab} onChange={setTab} />
         <View style={[ui.input, ui.row, { paddingVertical: 0 }]}>
           <Ionicons name="search" size={15} color={colors.faint} />
-          <TextInput value={find} onChangeText={setFind} placeholder="Find by customer name or phone" placeholderTextColor={colors.faint} style={{ flex: 1, paddingVertical: 10, color: colors.navy }} />
+          <TextInput value={find} onChangeText={setFind} placeholder="Find by customer name or phone" placeholderTextColor={colors.faint} style={{ flex: 1, paddingVertical: 10, color: colors.text }} />
         </View>
         <ErrorText>{list.error || redeem.error}</ErrorText>
         {list.loading ? <Loading /> : null}

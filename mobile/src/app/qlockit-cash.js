@@ -66,7 +66,7 @@ export default function QlockitCashScreen() {
       <View style={styles.tabs}>
         {TABS.map((t) => (
           <Pressable key={t.id} onPress={() => setTab(t.id)} style={[styles.tab, tab === t.id && styles.tabOn]}>
-            <Text style={[styles.tabText, tab === t.id && { color: colors.lime }]}>{t.label}</Text>
+            <Text style={[styles.tabText, tab === t.id && { color: colors.onBrand }]}>{t.label}</Text>
           </Pressable>
         ))}
       </View>
@@ -148,19 +148,19 @@ function Stat({ label, value }) {
 const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 40, width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
-  title: { fontFamily: font.display, fontSize: 20, color: colors.navy, textAlign: 'center' },
+  title: { fontFamily: font.display, fontSize: 20, color: colors.text, textAlign: 'center' },
   btn: { backgroundColor: colors.ink, borderRadius: 14, paddingVertical: 14, paddingHorizontal: 28, alignItems: 'center' },
-  btnText: { color: colors.lime, fontFamily: font.black, fontSize: 15 },
+  btnText: { color: colors.onBrand, fontFamily: font.black, fontSize: 15 },
   balance: { backgroundColor: colors.ink, borderRadius: 22, padding: 22 },
   label: { color: '#AEB3E8', fontSize: 12, fontFamily: font.black, letterSpacing: 1.2 },
-  amount: { color: colors.lime, fontSize: 42, fontFamily: font.display, marginTop: 6 },
+  amount: { color: colors.onBrand, fontSize: 42, fontFamily: font.display, marginTop: 6 },
   small: { color: '#C9CCF2', fontSize: 13, fontFamily: font.regular, marginTop: 4 },
   stats: { flexDirection: 'row', gap: 10, marginTop: 12 },
   stat: { flex: 1, backgroundColor: colors.card, borderRadius: 16, padding: 12, ...shadow },
   statValue: { fontFamily: font.display, fontSize: 18, color: colors.text },
   statLabel: { fontFamily: font.semibold, fontSize: 12, color: colors.muted, marginTop: 2 },
   coupons: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: colors.limeTint, borderRadius: 14, padding: 14, marginTop: 12 },
-  couponsText: { fontFamily: font.black, color: colors.navy },
+  couponsText: { fontFamily: font.black, color: colors.text },
   tabs: { flexDirection: 'row', gap: 8, marginTop: 16, marginBottom: 10 },
   tab: { borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff' },
   tabOn: { backgroundColor: colors.ink, borderColor: colors.ink },
@@ -173,6 +173,6 @@ const styles = StyleSheet.create({
   rowDate: { fontSize: 12, fontFamily: font.regular, color: colors.muted, marginTop: 2 },
   rowAmt: { fontSize: 15, fontFamily: font.black },
   rules: { backgroundColor: colors.tint, borderRadius: 16, padding: 14, marginTop: 16 },
-  rulesTitle: { fontFamily: font.black, color: colors.navy, marginBottom: 6 },
+  rulesTitle: { fontFamily: font.black, color: colors.text, marginBottom: 6 },
   rule: { fontFamily: font.regular, color: colors.text, fontSize: 13, marginTop: 4, lineHeight: 19 },
 });

@@ -288,7 +288,7 @@ export default function CartScreen() {
         {placeError ? <Text style={styles.placeError}>{placeError}</Text> : null}
         <Pressable style={[styles.payBtn, { maxWidth: MAX_CONTENT_WIDTH, width: '100%' }, (!open || busy) && styles.disabled]} disabled={!open || busy} onPress={onPlace}>
           {busy ? (
-            <ActivityIndicator color={colors.lime} />
+            <ActivityIndicator color={colors.onBrand} />
           ) : (
             <Text style={styles.payText}>
               {!open ? 'Restaurant is closed now' : isBackend && !user ? 'Sign in to place order' : `Pay ${rupees(bill.payable)} & place order`}
@@ -331,7 +331,7 @@ export default function CartScreen() {
 function SlotChip({ on, onPress, label }) {
   return (
     <Pressable onPress={onPress} style={[styles.chip, on && styles.chipOn]}>
-      <Text style={[styles.chipText, on && { color: colors.lime }]}>{label}</Text>
+      <Text style={[styles.chipText, on && { color: colors.onBrand }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 10 },
   title: { fontSize: 18, fontFamily: font.display, color: colors.text },
   saved: { backgroundColor: colors.ink, borderRadius: 14, padding: 14, marginBottom: 12 },
-  savedText: { color: colors.lime, fontFamily: font.black, fontSize: 15 },
+  savedText: { color: colors.onBrand, fontFamily: font.black, fontSize: 15 },
   card: { backgroundColor: colors.card, borderRadius: 20, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: colors.border },
   restName: { fontSize: 17, fontFamily: font.display, color: colors.text },
   status: { marginTop: 2, fontSize: 13, fontFamily: font.semibold },
@@ -387,14 +387,14 @@ const styles = StyleSheet.create({
   feeInfo: { backgroundColor: colors.tint, borderRadius: 12, padding: 10, marginVertical: 6, fontSize: 12, lineHeight: 18, fontFamily: font.regular, color: colors.navy2 },
   payRow: { marginTop: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.navy, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12 },
   payLabel: { color: '#fff', fontSize: 15, fontFamily: font.bold },
-  payValue: { color: colors.lime, fontSize: 20, fontFamily: font.display },
+  payValue: { color: colors.onBrand, fontSize: 20, fontFamily: font.display },
   savedLine: { marginTop: 8, textAlign: 'center', fontSize: 12, fontFamily: font.bold, color: colors.open },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 6 },
   promise: { marginTop: 16, gap: 6 },
   promiseText: { fontSize: 12, fontFamily: font.regular, color: colors.muted, lineHeight: 18 },
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: 12, paddingBottom: 20, alignItems: 'center', backgroundColor: 'rgba(244,245,255,0.97)', borderTopWidth: 1, borderTopColor: colors.border },
   payBtn: { backgroundColor: colors.ink, borderRadius: 16, paddingVertical: 18, paddingHorizontal: 20, alignItems: 'center', alignSelf: 'stretch' },
-  payText: { color: colors.lime, fontSize: 17, fontFamily: font.display },
+  payText: { color: colors.onBrand, fontSize: 17, fontFamily: font.display },
   disabled: { backgroundColor: '#9AA5B8' },
   backdrop: { flex: 1, backgroundColor: 'rgba(16,20,63,0.45)' },
   sheet: { backgroundColor: '#fff', borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 18, paddingBottom: 30 },

@@ -64,11 +64,11 @@ export default function OrderAlerts() {
       <Pressable onPress={open} style={[styles.card, ready ? styles.ready : styles.newOrder]} accessibilityRole="alert">
         <Text style={styles.icon}>{ready ? '🎉' : '🔔'}</Text>
         <View style={{ flex: 1 }}>
-          <Text style={[styles.title, ready && { color: colors.navy }]}>{banner.title}</Text>
+          <Text style={[styles.title, ready && { color: colors.text }]}>{banner.title}</Text>
           <Text style={[styles.body, ready && { color: colors.navy2 }]} numberOfLines={2}>{banner.body}</Text>
         </View>
         <Pressable onPress={() => setBanner(null)} hitSlop={10} accessibilityLabel="Dismiss">
-          <Text style={[styles.close, ready && { color: colors.navy }]}>✕</Text>
+          <Text style={[styles.close, ready && { color: colors.text }]}>✕</Text>
         </Pressable>
       </Pressable>
     </View>
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   newOrder: { backgroundColor: colors.navy },
   ready: { backgroundColor: colors.lime },
   icon: { fontSize: 26 },
-  title: { fontSize: 17, fontFamily: font.display, color: colors.lime },
+  title: { fontSize: 17, fontFamily: font.display, color: colors.onBrand },
   body: { marginTop: 2, fontSize: 13, fontFamily: font.medium, color: '#DADDF7' },
   close: { fontSize: 16, fontFamily: font.bold, color: '#DADDF7' },
 });

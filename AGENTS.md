@@ -9,6 +9,14 @@ Two independent projects live here. Work inside the right folder and run command
 
 - **Qlockit Cash replaces the Wallet.** Never say "wallet" to customers. Qlockit Cash is an admin-issued promotional reward: customers cannot add money, withdraw it or transfer it, and each reward can expire. Coupons are separate ("My Coupons").
 - Welcome promotion text: **"Register Now & Get Up to ₹50 in Qlockit Cash!"**
+- **Brand palette and font (approved December 2026, homepage Option A "search over food"):**
+  - tomato red `#D93A25` for the brand, buttons and bands, always with white text (`#B92E1C` deeper tomato for links and hover);
+  - white `#FFFFFF` for pages and cards, with a warm `#FFF8F5` background;
+  - saffron `#F5B43C` for the one highlight (Qlockit Cash, offer badges, "Ready"), always with dark text;
+  - blush `#FFEDE7` for soft tints and chips;
+  - warm dark brown `#2B1D1A` for all text.
+
+  The font is **Urbanist** (as on prsnn.in): semibold for headings, light or regular for text. No blue anywhere; green only for veg marks and "Open now". Keep the website and `mobile/src/theme.js` in step. Keep the existing logo.
 - Promises: No packaging fees, No delivery fees, No hidden charges (the website's third promise card says "No waiting time").
 - Customers log in with **mobile number and password** only (round 2; this replaced the earlier username idea on the website).
 - **Coupons are vendor-based:** each restaurant creates its own (discount, minimum order, validity) and they work only at that restaurant ("Restaurant offers", "My Coupons"). **Qlockit Cash is Qlockit-based:** only the admin issues it (value, expiry, reason such as Welcome, Christmas Special Reward, Secret Santa Reward, and optionally which restaurant it works at). Keep the two completely separate. On an order: coupon first, then Qlockit Cash.

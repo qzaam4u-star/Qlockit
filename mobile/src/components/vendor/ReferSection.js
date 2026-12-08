@@ -39,7 +39,7 @@ export default function ReferSection({ store }) {
   return (
     <>
       <View style={[ui.panel, { backgroundColor: colors.navy, borderColor: colors.navy, padding: 22, gap: 8 }]}>
-        <Text style={[ui.label, { color: colors.lime }]}>PARTNER MERCHANT GROWTH PROGRAM</Text>
+        <Text style={[ui.label, { color: colors.onBrand }]}>PARTNER MERCHANT GROWTH PROGRAM</Text>
         <Text style={{ fontSize: 24, fontFamily: font.display, color: '#fff' }}>₹500 CASH REWARD PER ACTIVATED MERCHANT</Text>
         <Text style={{ color: '#C9CCF2', fontSize: 13, lineHeight: 19 }}>
           Refer another restaurant to Qlockit. When they reach 10 fulfilled orders, ₹500 is added to your Vendor Wallet.
@@ -54,7 +54,7 @@ export default function ReferSection({ store }) {
 
       <Panel title="Your Merchant Referral Code">
         <View style={[ui.card, { alignItems: 'center', paddingVertical: 18 }]}>
-          <Text selectable style={{ fontSize: 26, letterSpacing: 2, fontFamily: font.display, color: colors.navy }}>{code}</Text>
+          <Text selectable style={{ fontSize: 26, letterSpacing: 2, fontFamily: font.display, color: colors.text }}>{code}</Text>
         </View>
         <View style={ui.twoCol}>
           <Btn style={ui.col} label={copied === 'code' ? 'Copied ✓' : 'Copy'} icon="copy-outline" kind="outline" onPress={() => copy(code, 'code')} />
@@ -67,7 +67,7 @@ export default function ReferSection({ store }) {
         {STEPS.map(([n, t, d]) => (
           <View key={n} style={[ui.row, { alignItems: 'flex-start' }]}>
             <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: colors.lime, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontFamily: font.black, color: colors.navy }}>{n}</Text>
+              <Text style={{ fontFamily: font.black, color: colors.text }}>{n}</Text>
             </View>
             <View style={{ flex: 1 }}>
               <Text style={ui.strong}>{t}</Text>

@@ -148,7 +148,7 @@ export default function HomeScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={styles.brand}>QLOCKIT</Text>
                 <Pressable onPress={() => router.push('/nearby')} style={styles.locRow} hitSlop={6}>
-                  <Ionicons name="location" size={14} color={colors.lime} />
+                  <Ionicons name="location" size={14} color={colors.onBrand} />
                   <Text style={styles.loc} numberOfLines={1}>Bengaluru</Text>
                   <Ionicons name="chevron-down" size={14} color="#C9CCF2" />
                 </Pressable>
@@ -246,7 +246,7 @@ export default function HomeScreen() {
             </Pressable>
             <Pressable style={[styles.mapCard, { backgroundColor: colors.lime }]} onPress={() => router.push('/explore')}>
               <View style={[styles.mapIcon, { backgroundColor: colors.navy }]}>
-                <Ionicons name="navigate" size={18} color={colors.lime} />
+                <Ionicons name="navigate" size={18} color={colors.onBrand} />
               </View>
               <Text style={styles.mapTitle}>Explore Maps</Text>
               <Text style={styles.mapText}>Food stops on your route</Text>
@@ -311,11 +311,11 @@ const styles = StyleSheet.create({
   inner: { width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center', paddingHorizontal: 16 },
   hero: { backgroundColor: colors.navy, paddingTop: 10, paddingBottom: 20, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  brand: { color: colors.lime, fontSize: 22, fontFamily: font.display, letterSpacing: 1 },
+  brand: { color: colors.onBrand, fontSize: 22, fontFamily: font.display, letterSpacing: 1 },
   locRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 },
   loc: { color: '#fff', fontSize: 14, fontFamily: font.semibold },
   walletPill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.lime, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
-  walletText: { fontFamily: font.black, color: colors.navy, fontSize: 14 },
+  walletText: { fontFamily: font.black, color: colors.text, fontSize: 14 },
   newDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.closed },
   avatar: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.navy2, borderWidth: 1.5, borderColor: '#3A3F7A', alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: font.display, fontSize: 16, color: '#fff' },
@@ -327,36 +327,36 @@ const styles = StyleSheet.create({
   vegLabel: { color: '#fff', fontFamily: font.black, fontSize: 10, letterSpacing: 1 },
   live: { marginTop: 16, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.lime, borderRadius: 18, padding: 14 },
   liveDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.open },
-  liveTitle: { fontSize: 15, fontFamily: font.black, color: colors.navy, textTransform: 'none' },
+  liveTitle: { fontSize: 15, fontFamily: font.black, color: colors.text, textTransform: 'none' },
   liveSub: { marginTop: 2, fontSize: 12, fontFamily: font.medium, color: colors.navy2 },
-  section: { marginTop: 26, marginBottom: 12, fontSize: 19, fontFamily: font.display, color: colors.navy },
+  section: { marginTop: 26, marginBottom: 12, fontSize: 19, fontFamily: font.display, color: colors.text },
   cats: { paddingHorizontal: 12, gap: 4 },
   cat: { alignItems: 'center', width: 82 },
   catCircle: { width: 66, height: 66, borderRadius: 33, backgroundColor: '#fff', borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   catCircleOn: { backgroundColor: colors.lime, borderColor: colors.navy, borderWidth: 2 },
   catText: { marginTop: 6, fontSize: 12, fontFamily: font.semibold, color: colors.muted, textAlign: 'center' },
-  catTextOn: { color: colors.navy, fontFamily: font.black },
+  catTextOn: { color: colors.text, fontFamily: font.black },
   mapRow: { flexDirection: 'row', gap: 12 },
   mapCard: { flex: 1, borderRadius: 20, padding: 16 },
   mapIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  mapTitle: { marginTop: 12, fontSize: 17, fontFamily: font.display, color: colors.navy },
+  mapTitle: { marginTop: 12, fontSize: 17, fontFamily: font.display, color: colors.text },
   mapText: { marginTop: 2, fontSize: 12, fontFamily: font.medium, color: colors.navy2 },
   filters: { paddingHorizontal: 16, gap: 8, paddingBottom: 4 },
   filter: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: colors.border, backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9 },
   filterOn: { backgroundColor: colors.navy, borderColor: colors.navy },
-  filterText: { fontFamily: font.bold, color: colors.navy, fontSize: 13 },
-  filterTextOn: { color: colors.lime },
+  filterText: { fontFamily: font.bold, color: colors.text, fontSize: 13 },
+  filterTextOn: { color: colors.onBrand },
   tile: { width: 148 },
   tileImg: { height: 132, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   tileRating: { position: 'absolute', left: 8, bottom: 8, backgroundColor: colors.star, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 },
   tileRatingText: { color: '#fff', fontFamily: font.black, fontSize: 12 },
-  tileName: { marginTop: 8, fontSize: 15, fontFamily: font.displayBold, color: colors.navy },
+  tileName: { marginTop: 8, fontSize: 15, fontFamily: font.displayBold, color: colors.text },
   tileMeta: { marginTop: 2, fontSize: 12, fontFamily: font.semibold, color: colors.muted },
   tileTime: { marginTop: 2, fontSize: 11, fontFamily: font.medium, color: colors.navy2 },
   list: { marginTop: 16 },
   listWide: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
   cardWide: { width: '48.5%' },
   emptyBox: { alignItems: 'center', paddingVertical: 30 },
-  emptyTitle: { marginTop: 8, fontSize: 17, fontFamily: font.display, color: colors.navy },
+  emptyTitle: { marginTop: 8, fontSize: 17, fontFamily: font.display, color: colors.text },
   empty: { marginTop: 4, textAlign: 'center', fontFamily: font.regular, color: colors.muted },
 });

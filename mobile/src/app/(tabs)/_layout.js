@@ -20,7 +20,7 @@ export default function TabLayout() {
         tabBarStyle: { backgroundColor: '#fff', borderTopColor: colors.border },
         headerStyle: { backgroundColor: colors.background },
         headerShadowVisible: false,
-        headerTitleStyle: { color: colors.navy, fontFamily: font.display, fontSize: 20 },
+        headerTitleStyle: { color: colors.text, fontFamily: font.display, fontSize: 20 },
         sceneStyle: { backgroundColor: colors.background },
       }}
     >

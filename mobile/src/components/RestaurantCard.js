@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   dishTag: { position: 'absolute', left: 12, bottom: 12, maxWidth: '75%', backgroundColor: 'rgba(16,20,63,0.82)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
   dishTagText: { color: '#fff', fontSize: 12, fontFamily: font.semibold },
   timeChip: { position: 'absolute', right: 12, top: 12, backgroundColor: colors.lime, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
-  timeText: { color: colors.navy, fontSize: 12, fontFamily: font.black },
+  timeText: { color: colors.text, fontSize: 12, fontFamily: font.black },
   closedBadge: { position: 'absolute', right: 12, top: 12, backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
   closedText: { color: colors.closed, fontSize: 12, fontFamily: font.bold },
   body: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 },

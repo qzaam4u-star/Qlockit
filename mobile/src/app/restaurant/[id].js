@@ -184,7 +184,7 @@ export default function RestaurantScreen() {
 
       {/* Floating Menu button */}
       <Pressable style={[styles.menuFab, inThisCart && itemCount ? { bottom: 96 } : null]} onPress={() => setMenuOpen(true)}>
-        <Ionicons name="restaurant" size={18} color={colors.lime} />
+        <Ionicons name="restaurant" size={18} color={colors.onBrand} />
         <Text style={styles.menuFabText}>Menu</Text>
       </Pressable>
 
@@ -266,7 +266,7 @@ function Chip({ on, onPress, children }) {
 const styles = StyleSheet.create({
   news: { backgroundColor: colors.limeTint, borderRadius: 16, padding: 14, gap: 3 },
   newsKicker: { fontSize: 10, fontFamily: font.black, letterSpacing: 1, color: colors.navy2 },
-  newsTitle: { fontSize: 15, fontFamily: font.displayBold, color: colors.navy },
+  newsTitle: { fontSize: 15, fontFamily: font.displayBold, color: colors.text },
   newsText: { fontSize: 13, fontFamily: font.regular, color: colors.muted },
   photo: { width: 200, height: 130, borderRadius: 16, backgroundColor: colors.tint },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
   menuFabText: { color: '#fff', fontFamily: font.black, fontSize: 15 },
   cartWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: 12, paddingBottom: 20, backgroundColor: 'rgba(247,245,255,0.96)' },
   cartBar: { backgroundColor: colors.ink, borderRadius: 16, padding: 18, flexDirection: 'row', justifyContent: 'space-between' },
-  cartText: { color: colors.lime, fontSize: 16, fontFamily: font.black },
+  cartText: { color: colors.onBrand, fontSize: 16, fontFamily: font.black },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)', justifyContent: 'flex-end', alignItems: 'flex-end', padding: 16, paddingBottom: 90 },
   menuSheet: { backgroundColor: colors.ink, borderRadius: 18, paddingVertical: 8, minWidth: 220 },
   menuRow: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 12 },
@@ -309,5 +309,5 @@ const styles = StyleSheet.create({
   dialogBtns: { flexDirection: 'row', gap: 10, marginTop: 18 },
   dialogBtn: { flex: 1, backgroundColor: colors.ink, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
   dialogBtnGhost: { backgroundColor: '#fff', borderWidth: 1, borderColor: colors.border },
-  dialogBtnText: { color: colors.lime, fontFamily: font.black },
+  dialogBtnText: { color: colors.onBrand, fontFamily: font.black },
 });

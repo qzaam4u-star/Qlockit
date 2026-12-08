@@ -76,10 +76,10 @@ const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(16,20,63,0.55)', alignItems: 'center', justifyContent: 'center', padding: 24 },
   card: { backgroundColor: '#fff', borderRadius: 24, padding: 24, alignItems: 'center', width: '100%', maxWidth: 380 },
   emoji: { fontSize: 46 },
-  title: { fontFamily: font.display, fontSize: 21, color: colors.navy, textAlign: 'center', marginTop: 8 },
+  title: { fontFamily: font.display, fontSize: 21, color: colors.text, textAlign: 'center', marginTop: 8 },
   body: { fontFamily: font.regular, fontSize: 14, color: colors.muted, textAlign: 'center', marginTop: 8 },
   btn: { backgroundColor: colors.ink, borderRadius: 14, paddingVertical: 14, alignSelf: 'stretch', alignItems: 'center', marginTop: 18 },
-  btnText: { color: colors.lime, fontFamily: font.black, fontSize: 15 },
+  btnText: { color: colors.onBrand, fontFamily: font.black, fontSize: 15 },
   later: { marginTop: 12 },
   laterText: { color: colors.muted, fontFamily: font.bold },
 });
