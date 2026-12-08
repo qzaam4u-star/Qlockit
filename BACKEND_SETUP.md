@@ -183,29 +183,65 @@ The Digital QR in the vendor dashboard now opens the store's menu in any phone b
 
 ---
 
-## Part 5: Google Maps (Nearby and Along my route), about 20 minutes
+## Part 5: Google Maps (Nearby and Along my route), about 25 minutes
 
-The Nearby and Explore tabs use Google Maps on Android. Two keys, never committed to git:
+The Nearby and Explore tabs use Google Maps on Android. You make two keys. Never paste either one into chat or into a file inside the project.
 
-1. In [Google Cloud Console](https://console.cloud.google.com) pick a project with billing on, and set a **budget alert** (Billing → Budgets & alerts).
-2. **APIs & Services → Library**: enable **Maps SDK for Android**, **Routes API**, **Places API (New)** and **Geocoding API**.
-3. **Android key** (shows the map in the app): Credentials → Create API key →
-   - Application restriction: *Android apps*, package `in.qlockit.app`, and the SHA-1 fingerprints of **both** your upload key and the **Play App Signing** key (Play Console → Test and release → App integrity). For EAS builds, `npx eas-cli credentials` shows the SHA-1. Missing a SHA-1 is the usual reason the map is grey in a store build.
-   - API restriction: *Maps SDK for Android* only.
-   - Add it to EAS as an environment variable named `GOOGLE_MAPS_ANDROID_API_KEY` (expo.dev → project → Environment variables, for **preview** and **production**). `app.config.js` puts it into the Android build.
-4. **Server key** (routes, address search, area names): Credentials → Create API key →
-   - API restriction: *Routes API*, *Places API (New)*, *Geocoding API*.
-   - Optional: set per-day quotas for each API (APIs & Services → each API → Quotas) as a spending cap.
-   - Save it as a Supabase secret and deploy the function:
-     ```bash
-     npx supabase secrets set GOOGLE_MAPS_SERVER_KEY=your-server-key
-     npx supabase functions deploy maps
-     ```
-5. Build a test APK: `npx eas-cli build -p android --profile preview`.
+1. Go to console.cloud.google.com and sign in.
+   - Top bar → project picker → **New project** → name it `qlockit` → **Create**. (Or reuse the project Firebase made in Part 3.)
+   - Left menu → **Billing** → link a billing account.
+   - **Billing → Budgets & alerts → Create budget**, for example ₹2,000 a month, with email alerts at 50%, 90% and 100%.
+2. Left menu → **APIs & Services → Library**. Search for each and press **Enable**:
+   - **Maps SDK for Android**
+   - **Routes API**
+   - **Places API (New)**
+   - **Geocoding API**
+3. **Android key** (shows the map inside the app):
+   - **APIs & Services → Credentials → Create credentials → API key**. Copy it to a safe place.
+   - Open the key → **Edit**. Name: `Qlockit Android`.
+   - **API restrictions → Restrict key** → tick only **Maps SDK for Android** → **Save**.
+   - Leave **Application restrictions** for now. You lock it to the app in step 7.
+4. **Server key** (routes, address search, area names):
+   - **Create credentials → API key** again. Name: `Qlockit Server`.
+   - **API restrictions → Restrict key** → tick **Routes API**, **Places API (New)**, **Geocoding API** → **Save**.
+5. Give the server key to Supabase and switch on the map function (type your key in place of the example):
 
-Without the server key (or in demo mode) the app still works: address search and routes fall back to free OpenStreetMap services (fine for testing, not for real traffic), and travel times for bike and walk are marked as estimates.
+```powershell
+npx.cmd supabase@latest secrets set GOOGLE_MAPS_SERVER_KEY=your-server-key
+```
+
+```powershell
+npx.cmd supabase@latest functions deploy maps --use-api
+```
+
+6. Give the Android key to Expo, then build the app:
+
+```powershell
+npx.cmd eas-cli@latest env:create --name GOOGLE_MAPS_ANDROID_API_KEY --value your-android-key --environment preview --environment production --visibility sensitive
+```
+
+```powershell
+npx.cmd eas-cli@latest build -p android --profile preview
+```
+
+7. Lock the Android key to your app:
+   - Run the command below → **Android** → **preview**. Copy the **SHA1 Fingerprint** it shows.
+
+```powershell
+npx.cmd eas-cli@latest credentials
+```
+
+   - Google Cloud → **Credentials** → `Qlockit Android` → **Application restrictions → Android apps → Add**.
+   - Package name: `in.qlockit.app`. SHA-1: the fingerprint you copied → **Done → Save**.
+   - When you publish on Google Play, add a second entry with the **App signing key** SHA-1 from Play Console → **Test and release → App integrity**. Without it, the map is grey for Play Store users.
+
+**Check on the phone:** Nearby shows a Google map with black and lime pins, and the header names your area. In Explore, address suggestions come from Google, and Bike/Car/Walk routes show real times with no "Times are estimates" note.
+
+Without the server key (or in demo mode) the app still works: address search and routes fall back to free OpenStreetMap services (fine for testing, not for real customers), and bike and walk times are marked as estimates.
 
 **Outlet locations:** every restaurant needs its real `latitude` and `longitude` in the `restaurants` table. Outlets without them are counted but never placed on the map, so check new outlets before approving them.
+
+---
 
 ## Everyday admin jobs (Supabase dashboard → Table Editor)
 
