@@ -342,7 +342,6 @@ const urls = [
   ['/', '1.0', 'daily'],
   ['/partners.html', '0.8', 'weekly'],
   ['/guides/', '0.9', 'weekly'],
-  ['/explore/', '0.8', 'weekly'],
   ...guides.map((g) => [`/guides/${g.slug}/`, '0.8', 'monthly']),
   ...appPages.map((p) => [p, '0.6', 'weekly']),
   ...partners.map((s) => [`/menu/food/${encodeURIComponent(s.id)}`, '0.9', 'daily']),
@@ -863,81 +862,12 @@ for (const d of demoPages) {
   });
   await writeFile(join(ROOT, 'demo', d.file), html);
 }
-// Explore: partner restaurants near you or along your route (js/explore.js).
+// The map page (Explore) was taken out at the owner's request: keep its old address working.
 await mkdir(join(ROOT, 'explore'), { recursive: true });
-await writeFile(join(ROOT, 'explore', 'index.html'), page({
-  up: 1,
-  path: '/explore/',
-  title: 'Qlockit restaurants near me and along my route | Qlockit',
-  description: 'Find Qlockit partner restaurants and food stalls within 5, 10, 15 or 20 km of you, or along your driving route, on a map. Pre-order and pick up without waiting.',
-  keywords: ['restaurants near me', 'food stalls near me', 'order ahead near me', 'restaurants on my route', 'Qlockit map'],
-  type: 'website',
-  ld: null,
-  styles: ['css/leaflet.css'],
-  scripts: ['js/maps-config.js', 'js/explore.js'],
-  body: `
-    <section class="cl-page ex-page" id="ex-app">
-      <div class="container ex-wrap">
-        <nav class="crumbs cl-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Explore</span></nav>
-        <header class="ex-head">
-          <h1 class="cl-h1">Find Qlockit restaurants</h1>
-          <p class="cl-sub"><span id="ex-count">Loading partner restaurants…</span>. Only Qlockit partners are shown.</p>
-        </header>
-        <div class="ex-tabs" role="tablist" aria-label="Explore">
-          <button type="button" role="tab" class="ex-tab on" data-mode="near" aria-selected="true" aria-controls="ex-near">Near me</button>
-          <button type="button" role="tab" class="ex-tab" data-mode="route" aria-selected="false" aria-controls="ex-route">Along my route</button>
-        </div>
-        <div class="ex-grid">
-          <div class="ex-side">
-            <div class="ex-panel" id="ex-near" role="tabpanel">
-              <button type="button" class="btn btn-ink ex-locate" id="ex-locate">Use my location</button>
-              <div class="ex-area" id="ex-area-row" hidden>
-                <form id="ex-area-form" class="ex-inline" novalidate>
-                  <label class="visually-hidden" for="ex-area">Your area or address</label>
-                  <input id="ex-area" placeholder="Type your area, e.g. Madhapur, Hyderabad" autocomplete="street-address" />
-                  <button class="btn btn-outline btn-sm" type="submit">Search</button>
-                </form>
-              </div>
-              <p class="ex-label">Distance</p>
-              <div class="chips cl-chips ex-chips" id="ex-km" aria-label="Distance from you"></div>
-              <p class="ex-sum" id="ex-near-sum" aria-live="polite"></p>
-            </div>
-            <div class="ex-panel" id="ex-route" role="tabpanel" hidden>
-              <form id="ex-route-form" class="ex-route-form" novalidate>
-                <div class="ex-field"><span class="ex-dot from" aria-hidden="true"></span><label class="visually-hidden" for="ex-from">From address</label><input id="ex-from" placeholder="From: starting address" autocomplete="off" /><button type="button" class="ex-mini" id="ex-from-me" title="Use my location" aria-label="Use my location as the start">◎</button></div>
-                <div class="ex-field"><span class="ex-dot to" aria-hidden="true"></span><label class="visually-hidden" for="ex-to">To address</label><input id="ex-to" placeholder="To: destination address" autocomplete="off" /><button type="button" class="ex-mini" id="ex-swap" title="Swap From and To" aria-label="Swap From and To">⇅</button></div>
-                <p class="ex-label">Show restaurants within</p>
-                <div class="chips cl-chips ex-chips" id="ex-off" aria-label="Distance from the route"></div>
-                <button class="btn btn-ink" type="submit" id="ex-route-go">Find restaurants on my route</button>
-              </form>
-              <p class="ex-sum" id="ex-route-sum" aria-live="polite"></p>
-            </div>
-            <div class="ex-msg" id="ex-msg" role="status" hidden></div>
-            <div class="ex-list" id="ex-list" aria-live="polite"></div>
-            <p class="ex-missing" id="ex-missing" hidden></p>
-          </div>
-          <div class="ex-mapcol"><div class="ex-map" id="ex-map" aria-label="Map of Qlockit partner restaurants"></div></div>
-        </div>
-      </div>
-    </section>`,
-}));
-for (const key of ['terms', 'privacy', 'disclaimer']) {
-  const L = legal[key];
-  const blocks = L.blocks
-    .map((b) => (b.t === 'li' ? `<li>${esc(b.x)}</li>` : b.t === 'p' ? `<p>${esc(b.x)}</p>` : `<h2>${esc(b.x)}</h2>`))
-    .join('\n')
-    .replace(/(?:<li>[\s\S]*?<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`);
-  const body = `
-    <article class="guide">
-      <div class="g-top"><div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
-        <div class="container g-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(L.title)}</span></nav>
-        <header class="g-head"><span class="eyebrow">Legal</span><h1>${esc(L.title)}</h1></header></div></div>
-      <div class="container g-wrap"><div class="g-body legal-body">${blocks}</div></div>
-    </article>`;
-  await mkdir(join(ROOT, 'legal', key), { recursive: true });
-  await writeFile(join(ROOT, 'legal', key, 'index.html'), page({ up: 2, path: `/legal/${key}/`, canonical: `${BASE}/${key}`, title: `${L.title} | Qlockit`, description: `Qlockit ${L.title}.`, body, ld: null, type: 'website', noindex: true }));
-}
-
+await writeFile(
+  join(ROOT, 'explore', 'index.html'),
+  `<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8" /><title>Qlockit</title><meta name="robots" content="noindex" /><link rel="canonical" href="${BASE}/" /><meta http-equiv="refresh" content="0; url=../index.html#stalls" /></head><body><p><a href="../index.html#stalls">See Qlockit partner stalls</a></p></body></html>\n`
+);
 // The old wallet guide moved: keep its address working for old links and search results.
 await mkdir(join(ROOT, 'guides', 'qlockit-wallet-and-coupons'), { recursive: true });
 await writeFile(
