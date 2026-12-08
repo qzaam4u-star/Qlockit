@@ -480,6 +480,13 @@ const demoPages = [
           </div>
           <span class="rs-status" id="sh-status"></span>
         </header>
+        <div class="rs-acct" id="sh-acct" hidden></div>
+        <section class="rs-gallery" id="sh-gallery" aria-label="Stall photos" hidden>
+          <div class="rg-track" id="sh-gal-track" tabindex="0"></div>
+          <button type="button" class="rg-nav prev" id="sh-gal-prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="rg-nav next" id="sh-gal-next" aria-label="Next photo">›</button>
+          <span class="rg-count" id="sh-gal-count"></span>
+        </section>
         <div class="rs-promise"><span>✓ No packaging fees</span><span>✓ No delivery fees</span><span>✓ No waiting time</span></div>
         <div class="rs-offers" id="sh-offers" hidden>
           <h2 class="cl-h2">Offers from this restaurant</h2>
@@ -614,7 +621,7 @@ const demoPages = [
           <button class="btn btn-ink auth-go" type="submit" id="a-go">Log in</button>
           <a class="btn btn-outline auth-cont" id="a-cont" href="orders.html" hidden>Continue →</a>
           <p class="cl-sub auth-hint">Preview: accounts stay in this browser only. Passwords are never sent anywhere.</p>
-          <p class="auth-alt">Restaurant or stall? <a href="vendor-login.html">Vendor login</a></p>
+          <p class="auth-alt">Restaurant or stall? <a href="https://qlockit.in/vendor/login">Vendor login</a></p>
         </form>
       </div>
     </section>`,
@@ -766,46 +773,12 @@ const demoPages = [
     body: `
     <section class="cl-page">
       <div class="container vendor-wrap">
-        <form class="vendor-card" id="vl-form" novalidate>
+        <div class="vendor-card vl-hand">
           <h1>Vendor Portal Login</h1>
-          <p class="muted">Manage and grow your business with Qlockit.<br />Log in to your store operations hub.</p>
-          <label class="visually-hidden" for="vl-id">Merchant Email or Mobile Number</label>
-          <input id="vl-id" autocomplete="username" placeholder="Merchant Email or Mobile Number" />
-          <span class="pw-wrap"><label class="visually-hidden" for="vl-pass">Password</label><input id="vl-pass" type="password" autocomplete="current-password" placeholder="Password" /><button type="button" class="pw-eye" aria-label="Show password">👁</button></span>
-          <a class="vl-forgot" href="../guides/qlockit-customer-support/index.html">Forgot Password?</a>
-          <p class="form-err" id="vl-err" role="alert"></p>
-          <button class="btn btn-ink" type="submit">Sign In</button>
+          <p class="muted">Manage and grow your business with Qlockit. Sign in on the Qlockit Vendor Portal and you go straight to your own restaurant dashboard.</p>
+          <a class="btn btn-ink" id="vl-go" href="https://qlockit.in/vendor/login">Continue to Vendor Login →</a>
           <p class="vl-alt">Not registered? <a href="vendor-register.html">Create account</a></p>
-          <p class="demo-hint">Preview: nothing is sent. The real Vendor Portal is at qlockit.in/vendor/login.</p>
-        </form>
-        <div class="vendor-dash" id="vl-dash" hidden>
-          <h1 class="cl-h1">Hi <span id="vd-name">partner</span></h1>
-          <p class="cl-sub" id="vd-fssai"></p>
-          <div class="vd-grid">
-            <div class="cl-card"><b>🔔 Live orders</b><small>New orders arrive with an alert. Accept, prepare and mark Ready.</small></div>
-            <div class="cl-card"><b>🍽️ Menu &amp; items</b><small>Add dishes, prices, photos and prep times.</small></div>
-            <div class="cl-card"><b>🕒 Store &amp; slots</b><small>Opening hours and pickup slots.</small></div>
-            <div class="cl-card"><b>💸 Payouts</b><small>Food bill for every completed order, settled to your bank or UPI.</small></div>
-          </div>
-          <form class="cl-card vc-form" id="vc-form" novalidate>
-            <h2 class="cl-h2">🏷️ Your coupons</h2>
-            <p class="cl-sub">Coupons are yours: you set the discount, minimum order and validity. Customers see them on your menu and at checkout.</p>
-            <label class="cl-label">Restaurant (preview)<select id="vc-stall"></select></label>
-            <div class="vc-row">
-              <label class="cl-label">Code<input id="vc-code" maxlength="15" placeholder="e.g. TACO20" autocapitalize="characters" /></label>
-              <label class="cl-label">Discount<select id="vc-type"><option value="flat">₹ off</option><option value="percent">% off</option></select></label>
-              <label class="cl-label">Value<input id="vc-val" type="number" min="1" placeholder="20" /></label>
-            </div>
-            <div class="vc-row">
-              <label class="cl-label">Minimum order (₹)<input id="vc-min" type="number" min="0" placeholder="149" /></label>
-              <label class="cl-label">Max discount (₹, for %)<input id="vc-max" type="number" min="0" placeholder="Optional" /></label>
-              <label class="cl-label">Valid till<input id="vc-end" type="date" /></label>
-            </div>
-            <p class="form-err" id="vc-err" role="alert"></p>
-            <button class="btn btn-ink btn-sm" type="submit">Create coupon</button>
-            <ul class="vc-list" id="vc-list"></ul>
-          </form>
-          <button class="link-btn" id="vd-out" type="button">Log out</button>
+          <p class="demo-hint">Opens qlockit.in/vendor/login, the existing Vendor Portal.</p>
         </div>
       </div>
     </section>`,
@@ -841,9 +814,15 @@ const demoPages = [
           <label class="vr-check"><input type="checkbox" id="vr-agree" /> I agree to the <a href="../legal/terms/index.html">Terms &amp; Conditions</a> and <a href="../legal/privacy/index.html">Privacy Policy</a></label>
           <p class="form-err" id="vr-err" role="alert"></p>
           <button class="btn btn-ink" type="submit" id="vr-go" disabled>Create Account</button>
-          <p class="vl-alt">Already have an account? <a href="vendor-login.html">Login here</a></p>
+          <p class="vl-alt">Already have an account? <a href="https://qlockit.in/vendor/login">Login here</a></p>
           <p class="demo-hint">Preview: nothing is sent and the PDF never leaves your device. The real form is at qlockit.in/auth/register?vendor=true.</p>
         </form>
+        <div class="vendor-card vl-hand" id="vr-done" hidden>
+          <h1>Details checked ✓</h1>
+          <p class="muted">This preview shows the sign-up form with the FSSAI licence and certificate. Nothing was sent and no account was made: vendor accounts are created and used on the Qlockit Vendor Portal.</p>
+          <a class="btn btn-ink" data-real href="https://qlockit.in/auth/register?vendor=true">Create your account on qlockit.in →</a>
+          <p class="vl-alt">Already registered? <a href="https://qlockit.in/vendor/login">Vendor login</a></p>
+        </div>
       </div>
     </section>`,
   },

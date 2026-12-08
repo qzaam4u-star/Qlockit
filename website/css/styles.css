@@ -2015,3 +2015,83 @@ body.clean .g-top h1 { color: var(--ink); }
 body.clean .g-top .g-meta, body.clean .g-top .lead { color: var(--muted); }
 body.clean .g-top .g-answer { background: #f6f7fb; border: 1px solid #e3e5f0; backdrop-filter: none; color: var(--ink); font-size: 0.95rem; }
 body.clean .hero-wave { display: none; }
+
+/* ---------- Round 3: clickable stall cards, contained images, stall photos, map, account ---------- */
+/* Whole stall card opens the menu (the name link stretches over the card); the pin and button stay on top. */
+.stall { position: relative; cursor: pointer; }
+.stall:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(16, 20, 63, 0.12); }
+.stall:active { transform: translateY(-1px) scale(0.995); }
+.stall:focus-within { outline: 2px solid var(--navy); outline-offset: 2px; }
+.stall-link { color: inherit; text-decoration: none; }
+.stall-link:focus-visible { outline: none; }
+.stall-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.stall .pin-link, .stall-actions .btn, .stall.join a { position: relative; z-index: 2; }
+.stall.join { cursor: default; }
+/* Cover: the vendor's stall photo shown whole; a light ground fills any spare space. */
+.stall-media { background: #f3f4f8; }
+.stall-media > img.stall-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.stall-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; border-radius: var(--r-lg) var(--r-lg) 0 0; background: repeating-linear-gradient(135deg, #f5f6fa 0 12px, #eef0f6 12px 24px); color: #8a8ea8; }
+.stall-ph span { font-size: 2rem; opacity: 0.8; }
+.stall-ph small { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.01em; }
+.stall-time { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+/* Small map pin that opens Google Maps */
+.pin-link { display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1px solid #e1e3ec; background: #fff; color: var(--navy); text-decoration: none; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+.pin-link:hover { background: #f4ffd0; border-color: #c9e85a; transform: translateY(-1px); }
+.pin-link:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.rs-time { display: inline-flex; align-items: center; gap: 6px; }
+.rs-time .pin-link { width: 24px; height: 24px; }
+
+/* Food and restaurant images: always shown whole, never stretched or cropped. */
+.photo-card img, .dish-img img, .pdish img, .tray-dish img, .build-list img, .strip-item img, .dc-img img, .cart-row img, .orb img, .mi-side img, .rs-logo img, .sh-logo { object-fit: contain; background: #fff; }
+.dish-img, .dc-img, .strip-item { background: #f3f4f8; }
+.mi-side img { background: #f3f4f8; }
+
+/* Stall photos on the menu page */
+.rs-gallery { position: relative; margin: 14px 0 4px; border-radius: 14px; overflow: hidden; background: #f3f4f8; border: 1px solid #e8e9f0; animation: rg-in 0.4s ease both; }
+.rg-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.rg-track::-webkit-scrollbar { display: none; }
+.rg-slide { flex: 0 0 100%; min-width: 0; margin: 0; height: clamp(190px, 40vw, 320px); scroll-snap-align: start; display: grid; place-items: center; }
+.rg-slide img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.rg-nav { display: none; position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.92); color: var(--navy); font-size: 1.4rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(16, 20, 63, 0.18); }
+.rs-gallery.many .rg-nav { display: grid; place-items: center; }
+.rg-nav.prev { left: 10px; } .rg-nav.next { right: 10px; }
+.rg-count { position: absolute; right: 10px; bottom: 10px; background: rgba(16, 20, 63, 0.72); color: #fff; font-size: 0.7rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+@keyframes rg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Map: Google Maps embed, or (in the preview viewer) a location card */
+.map-card { height: 100%; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 16px; text-align: center; background: radial-gradient(circle at 50% 38%, #fff 0 22%, transparent 60%), #eef1f6; }
+.map-card b { font-size: 0.95rem; color: var(--ink); }
+.map-card small { font-size: 0.75rem; color: var(--muted); }
+.map-card .btn { margin-top: 4px; }
+.map-card .mc-note { max-width: 300px; font-size: 0.7rem; color: #9a9db4; }
+.mc-pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--navy); display: grid; place-items: center; margin-bottom: 4px; box-shadow: 0 6px 12px rgba(16, 20, 63, 0.25); animation: mc-drop 0.5s ease both; }
+.mc-pin::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #d4ff2a; }
+@keyframes mc-drop { from { opacity: 0; transform: rotate(-45deg) translate(6px, -14px); } to { opacity: 1; transform: rotate(-45deg); } }
+
+/* Signed-in customer: header account button, account menu, menu-page row */
+.acct-btn { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 4px; border: 1px solid #e1e3ec; border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+.acct-btn:hover { border-color: var(--navy); }
+.acct-av { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #d4ff2a; font-size: 0.7rem; font-weight: 700; flex: none; }
+.menu-acct { padding: 4px 0 10px; margin-bottom: 8px; border-bottom: 1px solid #eceef4; }
+.ma-head { display: flex; align-items: center; gap: 10px; padding: 6px 12px 10px; }
+.ma-head b { display: block; font-size: 0.95rem; }
+.ma-head small { display: block; font-size: 0.75rem; color: var(--muted); }
+.ma-cash { margin-left: auto; font-size: 0.85rem; }
+button.menu-item { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+.rs-acct { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 12px 0 0; padding: 9px 12px; border: 1px solid #e8e9f0; border-radius: 12px; background: #fff; font-size: 0.82rem; color: var(--muted); }
+.rs-acct .sa-hi { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; margin-right: auto; }
+.rs-acct .acct-av { width: 24px; height: 24px; font-size: 0.62rem; }
+.rs-acct a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.rs-acct a:hover { text-decoration: underline; }
+.rs-acct .sa-login { background: var(--navy); color: #fff; padding: 6px 12px; border-radius: 999px; }
+.rs-acct .sa-login:hover { text-decoration: none; opacity: 0.92; }
+.vl-hand { display: grid; gap: 12px; }
+.vl-hand .btn { justify-self: stretch; text-align: center; }
+@media (max-width: 560px) {
+  .acct-btn { padding: 3px; }
+  .acct-btn .acct-name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-gallery, .mc-pin { animation: none; }
+  .stall:hover, .stall:active { transform: none; }
+}

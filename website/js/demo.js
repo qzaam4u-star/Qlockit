@@ -110,13 +110,18 @@ async function demoStall() {
   const st = document.getElementById('sh-status');
   st.textContent = open ? `Open · closes ${hmText(s.closingTime)}` : s.openingTime ? `Closed · opens ${hmText(s.openingTime)}` : 'Closed now';
   st.classList.toggle('open', open);
-  const logo = safeUrl(s.logo) || safeUrl(s.image);
+  // The logo (profile picture) stays small; stall photos go in the gallery below.
+  const photos = s.gallery.map(safeUrl).filter(Boolean);
+  const logo = safeUrl(s.logo) || (safeUrl(s.image) && !photos.includes(safeUrl(s.image)) ? safeUrl(s.image) : null);
   if (logo) Object.assign(document.getElementById('sh-logo'), { src: logo, hidden: false });
   else document.getElementById('sh-logo-box').textContent = catEmoji(s.categories[0] || '');
   const types = [s.offersTakeaway && 'Takeaway', s.offersDineIn && 'Dine-in'].filter(Boolean).join(' · ');
   document.getElementById('sh-facts').replaceChildren(
-    ...[`⏱ ~${prepOf(s, s.menu)} min prep`, types, s.openingTime && `${hmText(s.openingTime)} – ${hmText(s.closingTime)}`, `${s.menu.length} items`].filter(Boolean).map((t) => el('span', { text: t }))
+    ...[`⏱ ~${prepOf(s, s.menu)} min prep`, types].filter(Boolean).map((t) => el('span', { text: t })),
+    el('span', { class: 'rs-time' }, s.openingTime ? `🕒 ${hmText(s.openingTime)} – ${hmText(s.closingTime)}` : '🕒 Hours not set', pinLink(s)),
+    el('span', { text: `${s.menu.length} items` })
   );
+  gallery(photos, name);
 
   // Offers: this restaurant's coupons.
   const offers = demoCoupons.forStall(stalls, s.id).filter((c) => !demoCoupons.used(c.id));
@@ -125,12 +130,11 @@ async function demoStall() {
     ...offers.map((c) => el('div', { class: 'offer-chip' }, el('span', { class: 'oc-ic', text: '🏷️' }), el('span', {}, el('b', { text: demoCoupons.label(c) }), el('small', { text: `Use code ${c.code}${c.sample ? ' · sample offer (preview)' : ''}` }))))
   );
 
-  // Location
-  const where = s.latitude != null && s.longitude != null ? `${s.latitude},${s.longitude}` : s.address;
+  // Location: Google Maps at the restaurant's saved latitude/longitude, or its address.
+  const maps = mapsFor(s);
   document.getElementById('map-addr').textContent = s.address.replace(/_/g, ' ');
-  const dir = safeUrl(s.directionsUrl) || `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(where)}`;
-  document.getElementById('map-go').href = dir;
-  mapInto(document.getElementById('map-box'), where, [a.place, a.area].filter(Boolean).join(', '), safeUrl(s.locationUrl) || dir);
+  document.getElementById('map-go').href = maps.dir;
+  mapInto(document.getElementById('map-box'), maps, name);
 
   const cats = [...new Set(s.menu.map((m) => m.category).filter(Boolean))];
   let cat = '';
@@ -212,17 +216,42 @@ async function demoStall() {
   drawMenu();
 }
 
-// Map preview: Google Maps where the page may embed it; otherwise a drawn map with a pin.
-function mapInto(box, where, label, link) {
-  const drawn = () =>
+// Stall photos uploaded by the vendor: a swipeable strip, each photo shown whole (never cropped).
+function gallery(photos, name) {
+  const box = document.getElementById('sh-gallery');
+  if (!box) return;
+  box.hidden = !photos.length;
+  if (!photos.length) return;
+  const track = document.getElementById('sh-gal-track');
+  const count = document.getElementById('sh-gal-count');
+  track.replaceChildren(...photos.map((u, i) =>
+    el('figure', { class: 'rg-slide' }, el('img', { src: u, alt: `${name} stall photo ${i + 1} of ${photos.length}`, loading: i ? 'lazy' : 'eager', decoding: 'async' }))));
+  const many = photos.length > 1;
+  box.classList.toggle('many', many);
+  const at = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  const show = () => { count.textContent = many ? `${at() + 1} / ${photos.length}` : '1 photo'; };
+  const step = (d) => track.children[Math.min(photos.length - 1, Math.max(0, at() + d))]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+  document.getElementById('sh-gal-prev').onclick = () => step(-1);
+  document.getElementById('sh-gal-next').onclick = () => step(1);
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  track.addEventListener('scroll', show, { passive: true });
+  show();
+}
+
+// Google Maps embedded on the page. The preview viewer cannot show other sites inside a
+// page, so there it shows the address with buttons that open Google Maps instead.
+function mapInto(box, maps, name) {
+  const card = () =>
     box.replaceChildren(
-      el('a', { class: 'map-art', href: link, target: '_blank', rel: 'noopener', 'aria-label': `Open ${label || 'the restaurant'} in Google Maps` },
-        el('span', { class: 'map-pin', 'aria-hidden': 'true', text: '📍' }),
-        el('span', { class: 'map-tag' }, el('b', { text: label || 'Restaurant' }), el('small', { text: 'Tap to open in Google Maps' }))));
-  const frame = el('iframe', { title: 'Restaurant location on Google Maps', loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade', src: `https://www.google.com/maps?q=${encodeURIComponent(where)}&z=16&output=embed` });
-  const blocked = (e) => { if (/google\.com/.test(e.blockedURI || '')) { removeEventListener('securitypolicyviolation', blocked); drawn(); } };
-  // The shareable preview cannot embed other sites: show the drawn map there.
-  if (DEMO && window.top !== window) return drawn();
+      el('div', { class: 'map-card' },
+        el('span', { class: 'mc-pin', 'aria-hidden': 'true' }),
+        el('b', { text: name }),
+        el('small', { text: maps.hasPoint ? `Exact location ${maps.where}` : 'Location from the restaurant\'s address' }),
+        el('a', { class: 'btn btn-outline btn-sm', href: maps.view, target: '_blank', rel: 'noopener', text: 'View on Google Maps' }),
+        DEMO ? el('small', { class: 'mc-note', text: 'The live map appears here on the website. This preview viewer cannot embed Google Maps.' }) : null));
+  if (DEMO && window.top !== window) return card();
+  const frame = el('iframe', { title: `${name} on Google Maps`, loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade', allowfullscreen: '', src: maps.embed });
+  const blocked = (e) => { if (/google\.com/.test(e.blockedURI || '')) { removeEventListener('securitypolicyviolation', blocked); card(); } };
   addEventListener('securitypolicyviolation', blocked);
   box.replaceChildren(frame);
 }
@@ -774,69 +803,12 @@ async function demoCouponsPage() {
 }
 
 /* ---------- Vendor login and sign-up (copied from qlockit.in, plus FSSAI) ---------- */
-async function demoVendorLogin() {
-  const form = document.getElementById('vl-form');
-  const dash = document.getElementById('vl-dash');
-  const stalls = await stallsOnce();
-  const show = (v) => {
-    form.hidden = !!v;
-    dash.hidden = !v;
-    if (!v) return;
-    document.getElementById('vd-name').textContent = v.name;
-    const reg = demoStore.get('qlk-vendor-reg') || {};
-    document.getElementById('vd-fssai').textContent = reg.fssai ? `FSSAI licence ••••${reg.fssai.slice(-4)} · certificate ${reg.fssaiFile || 'uploaded'} (preview: not sent)` : '';
-    drawCoupons();
-  };
-  form.querySelector('.pw-eye').addEventListener('click', (e) => {
-    const p = document.getElementById('vl-pass');
-    p.type = p.type === 'password' ? 'text' : 'password';
-    e.currentTarget.setAttribute('aria-label', p.type === 'password' ? 'Show password' : 'Hide password');
-  });
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const id = document.getElementById('vl-id').value.trim();
-    const err = document.getElementById('vl-err');
-    if (!/^[6-9]\d{9}$/.test(id) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) return (err.textContent = 'Enter your merchant email or 10-digit mobile number.');
-    if (document.getElementById('vl-pass').value.length < 6) return (err.textContent = 'Enter your password.');
-    err.textContent = '';
-    const v = { name: (demoStore.get('qlk-vendor-reg') || {}).outlet || 'partner' };
-    demoStore.set('qlk-vendor', v);
-    show(v);
-  });
-  document.getElementById('vd-out').addEventListener('click', () => { demoStore.del('qlk-vendor'); show(null); });
-
-  // Coupons: created by the vendor for their restaurant.
-  const sel = document.getElementById('vc-stall');
-  sel.replaceChildren(...stalls.map((s) => el('option', { value: s.id, text: titleCase(s.name) })));
-  const end = document.getElementById('vc-end');
-  end.value = new Date(Date.now() + 30 * 864e5).toLocaleDateString('en-CA');
-  end.min = new Date(Date.now() + 864e5).toLocaleDateString('en-CA');
-  function drawCoupons() {
-    document.getElementById('vc-list').replaceChildren(
-      ...demoCoupons.mine().map((c) => el('li', {},
-        el('div', {}, el('b', { text: c.code }), el('small', { text: `${titleCase(stalls.find((s) => s.id === c.stallId)?.name || '')} · ${demoCoupons.label(c)} · till ${demoCash.fmtDate(c.endsAt)}` })),
-        el('button', { type: 'button', class: 'link-btn', text: 'Delete', onclick: () => { demoCoupons.removeVendor(c.id); drawCoupons(); } })))
-    );
-  }
-  document.getElementById('vc-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const v = (k) => document.getElementById(k).value.trim();
-    const err = document.getElementById('vc-err');
-    const code = v('vc-code').toUpperCase();
-    const type = v('vc-type');
-    const val = Number(v('vc-val'));
-    const until = new Date(`${end.value}T23:59:59`).getTime();
-    const problem = !/^[A-Z0-9]{4,15}$/.test(code) ? 'Code: 4–15 letters or numbers.'
-      : demoCoupons.all(stalls).some((c) => c.code === code && c.stallId === sel.value) ? 'This restaurant already has that code.'
-      : !(val > 0) || (type === 'percent' && val > 90) ? 'Enter a discount value (up to 90%).'
-      : !(until > Date.now()) ? 'Pick a date in the future.' : '';
-    if (problem) return (err.textContent = problem);
-    err.textContent = '';
-    demoCoupons.addVendor({ id: 'v-' + Date.now().toString(36), stallId: sel.value, code, type, value: val, minOrder: Number(v('vc-min')) || 0, maxDiscount: Number(v('vc-max')) || null, endsAt: until, title: '' });
-    ['vc-code', 'vc-val', 'vc-min', 'vc-max'].forEach((k) => (document.getElementById(k).value = ''));
-    drawCoupons();
-  });
-  show(demoStore.get('qlk-vendor'));
+// Vendor login is qlockit.in's own Vendor Portal: after signing in there, each vendor lands on
+// their own restaurant dashboard. This site never handles vendor passwords or dashboards.
+const VENDOR_LOGIN = 'https://qlockit.in/vendor/login';
+function demoVendorLogin() {
+  // Outside the preview viewer, go straight there; inside it the button opens it.
+  if (!(DEMO && window.top !== window)) location.replace(VENDOR_LOGIN);
 }
 
 function demoVendorRegister() {
@@ -882,12 +854,10 @@ function demoVendorRegister() {
       : document.getElementById('vr-pass').value !== document.getElementById('vr-pass2').value ? 'Passwords do not match.'
       : '';
     if (problem) return (err.textContent = problem);
-    // Preview: keep only the outlet name, the FSSAI number and the PDF's file name.
-    demoStore.set('qlk-vendor-reg', { outlet: v('vr-outlet'), fssai: v('vr-fssai'), fssaiFile: file.name });
-    demoStore.set('qlk-vendor', { name: v('vr-outlet') });
+    // Preview: nothing is sent and no account is made. The real sign-up is on qlockit.in.
     err.textContent = '';
-    btn.textContent = 'Your vendor account was created! Opening the dashboard…';
-    go('vendor-login.html');
+    form.hidden = true;
+    document.getElementById('vr-done').hidden = false;
   });
 }
 

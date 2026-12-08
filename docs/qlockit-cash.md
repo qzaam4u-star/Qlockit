@@ -218,3 +218,15 @@ These come after sections 1–6 and win where they differ. The website preview (
 **Database changes this needs (not yet in the migration):** `vendors.fssai_number`, `vendors.fssai_certificate_path` (private storage bucket), coupons owned by a restaurant with vendor write access through a checked function, `orders.instructions` (≤ 300), `orders.gateway_charge` and `orders.amount_payable`.
 
 **Mobile app parity (still to do):** the app in `mobile/` still offers username/email sign-in and shows the gateway charge as its own "Platform Fee" row. Bring it in line with this section next.
+
+## 8. Round 3 decisions (owner, 8 Dec 2026)
+
+| Topic | Rule |
+| --- | --- |
+| Stall cards | The whole card opens the restaurant's menu (the "Order now" button still works), with a subtle hover/tap effect. |
+| Stall photos | Cover image = the vendor's uploaded stall photo (`gallery`). The logo (`profileImage`) is a separate small badge. With no photo, show a placeholder; never blow up the logo. The menu page shows every gallery photo in a swipeable strip. Note: the API's `coverImage` for Flavoria is its logo, so it must not be used as the cover. |
+| Image fit | Food and stall images are shown whole (`object-fit: contain`) on a light background: no cropping or stretching. |
+| Map | Google Maps embed at the restaurant's saved `latitude`/`longitude`; if missing, its address (the same place qlockit.in's `locationUrl`/`directionsUrl` point to). Get Directions opens Google Maps directions there. **Both live restaurants have no latitude/longitude saved yet**, so vendors (or admin) should set them for an exact pin. |
+| Pin icon | A small map-pin after the opening hours on stall cards and on the menu page opens the location in Google Maps. |
+| Customer sign-in state | Signed in: no "Log in / Sign Up"; show an account button, "My orders" and an account menu (My orders, Qlockit Cash, My Coupons, Log out), and on the menu page a "Hi, name · My orders · Qlockit Cash" row. It updates at once, also when another tab signs in or out. |
+| Vendor login | Always qlockit.in's existing Vendor Portal (`/vendor/login`), which after sign-in opens that vendor's own `/vendor/dashboard`. Vendor dashboards, routes and vendor sign-in are not changed. qlockit.in already has `/vendor/coupons`, so restaurant coupons belong there. |

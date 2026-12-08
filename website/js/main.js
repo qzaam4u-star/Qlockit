@@ -451,6 +451,31 @@ function titleCase(s) {
     .toLowerCase()
     .replace(/(^|[\s(/&-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
 }
+// Google Maps links for a restaurant: its saved latitude/longitude when it has them,
+// otherwise its address (the same place qlockit.in's own map links point to).
+function mapsFor(s) {
+  const lat = Number(s.latitude), lng = Number(s.longitude);
+  const hasPoint = s.latitude != null && s.longitude != null && Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0);
+  const where = hasPoint ? `${lat},${lng}` : String(s.address || s.name || '').trim();
+  const q = encodeURIComponent(where);
+  const google = (u) => (safeUrl(u) && /^https:\/\/www\.google\.com\/maps\//.test(u) ? u : null);
+  return {
+    where,
+    hasPoint,
+    view: hasPoint ? `https://www.google.com/maps/search/?api=1&query=${q}` : google(s.locationUrl) || `https://www.google.com/maps/search/?api=1&query=${q}`,
+    dir: hasPoint ? `https://www.google.com/maps/dir/?api=1&destination=${q}` : google(s.directionsUrl) || `https://www.google.com/maps/dir/?api=1&destination=${q}`,
+    embed: `https://www.google.com/maps?q=${q}&z=${hasPoint ? 17 : 16}&output=embed`,
+  };
+}
+const PIN_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+// A small map-pin link that opens the restaurant in Google Maps.
+function pinLink(s) {
+  const a = el('a', { class: 'pin-link', href: mapsFor(s).view, target: '_blank', rel: 'noopener', title: 'Open location in Google Maps', 'aria-label': `Open ${titleCase(s.name)} location in Google Maps` });
+  a.innerHTML = PIN_SVG; // fixed markup written here, not data
+  return a;
+}
+const clock = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); if (!m) return ''; const h = Number(m[1]) % 24; return `${h % 12 || 12}${m[2] === '00' ? '' : ':' + m[2]} ${h < 12 ? 'am' : 'pm'}`; };
+
 function stallUrl(s) {
   if (DEMO) return `${ROOT}demo/stall.html#${encodeURIComponent(s.id)}`;
   return `${SITE}/menu/${encodeURIComponent(s.vendorType || 'food')}/${encodeURIComponent(s.id)}`;
@@ -463,7 +488,6 @@ const DEMO_ROUTES = [
   [/^\/menu(\/[^/?#]*)?\/?$/, 'index.html#stalls'],
   [/^\/login-selection/, 'demo/login.html'],
   [/^\/auth\/register/, 'demo/vendor-register.html'],
-  [/^\/vendor/, 'demo/vendor-login.html'],
   [/^\/offers/, 'demo/offers.html'],
   [/^\/customer-hub/, 'demo/orders.html'],
   [/^\/refer-restaurant/, 'guides/refer-a-restaurant/index.html'],
@@ -479,6 +503,8 @@ function demoUrl(href) {
   let u;
   try { u = new URL(href, location.href); } catch { return null; }
   if (!/(^|\.)qlockit\.in$/.test(u.hostname)) return null;
+  // Vendors always use qlockit.in's own Vendor Portal and dashboards.
+  if (/^\/vendor(\/|$)/.test(u.pathname)) return null;
   const path = u.pathname + u.hash;
   for (const [re, to] of DEMO_ROUTES) {
     const m = path.match(re);
@@ -487,25 +513,18 @@ function demoUrl(href) {
   return ROOT + 'index.html';
 }
 function setupDemoLinks() {
-  const fix = (a) => { const to = demoUrl(a.href); if (to) { a.href = to; a.removeAttribute('target'); } };
+  const fix = (a) => { if (a.hasAttribute('data-real')) return; const to = demoUrl(a.href); if (to) { a.href = to; a.removeAttribute('target'); } };
   document.querySelectorAll('a[href*="qlockit.in"]').forEach(fix);
   // Links added later by scripts are fixed at click time.
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href*="qlockit.in"]');
-    if (!a) return;
+    if (!a || a.hasAttribute('data-real')) return;
     const to = demoUrl(a.href);
     if (to) { e.preventDefault(); location.href = to; }
   }, true);
-  // Header: once signed in to the demo, "Log in" becomes "My orders".
+  setupAuthUi();
   const user = demoStore.get('qlk-user');
-  document.querySelectorAll('.nav-links a, .menu-panel a').forEach((a) => {
-    if (user && /^log ?in$/i.test(a.textContent.trim())) { a.textContent = 'My orders'; a.href = ROOT + 'demo/orders.html'; }
-  });
-  // Qlockit Cash: NEW badge on the header link and the credit popup.
   const unseen = demoCash.get().notes.filter((x) => !x.seen);
-  if (unseen.length) document.querySelectorAll('.nav-links a, .menu-panel a').forEach((a) => {
-    if (/my orders/i.test(a.textContent)) a.append(el('em', { class: 'new-badge', text: 'NEW' }));
-  });
   demoCash.popup();
   // Home screen: a Qlockit Cash section for a signed-in customer.
   const stallsSec = document.getElementById('stalls');
@@ -529,6 +548,72 @@ function setupDemoLinks() {
     document.body.append(el('a', { class: 'cart-fab', href: ROOT + 'demo/cart.html', 'aria-label': `Cart, ${n} items` }, '🛒 ', el('b', { text: String(n) }), el('span', { text: ' View cart' })));
   }
 }
+// Customer sign-in state in the header and on the menu page. Signed out: "Log in" and
+// "Log in or sign up". Signed in: an account button, "My orders" and an account menu.
+// Re-applied when another tab signs in or out and when a page comes back from the back button.
+function setupAuthUi() {
+  const links = [...document.querySelectorAll('.nav-links a, .menu-panel a.menu-item')].filter((a) => /^log ?in( or sign up)?$/i.test(a.textContent.trim()));
+  links.forEach((a) => a.setAttribute('data-auth', 'out'));
+  const cta = document.querySelector('.nav-cta');
+  const panel = document.getElementById('site-menu');
+  const navList = document.querySelector('.nav-links');
+  const mk = () => {
+    if (navList && !navList.querySelector('[data-auth="in"]')) {
+      navList.append(el('li', { 'data-auth': 'in', hidden: true }, el('a', { href: ROOT + 'demo/orders.html', class: 'nav-orders' }, 'My orders')));
+    }
+    if (cta && !cta.querySelector('.acct-btn')) {
+      cta.prepend(el('a', { class: 'acct-btn', 'data-auth': 'in', hidden: true, href: ROOT + 'demo/orders.html', 'aria-label': 'Your account' },
+        el('span', { class: 'acct-av', 'aria-hidden': 'true' }), el('span', { class: 'acct-name' })));
+    }
+    if (panel && !panel.querySelector('.menu-acct')) {
+      const first = panel.querySelector('.menu-title');
+      const box = el('div', { class: 'menu-acct', 'data-auth': 'in', hidden: true },
+        el('div', { class: 'ma-head' }, el('span', { class: 'acct-av', 'aria-hidden': 'true' }), el('span', {}, el('b', { class: 'ma-name' }), el('small', { class: 'ma-phone' }))),
+        el('a', { class: 'menu-item', href: ROOT + 'demo/orders.html' }, '🧾 My orders'),
+        el('a', { class: 'menu-item', href: ROOT + 'demo/cash.html' }, '🎁 Qlockit Cash ', el('b', { class: 'ma-cash' })),
+        el('a', { class: 'menu-item', href: ROOT + 'demo/coupons.html' }, '🏷️ My Coupons'),
+        el('button', { type: 'button', class: 'menu-item ma-out', onclick: () => { demoStore.del('qlk-user'); location.reload(); } }, '↩ Log out'));
+      first ? first.after(box) : panel.prepend(box);
+    }
+  };
+  mk();
+  applyAuthUi();
+  addEventListener('storage', (e) => { if (!e.key || e.key === 'qlk-user' || e.key === 'qlk-cash') applyAuthUi(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) applyAuthUi(); });
+  addEventListener('focus', applyAuthUi);
+}
+function applyAuthUi() {
+  const user = demoStore.get('qlk-user');
+  const first = user ? String(user.name || 'You').trim().split(/\s+/)[0] : '';
+  const initials = user ? String(user.name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase() : '';
+  document.querySelectorAll('[data-auth="out"]').forEach((n) => { (n.closest('li') || n).hidden = Boolean(user); });
+  document.querySelectorAll('[data-auth="in"]').forEach((n) => { n.hidden = !user; });
+  document.querySelectorAll('.acct-av').forEach((n) => { n.textContent = initials; });
+  document.querySelectorAll('.acct-name').forEach((n) => { n.textContent = first; });
+  document.querySelectorAll('.ma-name').forEach((n) => { n.textContent = user ? `Hi, ${first}` : ''; });
+  document.querySelectorAll('.ma-phone').forEach((n) => { n.textContent = user && user.phone ? `+91 ${user.phone}` : ''; });
+  const cash = user ? demoCash.available() : 0;
+  document.querySelectorAll('.ma-cash').forEach((n) => { n.textContent = user ? rupees(cash) : ''; });
+  // NEW badge for unseen Qlockit Cash on "My orders".
+  const unseen = user ? demoCash.get().notes.some((x) => !x.seen) : false;
+  document.querySelectorAll('.nav-orders').forEach((a) => {
+    const b = a.querySelector('.new-badge');
+    if (unseen && !b) a.append(el('em', { class: 'new-badge', text: 'NEW' }));
+    if (!unseen && b) b.remove();
+  });
+  // The menu page's own account row.
+  const row = document.getElementById('sh-acct');
+  if (row) {
+    row.hidden = false;
+    row.replaceChildren(...(user
+      ? [el('span', { class: 'sa-hi' }, el('span', { class: 'acct-av', 'aria-hidden': 'true', text: initials }), `Hi, ${first}`),
+         el('a', { href: ROOT + 'demo/orders.html', text: 'My orders' }),
+         el('a', { href: ROOT + 'demo/cash.html' }, 'Qlockit Cash ', el('b', { text: rupees(cash) }))]
+      : [el('span', { class: 'sa-hi', text: 'Log in to place an order and use your rewards.' }),
+         el('a', { class: 'sa-login', href: ROOT + 'demo/login.html', text: 'Log in / Sign up' })]));
+  }
+}
+
 // Storage for the demo: localStorage, or window.name when storage is blocked (it survives page changes in a tab).
 const demoStore = (() => {
   let ls = null;
@@ -899,10 +984,11 @@ function setupStalls() {
 
   function stallCard(s) {
     const { place, area, city } = splitAddress(s.address, s.city);
-    // Prefer a real photo of the stall; show the logo as a small badge on top of it.
+    // The cover is a stall photo the vendor uploaded; the logo (profile picture) stays a small badge.
+    // Without a stall photo the card shows a clean placeholder, never an enlarged logo.
     const photo = safeUrl(s.gallery[0]);
-    const img = photo || safeUrl(s.image);
-    const logo = photo ? safeUrl(s.logo) || safeUrl(s.image) : null;
+    const logo = safeUrl(s.logo) || (safeUrl(s.image) !== photo ? safeUrl(s.image) : null);
+    const hours = s.openingTime && s.closingTime ? `🕒 ${clock(s.openingTime)} – ${clock(s.closingTime)}` : '';
     const open = s.openStatus === 'open';
     const status = s.openStatus
       ? el('span', { class: 'badge ' + (open ? 'open' : 'closed') }, open ? '● Open now' : 'Closed now')
@@ -913,14 +999,15 @@ function setupStalls() {
     const tags = s.categories.filter((c) => !isAddOn(c)).slice(0, 3).map((c) => el('span', { class: 'tag', text: `${catEmoji(c)} ${titleCase(c)}` }));
     const more = s.categories.filter((c) => !isAddOn(c)).length - tags.length;
     if (more > 0) tags.push(el('span', { class: 'tag', text: `+${more} more` }));
-    const directions = safeUrl(s.directionsUrl);
     return el(
       'article',
       { class: 'stall' },
       el(
         'div',
-        { class: 'stall-media' + (logo ? ' has-logo' : '') },
-        img ? el('img', { src: img, alt: `${titleCase(s.name)}`, loading: 'lazy', decoding: 'async' }) : null,
+        { class: 'stall-media' + (logo ? ' has-logo' : '') + (photo ? '' : ' no-photo') },
+        photo
+          ? el('img', { class: 'stall-photo', src: photo, alt: `${titleCase(s.name)} stall`, loading: 'lazy', decoding: 'async' })
+          : el('div', { class: 'stall-ph', 'aria-hidden': 'true' }, el('span', { text: catEmoji(s.categories[0] || '') }), el('small', { text: 'Stall photos coming soon' })),
         status,
         rating,
         logo ? el('img', { class: 'stall-logo', src: logo, alt: '', loading: 'lazy', decoding: 'async' }) : null
@@ -928,7 +1015,7 @@ function setupStalls() {
       el(
         'div',
         { class: 'stall-body' },
-        el('h3', { text: titleCase(s.name) }),
+        el('h3', {}, el('a', { class: 'stall-link', href: stallUrl(s), text: titleCase(s.name) })),
         el('div', { class: 'stall-addr', title: s.address }, [place, area, city].filter(Boolean).join(', ')),
         el('div', { class: 'tags' }, tags),
         el(
@@ -937,11 +1024,11 @@ function setupStalls() {
           el('span', {}, s.startingPrice != null ? ['From ', el('b', { text: rupees(s.startingPrice) })] : ''),
           prepText(s.menu) ? el('span', { class: 'prep', title: 'Preparation time set by the stall' }, `⏱️ Ready in ${prepText(s.menu)}`) : el('span')
         ),
+        el('div', { class: 'stall-time' }, el('span', { text: hours || (s.openStatus === 'open' ? 'Taking orders now' : 'Opening hours on the menu') }), pinLink(s)),
         el(
           'div',
           { class: 'stall-actions' },
-          el('a', { class: 'btn btn-primary', href: stallUrl(s) }, 'Order now'),
-          directions ? el('a', { class: 'btn btn-outline', href: directions, target: '_blank', rel: 'noopener', 'aria-label': `Directions to ${titleCase(s.name)}` }, '📍 Map') : null
+          el('a', { class: 'btn btn-primary', href: stallUrl(s), tabindex: '-1' }, 'Order now')
         )
       )
     );

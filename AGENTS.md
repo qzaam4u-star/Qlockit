@@ -16,6 +16,9 @@ Two independent projects live here. Work inside the right folder and run command
 - The Razorpay charge (2% + 18% GST) is added into **Total Payable Now** automatically. Never show it as "Platform Fee" or as its own row. Total Payable Now must equal the amount sent to Razorpay.
 - Vendors must give an **FSSAI licence number (14 digits) and upload the FSSAI certificate as a PDF** when they create an account.
 - Customer screens are built inside this site (no jump to qlockit.in in the preview). The home page keeps its vibrant branding; every other page uses the clean `body.clean` style (small type, white cards, minimal colour, mobile first).
+- **Vendors log in only on qlockit.in** (`https://qlockit.in/vendor/login`), which sends each vendor to their own `/vendor/dashboard`. Never build, change or imitate vendor dashboards, routes or vendor sign-in on this site.
+- Stall cards: the whole card opens the menu. Cover = the vendor's stall photo (`gallery`), logo (`profileImage`) stays a small badge; no photo → placeholder, never an enlarged logo. Food and stall images use `object-fit: contain`.
+- Maps use the restaurant's saved latitude/longitude, else its address (as qlockit.in's own map links do). Never hard-code a location.
 - "List your business" opens the **vendor login**, with "Not registered? Create account" leading to vendor sign-up (copied from qlockit.in).
 - Redemption of platform-wide Qlockit Cash across independent restaurants stays switched off until the owner confirms the RBI position (setting `qlockit_cash_multi_restaurant`).
 - Full requirements: `docs/qlockit-cash.md`.
