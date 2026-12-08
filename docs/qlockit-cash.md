@@ -230,3 +230,14 @@ These come after sections 1–6 and win where they differ. The website preview (
 | Pin icon | A small map-pin after the opening hours on stall cards and on the menu page opens the location in Google Maps. |
 | Customer sign-in state | Signed in: no "Log in / Sign Up"; show an account button, "My orders" and an account menu (My orders, Qlockit Cash, My Coupons, Log out), and on the menu page a "Hi, name · My orders · Qlockit Cash" row. It updates at once, also when another tab signs in or out. |
 | Vendor login | Always qlockit.in's existing Vendor Portal (`/vendor/login`), which after sign-in opens that vendor's own `/vendor/dashboard`. Vendor dashboards, routes and vendor sign-in are not changed. qlockit.in already has `/vendor/coupons`, so restaurant coupons belong there. |
+
+## 9. Round 4: Explore, map markers, vendor photos (owner, 8 Dec 2026)
+
+| Topic | How it works |
+| --- | --- |
+| Near me | `explore/#near-me`. Asks for the customer's location; chips 5 / 10 / 15 / 20 km (each shows how many restaurants it holds). Cards show photo, name, distance and area; the whole card opens the menu. If location is refused, the page says how to allow it and offers typing an area instead. |
+| Along my route | `explore/#route`. From and To addresses (or "use my location" for From), driving route drawn on the map, restaurants within 1 / 2 / 5 km **of the route line**, listed in trip order ("8.5 km into your trip · 300 m off the route"). Empty results suggest a wider band. |
+| Data | Only Qlockit partners from `/api/vendors`, once each (deduplicated by id). Position = the `latitude`/`longitude` saved in the vendor's Profile (qlockit.in already has these fields and a "Use current location" button). **Today neither live restaurant has saved one**, so both are listed as "hasn't added a map location yet" until they do. |
+| Map provider | Google Maps (Maps JavaScript, Directions, Geocoding, Places Autocomplete) when the owner adds a browser key to `website/js/maps-config.js`, restricted to the site's address. Without a key: OpenStreetMap tiles, Nominatim address search and the OSRM demo router, which are fine for light use but not meant for heavy production traffic. |
+| Markers | Small restaurant icon **with the name beside it**; names flip side or shorten (full name on hover) to avoid overlapping. Clicking opens a card with photos, distance, address and "View menu & pre-order". |
+| Photos | Cards and menu pages read the vendor's uploaded photos (`gallery`, Vendor Dashboard → Images) from the live API every visit, so new uploads appear by themselves. Several photos = swipeable carousel. Logo stays separate; no photo = placeholder. The preview viewer can't call the API, so the preview uses a saved copy (refreshed with `node website/scripts/update-partners.mjs`). |

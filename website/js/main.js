@@ -986,7 +986,8 @@ function setupStalls() {
     const { place, area, city } = splitAddress(s.address, s.city);
     // The cover is a stall photo the vendor uploaded; the logo (profile picture) stays a small badge.
     // Without a stall photo the card shows a clean placeholder, never an enlarged logo.
-    const photo = safeUrl(s.gallery[0]);
+    const photos = s.gallery.map(safeUrl).filter(Boolean);
+    const photo = photos[0] || null;
     const logo = safeUrl(s.logo) || (safeUrl(s.image) !== photo ? safeUrl(s.image) : null);
     const hours = s.openingTime && s.closingTime ? `🕒 ${clock(s.openingTime)} – ${clock(s.closingTime)}` : '';
     const open = s.openStatus === 'open';
@@ -1005,7 +1006,9 @@ function setupStalls() {
       el(
         'div',
         { class: 'stall-media' + (logo ? ' has-logo' : '') + (photo ? '' : ' no-photo') },
-        photo
+        photos.length > 1
+          ? photoCarousel(photos, s)
+          : photo
           ? el('img', { class: 'stall-photo', src: photo, alt: `${titleCase(s.name)} stall`, loading: 'lazy', decoding: 'async' })
           : el('div', { class: 'stall-ph', 'aria-hidden': 'true' }, el('span', { text: catEmoji(s.categories[0] || '') }), el('small', { text: 'Stall photos coming soon' })),
         status,
@@ -1032,6 +1035,21 @@ function setupStalls() {
         )
       )
     );
+  }
+
+  // Every stall photo the vendor uploaded, swipeable; a tap on a photo opens the menu.
+  function photoCarousel(photos, s) {
+    const name = titleCase(s.name);
+    const track = el('div', { class: 'sm-track' }, ...photos.map((u, i) =>
+      el('a', { class: 'sm-slide', href: stallUrl(s), tabindex: '-1', 'aria-label': `${name} menu` },
+        el('img', { class: 'stall-photo', src: u, alt: `${name} stall photo ${i + 1} of ${photos.length}`, loading: 'lazy', decoding: 'async' }))));
+    const dots = el('div', { class: 'sm-dots', 'aria-hidden': 'true' }, ...photos.map((_, i) => el('span', { class: i ? '' : 'on' })));
+    const at = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    const goTo = (i) => track.scrollTo({ left: Math.max(0, Math.min(photos.length - 1, i)) * track.clientWidth, behavior: 'smooth' });
+    track.addEventListener('scroll', () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at())), { passive: true });
+    return el('div', { class: 'sm-wrap' }, track, dots,
+      el('button', { type: 'button', class: 'sm-nav prev', 'aria-label': `Previous photo of ${name}`, text: '‹', onclick: () => goTo(at() - 1) }),
+      el('button', { type: 'button', class: 'sm-nav next', 'aria-label': `Next photo of ${name}`, text: '›', onclick: () => goTo(at() + 1) }));
   }
 
   function joinCard() {

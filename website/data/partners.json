@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-08T02:48:22.564Z",
+  "savedAt": "2026-12-08T04:26:58.645Z",
   "source": "https://qlockit.in/api/vendors",
   "data": [
     {
@@ -17,7 +17,7 @@
       "startingPrice": 110,
       "rating": 0,
       "reviews": 0,
-      "openStatus": "closed",
+      "openStatus": "open",
       "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=C9VV%2BRFX%2C%20Guttala_Begumpet%2C%20Kavuri%20Hills%2C%20Madhapur%2C%20Hyderabad%2C%20Telangana",
       "locationUrl": "https://www.google.com/maps/search/?api=1&query=C9VV%2BRFX%2C%20Guttala_Begumpet%2C%20Kavuri%20Hills%2C%20Madhapur%2C%20Hyderabad%2C%20Telangana",
       "menuCount": 12,
@@ -169,7 +169,8 @@
       "image": "https://qlockit.in/api/uploads/1795264325543-vendor-profile_6867e459-b588-4754-b1d8-3f39f4a2446c.png",
       "profileImage": "https://qlockit.in/api/uploads/1795264325543-vendor-profile_6867e459-b588-4754-b1d8-3f39f4a2446c.png",
       "gallery": [
-        "https://qlockit.in/api/uploads/1795093827910-vendor-images_6867e459-b588-4754-b1d8-3f39f4a2446c_fc4eebcd-18d0-4115-b547-4bbd2c7d4337.webp"
+        "https://qlockit.in/api/uploads/1795093827910-vendor-images_6867e459-b588-4754-b1d8-3f39f4a2446c_fc4eebcd-18d0-4115-b547-4bbd2c7d4337.webp",
+        "https://qlockit.in/api/uploads/1796703735403-vendor-images_6867e459-b588-4754-b1d8-3f39f4a2446c_97a6f237-90f4-425d-8e22-a342510ebd16.webp"
       ],
       "startingPrice": 10,
       "rating": 0,
