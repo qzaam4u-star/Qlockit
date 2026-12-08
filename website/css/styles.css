@@ -2540,3 +2540,15 @@ body.clean .g-top .g-answer b, body.clean .g-answer b { color: var(--navy2); }
   .a-light .aw-tile:nth-child(odd) { transform: translateY(12px); }
   .a-light .a-note { font-size: 0.82rem; }
 }
+/* "Right on time" and "No waiting time" highlights */
+.a-ontime { display: inline-block; margin: 0 0 12px; padding: 6px 16px; border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: clamp(1rem, 1.6vw, 1.15rem); letter-spacing: -0.005em; }
+.a-note { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; }
+.a-note span + span::before, .a-note .nw::before { content: none; }
+.a-note .nw, .trust .nw, .rs-promise .nw { background: var(--navy); color: #fff; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.trust .nw::before { color: #fff; }
+.pay-item.pay-hl { background: #fff; color: var(--text); box-shadow: 0 0 0 3px var(--lime); }
+.pay-item.pay-hl .pay-fig { color: var(--navy); }
+.pay-item.pay-hl b { color: var(--text); }
+.cmp-us .pay-item.pay-hl, .pay-grid .pay-item.pay-hl { background: #fff !important; border-color: var(--lime) !important; }
+.cmp-us .pay-item.pay-hl .pay-fig { color: var(--navy) !important; }
+.cmp-us .pay-item.pay-hl b { color: var(--text) !important; }

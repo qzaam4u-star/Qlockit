@@ -44,7 +44,7 @@ const header = pick(/<header class="site-header">[\s\S]*?<\/header>/);
 const footer = pick(/<footer class="site-footer">[\s\S]*?<\/footer>/);
 // The "What you pay" section (fees) is shared with the home page.
 const promises = pick(/<section class="section[^"]*promise-sec[^"]*" id="promises">[\s\S]*?<\/section>/);
-const trust = '<div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span>No waiting time</span></div>';
+const trust = '<div class="trust"><span>No packaging fees</span><span>No delivery fees</span><span class="nw">No waiting time</span></div>';
 // The shared "What you pay" section from the home page, at the end of every guide.
 const extras = (up) => `
     ${relink(promises, up)}`;
@@ -210,7 +210,7 @@ function guidePage(g) {
               ${g.faqs.map((f) => `<details class="g-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n              ')}
             </section>
             <div class="g-cta">
-              <div><b>Order ahead and skip the queue.</b><span>Pick a stall, pay online and collect with your token.</span></div>
+              <div><b>Your favourite food, right on time.</b><span>No waiting time: order ahead and collect with your token.</span></div>
               <a class="btn btn-lime" href="${BASE}/menu/food">Order now <span class="arrow" aria-hidden="true"></span></a>
             </div>
             <section class="g-related" aria-labelledby="rel-h"><h2 id="rel-h">Related guides</h2><div class="g-cards">${g.related
@@ -478,7 +478,7 @@ const demoPages = [
           <button type="button" class="rg-nav next" id="sh-gal-next" aria-label="Next photo">›</button>
           <span class="rg-count" id="sh-gal-count"></span>
         </section>
-        <div class="rs-promise"><span>✓ No packaging fees</span><span>✓ No delivery fees</span><span>✓ No waiting time</span></div>
+        <div class="rs-promise"><span>✓ No packaging fees</span><span>✓ No delivery fees</span><span class="nw">✓ No waiting time</span></div>
         <div class="rs-offers" id="sh-offers" hidden>
           <h2 class="cl-h2">Offers from this restaurant</h2>
           <div class="offer-row" id="sh-offer-row"></div>
