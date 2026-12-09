@@ -1,0 +1,630 @@
+# Qlockit
+
+> Qlockit (qlockit.in) is an order-ahead food pickup platform in India. Customers order and pay online from restaurants, cafés, food courts and food stalls, then collect their food at the counter with a digital token instead of waiting in a queue. Qlockit is not a delivery app: there is no delivery fee.
+
+Key facts:
+- Website: https://qlockit.in (works in any browser). Order at https://qlockit.in/menu/food
+- How it works: choose a restaurant, add dishes, pick a pickup slot, pay online, track the order (Scheduled → Preparing → Ready → Completed), show your token and collect.
+- Payment: 100% online while ordering, by UPI or debit/credit card. Customers pay the menu price plus an online payment charge of 2% plus 18% GST on that charge, already included in the total. No delivery fee, nothing to pay at the counter.
+- Cancellation: allowed before the restaurant starts preparing. 100% refund if the restaurant cancels or cannot fulfil the order. Bank refunds take 5–7 working days. No refund for orders not collected in the pickup window.
+- Coupons: each restaurant creates its own coupons (discount, minimum order, validity); a coupon works only at that restaurant and is applied at checkout.
+- For restaurants and stalls: free vendor sign-up at https://qlockit.in/auth/register?vendor=true. Prepaid pickup orders, no delivery riders, vendor dashboard on phone or tablet.
+- Sign-in: username and password, or name + 10-digit mobile number with a 6-digit one-time code on WhatsApp. Vendors log in at https://qlockit.in/vendor/login.
+- Support: +91 63643 99738 (Monday to Sunday, 9:00 AM to 11:00 PM IST), qlockitsupport@gmail.com, Help Desk https://qlockit.in/help-desk
+- Social: https://www.instagram.com/qlockit.in/ and https://www.facebook.com/share/1ceXVrFZ97/
+
+## Partner stalls
+- [Tokyo & Fusion](https://qlockit.in/menu/food/99ad243d-c0ed-4e24-bbfb-4b683ee7d07c): C9VV+RFX, Guttala_Begumpet, Kavuri Hills, Madhapur, Hyderabad, Telangana. Tacos, Kungfu Dumplings, Rice Bowl, Fried Rice, Drinks, Dora Cake. From ₹110, ready in about 15 min.
+- [Flavoria Chandanagar](https://qlockit.in/menu/food/6867e459-b588-4754-b1d8-3f39f4a2446c): Taste Buds Food Court, Ameenpur Rd, beside Maisamma Temple, opp. Rajender Reddy Nagar Colony Road, Padmaja Nagar, Suraksha Colony, Bandam Kommu, Chanda Nagar, Hyderabad, Telangana 502032. Pani Puri & Chaats, Vada Pav & Pav Bhaji, Pizza & Sandwiches, Frankie & Rolls, Momos, Quick Bites, Fries & Starters, Maggi & Noodles, Fresh Juice, Milkshakes, Mojitos & Coolers, Cold Beverages, Desserts, Omelettes, Buns, Make Your Chips Bag, Extra Add-On. From ₹10, ready in about 15 min.
+
+## Guides
+- [What is Qlockit? The order-ahead food pickup platform explained](https://qlockit.in/guides/what-is-qlockit/): Qlockit is an order-ahead platform: order and pay online from restaurants, cafés and food courts, skip the queue and pick up fresh food on time. No delivery.
+- [How to order food ahead on Qlockit and skip the queue (step by step)](https://qlockit.in/guides/how-to-order-ahead/): Step-by-step: pick a restaurant on qlockit.in, choose dishes and a pickup time, pay by UPI or card, then collect with your token. No queue, no delivery fee.
+- [Qlockit pickup tokens and order status explained](https://qlockit.in/guides/pickup-token-order-status/): What your Qlockit digital token is, what Scheduled, Preparing, Ready and Completed mean, and what to do if your order is delayed.
+- [Qlockit fees and payment methods: UPI and cards](https://qlockit.in/guides/fees-and-payments/): How much Qlockit costs and how to pay: menu price plus the online payment charge (2% + 18% GST), paid online by UPI or card. Restaurant coupons apply as a discount.
+- [Qlockit cancellation and refund policy, explained simply](https://qlockit.in/guides/cancellation-and-refunds/): When you can cancel a Qlockit order, when you get a full refund, how long refunds take (5–7 working days to bank) and what happens if you don’t pick up.
+- [Restaurant coupons and My Coupons on Qlockit](https://qlockit.in/guides/restaurant-coupons/): Each restaurant on Qlockit makes its own coupons: the discount, minimum order and dates. How to find them, use them at checkout and track them in My Coupons.
+- [Refer a restaurant to Qlockit and earn up to ₹2,000](https://qlockit.in/guides/refer-a-restaurant/): Refer your favourite restaurant, café or cloud kitchen to Qlockit. Once it is onboarded you earn up to ₹2,000. Here is how it works.
+- [How to list your restaurant, café or food stall on Qlockit](https://qlockit.in/guides/list-your-restaurant/): Get your restaurant, café, food court counter or food stall on Qlockit: free sign-up, prepaid pickup orders, no delivery riders. Step-by-step onboarding guide.
+- [Order-ahead pickup vs food delivery: which is better?](https://qlockit.in/guides/pickup-vs-delivery/): Order-ahead pickup vs home delivery compared: cost, freshness, waiting time and when each makes sense. Why pickup with Qlockit has no delivery fee.
+- [How to skip lunch queues at food courts, campuses and tech parks](https://qlockit.in/guides/skip-queues-food-courts-campuses-tech-parks/): Long lines at the food court, college canteen or tech-park counter? How ordering ahead lets you skip the queue, and how outlets handle peak-hour rush.
+- [Order ahead in Chanda Nagar, Hyderabad: Flavoria at Taste Buds Food Court](https://qlockit.in/guides/order-ahead-chanda-nagar-hyderabad/): Skip the queue at Taste Buds Food Court, Chanda Nagar. Order pani puri, chaat, vada pav, pav bhaji, pizza, juices and more from Flavoria Chandanagar on Qlockit.
+- [Order ahead in Madhapur, Hyderabad: Tokyo & Fusion tacos, dumplings and boba](https://qlockit.in/guides/order-ahead-madhapur-hyderabad/): Order tacos, kungfu dumplings, rice bowls, fried rice, boba drinks and Dora cakes from Tokyo & Fusion in Kavuri Hills, Madhapur on Qlockit. Skip the queue.
+- [Qlockit login and sign up: how to create your account](https://qlockit.in/guides/how-to-sign-up-and-log-in/): How to sign up and log in to Qlockit with a username and password or your mobile number and a WhatsApp code, plus vendor login and sign-up.
+- [Qlockit customer care number, email and help desk](https://qlockit.in/guides/qlockit-customer-support/): Contact Qlockit: customer care +91 63643 99738 (9 AM–11 PM, all week), email qlockitsupport@gmail.com, WhatsApp, live chat and the Help Desk for order issues.
+
+## Main pages
+- [Home](https://qlockit.in/): order ahead from partner stalls near you
+- [For restaurants](https://qlockit.in/partners.html): list your restaurant, café or food stall
+- [About Qlockit](https://qlockit.in/about)
+- [Customer Hub](https://qlockit.in/customer-hub): coupons, referrals, how Qlockit works
+- [FAQs](https://qlockit.in/faqs)
+- [Refund policy](https://qlockit.in/refund)
+- [Contact](https://qlockit.in/contact)
+
+## Optional
+- [Full text of all guides](https://qlockit.in/llms-full.txt)
+
+
+---
+
+# What is Qlockit? The order-ahead food pickup platform explained
+URL: https://qlockit.in/guides/what-is-qlockit/
+
+Qlockit (qlockit.in) is an order-ahead platform for food pickup in India. You order and pay online from restaurants, cafés and food courts, the kitchen prepares your food for your pickup time, and you collect it at the counter with a digital token instead of waiting in a queue. Qlockit is not a delivery app: you pick up your food yourself, so there is no delivery fee.
+
+## What does Qlockit do?
+Qlockit removes waiting in line. Instead of queuing at the counter to order, pay and then wait again for your food, you do all of that on your phone before you arrive:
+
+- Order ahead from the digital menu of a restaurant, café or food stall.
+
+- Pay online with UPI or a debit or credit card, and apply a restaurant coupon if you have one.
+
+- Track your order live while the kitchen prepares it.
+
+- Show your digital token at the counter and collect your food straight away.
+
+Qlockit describes itself as a time-based local quick-service operating system: software that connects customers and food vendors around a pickup time.
+
+## Is Qlockit a delivery app?
+No. Qlockit is for pickup and dine-in. Customers go to the outlet and collect their order themselves. That is why there is no delivery fee and why your food reaches you fresh from the kitchen rather than after a ride across the city. See order-ahead pickup vs food delivery for a full comparison.
+
+## Who is Qlockit for?
+Customers who don't want to wait: office workers on a short lunch break, students between classes, families at a busy food court, or anyone picking up dinner on the way home.
+
+Restaurants, cafés, food courts and food stalls that get long queues at peak hours. They receive prepaid orders with a pickup time, so they can spread the rush and keep the counter calm. Qlockit's stated mission is to remove waiting from high-traffic places like tech parks, campuses and busy food stalls.
+
+## Where is Qlockit available?
+Qlockit works in any web browser at qlockit.in. It is live in Hyderabad, with partner stalls including Flavoria Chandanagar at Taste Buds Food Court in Chanda Nagar and Tokyo & Fusion in Madhapur, and more restaurants and stalls are being onboarded. The current list is always on the Qlockit restaurants page. Know a place that should be on it? You can refer it and earn up to ₹2,000.
+
+## What Qlockit is not
+- Not a delivery app: customers pick up directly.
+
+- Not a food seller: the restaurant prepares the food; Qlockit handles the order, the payment and the timing.
+
+- Not an ad network: Qlockit says it shows no spammy ads.
+
+## FAQ
+Q: Is Qlockit free to use?
+A: Creating an account and browsing menus is free. When you order, you pay the restaurant’s menu price plus the online payment charge (2% plus 18% GST on that charge), already included in the total you see. There is no delivery fee because you pick up your food yourself.
+
+Q: What is the Qlockit website?
+A: The official website is qlockit.in. You can order, log in, see your coupons, refer restaurants and contact support there.
+
+Q: Does Qlockit deliver food?
+A: No. Qlockit is an order-ahead pickup and dine-in platform. You order and pay online, then collect your food at the counter with your digital token.
+
+Q: How do I contact Qlockit?
+A: Call +91 63643 99738 (Monday to Sunday, 9 AM to 11 PM IST), email qlockitsupport@gmail.com, or use the Help Desk and live chat on qlockit.in.
+
+---
+
+# How to order food ahead on Qlockit and skip the queue (step by step)
+URL: https://qlockit.in/guides/how-to-order-ahead/
+
+To order ahead on Qlockit: open qlockit.in, pick a restaurant, café or food stall, add dishes to your cart and choose your pickup time, then pay online with UPI or card. You get a digital token and live status updates. When your order shows Ready, go to the counter, show your token and collect your food without queuing.
+
+Steps:
+1. Find a restaurant or stall: Open qlockit.in and browse restaurants, cafés and food stalls. Filter by category such as Restaurants & Dining, Cafés & Bakery or Quick Bites, then open a digital menu.
+2. Add dishes and choose your pickup time: Add your favourite dishes to the cart and pick a pickup or dine-in slot that suits you. Each dish shows the preparation time the restaurant has set.
+3. Sign in with your mobile number: Enter your name and 10-digit mobile number. Qlockit sends a 6-digit one-time code to your number on WhatsApp.
+4. Pay online: Apply a restaurant coupon if you have one, then pay online with UPI or a debit or credit card. The total you see already includes the online payment charge, and that is the amount you pay.
+5. Get your token and track your order: You instantly see a confirmation with your unique token code, your slot and a live status page: Scheduled, Preparing, Ready, Completed.
+6. Show your token and collect: When your order is marked Ready, go to the counter, show your digital token and collect your fresh food. No queue, and nothing more to pay.
+
+## How long does it take?
+Placing an order takes about a minute. How soon your food is ready depends on the restaurant's preparation time, which is shown on each dish (for example, dishes at Flavoria Chandanagar show 15 minutes). Order before you leave, and your food is being prepared while you travel.
+
+## Can I order for later in the day?
+Yes. On Qlockit you choose your pickup slot, so you can order in the morning for lunch or during the afternoon for dinner. The restaurants page lets you filter by morning, afternoon and evening slots.
+
+## What if I am running late?
+Try to arrive within your pickup window so your food is fresh. According to Qlockit's refund policy, orders that are not collected within the pickup or slot window are not refunded, so contact the outlet or Qlockit support if your plans change.
+
+## Tips for a zero-wait pickup
+- Order before you set off, not when you arrive.
+
+- Keep the order status page open; it changes to Ready when your food is done.
+
+- Check My Coupons for offers to use next time.
+
+- At peak hours kitchens can take a little longer, so give yourself a few extra minutes.
+
+## FAQ
+Q: Do I need to stand in a queue at the restaurant?
+A: No. You order and pay in advance, arrive at your pickup time, show your digital token and collect your food straight away.
+
+Q: How will I know my order is confirmed?
+A: You get an instant on-screen confirmation with a unique token code, your scheduled slot and a live status page.
+
+Q: Do I pay again at the counter?
+A: No. You pay 100% of the order online when you place it, so there is nothing more to pay when you collect.
+
+Q: Can I order without creating an account?
+A: You sign in with your name and 10-digit mobile number. Qlockit sends a 6-digit code to your number on WhatsApp to verify it.
+
+---
+
+# Qlockit pickup tokens and order status explained
+URL: https://qlockit.in/guides/pickup-token-order-status/
+
+After you pay, Qlockit gives you a unique digital token code and a live status page. Your order moves through four stages: Scheduled, Preparing, Ready and Completed. When it shows Ready, go to the counter and show your token to collect your food. You can follow every stage live, so you only walk up when your food is actually done.
+
+## What is a Qlockit token?
+Your token is a unique code shown on your confirmation and in your Activity Center. The counter uses it to match you to your order, the same way a printed token works at a food court, but on your phone and issued before you arrive.
+
+## What do the order stages mean?
+Status | What it means | What you do |
+
+Scheduled | Your paid order is booked for your pickup slot. | Head over in time for your slot. |
+
+Preparing | The kitchen is cooking your order. Cancellation is no longer possible. | Keep the status page open. |
+
+Ready | Your food is ready at the counter. | Show your token and collect it. |
+
+Completed | You have collected your order. | Enjoy your meal. |
+
+## What if my order is delayed?
+Check the live preparation updates in your Activity Center or contact the restaurant directly. At peak hours kitchens can take a little longer than usual. If a delay isn't resolved, Qlockit's resolution team can help through the Help Desk.
+
+## I paid but did not get a token
+Refresh your Activity Center first. If the status still doesn't update within a few minutes, any charge that wasn't turned into an order is refunded automatically to your original payment method. Read more in cancellations and refunds.
+
+## FAQ
+Q: Where do I find my Qlockit token?
+A: On the confirmation screen right after payment, and in your Activity Center on qlockit.in.
+
+Q: What are the Qlockit order statuses?
+A: Scheduled, Preparing, Ready and Completed. Collect your food when the status is Ready.
+
+Q: Can I cancel once my order is Preparing?
+A: No. Cancellation is allowed only before the restaurant starts preparing your order.
+
+---
+
+# Qlockit fees and payment methods: UPI and cards
+URL: https://qlockit.in/guides/fees-and-payments/
+
+On Qlockit you pay the restaurant’s menu price plus the online payment charge (2% plus 18% GST on that charge), which is already in the total, and there is no delivery fee. You pay 100% of the order online while ordering, using UPI or a debit or credit card, after any coupon. The exact total is shown before you pay, and nothing more is due at the counter.
+
+## What does an order cost?
+- Menu price: set by the restaurant or stall.
+
+- Online payment charge: 2% plus 18% GST on that charge, already included in the Total Payable Now.
+
+- Delivery fee: none. You pick up your order yourself.
+
+- Coupons: each restaurant’s own coupons are applied before you pay.
+
+## Which payment methods does Qlockit accept?
+UPI, debit and credit cards, net banking through the payment gateway, Online payments are handled by verified third-party payment gateways. Restaurant coupons are applied as a discount.
+
+## Why does Qlockit ask me to pay upfront?
+Paying upfront is what makes zero-wait pickup work. The restaurant only starts cooking for orders that are confirmed and paid, so your food is ready on time and you don't queue at the counter to pay.
+
+## Do restaurants pay to be on Qlockit?
+Signing up as a vendor is free. The customer pays the online payment charge, which is included in their total at checkout. Restaurants can contact Qlockit for the details of a partnership. See how to list your restaurant.
+
+## FAQ
+Q: Does Qlockit charge a delivery fee?
+A: No. Qlockit is pickup and dine-in only, so there is no delivery fee.
+
+Q: Is there a payment charge?
+A: Yes, the online payment charge: 2% plus 18% GST on that charge. It is already included in the total you see before you pay, not added as a separate fee.
+
+Q: Can I pay cash at the counter?
+A: No. Qlockit orders are paid 100% online while ordering, by UPI or card. A restaurant coupon can reduce the amount.
+
+Q: Is it safe to pay on Qlockit?
+A: Payments are processed by verified third-party payment gateways, and Qlockit says it does not sell personal data.
+
+---
+
+# Qlockit cancellation and refund policy, explained simply
+URL: https://qlockit.in/guides/cancellation-and-refunds/
+
+You can cancel a Qlockit order any time before the restaurant starts preparing it. If the restaurant cancels or cannot fulfil your order, you get a 100% refund. Failed or duplicate payments are reversed automatically. Refunds to UPI, cards or net banking take 5–7 working days. Orders that are not collected within the pickup window are not refunded.
+
+## Can I cancel my order?
+Yes, but only before the order moves to Preparing. Once the kitchen has started cooking, the order can't be cancelled, because the food is perishable.
+
+## When do I get a full refund?
+- The restaurant cancels (for example, an item is unavailable): 100% refund, started immediately.
+
+- The restaurant cannot fulfil your order: 100% refund. Money you paid goes back to your original payment method.
+
+- Payment failed, timed out or was deducted twice and no order ID was created: automatic reversal to your account.
+
+## How long do refunds take?
+Approved refunds to your original payment source (UPI, debit or credit card, net banking) take 5–7 working days, the standard banking timeline.
+
+## What if I don’t pick up my order?
+No refund is given for orders that are not collected within the pickup or slot window. If you're running late, contact the outlet or Qlockit support as early as you can.
+
+## Where can I read the full policy?
+The official text is on qlockit.in/refund. If this guide and the policy ever differ, the policy on qlockit.in applies.
+
+## FAQ
+Q: Money was deducted but my order was not placed. What do I do?
+A: Refresh your Activity Center. If no order appears within a few minutes, the charge is reversed automatically to your original payment method, usually within 5–7 business days.
+
+Q: How long does a Qlockit refund take?
+A: 5–7 working days back to UPI, card or net banking.
+
+Q: Can I cancel after the restaurant starts cooking?
+A: No. Cancellation is allowed only before the order reaches the Preparing stage.
+
+---
+
+# Restaurant coupons and My Coupons on Qlockit
+URL: https://qlockit.in/guides/restaurant-coupons/
+
+Coupons on Qlockit come from the restaurants themselves. Each restaurant sets its own discount, minimum order and validity dates, and a coupon works only at the restaurant that made it. Apply it at checkout before you pay. My Coupons shows your available, used and expired coupons.
+
+## Where do coupons come from?
+Every partner restaurant creates its own coupons in its Qlockit account. A stall with active coupons shows an offers tag on its card, and the coupons are listed on its menu page.
+
+## How do I use a coupon?
+Add dishes from the restaurant, open your cart and apply the coupon before you pay. The discount and the amount to pay are worked out for you. The coupon must meet its minimum order and be within its dates.
+
+## Rules
+- A coupon works only at the restaurant that created it.
+
+- Each coupon has a minimum order and an expiry date.
+
+- One coupon per order.
+
+## What is My Coupons?
+My Coupons shows your available, used and expired coupons with the code, discount, minimum order and expiry date.
+
+## FAQ
+Q: Who makes the coupons on Qlockit?
+A: Each restaurant makes its own coupons and decides the discount, the minimum order and the dates.
+
+Q: Can I use a coupon at any restaurant?
+A: No. A coupon works only at the restaurant that created it.
+
+Q: Do coupons expire?
+A: Yes. Each coupon has an expiry date, shown in My Coupons.
+
+---
+
+# Refer a restaurant to Qlockit and earn up to ₹2,000
+URL: https://qlockit.in/guides/refer-a-restaurant/
+
+With Qlockit’s Refer a Restaurant programme you earn up to ₹2,000 for each restaurant, café or cloud kitchen you refer that joins Qlockit. Submit the restaurant’s name, phone number and area on qlockit.in/refer-restaurant. Qlockit’s team contacts the owner, you track the status live, and the reward is credited to your Qlockit account once the restaurant is onboarded.
+
+Steps:
+1. Submit the restaurant: Go to qlockit.in/refer-restaurant and enter your name and phone number, plus the restaurant name, its phone number and its location. The owner or manager name and a note are optional.
+2. Qlockit contacts them: Qlockit’s onboarding team connects with the owner.
+3. Track the status live: Your referrals are tracked under your phone number, and you can see each restaurant’s onboarding status.
+4. Get up to ₹2,000: When the restaurant is onboarded, your reward of up to ₹2,000 is credited to your Qlockit account.
+
+## Which places can I refer?
+Any local restaurant, café or cloud kitchen you love, including food stalls and food-court counters that get long queues. Places that would benefit most are busy at fixed times, such as lunch near offices or evenings near colleges.
+
+## Tips for a successful referral
+- Give the restaurant's correct phone number and exact area.
+
+- Add the owner's or manager's name if you know it.
+
+- Tell the owner you've referred them, so they expect the call.
+
+Refer a restaurant now →
+
+## FAQ
+Q: How much can I earn by referring a restaurant to Qlockit?
+A: Up to ₹2,000 per restaurant that is onboarded, credited to your Qlockit account.
+
+Q: When do I get the referral reward?
+A: After Qlockit’s team contacts the restaurant and it is onboarded. You can track the status live on the referral page.
+
+Q: What details do I need to refer a restaurant?
+A: Your name and phone number, the restaurant name, the restaurant phone number and its location. The owner name and a note are optional.
+
+---
+
+# How to list your restaurant, café or food stall on Qlockit
+URL: https://qlockit.in/guides/list-your-restaurant/
+
+To list your restaurant, café or food stall on Qlockit, create a free vendor account at qlockit.in/auth/register?vendor=true with your name, email, mobile number, outlet name, average preparation time and business address. Then add your menu, prices, photos and timings (Qlockit’s team can help) and start accepting prepaid pickup orders from your phone or tablet. No delivery riders are needed.
+
+Steps:
+1. Create your vendor account: Open qlockit.in/auth/register?vendor=true and fill in your full name, email, 10-digit mobile number, outlet name, average preparation time in minutes, business address and GST details if you have them.
+2. Set up your menu: Add your dishes, prices, photos, preparation times and opening hours. Qlockit’s team can help you set it up.
+3. Accept and prepare orders: New prepaid orders arrive with an alert and a pickup time. Accept, prepare and mark them Ready in a tap.
+4. Hand over with the token: Customers show their digital token at your counter and collect their order.
+
+## Why should my restaurant use Qlockit?
+- Paid before you cook: every order is prepaid online, so there are no no-shows and no cash handling for those orders.
+
+- A calmer counter: orders come with a pickup time, so you can spread the rush.
+
+- Get discovered: your outlet gets its own page with menu, photos, timings and directions.
+
+- No delivery setup: no riders and no travel packaging.
+
+- Win regulars: run offers and coupons that bring customers back.
+
+## What do I need to get started?
+A smartphone, tablet or counter computer with internet, your menu and your opening hours. The vendor dashboard shows new orders instantly, upcoming orders by pickup time, and lets you update your menu, prices and stock at any time.
+
+## How much does it cost?
+Signing up is free. Customers pay the online payment charge, which is included in their total at checkout. For partnership details, call +91 63643 99738 or email qlockitsupport@gmail.com.
+
+## Which businesses is Qlockit made for?
+Quick-service outlets with peak-hour queues: food stalls, food-court counters, cafés, bakeries, campus canteens, tech-park counters, juice and chaat stalls, and restaurants that do a lot of takeaway. Read more on the Qlockit for restaurants page.
+
+## FAQ
+Q: Is it free to list my restaurant on Qlockit?
+A: Yes, signing up as a vendor is free. Contact Qlockit for partnership details.
+
+Q: Do I need delivery riders to use Qlockit?
+A: No. Qlockit is pickup and dine-in only. Customers collect orders at your counter with a digital token.
+
+Q: How do customers pay my restaurant on Qlockit?
+A: Online, before they arrive, by UPI or card. Every order is prepaid.
+
+Q: Where do I log in as a vendor?
+A: At qlockit.in/vendor/login, or from the Log in page on qlockit.in.
+
+---
+
+# Order-ahead pickup vs food delivery: which is better?
+URL: https://qlockit.in/guides/pickup-vs-delivery/
+
+Order-ahead pickup is usually cheaper and fresher than delivery: there is no delivery fee and your food goes straight from the kitchen to you. Delivery is better when you can’t leave home. Ordering ahead with Qlockit gives you pickup without the queue: you pay online, the food is cooked for your time slot, and you collect it with a token.
+
+## Side-by-side comparison
+| Order-ahead pickup (Qlockit) | Walk-in takeaway | Home delivery |
+
+Delivery fee | None | None | Usually charged |
+
+Waiting in line | No: order, pay and track on your phone | Queue to order, then wait | No queue, but wait for the rider |
+
+Freshness | Collected as soon as it's ready | Fresh | Depends on travel time |
+
+Timing | You choose the pickup slot | When you get there | Depends on rider availability |
+
+Best for | Busy places, short breaks, on the way home | Quiet outlets | Staying in |
+
+## When is pickup the better choice?
+- The outlet is on your way, near your office, college or home.
+
+- It's peak time and the counter has a long queue.
+
+- You want your food hot and fresh, not after a ride.
+
+- You want to avoid delivery charges.
+
+## How do I try order-ahead pickup?
+Follow our step-by-step guide, or go straight to the restaurants on Qlockit.
+
+## FAQ
+Q: Is pickup cheaper than delivery?
+A: Usually yes, because there is no delivery fee. On Qlockit you pay the menu price plus the online payment charge (2% plus 18% GST on that charge), which is already in the total you see.
+
+Q: What is order-ahead pickup?
+A: You order and pay online before you arrive, the restaurant prepares your food for your chosen time, and you collect it at the counter without queuing.
+
+---
+
+# How to skip lunch queues at food courts, campuses and tech parks
+URL: https://qlockit.in/guides/skip-queues-food-courts-campuses-tech-parks/
+
+To skip queues at food courts, college canteens and tech-park counters, order ahead: place and pay for your order on Qlockit before you walk over, choose a pickup time, and collect it with your digital token when it shows Ready. You skip both the line to order and the wait for your food, which matters most when your break is short.
+
+## Why are food-court and canteen queues so long?
+Everyone arrives in the same short window: the lunch hour at an office, the gap between classes, the evening rush at a food court. Each customer queues once to order and pay, then waits again while the food is made. Ordering ahead moves both steps to your phone.
+
+## For office and tech-park teams
+Order from your desk before you leave, pick a slot, and walk up when the status says Ready. Keep an eye on restaurant coupons in My Coupons.
+
+## For students
+Order between classes and collect on the way. Prices are the outlet's own, and there's no delivery fee.
+
+## For food court and canteen operators
+Prepaid orders with pickup times let you plan the rush instead of reacting to it. List your outlet on Qlockit, or refer a canteen you know.
+
+## FAQ
+Q: Can I pre-order food at a food court?
+A: Yes, at food-court counters that are on Qlockit. Order and pay online, choose a pickup time, then collect with your digital token.
+
+Q: My office canteen isn’t on Qlockit. What can I do?
+A: Refer it on qlockit.in/refer-restaurant. If it is onboarded, you can earn up to ₹2,000.
+
+---
+
+# Order ahead in Chanda Nagar, Hyderabad: Flavoria at Taste Buds Food Court
+URL: https://qlockit.in/guides/order-ahead-chanda-nagar-hyderabad/
+
+You can order ahead from Flavoria Chandanagar at Taste Buds Food Court, Ameenpur Road, Chanda Nagar, Hyderabad on Qlockit. Choose from chaat, pani puri, vada pav, pav bhaji, pizza, sandwiches, juices, shakes and more, pay online, and collect with your token when your order is ready. Dishes start from ₹10 and most are ready in about 15 minutes.
+
+## Where is Flavoria Chandanagar?
+Inside Taste Buds Food Court, Ameenpur Rd, beside Maisamma Temple, opposite Rajender Reddy Nagar Colony Road, Padmaja Nagar, Chanda Nagar, Hyderabad, Telangana 502032. Use the directions link on its Qlockit page to navigate there.
+
+## What can I order?
+Flavoria Chandanagar has 133 items on Qlockit across 17 categories: Pani Puri & Chaats, Vada Pav & Pav Bhaji, Pizza & Sandwiches, Frankie & Rolls, Momos, Quick Bites, Fries & Starters, Maggi & Noodles, Fresh Juice, Milkshakes, Mojitos & Coolers, Cold Beverages, Desserts, Omelettes, Buns, Make Your Chips Bag, Extra Add-On. Prices start from ₹10 and dishes are ready in about 15 min. A few examples:
+
+Dish | Category | Price |
+Pani Puri | Pani Puri & Chaats | ₹20 |
+Sev Puri | Pani Puri & Chaats | ₹60 |
+Vada Pav | Vada Pav & Pav Bhaji | ₹40 |
+Peri Peri Vada Pav | Vada Pav & Pav Bhaji | ₹45 |
+Veg Pizza | Pizza & Sandwiches | ₹140 |
+Farm House | Pizza & Sandwiches | ₹160 |
+Paneer Frankie | Frankie & Rolls | ₹110 |
+Paneer Makhani Frankie | Frankie & Rolls | ₹120 |
+Veg Momos(6 Pcs) | Momos | ₹100 |
+Paneer Momos | Momos | ₹110 |
+Salted Spring Potato | Quick Bites | ₹50 |
+Peri Peri Spring Potato | Quick Bites | ₹60 |
+Veg Nuggets(8 Pcs) | Fries & Starters | ₹120 |
+Potato Cheese Shots | Fries & Starters | ₹120 |
+Red Sauce Pasta | Maggi & Noodles | ₹150 |
+White Sauce Pasta | Maggi & Noodles | ₹160 |
+Fresh Lime | Fresh Juice | ₹50 |
+Watermelon | Fresh Juice | ₹60 |
+Creamy Vanilla Shake | Milkshakes | ₹90 |
+Oreo Shake | Milkshakes | ₹110 |
+Virgin Mojito | Mojitos & Coolers | ₹80 |
+Passion Punch | Mojitos & Coolers | ₹80 |
+Cold Boost | Cold Beverages | ₹100 |
+Cold Horlicks | Cold Beverages | ₹100 |
+Fruit Salad | Desserts | ₹70 |
+Fruit Salad With Ice Cream | Desserts | ₹100 |
+Plain Omelette | Omelettes | ₹60 |
+Masala Omelette | Omelettes | ₹70 |
+Maska Bun | Buns | ₹50 |
+Orange Kurkure Chips Bag | Make Your Chips Bag | ₹100 |
+Blue Lay'S Chips Bag | Make Your Chips Bag | ₹120 |
+Egg | Extra Add-On | ₹20 |
+Chicken | Extra Add-On | ₹50 |
+
+Prices and availability can change. See the full live menu on Qlockit.
+
+## How do I order ahead from Flavoria?
+- Open Flavoria Chandanagar on Qlockit.
+
+- Add dishes and choose your pickup time.
+
+- Pay with UPI or card, and apply a restaurant coupon if there is one.
+
+- Show your token at the counter when your order is Ready.
+
+Check the stall's page for today's opening status before you go.
+
+## FAQ
+Q: Can I pre-order at Taste Buds Food Court in Chanda Nagar?
+A: Yes. Flavoria Chandanagar at Taste Buds Food Court takes order-ahead pickup orders on Qlockit.
+
+Q: How long does Flavoria take to prepare food?
+A: Dishes at Flavoria Chandanagar show a preparation time of about 15 minutes on Qlockit.
+
+Q: What is the cheapest item at Flavoria Chandanagar?
+A: Dishes start from ₹10 on Qlockit. Prices are set by the stall and shown on its menu.
+
+---
+
+# Order ahead in Madhapur, Hyderabad: Tokyo & Fusion tacos, dumplings and boba
+URL: https://qlockit.in/guides/order-ahead-madhapur-hyderabad/
+
+You can order ahead from Tokyo & Fusion in Kavuri Hills, Madhapur, Hyderabad on Qlockit. The menu has tacos, kungfu dumplings, rice bowls, fried rice, boba drinks and Dora cakes, with dishes from ₹110 and a preparation time of about 15 minutes. Pay online, choose your pickup time and collect with your token, without waiting in line.
+
+## Where is Tokyo & Fusion?
+In Kavuri Hills, Madhapur, Hyderabad, Telangana (Guttala Begumpet, Google plus code C9VV+RFX). Use the directions link on its Qlockit page to get there. It is a handy pickup stop for people working around Madhapur and Hitech City.
+
+## What can I order?
+Tokyo & Fusion has 12 items on Qlockit across 6 categories: Tacos, Kungfu Dumplings, Rice Bowl, Fried Rice, Drinks, Dora Cake. Prices start from ₹110 and dishes are ready in about 15 min. A few examples:
+
+Dish | Category | Price |
+Shogun Chicken  Taco | Tacos | ₹169 |
+Samurai Cheese Taco | Tacos | ₹139 |
+Master Dumpling (Chicken) | Kungfu Dumplings | ₹129 |
+Panda Dumplings | Kungfu Dumplings | ₹110 |
+Chicken Rice Bowl | Rice Bowl | ₹219 |
+Veg Rice Bowl | Rice Bowl | ₹199 |
+Chicken Fried Rice | Fried Rice | ₹149 |
+Veg Fried Rice | Fried Rice | ₹129 |
+Strawberry Boba | Drinks | ₹139 |
+Chocalate Boba | Drinks | ₹149 |
+Chocolate Dora Cake | Dora Cake | ₹129 |
+Stawberry Dora Cake | Dora Cake | ₹119 |
+
+Prices and availability can change. See the full live menu on Qlockit.
+
+## How do I order ahead from Tokyo & Fusion?
+- Open Tokyo & Fusion on Qlockit.
+
+- Add dishes and choose your pickup time.
+
+- Pay with UPI or card, and apply a restaurant coupon if there is one.
+
+- Show your token at the counter when your order is Ready.
+
+Check the stall's page for today's opening status before you go.
+
+## FAQ
+Q: What does Tokyo & Fusion serve?
+A: Tacos, kungfu dumplings, rice bowls, fried rice, boba drinks and Dora cakes, in veg and chicken options.
+
+Q: How long does Tokyo & Fusion take to prepare food?
+A: Dishes at Tokyo & Fusion show a preparation time of about 15 minutes on Qlockit.
+
+Q: Can I pre-order from Tokyo & Fusion in Madhapur?
+A: Yes. Order and pay on Qlockit, choose a pickup time, and collect with your digital token.
+
+---
+
+# Qlockit login and sign up: how to create your account
+URL: https://qlockit.in/guides/how-to-sign-up-and-log-in/
+
+To log in to Qlockit, go to qlockit.in/login-selection and choose customer or vendor. Customers can sign in with a username and password, or with their name and 10-digit mobile number and a 6-digit code sent on WhatsApp. Vendors log in at qlockit.in/vendor/login; not registered yet? Create an account from there.
+
+## Customer sign up and log in
+- Open qlockit.in/login-selection and choose to sign in as a customer.
+
+- Username and password: enter your username and password. New? Tap Create account, pick a username and a password.
+
+- Or mobile number: enter your name and 10-digit mobile number, then the 6-digit code Qlockit sends you on WhatsApp.
+
+## Vendor log in
+Restaurant and stall owners log in at the Vendor Portal Login with their merchant email or mobile number and password. Not registered? Tap Register your store here to create a vendor account. How listing works.
+
+## The code didn’t arrive
+- Check that the number is correct and has WhatsApp.
+
+- Check your internet connection and wait a minute before asking for a new code.
+
+- Still stuck? Contact Qlockit support.
+
+## What data does Qlockit keep?
+Your name (to identify you at pickup), your phone number (for sign-in) and your orders (for order IDs and history). Your contact details are shared only with the vendor you order from, and Qlockit says it does not sell personal data. You can ask for your account to be deleted. Read the privacy policy.
+
+## FAQ
+Q: How do I log in to Qlockit?
+A: Go to qlockit.in/login-selection and sign in with your username and password, or with your mobile number and the 6-digit code sent to you on WhatsApp.
+
+Q: Can I log in with a username and password?
+A: Yes. Customers can create an account with a username and password, or use a one-time code sent on WhatsApp.
+
+Q: How do I delete my Qlockit account?
+A: Request deletion from the customer centre or by opening a support ticket on the Qlockit Help Desk.
+
+---
+
+# Qlockit customer care number, email and help desk
+URL: https://qlockit.in/guides/qlockit-customer-support/
+
+Qlockit customer care: call +91 63643 99738, Monday to Sunday from 9:00 AM to 11:00 PM IST, or email qlockitsupport@gmail.com (average reply in under 2 hours). For order problems, sign in to the Help Desk at qlockit.in/help-desk to raise and track a ticket, or use the live chat and WhatsApp support there.
+
+## All the ways to reach Qlockit
+Channel | Details | Best for |
+
+Phone | +91 63643 99738
+Monday to Sunday, 9:00 AM to 11:00 PM IST | Active orders, urgent delays |
+
+Email | qlockitsupport@gmail.com
+Average reply under 2 hours | Vendor onboarding, partnerships, feedback |
+
+Help Desk | qlockit.in/help-desk | Complaints and tickets for your orders |
+
+Live chat & WhatsApp | From the Help Desk on qlockit.in | Quick questions |
+
+Report an issue | qlockit.in/report-issue | Problems with the website or app |
+
+## Before you contact support
+Many answers are in our guides: refunds, order status and delays, and login codes. Keep your order token or order ID ready when you call.
+
+## Official Qlockit social accounts
+Instagram @qlockit.in · Facebook
+
+## FAQ
+Q: What is the Qlockit customer care number?
+A: +91 63643 99738, available Monday to Sunday from 9:00 AM to 11:00 PM IST.
+
+Q: What is Qlockit’s support email?
+A: qlockitsupport@gmail.com. The average response time is under 2 hours.
+
+Q: How do I raise a complaint about an order?
+A: Sign in to the Help Desk at qlockit.in/help-desk with your mobile number and raise a ticket. You can track its status there.

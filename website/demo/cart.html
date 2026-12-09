@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-demo>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Checkout | Qlockit preview</title>
+  <meta name="description" content="A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token." />
+  
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://qlockit.in/demo/cart.html" />
+  <meta name="theme-color" content="#FFFBF2" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Qlockit" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://qlockit.in/demo/cart.html" />
+  <meta property="og:title" content="Checkout | Qlockit preview" />
+  <meta property="og:description" content="A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token." />
+  <meta property="og:image" content="https://qlockit.in/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Checkout | Qlockit preview" />
+  <meta name="twitter:description" content="A clickable preview of ordering ahead on Qlockit: menu, cart, pickup time, payment and your pickup token." />
+  <meta name="twitter:image" content="https://qlockit.in/assets/og-image.png" />
+  
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,600..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/main.js" defer></script>
+  <script src="../js/demo.js" defer></script>
+  
+</head>
+<body class="clean demo-page demo-cart-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="../index.html" aria-label="Qlockit home">
+        <img src="../assets/logo-dark.png" alt="Qlockit" width="71" height="38" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html#stalls">Partner stalls</a></li>
+        <li><a href="../index.html#how">How it works</a></li>
+        <li><a href="https://qlockit.in/refer-restaurant">Refer a Restaurant</a></li>
+        <li><a href="https://qlockit.in/login-selection">Log in</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-outline btn-sm biz-btn" href="https://qlockit.in/vendor/login">List your business</a>
+        <div class="menu-wrap">
+          <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu <span class="burger" aria-hidden="true"></span></button>
+          <div class="menu-panel" id="site-menu" hidden>
+            <p class="menu-title">For customers</p>
+            <a class="menu-item accent" href="https://qlockit.in/login-selection">Log in or sign up</a>
+            <a class="menu-item plain" href="https://qlockit.in/menu/food">Discover Places &amp; Services</a>
+            <a class="menu-item" href="https://qlockit.in/refer-restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 2v9M4 2v6a3 3 0 0 0 6 0V2M7 11v11M17 2c-2 2-3 5-3 8h3v12"/></svg>Refer a Restaurant</a>
+            <a class="menu-item" href="https://qlockit.in/offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Offers</a>
+            <a class="menu-item" href="https://qlockit.in/help-desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Help and support</a>
+            <a class="menu-item" href="../guides/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Guides &amp; how-tos</a>
+            <a class="menu-biz" href="../partners.html">For businesses <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+<div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
+    <section class="cl-page">
+      <div class="container co-wrap">
+        <a class="cl-back" id="cart-back" href="../index.html#stalls">← Add more items</a>
+        <ol class="co-steps" aria-label="Checkout steps"><li class="on" id="st-1">Order details</li><li id="st-2">Confirm &amp; pay</li></ol>
+        <div class="co-grid" id="co-edit">
+          <div class="co-main">
+            <div class="cl-card">
+              <h1 class="cl-h1" id="cart-stall-name">Your order</h1>
+              <p class="cl-sub" id="cart-stall"></p>
+              <div id="cart-items" class="ci-list"></div>
+            </div>
+            <div class="cl-card" id="type-card">
+              <h2 class="cl-h2">Order type</h2>
+              <div class="seg" id="otype" role="radiogroup" aria-label="Order type"></div>
+            </div>
+            <div class="cl-card" id="slot-card">
+              <h2 class="cl-h2">Arrival time</h2>
+              <p class="cl-sub">Choose when you'll reach the restaurant. Your food is timed for then.</p>
+              <div class="day-row" id="days" role="radiogroup" aria-label="Day"></div>
+              <div class="slot-row" id="slots" role="radiogroup" aria-label="Arrival time"></div>
+              <div class="slot-sum"><div><span>Your arrival</span><b id="arr-label">Not chosen yet</b></div><div><span>Restaurant prep time</span><b id="prep-label">~15 min</b></div></div>
+            </div>
+            <div class="cl-card">
+              <label class="cl-label" for="c-note">Special instructions <span>(optional)</span></label>
+              <textarea id="c-note" rows="2" maxlength="300" placeholder="Less spicy, no onions, extra cutlery…"></textarea>
+              <small class="note-count" id="c-note-n">0/300</small>
+            </div>
+            <div class="cl-card apply-cp">
+              <h2 class="cp-title">Apply a Coupon</h2>
+              <p class="cl-sub">Have a discount promo or streak reward coupon? Enter it below.</p>
+              <h3 class="cp-label">Coupon</h3>
+              <div id="cp-box">
+                <div class="cp-input" id="cp-entry"><label class="visually-hidden" for="cp-code">Coupon code</label><input id="cp-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ENTER COUPON CODE" maxlength="20" /><button type="button" id="cp-apply" disabled>Apply</button></div>
+                <div class="cp-applied" id="cp-applied" hidden><div><b id="cp-a-code"></b><small id="cp-a-save"></small></div><button type="button" class="link-btn" id="cp-remove">Remove</button></div>
+                <p class="form-err" id="cp-err" role="alert"></p>
+                <div class="cp-chips" id="cp-chips"></div>
+              </div>
+            </div>
+          </div>
+          <aside class="cl-card co-bill" aria-label="Bill summary">
+            <h2 class="cl-h2">Bill summary</h2>
+            <dl class="bl">
+              <div><dt>Item total</dt><dd id="c-sub">₹0</dd></div>
+              <div class="free"><dt>Packaging fee</dt><dd><em>FREE</em> ₹0</dd></div>
+              <div class="save" id="c-off-row" hidden><dt id="c-off-label">Coupon</dt><dd id="c-off"></dd></div>
+            </dl>
+            <div class="bl-total"><span>Total</span><b id="c-total">₹0</b></div>
+            <p class="cl-sub" id="c-who"></p>
+            <p class="form-err" id="c-err" role="alert"></p>
+            <button class="btn btn-ink co-go" id="c-next" type="button">Continue →</button>
+          </aside>
+        </div>
+
+        <div class="co-pay" id="co-pay" hidden>
+          <article class="cl-card pay-card" aria-labelledby="pc-h">
+            <h1 class="pc-h" id="pc-h">Order summary</h1>
+            <dl class="pc-dl">
+              <div><dt>Restaurant</dt><dd id="pc-rest"></dd></div>
+              <div><dt>Order type</dt><dd id="pc-type"></dd></div>
+              <div><dt>Arrival time</dt><dd id="pc-arr"></dd></div>
+              <div><dt>Customer</dt><dd id="pc-cust"></dd></div>
+            </dl>
+            <h2 class="pc-sec">Item details</h2>
+            <ul class="pc-items" id="pc-items"></ul>
+            <p class="pc-note" id="pc-note" hidden></p>
+            <h2 class="pc-sec">Bill breakdown</h2>
+            <dl class="bl" id="pc-bill"></dl>
+            <div class="pc-total"><span>Total payable now</span><b id="pc-pay">₹0</b></div>
+            <small class="pc-fine" id="pc-fine"></small>
+            <p class="pc-methods">Pay securely with <b>UPI</b> · <b>Cards</b> · <b>Netbanking</b> <span>via Razorpay</span></p>
+            <label class="pc-agree"><input type="checkbox" id="pc-agree" /> I agree to the <a href="../guides/cancellation-and-refunds/index.html">refund &amp; cancellation policy</a></label>
+            <p class="form-err" id="pc-err" role="alert"></p>
+            <div class="pc-actions"><button class="btn btn-outline" type="button" id="pc-back">Back</button><button class="btn btn-ink" type="button" id="pc-go">Pay</button></div>
+            <small class="pc-fine">Preview: no payment is taken.</small>
+          </article>
+        </div>
+      </div>
+      <div class="paying" id="paying" hidden><div><span class="spinner" aria-hidden="true"></span><b id="paying-t">Confirming your payment…</b><small>Preview: nothing is charged.</small></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><img src="../assets/logo-dark.png" alt="Qlockit" width="75" height="40" /></a>
+          <p class="footer-tag">Your favourite food, right on time. Order ahead from food stalls, cafés and restaurants and pick it up with no waiting time.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/qlockit.in/" aria-label="Qlockit on Instagram" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+            <a href="https://www.facebook.com/share/1ceXVrFZ97/" aria-label="Qlockit on Facebook" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.9v-8.2h2.8l.4-3.2h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8v8.2h3.4z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Customers</h4>
+          <ul>
+            <li><a href="https://qlockit.in/menu/food">Order food</a></li>
+            <li><a href="https://qlockit.in/offers">Offers</a></li>
+            <li><a href="https://qlockit.in/customer-hub">Customer Hub</a></li>
+            <li><a href="https://qlockit.in/refer-restaurant">Refer a restaurant</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Restaurants</h4>
+          <ul>
+            <li><a href="../partners.html">Why Qlockit</a></li>
+            <li><a href="https://qlockit.in/auth/register?vendor=true">Become a vendor</a></li>
+            <li><a href="https://qlockit.in/vendor/login">Vendor login</a></li>
+            <li><a href="https://qlockit.in/about">About us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="../guides/index.html">Guides &amp; how-tos</a></li>
+            <li><a href="https://qlockit.in/help-desk">Help Desk</a></li>
+            <li><a href="https://qlockit.in/faqs">FAQs</a></li>
+            <li><a href="https://qlockit.in/report-issue">Report an issue</a></li>
+            <li><a href="https://qlockit.in/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <ul class="contact-list">
+            <li><a href="tel:+916364399738">+91 63643 99738</a></li>
+            <li><a href="mailto:qlockitsupport@gmail.com">qlockitsupport@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Qlockit. All rights reserved.</span>
+        <span>
+          <a href="https://qlockit.in/terms">Terms</a> ·
+          <a href="https://qlockit.in/privacy">Privacy</a> ·
+          <a href="https://qlockit.in/refund">Refunds</a> ·
+          <a href="https://qlockit.in/disclaimer">Disclaimer</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
