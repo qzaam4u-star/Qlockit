@@ -1,29 +1,31 @@
 // QLOCKIT brand system. ORDER AHEAD. SKIP THE WAIT.
-// Tomato red for the brand and main actions, white surfaces, saffron for the one highlight,
-// warm dark brown for text. No blue; green only for veg marks and "Open now".
+// Colours from the Qlockit logo (owner, December 2026): warm cream pages, sunshine yellow for the
+// highlight, sage and blush from the logo's sparks for soft tints, and black only for text and main
+// buttons (with white text). Matches the website. No blue; green only for veg marks and "Open now".
 // The key names (navy, lime, ink) are kept so every screen picks up the new colours.
 export const colors = {
-  navy: '#D93A25', // tomato red: brand surfaces, headers, main buttons (white text)
-  navy2: '#B92E1C', // deeper tomato
-  lime: '#F5B43C', // saffron: highlight backgrounds (dark text on it)
-  onBrand: '#FFFFFF', // text and icons on tomato
-  primary: '#B92E1C', // links, active chips, highlights on light surfaces
-  primaryDark: '#D93A25',
-  ink: '#D93A25', // main call-to-action buttons (tomato with white text)
-  text: '#2B1D1A',
-  muted: '#7A6560',
-  faint: '#8F7A74',
-  border: '#F2DED7',
-  background: '#FFF8F5',
+  navy: '#111111', // black: main buttons, active chips, brand panels (white text)
+  navy2: '#2A2A28', // soft black for panels inside black panels
+  lime: '#F7C948', // sunshine yellow: highlight backgrounds (dark text on it)
+  onBrand: '#FFFFFF', // text and icons on black
+  primary: '#111111', // links, active chips, highlights on light surfaces
+  primaryDark: '#000000',
+  ink: '#111111', // main call-to-action buttons (black with white text)
+  text: '#1A1A1A',
+  muted: '#5F5F5A',
+  faint: '#8A8A83',
+  border: '#EDE8DC',
+  background: '#FFFBF2', // cream
   card: '#FFFFFF',
-  tint: '#FFEDE7', // blush: chips and info boxes
-  limeTint: '#FFF1D6',
+  tint: '#F9D6D4', // blush: chips and info boxes
+  sage: '#D3E8CF', // sage: soft green tint from the logo
+  limeTint: '#FFF4D1',
   open: '#12A150',
   closed: '#B3261E',
   warn: '#B45309',
   warnBg: '#FFF4DB',
-  offer: '#B92E1C',
-  offerBg: '#FFEDE7',
+  offer: '#111111',
+  offerBg: '#F9D6D4',
   veg: '#12A150',
   nonVeg: '#B3261E',
   star: '#12A150',
@@ -43,7 +45,7 @@ export const font = {
 };
 
 export const shadow = {
-  shadowColor: '#2B1D1A',
+  shadowColor: '#1A1A1A',
   shadowOpacity: 0.07,
   shadowRadius: 12,
   shadowOffset: { width: 0, height: 4 },

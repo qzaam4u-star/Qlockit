@@ -111,7 +111,7 @@ function page({ up, path, title, description, keywords, body, ld, type = 'articl
   ${keywords ? `<meta name="keywords" content="${esc(keywords.join(', '))}" />` : ''}
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large'}" />
   <link rel="canonical" href="${canonical || url}" />
-  <meta name="theme-color" content="#D93A25" />
+  <meta name="theme-color" content="#FFFBF2" />
   <meta property="og:type" content="${type}" />
   <meta property="og:site_name" content="Qlockit" />
   <meta property="og:locale" content="en_IN" />

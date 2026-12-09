@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupReveal();
   setupFaqTabs();
   setupBoard();
+  setupStory();
   setupPromises();
   setupPlate([]);
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
@@ -908,6 +909,7 @@ function setupStalls() {
       band.hidden = !pick.length;
     }
     // Offer tiles: one real dish photo each.
+    storyPhotos(dishes);
     const rest = dishes.filter((d) => !seen.has(d.imageUrl)).sort(() => Math.random() - 0.5);
     document.querySelectorAll('.promo img').forEach((img, i) => {
       const d = rest[i] || pick[i];
@@ -1075,4 +1077,81 @@ function setupStalls() {
       )
     );
   }
+}
+
+// Homepage intro: a short food story over full-screen dish photos ("Rushing?" ... "Order ahead.").
+// Each line appears letter by letter, every letter clearing from a soft blur. "Skip intro" jumps to the end.
+// Wanted dish per scene, best match first: street vada pav, cheesy pizza, momos, pav bhaji, then a pizza for the final screen.
+const STORY_DISHES = [[/viral crispy cheese vada pav/i, /cheese vada pav/i, /vada pav/i, /burger|sandwich/i], [/peppy paneer/i, /pizza/i], [/chicken cheese momo/i, /cheese momo/i, /momo/i], [/cheese pav bhaji/i, /pav bhaji/i, /biryani|rice/i], [/veg pizza/i, /pizza/i]];
+let storyStart = null;
+function storyPhotos(dishes) {
+  const bgs = [...document.querySelectorAll('.q-story .st-bgs i')];
+  if (!bgs.length) return;
+  const used = new Set();
+  const pool = dishes.filter((d) => safeUrl(d.imageUrl));
+  bgs.forEach((b, i) => {
+    const free = pool.filter((x) => !used.has(x.imageUrl));
+    const d = STORY_DISHES[i].map((re) => free.find((x) => re.test(x.name || ''))).find(Boolean) || free[0];
+    if (!d) return;
+    used.add(d.imageUrl);
+    b.style.backgroundImage = `url("${safeUrl(d.imageUrl).replace(/"/g, '%22')}")`;
+  });
+  if (storyStart) storyStart();
+}
+function setupStory() {
+  const st = document.querySelector('.q-story');
+  if (!st) return;
+  const lines = [...st.querySelectorAll('.st-line')];
+  const bgs = [...st.querySelectorAll('.st-bgs i')];
+  const dots = [...st.querySelectorAll('.st-dots i')];
+  const fin = st.querySelector('.st-final');
+  const timers = [];
+  let done = false;
+  let started = false;
+  const soft = (root) => {
+    let n = 0;
+    root.querySelectorAll('.st-big, .st-small, .st-h1').forEach((t) => {
+      const nodes = [...t.childNodes];
+      t.textContent = '';
+      nodes.forEach((node) => {
+        if (node.nodeType !== 3) { node.classList.add('stl'); node.style.setProperty('--i', n++); t.append(node); return; }
+        node.textContent.split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { t.append(' '); return; }
+          const word = el('span', { class: 'stw' });
+          [...w].forEach((c) => { const l = el('span', { class: 'stl', text: c }); l.style.setProperty('--i', n++); word.append(l); });
+          t.append(word);
+        });
+      });
+    });
+  };
+  lines.forEach(soft);
+  soft(fin);
+  const scene = (i) => {
+    bgs.forEach((b, j) => b.classList.toggle('on', j === i));
+    dots.forEach((d, j) => d.classList.toggle('on', j === i));
+  };
+  const finale = () => {
+    if (done) return;
+    done = true;
+    timers.forEach(clearTimeout);
+    lines.forEach((l) => { l.classList.remove('in'); l.classList.add('out'); });
+    scene(bgs.length - 1);
+    st.classList.add('final');
+    fin.classList.add('in');
+  };
+  st.querySelector('.st-skip')?.addEventListener('click', finale);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finale(); return; }
+  const T = 2900;
+  storyStart = () => {
+    if (started || done) return;
+    started = true;
+    lines.forEach((l, i) => {
+      timers.push(setTimeout(() => { scene(i); l.classList.add('in'); }, 200 + i * T));
+      timers.push(setTimeout(() => { l.classList.remove('in'); l.classList.add('out'); }, 200 + i * T + T - 650));
+    });
+    timers.push(setTimeout(finale, 200 + lines.length * T));
+  };
+  // Start when the dish photos arrive, or after a moment without them.
+  setTimeout(() => storyStart && storyStart(), 1500);
 }
