@@ -54,7 +54,7 @@ function relink(html, up) {
   const p = '../'.repeat(up);
   return html
     .replace(/href="#([^"]*)"/g, `href="${p}index.html#$1"`)
-    .replace(/(href|src)="(index\.html|partners\.html|assets\/|guides\/|explore\/)/g, `$1="${p}$2`);
+    .replace(/(href|src)="(index\.html|partners\.html|assets\/|guides\/|explore\/|app\/)/g, `$1="${p}$2`);
 }
 
 /* ---------- Partner stalls ---------- */

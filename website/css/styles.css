@@ -3152,3 +3152,17 @@ body[data-pal] .dark-band .checklist li{color:#2B2B2B!important}
 .vl-form .vl-alt{margin-top:22px}
 .vl-form .vl-alt a{color:#E0553A;font-weight:700}
 .vendor-card .vl-in,.vl-form .vl-go{border-radius:999px!important}.vl-forgot,.vl-form .vl-alt a{text-decoration:none!important}
+
+/* Android app download (home card and Menu button) */
+.app-sec{padding-top:8px;padding-bottom:8px}
+.app-card{display:flex;align-items:center;gap:18px;max-width:760px;margin:0 auto;background:linear-gradient(135deg,#FFF3C4 0%,#FFE3B0 55%,#FFD2BE 100%);border-radius:24px;padding:22px}
+.app-card .app-ic{flex:none;width:72px;height:72px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.app-card .app-ic img{width:58px;height:auto}
+.app-card h2{margin:0 0 4px;font-size:1.3rem}
+.app-card p{margin:0 0 12px;font-size:.95rem;color:#333}
+.app-btn{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff!important;font-weight:700;padding:12px 18px;border-radius:12px;text-decoration:none!important}
+.app-btn svg{width:20px;height:20px;fill:#F7C948}
+.app-note{display:block;margin-top:8px;font-size:.8rem;color:#555}
+.menu-app{display:flex;align-items:center;gap:10px;margin:6px 4px 2px;padding:12px 14px;border-radius:14px;background:#FFF3C4;color:#111!important;font-weight:700;text-decoration:none!important}
+.menu-app svg{width:20px;height:20px;fill:#111;flex:none}
+@media (max-width:480px){.app-card{flex-direction:column;align-items:flex-start;text-align:left}}
