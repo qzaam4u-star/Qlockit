@@ -709,12 +709,27 @@ const demoPages = [
     body: `
     <section class="cl-page">
       <div class="container vendor-wrap">
-        <div class="vendor-card vl-hand">
+        <div class="vendor-card vl-form">
           <h1>Vendor Portal Login</h1>
-          <p class="muted">Manage and grow your business with Qlockit. Sign in on the Qlockit Vendor Portal and you go straight to your own restaurant dashboard.</p>
-          <a class="btn btn-ink" id="vl-go" href="https://qlockit.in/vendor/login">Continue to Vendor Login →</a>
-          <p class="vl-alt">Not registered? <a href="vendor-register.html">Create account</a></p>
-          <p class="demo-hint">Opens qlockit.in/vendor/login, the existing Vendor Portal.</p>
+          <p class="muted">Manage and grow your business with Qlockit.<br>Log in to your store operations hub.</p>
+          <form id="vl-form" novalidate>
+            <label class="visually-hidden" for="vl-id">Merchant email or mobile number</label>
+            <input class="vl-in" id="vl-id" type="text" autocomplete="off" placeholder="Merchant Email or Mobile Number" />
+            <div class="vl-pw">
+              <label class="visually-hidden" for="vl-pass">Password</label>
+              <input class="vl-in" id="vl-pass" type="password" autocomplete="off" placeholder="Password" />
+              <button type="button" id="vl-eye" aria-label="Show password">Show</button>
+            </div>
+            <a class="vl-forgot" href="https://qlockit.in/vendor/login" data-real>Forgot Password?</a>
+            <p class="vl-err" id="vl-err" role="alert"></p>
+            <button class="btn btn-ink vl-go" type="submit">Sign In</button>
+          </form>
+          <div class="vl-done" id="vl-done" hidden>
+            <h2>Preview only</h2>
+            <p>This look-alike page does not sign you in yet, and your password was not sent anywhere. Until it is connected to qlockit.in, vendors sign in on the Qlockit Vendor Portal.</p>
+            <a class="btn btn-ink" href="https://qlockit.in/vendor/login" data-real>Open the Vendor Portal</a>
+          </div>
+          <p class="vl-alt">Don't have an account? <a href="vendor-register.html">Register your store here</a></p>
         </div>
       </div>
     </section>`,
@@ -736,12 +751,6 @@ const demoPages = [
           <input id="vr-outlet" placeholder="Outlet Name" aria-label="Outlet Name" />
           <input id="vr-prep" type="number" min="1" max="120" placeholder="Average Prep Time (minutes)" aria-label="Average Prep Time (minutes)" />
           <textarea id="vr-addr" rows="3" placeholder="Business Address" aria-label="Business Address"></textarea>
-          <fieldset class="vr-fssai">
-            <legend>FSSAI licence <span>(required)</span></legend>
-            <input id="vr-fssai" inputmode="numeric" maxlength="14" placeholder="14-digit FSSAI licence number" aria-label="14-digit FSSAI licence number" />
-            <label class="vr-file" for="vr-fssai-pdf"><span class="vr-file-btn">Upload FSSAI certificate (PDF)</span><span class="vr-file-name" id="vr-fssai-name">PDF only, up to 5 MB</span></label>
-            <input id="vr-fssai-pdf" type="file" accept="application/pdf,.pdf" class="visually-hidden" />
-          </fieldset>
           <label class="vr-check"><input type="checkbox" id="vr-gst" /> Do you have GST?</label>
           <input id="vr-gstin" maxlength="15" placeholder="15-digit GSTIN" aria-label="15-digit GSTIN" hidden />
           <input id="vr-ref" placeholder="Referral Code (Optional)" aria-label="Referral Code (Optional)" />
@@ -755,7 +764,7 @@ const demoPages = [
         </form>
         <div class="vendor-card vl-hand" id="vr-done" hidden>
           <h1>Details checked ✓</h1>
-          <p class="muted">This preview shows the sign-up form with the FSSAI licence and certificate. Nothing was sent and no account was made: vendor accounts are created and used on the Qlockit Vendor Portal.</p>
+          <p class="muted">This preview shows the vendor sign-up form. Nothing was sent and no account was made: vendor accounts are created and used on the Qlockit Vendor Portal.</p>
           <a class="btn btn-ink" data-real href="https://qlockit.in/auth/register?vendor=true">Create your account on qlockit.in →</a>
           <p class="vl-alt">Already registered? <a href="https://qlockit.in/vendor/login">Vendor login</a></p>
         </div>

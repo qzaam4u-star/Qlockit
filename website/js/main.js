@@ -454,7 +454,7 @@ function el(tag, attrs = {}, ...children) {
   for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) node.append(c);
   return node;
 }
-const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//i.test(u) ? u : null);
+const safeUrl = (u) => (typeof u !== 'string' ? null : /^https:\/\//i.test(u) || u.startsWith(location.origin + '/') ? u : /^img\//.test(u) ? new URL('../' + u, SNAPSHOT).href : null);
 const rupees = (n) => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 function titleCase(s) {
   return String(s || '')
@@ -497,7 +497,7 @@ function stallUrl(s) {
 const DEMO_ROUTES = [
   [/^\/?$/, 'index.html'],
   [/^\/menu\/[^/]+\/([^/?#]+)/, (m) => `demo/stall.html#${m[1]}`],
-  [/^\/menu(\/[^/?#]*)?\/?$/, 'index.html#stalls'],
+  [/^\/menu(\/[^/?#]*)?\/?$/, 'all-restaurants.html'],
   [/^\/login-selection/, 'demo/login.html'],
   [/^\/auth\/register/, 'demo/vendor-register.html'],
   [/^\/offers/, 'demo/offers.html'],
@@ -515,7 +515,8 @@ function demoUrl(href) {
   let u;
   try { u = new URL(href, location.href); } catch { return null; }
   if (!/(^|\.)qlockit\.in$/.test(u.hostname)) return null;
-  // Vendors always use qlockit.in's own Vendor Portal and dashboards.
+  // Preview: vendor login stays on this site (look-alike of qlockit.in's). Dashboards stay on qlockit.in.
+  if (/^\/vendor\/login\/?$/.test(u.pathname)) return ROOT + 'demo/vendor-login.html';
   if (/^\/vendor(\/|$)/.test(u.pathname)) return null;
   const path = u.pathname + u.hash;
   for (const [re, to] of DEMO_ROUTES) {
@@ -618,7 +619,9 @@ const demoStore = (() => {
 // Home hero for a signed-in customer: a "Your coupons" toggle listing restaurant coupons they can use.
 let heroStalls = [];
 function heroRewards() {
-  if (!DEMO) return;
+  // Owner (9 Dec 2026): no coupons on the home hero. Coupons stay on stall cards, menus and My Coupons.
+  document.querySelector('#top .hero-rewards')?.remove();
+  return;
   const user = demoStore.get('qlk-user');
   const actions = document.querySelector('#top .hero-actions');
   if (!actions) return;
@@ -727,7 +730,7 @@ function normalizeStall(v) {
       category: String(m.category || '').trim(),
       price: m.price,
       originalPrice: m.originalPrice ?? null,
-      imageUrl: m.imageUrl || '',
+      imageUrl: safeUrl(m.imageUrl) || '',
       description: String(m.description || '').trim(),
       prepTime: Number(m.prepTime) > 0 ? Number(m.prepTime) : null,
     }));
@@ -737,9 +740,9 @@ function normalizeStall(v) {
     vendorType: v.vendorType || 'food',
     address: v.address || '',
     city: v.city || '',
-    image: v.coverImage || v.image || v.profileImage || '',
-    logo: v.profileImage || '',
-    gallery: Array.isArray(v.gallery) ? v.gallery : [],
+    image: safeUrl(v.coverImage || v.image || v.profileImage) || '',
+    logo: safeUrl(v.profileImage) || '',
+    gallery: Array.isArray(v.gallery) ? v.gallery.map(safeUrl).filter(Boolean) : [],
     startingPrice: v.startingPrice ?? null,
     rating: Number(v.averageRating ?? v.rating ?? 0),
     reviews: Number(v.totalReviews ?? v.reviewsCount ?? v.reviews ?? 0),
@@ -792,6 +795,12 @@ async function loadStalls() {
   return { stalls: (body.data || []).map(normalizeStall), live: false, savedAt: body.savedAt };
 }
 
+const SAMPLE_STALLS = [
+  ['Mumbai Pav Bhaji Co.', 'img/05a222b3c4.jpg', ['pav bhaji', 'street food', 'snacks'], 60, 4.4, 'Ameerpet'],
+  ['Himalayan Momo Hut', 'img/196ad95dc8.jpg', ['momos', 'chinese'], 80, 4.2, 'Kukatpally'],
+  ['Slice & Crust Pizzeria', 'img/261769b090.jpg', ['pizza', 'garlic bread'], 149, 4.5, 'Gachibowli'],
+  ['Cocoa Brownie Bar', 'img/3f9ffb73a2.jpg', ['desserts', 'shakes'], 99, 4.6, 'Banjara Hills'],
+].map(([name, img, categories, startingPrice, rating, area], i) => ({ id: 'sample-' + i, sample: true, name, gallery: [img], categories, startingPrice, rating, reviews: 0, address: `${area}, Hyderabad`, city: 'Hyderabad', menu: [] }));
 /* ---------- Partner stalls section ---------- */
 function setupStalls() {
   const grid = document.getElementById('stall-grid');
@@ -868,6 +877,15 @@ function setupStalls() {
     };
     const make = (cat, label, emoji) => {
       const pic = circles && cat ? photoFor(cat) : null;
+      // "All" shows a small collage of four dishes from different categories, in the same arch as the others.
+      const allPics = circles && !cat ? cats.map(photoFor).filter(Boolean).slice(0, 4) : [];
+      if (allPics.length === 4) {
+        const face = el('span', { class: 'cc-img cc-all', 'aria-hidden': 'true' }, ...allPics.map((u) => el('img', { src: u, alt: '', loading: 'lazy', decoding: 'async' })));
+        const b = el('button', { class: 'chip cat-c', type: 'button', 'aria-pressed': String(state.cat === cat) }, face, el('span', { class: 'cc-l', text: label }));
+        b.addEventListener('click', () => { state.cat = ''; chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); render(); document.getElementById('stalls').scrollIntoView({ behavior: 'smooth' }); });
+        b.dataset.cat = '';
+        return b;
+      }
       const face = circles
         ? el('span', { class: 'cc-img' + (pic ? '' : ' cc-txt'), 'aria-hidden': 'true' }, pic ? el('img', { src: pic, alt: '', loading: 'lazy', decoding: 'async' }) : cat ? emoji : 'All')
         : el('span', { class: 'e', 'aria-hidden': 'true', text: emoji });
@@ -937,71 +955,58 @@ function setupStalls() {
 
   function render() {
     const stalls = state.stalls.filter(stallMatches);
-    const cards = stalls.map(stallCard);
+    const browsing = !state.q && !state.cat && !state.openOnly;
+    // Home page shows six restaurants; the rest are one tap away. Preview fills empty places with labelled samples.
+    const showAll = grid.hasAttribute('data-all');
+    const pool = browsing ? [...stalls, ...(DEMO ? SAMPLE_STALLS : [])] : stalls;
+    const shown = showAll ? pool : pool.slice(0, 6);
+    const count = document.getElementById('ar-count');
+    if (count) count.textContent = `${stalls.length} ${stalls.length === 1 ? 'restaurant' : 'restaurants'}${state.q || state.cat || state.openOnly ? ' found' : ''}`;
+    const cards = shown.map(stallCard);
     if (!cards.length) {
       const why = state.q ? `No stall or dish matches “${q.value.trim()}”.` : state.openOnly ? 'No partner stall is open right now.' : 'No stalls match this filter.';
       const help = state.openOnly ? 'Turn off “Open now” to see all stalls and their menus.' : 'Try another search or category.';
       cards.push(el('div', { class: 'empty' }, el('b', { text: why }), help));
     }
-    cards.push(joinCard());
     grid.replaceChildren(...cards);
+    let more = document.getElementById('sw-explore');
+    if (!more && !showAll) { more = el('div', { class: 'sw-explore', id: 'sw-explore' }, el('a', { class: 'btn sw-explore-btn', href: DEMO ? ROOT + 'all-restaurants.html' : SITE + '/menu/food' }, 'Explore more restaurants', el('span', { 'aria-hidden': 'true', text: ' →' }))); grid.after(more); }
     renderDishes(stalls);
   }
 
+  const CLOCK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const SPARK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="#F7C948" d="M12 2c.5 4.8 2.7 7 7.5 7.5v1C14.7 11 12.5 13.2 12 18h-1c-.5-4.8-2.7-7-7.5-7.5v-1C8.3 9 10.5 6.8 11 2z"/></svg>';
+  const CHEV_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const ico = (svg, cls) => { const i = el('span', { class: 'ic' + (cls ? ' ' + cls : '') }); i.innerHTML = svg; return i; }; // fixed markup, not data
+  // Restaurant card: photo with the name on it, plain details below (layout like the big food apps).
   function stallCard(s) {
     const { place, area, city } = splitAddress(s.address, s.city);
-    // The cover is a stall photo the vendor uploaded; the logo (profile picture) stays a small badge.
-    // Without a stall photo the card shows a clean placeholder, never an enlarged logo.
     const photos = s.gallery.map(safeUrl).filter(Boolean);
     const photo = photos[0] || null;
-    const logo = safeUrl(s.logo) || (safeUrl(s.image) !== photo ? safeUrl(s.image) : null);
     const hours = s.openingTime && s.closingTime ? `${clock(s.openingTime)} – ${clock(s.closingTime)}` : '';
     const open = s.openStatus === 'open';
-    const status = s.openStatus
-      ? el('span', { class: 'badge ' + (open ? 'open' : 'closed') }, open ? '● Open now' : 'Closed now')
-      : null;
-    const rating = s.reviews > 0
-      ? el('span', { class: 'badge rating' }, `★ ${s.rating.toFixed(1)} (${s.reviews})`)
-      : el('span', { class: 'badge rating' }, 'New on Qlockit');
-    const tags = s.categories.filter((c) => !isAddOn(c)).slice(0, 3).map((c) => el('span', { class: 'tag', text: titleCase(c) }));
-    const more = s.categories.filter((c) => !isAddOn(c)).length - tags.length;
-    if (more > 0) tags.push(el('span', { class: 'tag', text: `+${more} more` }));
-    return el(
-      'article',
-      { class: 'stall' },
-      el(
-        'div',
-        { class: 'stall-media' + (logo ? ' has-logo' : '') + (photo ? '' : ' no-photo') },
-        photos.length > 1
-          ? photoCarousel(photos, s)
-          : photo
-          ? el('img', { class: 'stall-photo', src: photo, alt: `${titleCase(s.name)} stall`, loading: 'lazy', decoding: 'async' })
-          : el('div', { class: 'stall-ph', 'aria-hidden': 'true' }, el('small', { text: 'Stall photos coming soon' })),
-        status,
-        rating,
-        logo ? el('img', { class: 'stall-logo', src: logo, alt: '', loading: 'lazy', decoding: 'async' }) : null
-      ),
-      el(
-        'div',
-        { class: 'stall-body' },
-        el('h3', {}, el('a', { class: 'stall-link', href: stallUrl(s), text: titleCase(s.name) })),
-        el('div', { class: 'stall-addr', title: s.address }, [place, area, city].filter(Boolean).join(', ')),
-        offerBadge(stallOffers(s, state.stalls).length),
-        el('div', { class: 'tags' }, tags),
-        el(
-          'div',
-          { class: 'stall-meta' },
-          el('span', {}, s.startingPrice != null ? ['From ', el('b', { text: rupees(s.startingPrice) })] : ''),
-          prepText(s.menu) ? el('span', { class: 'prep', title: 'Preparation time set by the stall' }, `Ready in ${prepText(s.menu)}`) : el('span')
-        ),
-        el('div', { class: 'stall-time' }, el('span', { text: hours || (s.openStatus === 'open' ? 'Taking orders now' : 'Opening hours on the menu') }), pinLink(s)),
-        el(
-          'div',
-          { class: 'stall-actions' },
-          el('a', { class: 'btn btn-primary', href: stallUrl(s), tabindex: '-1' }, 'Order now')
-        )
-      )
-    );
+    const cats = s.categories.filter((c) => !isAddOn(c)).map(titleCase);
+    const nOffers = s.sample ? 0 : stallOffers(s, state.stalls).length;
+    const href = s.sample ? null : stallUrl(s);
+    const media = el('div', { class: 'stall-media' + (photo ? '' : ' no-photo') },
+      photo ? el('img', { class: 'sw-blur', src: photo, alt: '', 'aria-hidden': 'true', loading: 'lazy', decoding: 'async' }) : null,
+      photos.length > 1 ? photoCarousel(photos, s)
+        : photo ? el('img', { class: 'stall-photo', src: photo, alt: `${titleCase(s.name)} stall`, loading: 'lazy', decoding: 'async' })
+        : el('div', { class: 'stall-ph', 'aria-hidden': 'true' }, el('small', { text: 'Stall photos coming soon' })),
+      el('div', { class: 'sw-shade', 'aria-hidden': 'true' }),
+      s.sample ? el('span', { class: 'sw-sample', text: 'Sample' })
+        : s.openStatus ? el('span', { class: 'sw-status' + (open ? ' open' : ''), text: open ? 'Open now' : 'Closed now' }) : null,
+      el('div', { class: 'sw-title' },
+        el('h3', {}, href ? el('a', { class: 'stall-link', href, text: titleCase(s.name) }) : titleCase(s.name)),
+        s.reviews > 0 ? el('span', { class: 'sw-rate' }, el('i', { text: '★' }), s.rating.toFixed(1)) : el('span', { class: 'sw-rate new', text: 'New' })));
+    return el('article', { class: 'stall rc' + (s.sample ? ' is-sample' : ''), onclick: (e) => { if (href && !e.target.closest('a,button')) location.href = href; } },
+      media,
+      el('div', { class: 'stall-body' },
+        el('div', { class: 'sw-row' }, el('span', { class: 'sw-cats', text: cats.slice(0, 2).join(', ') || 'Food stall' }), el('span', { text: s.startingPrice != null ? `From ${rupees(s.startingPrice)}` : '' })),
+        el('div', { class: 'sw-row' }, el('span', { class: 'sw-area', title: s.address || '', text: [area || place, city].filter(Boolean).join(', ') }), el('span', { text: prepText(s.menu) ? `Ready in ${prepText(s.menu)}` : '' })),
+        nOffers ? el('div', { class: 'sw-offer' }, el('span', { class: 'sw-pct', text: '%' }), el('b', { text: `${nOffers} ${nOffers === 1 ? 'offer' : 'offers'} available` }), el('span', { class: 'sw-more', text: 'View →' })) : null,
+        el('div', { class: 'sw-foot' }, el('span', { text: s.sample ? 'Example card for the preview' : hours ? `Open ${hours}` : open ? 'Taking orders now' : 'Hours on the menu' }), s.sample ? null : pinLink(s, 'Location')),
+        s.sample ? el('span', { class: 'rc-order soon', text: 'Coming soon' }) : el('a', { class: 'rc-order', href, tabindex: '-1' }, 'Order now', el('span', { 'aria-hidden': 'true', text: ' →' }))));
   }
 
   // Every stall photo the vendor uploaded, swipeable; a tap on a photo opens the menu.
@@ -1031,6 +1036,7 @@ function setupStalls() {
   }
 
   function renderDishes(stalls) {
+    if (!dishesWrap || !dishRow) return;
     const dishes = [];
     for (const s of stalls) {
       const stallHit = state.q && [s.name, s.address].join(' ').toLowerCase().includes(state.q);
@@ -1069,9 +1075,11 @@ function setupStalls() {
             el(
               'div',
               { class: 'dish-meta' },
-              el('span', { class: 'dish-price' }, rupees(d.price), d.originalPrice && d.originalPrice > d.price ? el('s', { text: rupees(d.originalPrice) }) : null),
+              el('span', { class: 'dish-price' }, d.originalPrice && d.originalPrice > d.price ? el('s', { text: rupees(d.originalPrice) }) : null, rupees(d.price)),
               d.prepTime ? el('small', { title: 'Preparation time', text: `${d.prepTime} min` }) : null
-            )
+            ),
+            d.originalPrice && d.originalPrice > d.price ? el('span', { class: 'off-pill', text: `${Math.round((1 - d.price / d.originalPrice) * 100)}% Off` }) : null,
+            DEMO ? dishAddCtl(d) : el('span', { class: 'dish-add', text: 'Add' })
           )
         )
       )
@@ -1154,4 +1162,66 @@ function setupStory() {
   };
   // Start when the dish photos arrive, or after a moment without them.
   setTimeout(() => storyStart && storyStart(), 1500);
+}
+
+/* Colour palette for this preview */
+(function(){function go(){document.body.setAttribute('data-pal','fastfood')}document.body?go():document.addEventListener('DOMContentLoaded',go)})();
+
+/* Headings: colour the last words of section titles (used by the Spice palette) */
+(function(){
+  function go(){[].forEach.call(document.querySelectorAll('main section h2'),function(h){
+    if(h.querySelector('.h2-accent,.hl')||h.closest('.q-vid'))return;
+    var t=h.textContent.trim(),w=t.split(' ');if(w.length<3)return;
+    var n=w.length>4?3:2,a=w.slice(0,w.length-n).join(' '),b=w.slice(-n).join(' ');
+    h.textContent=a+' ';var s=document.createElement('span');s.className='hl';s.textContent=b;h.appendChild(s)})}
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
+})();
+
+
+// Preview: "Add" on a dish card puts it in the cart right here, then offers the cart or the rest of the menu.
+function dishCart() { return demoStore.get('qlk-cart') || { stallId: null, items: {} }; }
+function dishAddCtl(d) {
+  const box = el('div', { class: 'dish-ctl' });
+  const draw = () => {
+    const c = dishCart();
+    const n = c.stallId === d.stall.id ? c.items[d.id] || 0 : 0;
+    if (!n) {
+      box.replaceChildren(el('button', { class: 'dish-add', type: 'button', text: 'Add', onclick: (e) => change(e, 1) }));
+    } else {
+      box.replaceChildren(el('div', { class: 'dish-step' },
+        el('button', { type: 'button', 'aria-label': 'Remove one', text: '−', onclick: (e) => change(e, -1) }),
+        el('b', { text: String(n) }),
+        el('button', { type: 'button', 'aria-label': 'Add one more', text: '+', onclick: (e) => change(e, 1) })));
+    }
+  };
+  const change = (e, delta) => {
+    e.preventDefault(); e.stopPropagation();
+    let c = dishCart();
+    const count = Object.values(c.items).reduce((t, q) => t + q, 0);
+    if (delta > 0 && c.stallId && c.stallId !== d.stall.id && count) {
+      if (!confirm('Your cart has items from another restaurant. Start a new cart with ' + titleCase(d.stall.name) + '?')) return;
+      c = { stallId: null, items: {} };
+    }
+    c.stallId = d.stall.id;
+    const n = (c.items[d.id] || 0) + delta;
+    if (n > 0) c.items[d.id] = n; else delete c.items[d.id];
+    demoStore.set('qlk-cart', c);
+    draw();
+    document.querySelectorAll('.dish-ctl').forEach((x) => x !== box && x._draw && x._draw());
+    dishBar(d, c);
+  };
+  box._draw = draw;
+  draw();
+  return box;
+}
+function dishBar(d, c) {
+  document.getElementById('dish-bar')?.remove();
+  const count = Object.values(c.items).reduce((t, q) => t + q, 0);
+  if (!count) return;
+  const total = Object.entries(c.items).reduce((t, [k, q]) => t + Number(d.stall.menu.find((m) => m.id === k)?.price || 0) * q, 0);
+  const bar = el('div', { class: 'dish-bar', id: 'dish-bar', role: 'status' },
+    el('div', { class: 'db-txt' }, el('b', { text: `${count} item${count > 1 ? 's' : ''} · ${rupees(total)}` }),
+      el('a', { href: stallUrl(d.stall), text: `See more from ${titleCase(d.stall.name)} →` })),
+    el('a', { class: 'db-cart', href: `${ROOT}demo/cart.html`, text: 'View cart' }));
+  document.body.append(bar);
 }

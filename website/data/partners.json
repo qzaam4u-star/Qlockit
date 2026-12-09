@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-08T04:26:58.645Z",
+  "savedAt": "2026-12-09T17:37:34.347Z",
   "source": "https://qlockit.in/api/vendors",
   "data": [
     {
@@ -11,13 +11,11 @@
       "description": "",
       "image": "",
       "profileImage": "",
-      "gallery": [
-        "https://qlockit.in/api/uploads/1796667243374-vendor-images_99ad243d-c0ed-4e24-bbfb-4b683ee7d07c_e2e9cce6-b2a9-4650-8e69-d6b6dcbadac8.webp"
-      ],
+      "gallery": [],
       "startingPrice": 110,
       "rating": 0,
       "reviews": 0,
-      "openStatus": "open",
+      "openStatus": "closed",
       "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=C9VV%2BRFX%2C%20Guttala_Begumpet%2C%20Kavuri%20Hills%2C%20Madhapur%2C%20Hyderabad%2C%20Telangana",
       "locationUrl": "https://www.google.com/maps/search/?api=1&query=C9VV%2BRFX%2C%20Guttala_Begumpet%2C%20Kavuri%20Hills%2C%20Madhapur%2C%20Hyderabad%2C%20Telangana",
       "menuCount": 12,

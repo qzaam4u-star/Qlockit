@@ -2632,3 +2632,523 @@ body.clean .g-top .g-answer b, body.clean .g-answer b { color: var(--navy2); }
 .q-strip .a-wall{padding-bottom:30px!important}
 @media(max-width:700px){.q-story{min-height:560px;height:calc(100svh - 64px)}.st-sub{letter-spacing:.14em}.st-skip{bottom:14px;right:12px}.st-dots{bottom:22px}}
 @media (prefers-reduced-motion: reduce){.st-bgs i,.stl{transition:none}}
+
+/* ===== Video hero intro ===== */
+.q-vid{position:relative;overflow:hidden;height:calc(100svh - 72px);min-height:560px;max-height:860px;display:grid;place-items:center;background:#1e1612;color:#fff;padding:0!important}
+.qv-blur{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.1);transform:scale(1.05)}
+.qv-shade{position:absolute;inset:0;background:rgba(30,20,16,.15);transition:background 1s ease}
+.qv-frame{position:relative;z-index:1;height:calc(100% - 48px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);transition:opacity .9s ease,transform .9s ease}
+.qv-main{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.q-vid .st-final{position:absolute;inset:0;justify-content:center}
+.q-vid.done .qv-frame{opacity:0;transform:scale(.94)}
+.q-vid.done .qv-shade{background:rgba(30,20,16,.35)}
+.q-vid.done .qv-skip{opacity:0;pointer-events:none}
+.qv-replay{position:absolute;right:18px;bottom:18px;z-index:3;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.85rem;backdrop-filter:blur(6px);cursor:pointer}
+.qv-replay[hidden]{display:none}
+@media(max-width:700px){
+  .q-vid{height:calc(100svh - 64px)}
+  .qv-frame{height:100%;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .qv-blur{display:none}
+}
+@media (prefers-reduced-motion: reduce){.qv-frame{transition:none}}
+@media(max-width:700px){.q-vid.done .qv-frame{opacity:.32;transform:none;filter:blur(3px)}}
+
+/* ---------- One accent: yellow (like a food-app "Add" button) ---------- */
+:root{--acc:#FFC72C;--acc-tint:#FFF6DA}
+/* buttons */
+.btn-primary,.st-search button,.stall .btn-primary,.mobile-bar .btn-primary,.nav-cta.btn-primary{background:var(--acc)!important;border-color:var(--acc)!important;color:#111!important}
+.st-h1 b{color:var(--acc)}
+.st-rule{background:var(--acc)!important}
+/* white cards, no coloured edges */
+.stall,.dish,.f-card,.g-card,.step-card{background:#fff!important;border:1px solid #EFEAE0!important;box-shadow:0 4px 16px rgba(0,0,0,.04)!important}
+/* menu + dish cards */
+.dish{border-radius:18px!important}
+.dish-img{background:#fff!important;margin:8px 8px 0;border-radius:14px;border:1px solid #F1ECE2}
+.dish-img img{object-fit:contain!important}
+.dish-price,.mi-price{font-weight:600;color:#111}
+.dish-price s,.mi-price s{margin:0 6px 0 0!important;color:#9A968C!important;font-weight:400}
+.off-pill{display:inline-block;align-self:flex-start;margin-top:6px;padding:2px 9px;border-radius:7px;background:#EEF6EC;color:#3C8A35;font-size:.8rem;font-weight:500}
+.dish-add{display:block;margin-top:10px;padding:9px 0;border-radius:10px;background:var(--acc);color:#111;font-weight:700;text-align:center;font-size:1rem}
+.mi-txt .off-pill{margin:4px 0 2px}
+.dc-add{background:var(--acc)!important;border:0!important;color:#111!important;border-radius:10px!important;padding:9px 22px!important;font-weight:700!important;box-shadow:0 4px 10px rgba(255,199,44,.35)}
+.mi-side img{border-radius:14px;background:#fff;border:1px solid #F1ECE2;object-fit:contain!important}
+.stepper{background:var(--acc)!important;border-color:var(--acc)!important;color:#111!important}
+.stepper *{color:#111!important}
+/* steps, features, offers: one accent */
+.sc-n{background:var(--acc)!important;color:#111!important}
+.sc-visual{background:var(--acc-tint)!important}
+.fi{background:var(--acc-tint)!important;color:#8A6400!important}
+.promo.p-coupon,.promo.p-free{background:var(--acc-tint)!important;color:#111!important;border:1px solid #F5E6B5!important}
+.promo.p-coupon *,.promo.p-free *{color:#111!important}
+/* comparison + business band */
+.cmp-us{background:var(--acc)!important}
+.cmp-us .pay-item,.cmp-us .pay-item.pay-hl{background:#fff!important;border:0!important}
+.cmp-us .pay-item *{color:#111!important}
+.biz-card.dark-band{background:var(--acc-tint)!important;color:#111!important}
+.biz-card.dark-band h2,.biz-card.dark-band p,.biz-card.dark-band li{color:#111!important}
+.biz-card.dark-band .btn-primary,.biz-card.dark-band .btn-lime{background:var(--acc)!important;color:#111!important}
+.biz-card.dark-band .btn-outline{color:#111!important;border-color:#111!important}
+.faq .tabs button[aria-selected='true']{background:var(--acc)!important;color:#111!important}
+.cat-c[aria-pressed='true'] .cc-img{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--acc)!important}
+.chips.a-cats .chip.cat-c[aria-pressed='true']{color:#111!important}
+.stall .tag{background:var(--acc-tint)!important;color:#5A4300!important;border:0!important}
+body.clean .chips .chip:not(.active):not([aria-pressed='true']),.menu-chips .chip:not(.active){background:var(--acc-tint)!important;color:#111!important;border-color:transparent!important}
+.mm-row span.mm-n{height:auto;background:none;border-radius:0;font-size:.8rem;font-weight:600;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mock-menu{min-width:0}
+/* location sits under "Ready in …", on the right */
+.stall-time{justify-content:space-between}
+.stall-time .pin-link.labeled{margin-left:auto;display:inline-flex;align-items:center;gap:5px;width:auto;height:auto;padding:5px 11px;border-radius:20px;font-weight:600;font-size:.85rem;color:#111}
+.stall-time .pin-link.labeled svg{width:15px;height:15px}
+/* ---------- Stall card, like the owner's mock-up ---------- */
+.stall .ic{display:inline-grid;place-items:center;flex:none;line-height:0}
+.stall-media .badge{display:inline-flex;align-items:center;gap:6px;background:#fff!important;color:#111!important;font-weight:500;padding:6px 12px;border-radius:999px}
+.stall-media .badge.open{color:#0b6b35!important}
+.stall-media{position:relative}
+.stall-body{position:relative;z-index:2;background:#fff;border-radius:22px 22px 0 0;margin-top:-22px}
+.stall-media .stall-logo{z-index:4}
+.stall h3,.stall h3 a{color:#14142B}
+.stall-addr{display:flex;gap:8px;align-items:flex-start;color:#4B4B55}
+.stall-addr .ic{margin-top:2px;color:#14142B}
+.stall-addr .ic svg{width:17px;height:17px}
+.stall-body .offer-badge{display:inline-flex;align-items:center;gap:8px;background:#FCE3E3!important;border:0!important;color:#14142B!important;font-size:.78rem;font-weight:700;padding:7px 12px 7px 10px;border-radius:999px}
+.stall-body .offer-badge .ob-gift{font-size:1rem;line-height:1}
+.stall .tag{background:#F2F2F4!important;color:#14142B!important;font-weight:500!important;border:0!important;padding:6px 14px}
+.stall-meta .prep{font-weight:700;color:#14142B}
+.stall-time{align-items:center}
+.st-hours{display:inline-flex;align-items:center;gap:8px;color:#14142B}
+.st-hours .ic svg{width:17px;height:17px}
+.stall-time .pin-link.labeled{border:1px solid #DADAE0;color:#14142B;padding:6px 14px}
+.stall-media .stall-logo{bottom:-40px!important;z-index:4!important}
+.stall-media.has-logo + .stall-body{padding-top:48px!important}
+.stall-media .sm-dots{z-index:5;bottom:-12px;background:#4B4B55}
+.stall-media .sm-dots span{background:rgba(255,255,255,.5)}
+.stall-media .stall-logo{bottom:-34px!important}
+.stall-media.has-logo + .stall-body{padding-top:66px!important}
+.stall-media .sm-dots{bottom:32px!important}
+/* small white logo between the pill and "Order ahead." */
+.qv-logo{display:block;width:clamp(110px,26vw,150px);height:auto;margin:14px auto 6px;opacity:0;transform:translateY(10px);transition:opacity .7s ease .1s,transform .7s ease .1s;filter:drop-shadow(0 4px 14px rgba(0,0,0,.25))}
+.st-final.in .qv-logo{opacity:1;transform:none}
+/* tighter spacing on the end screen */
+.q-vid .st-pill{margin:0!important}
+.q-vid .qv-logo{margin:10px auto 0;width:clamp(96px,22vw,130px)}
+.q-vid .st-h1{margin:4px 0 0!important;line-height:.95!important}
+.q-vid .st-rule{margin:14px 0 10px}
+.q-vid .st-sub{margin:0 0 16px;line-height:1.5;letter-spacing:.14em}
+.q-vid .st-note{margin:10px 0 0;gap:6px 12px}
+/* end screen: a food photo (no people), slowly zooming */
+.qv-end{position:absolute;inset:0;z-index:0;background:#1a120e url(../assets/end-food.jpg) center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+.qv-end::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,12,8,.45) 0%,rgba(20,12,8,.72) 70%)}
+.q-vid.done .qv-end{opacity:1;animation:qvKB 18s ease-in-out infinite alternate}
+.q-vid.done .qv-frame,.q-vid.done .qv-blur{opacity:0!important;transition:opacity 1s ease}
+@keyframes qvKB{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+@media (min-width:701px){.qv-end{background-size:cover;background-position:center 45%}}
+@media (prefers-reduced-motion:reduce){.q-vid.done .qv-end{animation:none}}
+/* yellow line under "Order ahead.": always shown on the end screen, closer to the text */
+.q-vid .st-rule{display:block!important;flex:none;width:64px;min-height:4px;height:4px;border-radius:4px;background:#F7C948!important;margin:8px auto 10px!important}
+.q-vid .st-final.in .st-rule{opacity:1!important;transform:none!important}
+.q-vid .st-sub{margin:0 0 14px!important}
+.q-vid .st-rule{margin:16px auto 12px!important}
+/* end screen: slow-motion food loop */
+.qv-end{background-image:url(../assets/crave-poster.jpg)!important;background-position:center!important}
+.qv-crave{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.q-vid.done .qv-end{animation:none!important}
+.qv-end::after{z-index:1;background:radial-gradient(ellipse at center,rgba(20,12,8,.38) 0%,rgba(20,12,8,.66) 75%)!important}
+@media (min-width:701px){.qv-crave{filter:blur(1.5px) saturate(1.1);transform:scale(1.03)}}
+/* brownie-only loop with a slow 3D tilt and zoom */
+.qv-end{background-image:url(../assets/brownie-poster.jpg)!important;perspective:1100px;overflow:hidden}
+.qv-crave{transform-origin:50% 50%;transform:scale(1.32);filter:none!important}
+.q-vid.done .qv-crave{animation:qvTilt 16s ease-in-out infinite alternate}
+@keyframes qvTilt{
+ 0%{transform:scale(1.32) rotateY(-9deg) rotateX(4deg)}
+ 50%{transform:scale(1.42) rotateY(0deg) rotateX(-3deg)}
+ 100%{transform:scale(1.36) rotateY(9deg) rotateX(4deg)}}
+@media (prefers-reduced-motion:reduce){.q-vid.done .qv-crave{animation:none}}
+.qv-crave{transform:scale(1.12)}
+@keyframes qvTilt{
+ 0%{transform:scale(1.12) rotateY(-7deg) rotateX(3deg)}
+ 50%{transform:scale(1.2) rotateY(0deg) rotateX(-2deg)}
+ 100%{transform:scale(1.14) rotateY(7deg) rotateX(3deg)}}
+.qv-end::after{background:radial-gradient(ellipse at center,rgba(20,12,8,.42) 0%,rgba(20,12,8,.5) 45%,rgba(20,12,8,.62) 100%)!important}
+.q-vid.done .qv-shade{background:rgba(30,20,16,.1)!important}
+/* Brownie only: cut-out brownie turning slowly in 3D over a soft chocolate backdrop */
+.qv-end{perspective:900px}
+.qv-crave{filter:blur(14px) brightness(.55) saturate(1.2)!important;transform:scale(1.15)!important;animation:none!important}
+.qv-brownie{position:absolute;left:50%;top:50%;width:min(86vw,62vh,640px);height:auto;margin:0;transform:translate(-50%,-50%) scale(.96);transform-style:preserve-3d;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));will-change:transform}
+.q-vid.done .qv-brownie{animation:qvSpin 14s ease-in-out infinite alternate}
+@keyframes qvSpin{0%{transform:translate(-50%,-50%) scale(.94) rotateY(-22deg) rotateX(10deg) rotateZ(-3deg)}50%{transform:translate(-50%,-50%) scale(1.06) rotateY(0deg) rotateX(14deg) rotateZ(0deg)}100%{transform:translate(-50%,-50%) scale(.98) rotateY(22deg) rotateX(10deg) rotateZ(3deg)}}
+.qv-end::after{background:radial-gradient(ellipse at center,rgba(20,12,8,.40) 0%,rgba(20,12,8,.48) 50%,rgba(20,12,8,.6) 100%)!important}
+@media (prefers-reduced-motion:reduce){.q-vid.done .qv-brownie{animation:none}}
+.qv-crave{filter:blur(12px) brightness(.8) saturate(1.25)!important}
+.qv-end::after{background:radial-gradient(ellipse at center,rgba(20,12,8,.34) 0%,rgba(20,12,8,.42) 55%,rgba(20,12,8,.5) 100%)!important}
+@media (max-width:700px){.qv-brownie{width:min(128vw,60vh)}}
+/* Yellow underline drawn by the heading itself, tight under "Order ahead." */
+.q-vid .st-final .st-rule{display:none!important}
+.q-vid .st-h1{position:relative;padding-bottom:16px!important;margin-bottom:0!important}
+.q-vid .st-h1::after{content:"";position:absolute;left:50%;bottom:2px;width:64px;height:4px;margin-left:-32px;border-radius:4px;background-color:#F7C948;opacity:0;transition:opacity .6s ease .9s}
+.q-vid .st-final.in .st-h1::after{opacity:1}
+.q-vid .st-sub{margin:12px 0 14px!important}
+/* Plain slow-motion brownie loop, no 3D */
+.qv-brownie{display:none!important}
+.qv-end{perspective:none!important}
+.qv-crave{filter:saturate(1.1)!important;transform:none!important;animation:none!important;object-fit:cover}
+.qv-end::after{background:radial-gradient(ellipse at center,rgba(20,12,8,.42) 0%,rgba(20,12,8,.5) 55%,rgba(20,12,8,.6) 100%)!important}
+/* underline is now the .qv-line bar in the page itself */
+.q-vid .st-h1::after{display:none!important}
+.q-vid .st-h1{padding-bottom:0!important}
+.st-final.in .qv-line{transition-delay:.9s}
+/* no underline under "Order ahead." (owner) */
+.q-vid .qv-line,.q-vid .st-rule{display:none!important}
+.q-vid .st-sub{margin:10px 0 14px!important}
+
+/* ================= Palette trial (60-30-10) ================= */
+/* 60 = --p-bg page, 30 = --p-main buttons and key panels, 10 = --p-acc highlights */
+body[data-pal]{--p-bg:#FFFFFF;--p-card:#fff;--p-main:#7A1F33;--p-on-main:#FFF1E4;--p-acc:#F7C948;--p-on-acc:#2A1418;--p-tint:#F8F1F2;--p-text:#2A1418;--p-muted:#7A5E60;--p-offer:#7A1F33;--p-line:#EEE0D2}
+body[data-pal="tangy"]{--p-bg:#FFF8EE;--p-main:#C8341A;--p-on-main:#FFE58A;--p-acc:#FFD93D;--p-on-acc:#5A1206;--p-tint:#FFF0D6;--p-text:#2B1410;--p-muted:#7D5A50;--p-offer:#C8341A;--p-line:#F3E1C9}
+body[data-pal="herb"]{--p-bg:#F7F2E6;--p-main:#1F4D36;--p-on-main:#FFE58A;--p-acc:#FFD93D;--p-on-acc:#1B2A1F;--p-tint:#EEF0DE;--p-text:#18261D;--p-muted:#5E6B60;--p-offer:#C8341A;--p-line:#E4E3D2}
+body[data-pal="current"]{--p-bg:#FFFBF2;--p-main:#FFC72C;--p-on-main:#111;--p-acc:#FFC72C;--p-on-acc:#111;--p-tint:#FFF6DA;--p-text:#111;--p-muted:#6b6b6b;--p-offer:#C8341A;--p-line:#EFEAE0}
+
+/* 60: page */
+body[data-pal],body[data-pal] .soft,body[data-pal] main>section:not(.q-vid){background-color:var(--p-bg)!important}
+body[data-pal]{color:var(--p-text)}
+body[data-pal] main h2,body[data-pal] main h3,body[data-pal] main h4,body[data-pal] .dish-price,body[data-pal] .stall h3{color:var(--p-text)!important}
+body[data-pal] .muted,body[data-pal] .lead{color:var(--p-muted)!important}
+body[data-pal] .stall,body[data-pal] .dish,body[data-pal] .f-card,body[data-pal] .g-card,body[data-pal] .step-card{border-color:var(--p-line)!important}
+/* 30: main colour */
+body[data-pal] .btn-primary,body[data-pal] .stall .btn-primary,body[data-pal] .mobile-bar .btn-primary,body[data-pal] .nav-cta.btn-primary,body[data-pal] .dish-add,body[data-pal] .dc-add,body[data-pal] .stepper,body[data-pal] .biz-card.dark-band .btn-primary,body[data-pal] .biz-card.dark-band .btn-lime{background:var(--p-main)!important;border-color:var(--p-main)!important;color:var(--p-on-main)!important;box-shadow:none!important}
+body[data-pal] .stepper *{color:var(--p-on-main)!important}
+body[data-pal] .cmp-us{background:var(--p-main)!important;color:var(--p-on-main)!important}
+body[data-pal] .cmp-us>p,body[data-pal] .cmp-us>span,body[data-pal] .cmp-us>small,body[data-pal] .cmp-us>h3,body[data-pal] .cmp-us>h4{color:var(--p-on-main)!important}
+body[data-pal] .biz-card.dark-band{background:var(--p-tint)!important}
+body[data-pal] .biz-card.dark-band h2,body[data-pal] .biz-card.dark-band>div>p,body[data-pal] .biz-card.dark-band li{color:var(--p-text)!important}
+body[data-pal] .biz-card.dark-band .btn-outline{color:var(--p-text)!important;border-color:var(--p-text)!important}
+body[data-pal] .sc-n{background:var(--p-main)!important;color:var(--p-on-main)!important}
+/* 10: accent highlights */
+body[data-pal] .st-search button,body[data-pal] .nav-cta .biz-btn{background:var(--p-acc)!important;border-color:var(--p-acc)!important;color:var(--p-on-acc)!important}
+body[data-pal] .st-h1 b{color:var(--p-acc)!important}
+body[data-pal] .faq .tabs button[aria-selected='true']{background:var(--p-acc)!important;color:var(--p-on-acc)!important}
+body[data-pal] .cat-c[aria-pressed='true'] .cc-img{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--p-acc)!important}
+body[data-pal] .sc-visual,body[data-pal] .fi,body[data-pal] .promo.p-coupon,body[data-pal] .promo.p-free{background:var(--p-tint)!important;border-color:transparent!important}
+body[data-pal] .stall .tag,body[data-pal] .chips .chip:not(.active):not([aria-pressed='true']){background:var(--p-tint)!important;color:var(--p-text)!important}
+body[data-pal] .site-footer,body[data-pal] footer{background:var(--p-tint)!important}
+/* offers: a small red signal */
+body[data-pal] .offer-badge,body[data-pal] .stall .offer-badge{color:var(--p-offer)!important}
+
+/* the switcher */
+.pal-sw{position:fixed;left:12px;bottom:14px;z-index:90;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.16);font:500 12px/1 Urbanist,system-ui,sans-serif;color:#2A1712}
+.pal-sw b{font-weight:600;margin-right:2px}
+.pal-sw button{display:inline-flex;align-items:center;gap:5px;border:1px solid #E8DFD0;background:#fff;border-radius:999px;padding:5px 9px;font:inherit;color:inherit;cursor:pointer}
+.pal-sw button[aria-pressed='true']{border-color:#2A1712;box-shadow:inset 0 0 0 1px #2A1712}
+.pal-sw i{display:inline-flex;width:22px;height:12px;border-radius:6px;overflow:hidden}
+.pal-sw i s{flex:6}.pal-sw i u{flex:3}.pal-sw i em{flex:1}
+@media (max-width:700px){.pal-sw{left:8px;right:8px;bottom:76px;justify-content:center;flex-wrap:wrap;border-radius:16px}.pal-sw b{width:100%;text-align:center;margin:2px 0}}
+.pal-sw .ps{display:none}
+@media (max-width:700px){.pal-sw{left:50%;right:auto;transform:translateX(-50%);bottom:80px;flex-wrap:nowrap;border-radius:999px;padding:5px;gap:4px}.pal-sw b{display:none}.pal-sw .pl{display:none}.pal-sw .ps{display:inline}.pal-sw button{padding:5px 8px}}
+.pal-sw button{white-space:nowrap}
+
+/* less cream: white page, cards keep a soft edge, tints are a faint blush */
+body[data-pal="burgundy"] .stall,body[data-pal="burgundy"] .dish,body[data-pal="burgundy"] .f-card,body[data-pal="burgundy"] .g-card,body[data-pal="burgundy"] .step-card,body[data-pal]:not([data-pal="tangy"]):not([data-pal="herb"]):not([data-pal="current"]) .stall,body[data-pal]:not([data-pal="tangy"]):not([data-pal="herb"]):not([data-pal="current"]) .dish,body[data-pal]:not([data-pal="tangy"]):not([data-pal="herb"]):not([data-pal="current"]) .f-card,body[data-pal]:not([data-pal="tangy"]):not([data-pal="herb"]):not([data-pal="current"]) .g-card{border-color:#EFE7E8!important;box-shadow:0 6px 20px rgba(60,20,30,.06)!important}
+body[data-pal] .site-header{background:#fff!important}
+body[data-pal] .q-strip{background:#fff!important}
+body[data-pal] .stall.join{background:var(--p-tint)!important}
+body[data-pal] .aw-tile{background:var(--p-tint)!important}
+body[data-pal] .biz-card li[class=""],body[data-pal] .biz-card ul li{background-color:transparent}
+body[data-pal] .mock-orders li,body[data-pal] .biz-card .card li{background:#F7F4F4!important}
+/* less cream for every palette: white page, a faint tint of each palette's own colour */
+body[data-pal="tangy"]{--p-bg:#FFFFFF;--p-tint:#FCEFEC;--p-line:#F1E4E1}
+body[data-pal="herb"]{--p-bg:#FFFFFF;--p-tint:#EEF3EF;--p-line:#E2E8E3}
+body[data-pal="current"]{--p-bg:#FFFFFF;--p-tint:#F5F4F1;--p-line:#ECEAE5}
+body[data-pal] .stall,body[data-pal] .dish,body[data-pal] .f-card,body[data-pal] .g-card,body[data-pal] .step-card{border-color:var(--p-line)!important;box-shadow:0 6px 20px rgba(0,0,0,.05)!important}
+/* Fast Food Energy: red for key buttons, amber highlights, navy text, light cream only as a soft tint */
+body[data-pal="fastfood"]{--p-bg:#FFFFFF;--p-main:#FF6B4A;--p-on-main:#FFFFFF;--p-acc:#F2A20C;--p-on-acc:#1B1B1B;--p-tint:#FFF5DA;--p-text:#1B1B1B;--p-muted:#5E5754;--p-offer:#FF6B4A;--p-line:#EFE9DC}
+@media (max-width:700px){.pal-sw{max-width:calc(100vw - 12px);overflow-x:auto}.pal-sw button{padding:5px 7px}}
+@media (max-width:700px){.pal-sw{font-size:11px;gap:3px;padding:4px}.pal-sw button{padding:5px 6px;gap:4px}.pal-sw i{width:14px}}
+/* Orange, Red & Yellow: orange buttons, red for the pickup card and offers, yellow highlights */
+body[data-pal="spice"]{--p-bg:#FFFFFF;--p-main:#F26B1D;--p-on-main:#FFFFFF;--p-acc:#FFC93C;--p-on-acc:#2B1A12;--p-tint:#FFF1E6;--p-text:#2B1A12;--p-muted:#76625A;--p-offer:#D62828;--p-line:#F3E5DA}
+body[data-pal="spice"] .cmp-us{background:#D62828!important}
+body[data-pal="spice"] .sc-n{background:#D62828!important}
+/* Spice v2 (owner): mostly yellow, then orange, then a little red; black text */
+body[data-pal="spice"]{--p-bg:#FFFFFF;--p-main:#FFC93C;--p-on-main:#111111;--p-acc:#F26B1D;--p-on-acc:#FFFFFF;--p-tint:#FFF6D9;--p-text:#111111;--p-muted:#5F5F5F;--p-offer:#D62828;--p-line:#F1EAD6}
+body[data-pal="spice"] .cmp-us{background:#F26B1D!important;color:#fff!important}
+body[data-pal="spice"] .cmp-us>p,body[data-pal="spice"] .cmp-us>span,body[data-pal="spice"] .cmp-us>small,body[data-pal="spice"] .cmp-us>h3,body[data-pal="spice"] .cmp-us>h4{color:#fff!important}
+body[data-pal="spice"] .sc-n{background:#F26B1D!important;color:#fff!important}
+body[data-pal="spice"] .offer-badge{background:#FDE7E7!important}
+
+/* ===== Spice v3: brighter tints, livelier headings, cards with presence ===== */
+body[data-pal="spice"]{--p-tint:#FFE8D6;--p-line:#F6DCC8}
+/* headings: bold black with the last words in orange */
+body[data-pal="spice"] main h2{font-weight:800!important;letter-spacing:-.035em!important}
+body[data-pal="spice"] main h2 .hl{color:#F26B1D}
+body[data-pal="spice"] main h2 .h2-accent{background:none!important;color:#F26B1D!important;text-decoration:underline;text-decoration-color:#FFC93C;text-decoration-thickness:.12em;text-underline-offset:.12em}
+body[data-pal="spice"] .pill-label,body[data-pal="spice"] .kicker,body[data-pal="spice"] .sec-pill{background:#FFE8D6!important;color:#C2410C!important;border-color:transparent!important;font-weight:600}
+body[data-pal="spice"] .muted,body[data-pal="spice"] .lead{color:#4A4A4A!important}
+/* category circles and dish tags: warm orange tint, darker orange text */
+body[data-pal="spice"] .chips .chip:not(.active):not([aria-pressed='true']){background:#FFE8D6!important;color:#9A3412!important}
+body[data-pal="spice"] .stall .tag{background:#FFE8D6!important;color:#9A3412!important;font-weight:600}
+body[data-pal="spice"] .cat-c[aria-pressed='true'] .cc-img{box-shadow:0 0 0 3px #fff,0 0 0 5px #F26B1D!important}
+/* cards: clear edge, lifted shadow, warm glow */
+body[data-pal="spice"] .stall,body[data-pal="spice"] .dish,body[data-pal="spice"] .step-card,body[data-pal="spice"] .f-card,body[data-pal="spice"] .g-card{border:1px solid #F3D9C4!important;box-shadow:0 2px 0 #FFE1C7,0 14px 34px rgba(242,107,29,.14)!important;transition:transform .2s ease,box-shadow .2s ease}
+body[data-pal="spice"] .stall:hover,body[data-pal="spice"] .dish:hover,body[data-pal="spice"] .step-card:hover{transform:translateY(-3px);box-shadow:0 2px 0 #FFD3AE,0 20px 44px rgba(242,107,29,.22)!important}
+body[data-pal="spice"] .stall.join{background:linear-gradient(160deg,#FFF1E3,#FFE0C8)!important}
+/* step pictures: bright orange-to-yellow */
+body[data-pal="spice"] .sc-visual{background:linear-gradient(140deg,#FFB547 0%,#F26B1D 100%)!important}
+/* offer cards: bold gradients with white text */
+body[data-pal="spice"] .promo.p-coupon{background:linear-gradient(135deg,#F26B1D 0%,#D62828 100%)!important;border:0!important;box-shadow:0 14px 30px rgba(214,40,40,.25)!important}
+body[data-pal="spice"] .promo.p-free{background:linear-gradient(135deg,#FFC93C 0%,#F59E0B 100%)!important;border:0!important;box-shadow:0 14px 30px rgba(245,158,11,.28)!important}
+body[data-pal="spice"] .promo.p-coupon *{color:#fff!important}
+body[data-pal="spice"] .promo.p-free *{color:#111!important}
+/* "Run a stall" panel and footer: warm peach instead of pale yellow */
+body[data-pal="spice"] .biz-card.dark-band{background:linear-gradient(160deg,#FFF1E3,#FFE0C8)!important}
+body[data-pal="spice"] .site-footer{background:#FFF1E3!important}
+
+
+
+/* ===== Restaurant card: photo with name on it, plain white details ===== */
+.stall-grid .stall.rc{background:#fff!important;border:1px solid #ECE7E2!important;border-radius:20px!important;box-shadow:0 2px 10px rgba(17,17,17,.06)!important;overflow:hidden;display:flex;flex-direction:column}
+.stall-grid .stall.rc:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(17,17,17,.10)!important}
+.stall.rc::before,.stall.rc::after{content:none!important}
+.stall.rc .stall-media{aspect-ratio:16/10;background:#2b2522!important;border-radius:0!important;overflow:hidden!important}
+.stall.rc .stall-media .sw-blur{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.75);transform:none!important}
+.stall.rc .stall-media > img.stall-photo,.stall.rc .sm-wrap{position:absolute;inset:0;z-index:1;border-radius:0!important;background:transparent!important}
+.stall.rc .stall-media > img.stall-photo{object-fit:contain}
+.stall.rc .sw-shade{position:absolute;left:0;right:0;bottom:0;height:58%;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.35) 55%,transparent)}
+.stall.rc .sw-title{position:absolute;left:16px;right:14px;bottom:12px;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none}
+.stall.rc .sw-title h3{margin:0;color:#fff!important;font-size:1.45rem!important;font-weight:800!important;line-height:1.15;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.stall.rc .sw-title h3 a{color:#fff!important;pointer-events:auto}
+.stall.rc .sw-rate{flex:none;display:inline-flex;align-items:center;gap:5px;color:#fff;font-weight:800;font-size:1.05rem}
+.stall.rc .sw-rate i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1F8A4C;font-size:.7rem}
+.stall.rc .sw-rate.new{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:4px 9px;border-radius:99px}
+.stall.rc .sw-status,.stall.rc .sw-sample{position:absolute;top:12px;left:12px;z-index:3;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(17,17,17,.55);color:#fff;backdrop-filter:blur(6px)}
+.stall.rc .sw-status.open::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3DDC84;margin-right:6px;vertical-align:1px}
+.stall.rc .sw-sample{background:#fff;color:#111;letter-spacing:.06em;text-transform:uppercase}
+.stall.rc .sm-dots{z-index:4;bottom:auto;top:14px;right:12px;left:auto}
+.stall.rc .stall-body{padding:14px 16px 14px!important;gap:6px!important;background:#fff}
+.stall.rc .sw-row{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;color:#6B6462;line-height:1.35}
+.stall.rc .sw-row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.stall.rc .sw-row span:last-child{flex:none;color:#3A3533}
+.stall.rc .sw-offer{display:flex;align-items:center;gap:10px;margin-top:8px;padding:9px 14px;border-radius:12px;background:var(--sw-offer,#F26B1D);color:#fff;font-size:.95rem}
+.stall.rc .sw-offer b{font-weight:700;flex:1}
+.stall.rc .sw-pct{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--sw-offer,#F26B1D);font-weight:800;font-size:.78rem}
+.stall.rc .sw-more{font-weight:700;font-size:.88rem;opacity:.95}
+.stall.rc .sw-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;padding-top:10px;border-top:1px solid #F1ECE8;font-size:.85rem;color:#8A8381}
+.stall.rc .sw-foot .pin-link{font-size:.85rem}
+.stall.rc.is-sample{cursor:default}
+body[data-pal] .stall.rc{--sw-offer:var(--p-main)}
+body[data-pal="spice"] .stall.rc,body[data-pal="current"] .stall.rc{--sw-offer:#F26B1D}
+body[data-pal="fastfood"] .stall.rc{--sw-offer:#FF6B4A}
+.sw-explore{display:flex;justify-content:center;margin:26px 0 8px}
+.sw-explore-btn{background:#fff!important;color:#111!important;border:1.5px solid #111!important;border-radius:99px!important;padding:12px 26px!important;font-weight:700!important;min-height:48px}
+.sw-explore-btn:hover{background:#111!important;color:#fff!important}
+@media (max-width:700px){.stall.rc .sw-title h3{font-size:1.3rem!important}.stall.rc .sw-row{font-size:.9rem}}
+.stall.rc .stall-link::after{content:none!important}
+.stall.rc .sm-dots{transform:none}
+.stall.rc .sm-nav{z-index:5}
+.stall-grid .stall.rc{display:block!important;height:auto!important;min-height:0!important}
+.stall.rc .stall-media{display:block;width:100%;height:auto!important;flex:none}
+.stall.rc .stall-body{margin-top:0!important;border-radius:0!important}
+.stall.rc .sm-dots{top:12px!important;bottom:auto!important;right:12px!important;left:auto!important;height:auto!important;align-items:center}
+
+/* ===== Food type picker: arch-shaped dish photos, no tiles ===== */
+.chips.a-cats{gap:14px!important}
+.chips.a-cats .chip.cat-c,body.clean .chips.a-cats .chip.cat-c:not([aria-pressed='true']),body[data-pal] .chips.a-cats .chip.cat-c{width:78px!important;padding:0!important;gap:8px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#2A2522!important;transform:none}
+.chips.a-cats .cat-c .cc-img{width:74px!important;height:88px!important;border-radius:40px 40px 16px 16px!important;background:#F4EFEA!important;box-shadow:0 6px 14px rgba(17,17,17,.10)!important;transition:transform .2s ease,box-shadow .2s ease}
+.chips.a-cats .cat-c .cc-img img{width:100%;height:100%;object-fit:cover}
+.chips.a-cats .cat-c .cc-all{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#fff!important;padding:0;overflow:hidden}
+.chips.a-cats .cat-c .cc-all img{min-width:0;min-height:0}
+.chips.a-cats .cat-c .cc-txt{background:#F4EFEA!important;color:#111!important}
+.chips.a-cats .cat-c .cc-l{width:100%;font-size:.8rem!important;font-weight:600!important;line-height:1.2!important;color:inherit;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;position:relative;padding-bottom:7px}
+.chips.a-cats .cat-c:hover .cc-img{transform:translateY(-3px)}
+.chips.a-cats .chip.cat-c[aria-pressed='true']{color:var(--p-acc,#F26B1D)!important;background:none!important}
+.chips.a-cats .cat-c[aria-pressed='true'] .cc-img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--p-acc,#F26B1D),0 8px 18px rgba(17,17,17,.14)!important}
+.chips.a-cats .cat-c[aria-pressed='true'] .cc-l::after{content:"";position:absolute;left:50%;bottom:0;width:22px;height:3px;margin-left:-11px;border-radius:3px;background:currentColor}
+body[data-pal="spice"] .chips.a-cats .chip.cat-c[aria-pressed='true']{color:#F26B1D!important}
+body[data-pal="spice"] .chips.a-cats .cat-c[aria-pressed='true'] .cc-img{box-shadow:0 0 0 2px #fff,0 0 0 4px #F26B1D,0 8px 18px rgba(17,17,17,.14)!important}
+@media (max-width:700px){.chips.a-cats .chip.cat-c{width:72px!important}.chips.a-cats .cat-c .cc-img{width:68px!important;height:80px!important}}
+/* Slim yellow Order now on restaurant cards (yellow is the site's action colour) */
+.stall.rc .rc-order{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:6px;min-height:42px;border-radius:12px;background:#FFC93C;color:#111!important;font-weight:700;font-size:.95rem;text-decoration:none;transition:background .2s,transform .2s}
+.stall.rc .rc-order:hover{background:#FFB800;transform:translateY(-1px)}
+.stall.rc .rc-order.soon{background:#F4F1ED;color:#9A928E!important;font-weight:600}
+body[data-pal="burgundy"] .stall.rc .rc-order:not(.soon),body[data-pal="tangy"] .stall.rc .rc-order:not(.soon),body[data-pal="herb"] .stall.rc .rc-order:not(.soon){background:#F7C948}
+.stall.rc .stall-body{display:flex!important;flex-direction:column}
+.stall.rc .sw-foot{margin-top:auto}
+/* Spice: yellow stays the action colour (Search, List your business), black text */
+body[data-pal="spice"] .st-search button,body[data-pal="spice"] .nav-cta .biz-btn{background:#FFC93C!important;color:#111!important;border-color:#FFC93C!important}
+body[data-pal="spice"] .st-search button:hover,body[data-pal="spice"] .nav-cta .biz-btn:hover{background:#FFB800!important}
+/* Offers become a quiet text line; Order now is the only filled bar on the card */
+.stall.rc .sw-offer{background:none!important;padding:0!important;margin-top:4px!important;border-radius:0!important;color:var(--sw-offer,#F26B1D)!important;font-size:.9rem!important;gap:8px!important}
+.stall.rc .sw-offer b{flex:none!important;font-weight:700}
+.stall.rc .sw-pct{width:18px!important;height:18px!important;background:var(--sw-offer,#F26B1D)!important;color:#fff!important;font-size:.66rem!important}
+.stall.rc .sw-more{display:none}
+
+/* ===== All restaurants page ===== */
+body.all-rest{background:#fff}
+.ar-hero{padding:28px 0 18px;background:radial-gradient(120% 90% at 100% 0,#FFE8D6 0,rgba(255,232,214,0) 55%),radial-gradient(90% 80% at 0 0,#FFF3C9 0,rgba(255,243,201,0) 50%),#fff}
+.ar-back{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:#111;text-decoration:none;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid #EFE6DD}
+.ar-back:hover{border-color:#111}
+.ar-kicker{display:flex;align-items:center;gap:8px;margin:22px 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F26B1D}
+.ar-kicker .live-dot{background:#2FBF71}
+.ar-title{margin:0;font-size:clamp(2.1rem,6vw,3.4rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;color:#111}
+.ar-title span{color:#F26B1D;background:linear-gradient(transparent 72%,#FFC93C 72% 92%,transparent 92%)}
+.ar-sub{margin:10px 0 18px;max-width:560px;color:#5E5754;font-size:1rem;line-height:1.5}
+.ar-search{max-width:640px;margin:0!important;background:#fff;border:1.5px solid #EFE6DD;box-shadow:0 8px 24px rgba(242,107,29,.08)!important}
+.ar-search button{background:#FFC93C!important;color:#111!important;border-color:#FFC93C!important}
+.ar-cats{padding:10px 0 4px!important;background:#fff!important}
+.ar-list{padding-top:18px!important;background:#fff!important}
+.ar-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ar-bar h2{margin:0;font-size:1.35rem!important;font-weight:800}
+.ar-bar .toggle{flex:none}
+.all-rest .data-note{margin-top:14px;font-size:.82rem;color:#8A8381}
+.ar-join{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding:18px 20px;border-radius:18px;background:#FFF6D9;border:1px solid #FBE7A6}
+.ar-join b{display:block;font-size:1.05rem;color:#111}
+.ar-join span{font-size:.9rem;color:#5E5754}
+.ar-join-btn{background:#FFC93C!important;color:#111!important;border:0!important;border-radius:12px!important;font-weight:700}
+@media (max-width:700px){.ar-hero{padding:18px 0 12px}.ar-kicker{margin-top:16px}}
+.ar-dot{width:8px;height:8px;border-radius:50%;background:#2FBF71;box-shadow:0 0 0 4px rgba(47,191,113,.18)}
+.ar-bar h2 .hl,.ar-bar h2::after{all:unset}
+.ar-kicker #live-pill{all:unset}
+
+/* ===== Fast Food Energy: light warm areas (like Spice) ===== */
+body[data-pal="fastfood"]{--p-tint:#FFF1D6;--p-line:#F5E3C4}
+body[data-pal="fastfood"] main h2{font-weight:800!important;letter-spacing:-.035em!important}
+body[data-pal="fastfood"] main h2 .hl{color:#FF6B4A}
+body[data-pal="fastfood"] main h2 .h2-accent{background:none!important;color:#FF6B4A!important;text-decoration:underline;text-decoration-color:#FFC72C;text-decoration-thickness:.12em;text-underline-offset:.12em}
+body[data-pal="fastfood"] .pill-label,body[data-pal="fastfood"] .kicker,body[data-pal="fastfood"] .sec-pill{background:#FFEDE6!important;color:#C8432A!important;border-color:transparent!important;font-weight:600}
+body[data-pal="fastfood"] .muted,body[data-pal="fastfood"] .lead{color:#4A4A4A!important}
+body[data-pal="fastfood"] .chips .chip:not(.active):not([aria-pressed='true']){background:#FFF1D6!important;color:#8A4B00!important}
+body[data-pal="fastfood"] .stall .tag{background:#FFF1D6!important;color:#8A4B00!important}
+body[data-pal="fastfood"] .dish,body[data-pal="fastfood"] .step-card,body[data-pal="fastfood"] .f-card,body[data-pal="fastfood"] .g-card{border:1px solid #F5DFC0!important;box-shadow:0 2px 0 #FFE6BF,0 14px 34px rgba(255,107,74,.10)!important}
+body[data-pal="fastfood"] .dish:hover,body[data-pal="fastfood"] .step-card:hover{transform:translateY(-3px);box-shadow:0 2px 0 #FFD99A,0 20px 44px rgba(255,107,74,.16)!important}
+body[data-pal="fastfood"] .sc-visual{background:linear-gradient(140deg,#FFC72C 0%,#F2A20C 55%,#FF6B4A 100%)!important}
+body[data-pal="fastfood"] .fi{background:#FFEDE6!important;color:#C8432A!important}
+body[data-pal="fastfood"] .promo.p-coupon{background:linear-gradient(135deg,#FF6B4A 0%,#E8553A 100%)!important;border:0!important;box-shadow:0 14px 30px rgba(255,107,74,.25)!important}
+body[data-pal="fastfood"] .promo.p-free{background:linear-gradient(135deg,#FFC72C 0%,#F2A20C 100%)!important;border:0!important;box-shadow:0 14px 30px rgba(242,162,12,.28)!important}
+body[data-pal="fastfood"] .promo.p-coupon *{color:#fff!important}
+body[data-pal="fastfood"] .promo.p-free *{color:#1B1B1B!important}
+body[data-pal="fastfood"] .biz-card.dark-band,body[data-pal="fastfood"] .stall.join{background:linear-gradient(160deg,#FFF6E0,#FFE6DC)!important}
+body[data-pal="fastfood"] .site-footer{background:#FFF6E0!important}
+body[data-pal="fastfood"] .st-search button,body[data-pal="fastfood"] .nav-cta .biz-btn,body[data-pal="fastfood"] .ar-search button,body[data-pal="fastfood"] .ar-join-btn{background:#FFC72C!important;color:#1B1B1B!important;border-color:#FFC72C!important}
+body[data-pal="fastfood"] .st-search button:hover,body[data-pal="fastfood"] .nav-cta .biz-btn:hover{background:#F2A20C!important}
+body[data-pal="fastfood"] .stall.rc .rc-order:not(.soon){background:#FFC72C;color:#1B1B1B!important}
+body[data-pal="fastfood"] .chips.a-cats .chip.cat-c[aria-pressed='true']{color:#FF6B4A!important}
+body[data-pal="fastfood"] .chips.a-cats .cat-c[aria-pressed='true'] .cc-img{box-shadow:0 0 0 2px #fff,0 0 0 4px #FF6B4A,0 8px 18px rgba(17,17,17,.14)!important}
+body[data-pal="fastfood"] .ar-hero{background:radial-gradient(120% 90% at 100% 0,#FFE6DC 0,rgba(255,227,214,0) 55%),radial-gradient(90% 80% at 0 0,#FFF1C9 0,rgba(255,241,201,0) 50%),#fff}
+body[data-pal="fastfood"] .ar-kicker{color:#FF6B4A}
+body[data-pal="fastfood"] .ar-title span{color:#FF6B4A;background:linear-gradient(transparent 72%,#FFC72C 72% 92%,transparent 92%)}
+body[data-pal="fastfood"] .ar-join{background:#FFF6E0;border-color:#F8E2B0}
+body[data-pal="fastfood"] .biz-card .btn-lime{background:#FFC72C!important;color:#1B1B1B!important;border-color:#FFC72C!important}
+body[data-pal="fastfood"] .btn-lime{background:#FFC72C!important;color:#1B1B1B!important;border-color:#FFC72C!important}
+body[data-pal="fastfood"] .biz-card.dark-band .btn-lime,body[data-pal="fastfood"] main .biz-card .btn.btn-lime{background:#FFC72C!important;color:#1B1B1B!important;border-color:#FFC72C!important}
+
+
+
+/* ===== Coral site: yellow leads (logo colour), coral only for offers ===== */
+body[data-pal="fastfood"]{--p-main:#FFC72C;--p-on-main:#1B1B1B;--p-acc:#FFC72C;--p-on-acc:#1B1B1B;--p-tint:#FFF6DA;--p-line:#F3E6BF}
+/* Add buttons stay as they were (coral) */
+body[data-pal="fastfood"] .dish-add,body[data-pal="fastfood"] .dc-add,body[data-pal="fastfood"] .stepper{background:#FF6B4A!important;border-color:#FF6B4A!important;color:#fff!important}
+/* restaurant cards: no Order now bar, the whole card opens the menu */
+body[data-pal="fastfood"] .stall.rc .rc-order{display:none!important}
+/* headings: highlighted words in black on a yellow marker */
+body[data-pal="fastfood"] main h2 .hl,body[data-pal="fastfood"] .ar-title span{color:#1B1B1B!important;background:linear-gradient(transparent 60%,#FFC72C 60% 90%,transparent 90%)!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body[data-pal="fastfood"] main h2 .h2-accent{color:#1B1B1B!important;text-decoration-color:#FFC72C!important}
+body[data-pal="fastfood"] .pill-label,body[data-pal="fastfood"] .kicker,body[data-pal="fastfood"] .sec-pill{background:#FFF0B8!important;color:#1B1B1B!important}
+body[data-pal="fastfood"] .ar-kicker{color:#8A6400!important}
+body[data-pal="fastfood"] .fi{background:#FFF0B8!important;color:#8A6400!important}
+/* How it works pictures and pickup card in yellow */
+body[data-pal="fastfood"] .sc-visual{background:linear-gradient(140deg,#FFD84D 0%,#FFC72C 60%,#F2A20C 100%)!important}
+body[data-pal="fastfood"] .cmp-us{background:#FFC72C!important;color:#1B1B1B!important}
+body[data-pal="fastfood"] .cmp-us *{color:#1B1B1B!important}
+/* offer cards: coupon card soft coral tint, the other yellow */
+body[data-pal="fastfood"] .promo.p-coupon{background:#FFEDE6!important;box-shadow:none!important;border:1px solid #FFD9CC!important}
+body[data-pal="fastfood"] .promo.p-coupon *{color:#1B1B1B!important}
+body[data-pal="fastfood"] .promo.p-coupon b{color:#E8553A!important}
+body[data-pal="fastfood"] .promo.p-free{background:#FFC72C!important;box-shadow:none!important}
+body[data-pal="fastfood"] .promo.p-free *{color:#1B1B1B!important}
+/* food type picker: yellow ring, black label */
+body[data-pal="fastfood"] .chips.a-cats .chip.cat-c[aria-pressed='true']{color:#1B1B1B!important}
+body[data-pal="fastfood"] .chips.a-cats .cat-c[aria-pressed='true'] .cc-img{box-shadow:0 0 0 2px #fff,0 0 0 5px #FFC72C,0 8px 18px rgba(17,17,17,.14)!important}
+body[data-pal="fastfood"] .chips.a-cats .cat-c[aria-pressed='true'] .cc-l::after{background:#FFC72C}
+body[data-pal="fastfood"] .chips .chip:not(.active):not([aria-pressed='true']),body[data-pal="fastfood"] .stall .tag{background:#FFF6DA!important;color:#6B4E00!important}
+/* light areas warm yellow-cream instead of peach */
+body[data-pal="fastfood"] .biz-card.dark-band,body[data-pal="fastfood"] .stall.join{background:linear-gradient(160deg,#FFF9E6,#FFEFC2)!important}
+body[data-pal="fastfood"] .dish,body[data-pal="fastfood"] .step-card,body[data-pal="fastfood"] .f-card,body[data-pal="fastfood"] .g-card{border:1px solid #F3E6BF!important;box-shadow:0 2px 0 #FFF0B8,0 14px 34px rgba(242,162,12,.10)!important}
+body[data-pal="fastfood"] .ar-hero{background:radial-gradient(120% 90% at 100% 0,#FFF0B8 0,rgba(255,240,184,0) 55%),radial-gradient(90% 80% at 0 0,#FFF6DA 0,rgba(255,246,218,0) 50%),#fff}
+
+/* ===== Coral site final: Spice-style cards in a yellow -> orange -> light red mix ===== */
+body[data-pal="fastfood"]{--p-tint:#FFEDE6;--p-line:#F8DCD0}
+body[data-pal="fastfood"] main h2 .hl,body[data-pal="fastfood"] .ar-title span{color:#FF6B4A!important;background:none!important}
+body[data-pal="fastfood"] main h2 .h2-accent{color:#FF6B4A!important;text-decoration:underline;text-decoration-color:#FFC72C!important;text-decoration-thickness:.12em;text-underline-offset:.12em}
+body[data-pal="fastfood"] .pill-label,body[data-pal="fastfood"] .kicker,body[data-pal="fastfood"] .sec-pill{background:#FFEDE6!important;color:#C8432A!important}
+body[data-pal="fastfood"] .fi{background:#FFEDE6!important;color:#E8553A!important}
+body[data-pal="fastfood"] .sc-visual{background:linear-gradient(140deg,#FFC72C 0%,#FF9A62 60%,#FF6B4A 100%)!important}
+body[data-pal="fastfood"] .sc-n{background:#FF6B4A!important;color:#fff!important}
+body[data-pal="fastfood"] .cmp-us{background:linear-gradient(140deg,#FF7A55,#FF5A3A)!important;color:#fff!important;box-shadow:0 14px 30px rgba(255,107,74,.25)!important}
+body[data-pal="fastfood"] .cmp-us *{color:#fff!important}
+body[data-pal="fastfood"] .cmp-us .cmp-stat,body[data-pal="fastfood"] .cmp-us [class*="stat"] *{color:#1B1B1B!important}
+body[data-pal="fastfood"] .promo.p-coupon{background:linear-gradient(135deg,#FF7A55 0%,#F0553A 100%)!important;border:0!important;box-shadow:0 14px 30px rgba(255,107,74,.25)!important}
+body[data-pal="fastfood"] .promo.p-coupon *,body[data-pal="fastfood"] .promo.p-coupon b{color:#fff!important}
+body[data-pal="fastfood"] .promo.p-free{background:linear-gradient(135deg,#FFD84D 0%,#FFC72C 50%,#F5A70B 100%)!important;box-shadow:0 14px 30px rgba(245,167,11,.28)!important}
+body[data-pal="fastfood"] .promo.p-free *{color:#1B1B1B!important}
+body[data-pal="fastfood"] .chips .chip:not(.active):not([aria-pressed='true']),body[data-pal="fastfood"] .stall .tag{background:#FFEDE6!important;color:#B23A1F!important}
+body[data-pal="fastfood"] .chips.a-cats .chip.cat-c[aria-pressed='true']{color:#FF6B4A!important}
+body[data-pal="fastfood"] .chips.a-cats .cat-c[aria-pressed='true'] .cc-img{box-shadow:0 0 0 2px #fff,0 0 0 4px #FF6B4A,0 8px 18px rgba(17,17,17,.14)!important}
+body[data-pal="fastfood"] .chips.a-cats .cat-c[aria-pressed='true'] .cc-l::after{background:#FF6B4A}
+body[data-pal="fastfood"] .biz-card.dark-band,body[data-pal="fastfood"] .stall.join{background:linear-gradient(160deg,#FFF4EC,#FFE2D6)!important}
+body[data-pal="fastfood"] .site-footer{background:#FFF4EC!important}
+body[data-pal="fastfood"] .dish,body[data-pal="fastfood"] .step-card,body[data-pal="fastfood"] .f-card,body[data-pal="fastfood"] .g-card{border:1px solid #F8DCD0!important;box-shadow:0 2px 0 #FFE6DC,0 14px 34px rgba(255,107,74,.13)!important}
+body[data-pal="fastfood"] .cmp-us .pay-item,body[data-pal="fastfood"] .cmp-us .pay-item *{color:#1B1B1B!important}
+/* card backgrounds: mostly yellow, then orange, then light red */
+body[data-pal="fastfood"] .sc-visual{background:linear-gradient(135deg,#FFD84D 0%,#FFC72C 40%,#FFA24C 72%,#FF7A5C 100%)!important}
+body[data-pal="fastfood"] .cmp-us{background:linear-gradient(135deg,#FFD84D 0%,#FFC72C 40%,#FFA24C 72%,#FF7A5C 100%)!important;box-shadow:0 14px 30px rgba(255,150,60,.28)!important}
+body[data-pal="fastfood"] .cmp-us,body[data-pal="fastfood"] .cmp-us *{color:#1B1B1B!important}
+body[data-pal="fastfood"] .promo.p-coupon{background:linear-gradient(135deg,#FFD84D 0%,#FFC72C 40%,#FFA24C 72%,#FF7A5C 100%)!important;box-shadow:0 14px 30px rgba(255,150,60,.28)!important}
+body[data-pal="fastfood"] .promo.p-coupon *,body[data-pal="fastfood"] .promo.p-coupon b{color:#1B1B1B!important}
+body[data-pal="fastfood"] .promo.p-free{background:linear-gradient(135deg,#FFE58A 0%,#FFC72C 45%,#FFA24C 80%,#FF8A65 100%)!important}
+body[data-pal="fastfood"] .biz-card.dark-band,body[data-pal="fastfood"] .stall.join{background:linear-gradient(160deg,#FFF6D6 0%,#FFE9C2 55%,#FFDCD0 100%)!important}
+body[data-pal="fastfood"] .site-footer{background:linear-gradient(180deg,#FFF6DA,#FFEFE4)!important}
+
+/* Home header: see-through over the video, plain white once you scroll (owner choice) */
+body[data-pal]:has(.hero.q-vid) .site-header{position:fixed;left:0;right:0;top:0;background:linear-gradient(180deg,rgba(20,12,8,.45),rgba(20,12,8,0))!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none!important;border-bottom:0!important}
+body[data-pal]:has(.hero.q-vid) .site-header.scrolled{background:#fff!important;box-shadow:0 1px 0 rgba(0,0,0,.06)!important}
+body[data-pal]:has(.hero.q-vid) .site-header:not(.scrolled) .brand img{content:url(../assets/logo-light.png)}
+body:has(.hero.q-vid) .q-vid{height:100svh}
+body:has(.hero.q-vid) .menu-btn{background:#F7C948!important;border:1.5px solid #F7C948!important;color:#111!important;box-shadow:none!important}
+
+/* Menu panel scrolls inside itself when it is taller than the screen */
+.menu-panel{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media (max-width:900px){.menu-panel{max-height:calc(100dvh - 96px)}}
+
+/* Light bands that were dark before: keep list text readable */
+body[data-pal] .dark-band .checklist li{color:#2B2B2B!important}
+
+/* Dish card: add in place, then a small cart bar */
+.dish-ctl{margin-top:10px}
+.dish-ctl .dish-add{width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:0}
+.dish-step{display:flex;align-items:center;justify-content:space-between;border-radius:10px;background:#FF6B4A;color:#fff;padding:3px}
+.dish-step button{width:38px;height:36px;border:0;border-radius:8px;background:transparent;color:#fff;font:inherit;font-size:1.3rem;font-weight:700;cursor:pointer}
+.dish-step b{font-size:1.05rem}
+.dish-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:80;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;justify-content:space-between;background:#fff;border:1px solid #F0E6D2;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.14);animation:dbIn .25s ease}
+.dish-bar .db-txt{display:flex;flex-direction:column;min-width:0}
+.dish-bar .db-txt b{font-size:1rem;color:#111}
+.dish-bar .db-txt a{font-size:.85rem;color:#E0553A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dish-bar .db-cart{flex:none;background:#F7C948;color:#111;font-weight:700;padding:11px 18px;border-radius:12px}
+@media (max-width:900px){.dish-bar{bottom:84px}}
+@keyframes dbIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.dish-bar a{text-decoration:none!important}
+
+/* Vendor login (look-alike of qlockit.in's Vendor Portal Login) */
+.vl-form{max-width:420px;margin:0 auto;text-align:center;padding:36px 22px}
+.vl-form h1{font-size:1.7rem;font-weight:700;margin:0 0 8px}
+.vl-form .muted{margin:0 0 26px;line-height:1.5}
+.vl-in{width:100%;height:52px;border:1px solid #DDD;border-radius:999px;padding:0 20px;font:inherit;font-size:1rem;margin-bottom:14px;background:#fff}
+.vl-in:focus{outline:2px solid #F7C948;border-color:#F7C948}
+.vl-pw{position:relative}
+.vl-pw .vl-in{padding-right:72px}
+.vl-pw button{position:absolute;right:10px;top:8px;height:36px;border:0;background:none;font:inherit;font-size:.85rem;font-weight:600;color:#555;cursor:pointer;padding:0 10px}
+.vl-forgot{display:block;text-align:right;font-size:.9rem;font-weight:600;color:#E0553A;margin:-2px 4px 18px}
+.vl-err{color:#C62828;font-size:.9rem;min-height:1.2em;margin:0 0 8px}
+.vl-go{width:100%;height:52px;border-radius:999px;font-size:1rem}
+.vl-done{background:#FFF8E1;border:1px solid #F7C948;border-radius:16px;padding:20px;text-align:left}
+.vl-done h2{font-size:1.1rem;margin:0 0 6px}
+.vl-done p{margin:0 0 14px;font-size:.95rem;line-height:1.5}
+.vl-form .vl-alt{margin-top:22px}
+.vl-form .vl-alt a{color:#E0553A;font-weight:700}
+.vendor-card .vl-in,.vl-form .vl-go{border-radius:999px!important}.vl-forgot,.vl-form .vl-alt a{text-decoration:none!important}

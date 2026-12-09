@@ -178,7 +178,8 @@ async function demoStall() {
     el('article', { class: 'mi' },
       el('div', { class: 'mi-txt' },
         el('b', { class: 'mi-name', text: titleCase(m.name) }),
-        el('span', { class: 'mi-price' }, rupees(m.price), m.originalPrice && m.originalPrice > m.price ? el('s', { text: rupees(m.originalPrice) }) : null),
+        el('span', { class: 'mi-price' }, m.originalPrice && m.originalPrice > m.price ? el('s', { text: rupees(m.originalPrice) }) : null, rupees(m.price)),
+        m.originalPrice && m.originalPrice > m.price ? el('span', { class: 'off-pill', text: `${Math.round((1 - m.price / m.originalPrice) * 100)}% Off` }) : null,
         m.description ? el('p', { class: 'mi-desc', text: m.description }) : null,
         m.prepTime ? el('small', { class: 'mi-meta', text: `⏱ ${m.prepTime} min` }) : null),
       el('div', { class: `mi-side${safeUrl(m.imageUrl) ? '' : ' no-img'}` },
@@ -736,13 +737,27 @@ async function demoCouponsPage() {
   draw();
 }
 
-/* ---------- Vendor login and sign-up (copied from qlockit.in, plus FSSAI) ---------- */
+/* ---------- Vendor login and sign-up (copied from qlockit.in) ---------- */
 // Vendor login is qlockit.in's own Vendor Portal: after signing in there, each vendor lands on
 // their own restaurant dashboard. This site never handles vendor passwords or dashboards.
 const VENDOR_LOGIN = 'https://qlockit.in/vendor/login';
 function demoVendorLogin() {
-  // Outside the preview viewer, go straight there; inside it the button opens it.
-  if (!(DEMO && window.top !== window)) location.replace(VENDOR_LOGIN);
+  // Preview: same fields as qlockit.in's Vendor Portal. Nothing is sent; the password is cleared at once.
+  const form = document.getElementById('vl-form');
+  const pass = document.getElementById('vl-pass');
+  const eye = document.getElementById('vl-eye');
+  eye.addEventListener('click', () => { const show = pass.type === 'password'; pass.type = show ? 'text' : 'password'; eye.textContent = show ? 'Hide' : 'Show'; eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('vl-id').value.trim();
+    const err = document.getElementById('vl-err');
+    const okId = /^[6-9]\d{9}$/.test(id.replace(/\D/g, '')) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id);
+    err.textContent = !okId ? 'Enter your merchant email or 10-digit mobile number.' : pass.value.length < 6 ? 'Enter your password.' : '';
+    if (err.textContent) return;
+    pass.value = '';
+    form.hidden = true;
+    document.getElementById('vl-done').hidden = false;
+  });
 }
 
 function demoVendorRegister() {
@@ -752,24 +767,10 @@ function demoVendorRegister() {
   agree.addEventListener('change', () => (btn.disabled = !agree.checked));
   const digits = (id, n) => { const i = document.getElementById(id); i.addEventListener('input', () => (i.value = i.value.replace(/\D/g, '').slice(0, n))); };
   digits('vr-mobile', 10);
-  digits('vr-fssai', 14);
   const gst = document.getElementById('vr-gst');
   const gstin = document.getElementById('vr-gstin');
   gst.addEventListener('change', () => (gstin.hidden = !gst.checked));
   gstin.addEventListener('input', () => (gstin.value = gstin.value.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 15)));
-  // FSSAI certificate: a PDF chosen on this device. The preview only reads its name and size.
-  const pdf = document.getElementById('vr-fssai-pdf');
-  const pdfName = document.getElementById('vr-fssai-name');
-  let file = null;
-  pdf.addEventListener('change', () => {
-    const f = pdf.files && pdf.files[0];
-    file = null;
-    if (!f) return (pdfName.textContent = 'PDF only, up to 5 MB');
-    if (!(f.type === 'application/pdf' || /\.pdf$/i.test(f.name))) return (pdfName.textContent = '⚠️ Please choose a PDF file.');
-    if (f.size > 5 * 1024 * 1024) return (pdfName.textContent = '⚠️ The PDF is larger than 5 MB.');
-    file = f;
-    pdfName.textContent = `✓ ${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)`;
-  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (id) => document.getElementById(id).value.trim();
@@ -781,8 +782,6 @@ function demoVendorRegister() {
       : v('vr-outlet').length < 2 ? 'Enter your outlet name.'
       : !(Number(v('vr-prep')) > 0) ? 'Enter the average prep time in minutes.'
       : v('vr-addr').length < 5 ? 'Enter your business address.'
-      : !/^\d{14}$/.test(v('vr-fssai')) ? 'Enter your 14-digit FSSAI licence number.'
-      : !file ? 'Upload your FSSAI certificate as a PDF.'
       : gst.checked && !/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v('vr-gstin')) ? 'Enter a valid 15-digit GSTIN.'
       : document.getElementById('vr-pass').value.length < 6 ? 'Password: at least 6 characters.'
       : document.getElementById('vr-pass').value !== document.getElementById('vr-pass2').value ? 'Passwords do not match.'

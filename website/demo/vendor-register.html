@@ -58,7 +58,7 @@
             <a class="menu-item" href="https://qlockit.in/refer-restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 2v9M4 2v6a3 3 0 0 0 6 0V2M7 11v11M17 2c-2 2-3 5-3 8h3v12"/></svg>Refer a Restaurant</a>
             <a class="menu-item" href="https://qlockit.in/offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Offers</a>
             <a class="menu-item" href="https://qlockit.in/help-desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Help and support</a>
-            <a class="menu-item" href="../guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Guides &amp; how-tos</a>
+            <a class="menu-item" href="../guides/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Guides &amp; how-tos</a>
             <a class="menu-biz" href="../partners.html">For businesses <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -80,12 +80,6 @@
           <input id="vr-outlet" placeholder="Outlet Name" aria-label="Outlet Name" />
           <input id="vr-prep" type="number" min="1" max="120" placeholder="Average Prep Time (minutes)" aria-label="Average Prep Time (minutes)" />
           <textarea id="vr-addr" rows="3" placeholder="Business Address" aria-label="Business Address"></textarea>
-          <fieldset class="vr-fssai">
-            <legend>FSSAI licence <span>(required)</span></legend>
-            <input id="vr-fssai" inputmode="numeric" maxlength="14" placeholder="14-digit FSSAI licence number" aria-label="14-digit FSSAI licence number" />
-            <label class="vr-file" for="vr-fssai-pdf"><span class="vr-file-btn">Upload FSSAI certificate (PDF)</span><span class="vr-file-name" id="vr-fssai-name">PDF only, up to 5 MB</span></label>
-            <input id="vr-fssai-pdf" type="file" accept="application/pdf,.pdf" class="visually-hidden" />
-          </fieldset>
           <label class="vr-check"><input type="checkbox" id="vr-gst" /> Do you have GST?</label>
           <input id="vr-gstin" maxlength="15" placeholder="15-digit GSTIN" aria-label="15-digit GSTIN" hidden />
           <input id="vr-ref" placeholder="Referral Code (Optional)" aria-label="Referral Code (Optional)" />
@@ -99,7 +93,7 @@
         </form>
         <div class="vendor-card vl-hand" id="vr-done" hidden>
           <h1>Details checked ✓</h1>
-          <p class="muted">This preview shows the sign-up form with the FSSAI licence and certificate. Nothing was sent and no account was made: vendor accounts are created and used on the Qlockit Vendor Portal.</p>
+          <p class="muted">This preview shows the vendor sign-up form. Nothing was sent and no account was made: vendor accounts are created and used on the Qlockit Vendor Portal.</p>
           <a class="btn btn-ink" data-real href="https://qlockit.in/auth/register?vendor=true">Create your account on qlockit.in →</a>
           <p class="vl-alt">Already registered? <a href="https://qlockit.in/vendor/login">Vendor login</a></p>
         </div>
@@ -139,7 +133,7 @@
         <div>
           <h4>Support</h4>
           <ul>
-            <li><a href="../guides/">Guides &amp; how-tos</a></li>
+            <li><a href="../guides/index.html">Guides &amp; how-tos</a></li>
             <li><a href="https://qlockit.in/help-desk">Help Desk</a></li>
             <li><a href="https://qlockit.in/faqs">FAQs</a></li>
             <li><a href="https://qlockit.in/report-issue">Report an issue</a></li>

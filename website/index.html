@@ -228,8 +228,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://qlockit.in" />
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300..800;1,600..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261209hc" />
+  <script src="js/main.js?v=20261209hc" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -256,7 +256,7 @@
             <a class="menu-item" href="https://qlockit.in/refer-restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 2v9M4 2v6a3 3 0 0 0 6 0V2M7 11v11M17 2c-2 2-3 5-3 8h3v12"/></svg>Refer a Restaurant</a>
             <a class="menu-item" href="https://qlockit.in/offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Offers</a>
             <a class="menu-item" href="https://qlockit.in/help-desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Help and support</a>
-            <a class="menu-item" href="guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Guides &amp; how-tos</a>
+            <a class="menu-item" href="guides/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Guides &amp; how-tos</a>
             <a class="menu-biz" href="partners.html">For businesses <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -265,19 +265,18 @@
   </header>
 
   <main id="main">
-    <section class="hero q-story" id="top">
-      <div class="st-bgs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="st-shade" aria-hidden="true"></div>
-      <div class="st-scenes" aria-hidden="true">
-        <p class="st-line"><span class="st-big">Rushing?</span></p>
-        <p class="st-line"><span class="st-big">Craving your favourite?</span><span class="st-small">So delicious… but no time.</span></p>
-        <p class="st-line"><span class="st-big">No time? We got you.</span></p>
-        <p class="st-line"><span class="st-big">Your order is ready</span><span class="st-big">before you reach.</span></p>
+    <section class="hero q-vid" id="top">
+      <video class="qv-blur" data-src="assets/hero.mp4" poster="assets/hero-poster.jpg" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="qv-end" aria-hidden="true"><video class="qv-crave" src="assets/brownie.mp4" poster="assets/brownie-poster.jpg" muted playsinline loop preload="none" tabindex="-1"></video></div>
+      <div class="qv-shade" aria-hidden="true"></div>
+      <div class="qv-frame">
+        <video class="qv-main" poster="assets/hero-poster.jpg" muted playsinline autoplay preload="auto" aria-label="Qlockit: order ahead, skip the wait"></video>
+        <script>(function(v){v.src=matchMedia('(max-width:700px)').matches?'assets/hero-m.mp4':'assets/hero.mp4';var p=v.play();p&&p.catch&&p.catch(function(){})})(document.querySelector('.qv-main'))</script>
       </div>
       <div class="container st-final">
         <p class="a-pill st-pill" id="live-pill">Now live in Hyderabad</p>
+        <img class="qv-logo" src="assets/logo-light.png" alt="Qlockit" width="725" height="388">
         <h1 class="st-h1">Order ahead<b>.</b></h1>
-        <span class="st-rule" aria-hidden="true"></span>
         <p class="st-sub">Skip the queue. Get your favourite food, right on time.</p>
         <form class="search a-search st-search" id="hero-search" role="search" action="#stalls">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -288,8 +287,6 @@
         <p class="a-note st-note"><span>No delivery fee</span><span>No packaging fee</span><b class="nw">No waiting time</b></p>
         <div class="hero-actions a-links"></div>
       </div>
-      <button class="st-skip" type="button">Skip intro</button>
-      <span class="st-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     </section>
     <section class="a-light q-strip" aria-hidden="true"><div class="a-wall" id="hero-photo"></div></section>
 
@@ -356,7 +353,7 @@
         <ol class="step-cards">
           <li class="step-card">
             <div class="sc-visual" aria-hidden="true">
-              <div class="mock mock-menu"><div class="mm-row"><span></span><i>₹110</i><b>+</b></div><div class="mm-row"><span></span><i>₹169</i><b>+</b></div><div class="mm-row on"><span></span><i>₹129</i><b>1</b></div></div>
+              <div class="mock mock-menu"><div class="mm-row"><span class="mm-n">Panda Dumplings</span><i>₹110</i><b>+</b></div><div class="mm-row"><span class="mm-n">Shogun Chicken Taco</span><i>₹169</i><b>+</b></div><div class="mm-row on"><span class="mm-n">Master Dumpling</span><i>₹129</i><b>1</b></div></div>
             </div>
             <div class="sc-cap"><span class="sc-n">1</span><div><b>Pick a stall and your dishes</b><small>Every dish shows its price and prep time. Choose a pickup time that suits you.</small></div></div>
           </li>
@@ -433,7 +430,7 @@
           </ul>
           <div class="btn-row">
             <a class="btn btn-lime" href="https://qlockit.in/vendor/login">List your business</a>
-            <a class="btn btn-outline on-dark" href="partners.html">How it works for restaurants</a>
+            <a class="btn btn-outline on-dark" href="restaurants.html">Want to know more? →</a>
           </div>
         </div>
         <div class="dash" aria-hidden="true">
@@ -485,7 +482,7 @@
       <div class="container">
         <div class="section-head split">
           <h2 id="guides-h">Guides</h2>
-          <a class="text-link" href="guides/">All guides</a>
+          <a class="text-link" href="guides/index.html">All guides</a>
         </div>
         <div class="g-cards">
           <!-- seo:guides:start -->
@@ -533,7 +530,7 @@
         <div>
           <h4>Support</h4>
           <ul>
-            <li><a href="guides/">Guides &amp; how-tos</a></li>
+            <li><a href="guides/index.html">Guides &amp; how-tos</a></li>
             <li><a href="https://qlockit.in/help-desk">Help Desk</a></li>
             <li><a href="https://qlockit.in/faqs">FAQs</a></li>
             <li><a href="https://qlockit.in/report-issue">Report an issue</a></li>
@@ -564,5 +561,24 @@
     <a class="btn btn-outline" href="#stalls">Stalls</a>
     <a class="btn btn-primary" href="https://qlockit.in/menu/food">Order now</a>
   </div>
+<script>
+(function(){
+var sec=document.querySelector('.q-vid');if(!sec)return;
+var main=sec.querySelector('.qv-main'),blur=sec.querySelector('.qv-blur'),fin=sec.querySelector('.st-final');
+if(blur&&matchMedia('(min-width:701px)').matches){blur.src=blur.getAttribute('data-src');var bp=blur.play();bp&&bp.catch&&bp.catch(function(){})}
+sec.querySelectorAll('.st-h1').forEach(function(t){var txt=t.childNodes[0].textContent,rest=[].slice.call(t.childNodes).slice(1),n=0;t.textContent='';
+ txt.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){t.appendChild(document.createTextNode(' '));return}var ws=document.createElement('span');ws.className='stw';
+ w.split('').forEach(function(c){var l=document.createElement('span');l.className='stl';l.textContent=c;l.style.setProperty('--i',n++);ws.appendChild(l)});t.appendChild(ws)});
+ rest.forEach(function(r){r.classList.add('stl');r.style.setProperty('--i',n++);t.appendChild(r)})});
+var crave=sec.querySelector('.qv-crave');
+var crLoaded=false;main.addEventListener('timeupdate',function(){if(!crLoaded&&crave&&main.currentTime>2.5){crLoaded=true;crave.preload='auto';try{crave.load()}catch(e){}}});
+function end(){sec.classList.add('done');fin.classList.add('in');try{if(crave&&!matchMedia('(prefers-reduced-motion: reduce)').matches){crave.currentTime=0;var cp=crave.play();cp&&cp.catch&&cp.catch(function(){})}}catch(e){}try{main.pause();blur.pause();main.currentTime=6.0;blur.currentTime=6.0}catch(e){}}
+main.addEventListener('ended',end);
+main.addEventListener('timeupdate',function(){if(Math.abs(blur.currentTime-main.currentTime)>.4)blur.currentTime=main.currentTime});
+main.addEventListener('error',end);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){end();return}
+setTimeout(function(){if(main.paused&&main.currentTime===0)end()},4000);
+})();
+</script>
 </body>
 </html>

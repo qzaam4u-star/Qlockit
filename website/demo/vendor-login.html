@@ -58,7 +58,7 @@
             <a class="menu-item" href="https://qlockit.in/refer-restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 2v9M4 2v6a3 3 0 0 0 6 0V2M7 11v11M17 2c-2 2-3 5-3 8h3v12"/></svg>Refer a Restaurant</a>
             <a class="menu-item" href="https://qlockit.in/offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Offers</a>
             <a class="menu-item" href="https://qlockit.in/help-desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Help and support</a>
-            <a class="menu-item" href="../guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Guides &amp; how-tos</a>
+            <a class="menu-item" href="../guides/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Guides &amp; how-tos</a>
             <a class="menu-biz" href="../partners.html">For businesses <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -70,12 +70,27 @@
 <div class="demo-banner" role="note"><b>Preview</b> This is a design preview of ordering on Qlockit. No real order is placed and no payment is taken.</div>
     <section class="cl-page">
       <div class="container vendor-wrap">
-        <div class="vendor-card vl-hand">
+        <div class="vendor-card vl-form">
           <h1>Vendor Portal Login</h1>
-          <p class="muted">Manage and grow your business with Qlockit. Sign in on the Qlockit Vendor Portal and you go straight to your own restaurant dashboard.</p>
-          <a class="btn btn-ink" id="vl-go" href="https://qlockit.in/vendor/login">Continue to Vendor Login →</a>
-          <p class="vl-alt">Not registered? <a href="vendor-register.html">Create account</a></p>
-          <p class="demo-hint">Opens qlockit.in/vendor/login, the existing Vendor Portal.</p>
+          <p class="muted">Manage and grow your business with Qlockit.<br>Log in to your store operations hub.</p>
+          <form id="vl-form" novalidate>
+            <label class="visually-hidden" for="vl-id">Merchant email or mobile number</label>
+            <input class="vl-in" id="vl-id" type="text" autocomplete="off" placeholder="Merchant Email or Mobile Number" />
+            <div class="vl-pw">
+              <label class="visually-hidden" for="vl-pass">Password</label>
+              <input class="vl-in" id="vl-pass" type="password" autocomplete="off" placeholder="Password" />
+              <button type="button" id="vl-eye" aria-label="Show password">Show</button>
+            </div>
+            <a class="vl-forgot" href="https://qlockit.in/vendor/login" data-real>Forgot Password?</a>
+            <p class="vl-err" id="vl-err" role="alert"></p>
+            <button class="btn btn-ink vl-go" type="submit">Sign In</button>
+          </form>
+          <div class="vl-done" id="vl-done" hidden>
+            <h2>Preview only</h2>
+            <p>This look-alike page does not sign you in yet, and your password was not sent anywhere. Until it is connected to qlockit.in, vendors sign in on the Qlockit Vendor Portal.</p>
+            <a class="btn btn-ink" href="https://qlockit.in/vendor/login" data-real>Open the Vendor Portal</a>
+          </div>
+          <p class="vl-alt">Don't have an account? <a href="vendor-register.html">Register your store here</a></p>
         </div>
       </div>
     </section>
@@ -113,7 +128,7 @@
         <div>
           <h4>Support</h4>
           <ul>
-            <li><a href="../guides/">Guides &amp; how-tos</a></li>
+            <li><a href="../guides/index.html">Guides &amp; how-tos</a></li>
             <li><a href="https://qlockit.in/help-desk">Help Desk</a></li>
             <li><a href="https://qlockit.in/faqs">FAQs</a></li>
             <li><a href="https://qlockit.in/report-issue">Report an issue</a></li>
